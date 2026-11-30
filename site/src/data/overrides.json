@@ -84,6 +84,19 @@
     "surfaceEligible": false
   },
   "ai-rpg-stage": {
+    "tags": [
+      "client",
+      "game-client",
+      "game-development",
+      "gdscript",
+      "godot",
+      "godot4"
+    ],
+    "category": "mcp-core",
+    "stability": "stable",
+    "kind": "cli",
+    "tagline": "Godot 4 client for AI RPG Engine. Renders a sim it does not own.",
+    "needsHumanReview": true,
     "lane": "active_lab"
   },
   "armature": {
@@ -276,8 +289,20 @@
     "surfaceEligible": true
   },
   "claude-synergy": {
+    "tags": [
+      "agent-sdk",
+      "anthropic",
+      "changelog",
+      "claude",
+      "dataset",
+      "fine-tuning"
+    ],
+    "category": "ml",
+    "stability": "stable",
     "kind": "mcp-server",
     "install": "npm install -g @mcptoolshop/claude-synergy",
+    "tagline": "Local mirror of AI-dev-tool changelogs (Anthropic, Cursor, Aider, Continue, MCP SDKs,...",
+    "needsHumanReview": true,
     "lane": "shipped"
   },
   "codecomfy-vscode": {
@@ -626,6 +651,21 @@
     "flyio": "https://voice-soundboard-mcp.fly.dev",
     "lane": "shipped",
     "surfaceEligible": true
+  },
+  "merchant-league": {
+    "tags": [
+      "game",
+      "llm-agents",
+      "multi-agent",
+      "multiplayer",
+      "ratatui",
+      "rust"
+    ],
+    "category": "infrastructure",
+    "stability": "beta",
+    "kind": "library",
+    "tagline": "A slow-turn trading and politics game for 4 to 6 seats, people or AI players, on the...",
+    "needsHumanReview": true
   },
   "motif": {
     "tags": [
