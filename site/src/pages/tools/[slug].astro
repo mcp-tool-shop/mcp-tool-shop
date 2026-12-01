@@ -147,6 +147,9 @@ const notFor: string[] | null = project.notFor ? (Array.isArray(project.notFor) 
 
     <div class="tool-links">
       <a href={orgUrl} class="btn btn-primary" rel="noopener">View on GitHub</a>
+      {project.docs && (
+        <a href={project.docs} class="btn btn-secondary" rel="noopener">Docs</a>
+      )}
       <a href={`${orgUrl}/issues`} class="btn btn-secondary" rel="noopener">Issues</a>
       <a href={`${orgUrl}/releases`} class="btn btn-secondary" rel="noopener">Releases</a>
       {hasPresski && (

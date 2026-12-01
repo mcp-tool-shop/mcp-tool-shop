@@ -14,7 +14,7 @@
 | `site/src/data/org-stats.json` | **Generated** | same sync script |
 | `site/src/data/releases.json` | **Generated** | same sync script |
 | `site/src/data/ecosystem.json` | **Generated** | `scripts/fetch-ecosystem.mjs` from `mcp-tool-shop-org/.github` `docs/catalog.yaml`. Canonical for area, lane, and install. |
-| `site/src/data/overrides.json` | **Human-curated** | Hand-edited; automation may append drafts |
+| `site/src/data/overrides.json` | **Human-curated** | Hand-edited; automation may append drafts, and the sync removes the entry of a retired repository (see section 5) |
 | `site/src/data/collections.json` | **Human-curated** | Hand-edited only |
 | `site/src/data/automation.ignore.json` | **Human-curated** | Hand-edited only |
 | `site/src/data/registry/registry.json` | **Generated** | `scripts/fetch-registry.mjs` from mcp-tool-registry |
@@ -270,6 +270,22 @@ Format: flat JSON array of repo names (strings).
 
 To add a repo: edit `automation.ignore.json` directly. The sync and enrichment
 scripts read this file at startup and skip any listed repo.
+
+### Retired repositories
+
+A repository that is archived on GitHub, or added to the skip list, stops being a
+project on the next sync. The sync then removes what it left in the hand-kept
+files: its key in `overrides.json`, its entries in `collections.json`, its item in
+`screenshot-gallery.json`, and its screenshot when nothing else uses it
+(`scripts/lib/prune-leftovers.mjs`). The removal is in that refresh's commit.
+
+This is the one case where automation deletes from a human-curated file. It exists
+because the leftovers fail the invariant suite, and a failing suite stops every
+later refresh: the site froze that way three times in the autumn of 2026.
+
+A key that matches no repository at all is never removed. It is more likely a
+typo, a rename or a deletion, so the invariant suite still reports it and a person
+decides. `mcp-tool-registry` keeps its override although it is on the skip list.
 
 ---
 
