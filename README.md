@@ -7,7 +7,7 @@
 Research comes first: measured runs, checked sources, and datasets whose answers are proven by code.<br>
 The tools are what that research needs. The work lives at [mcp-tool-shop-org](https://github.com/mcp-tool-shop-org), and most of it is measured on one Windows workstation with an RTX 5090.
 
-[mcptoolshop.com](https://mcptoolshop.com/) · [The Bench, the research newsletter](https://mcp-tool-shop-org.github.io/rnd/) · [readouts, verified knowledge](https://mcp-tool-shop-org.github.io/readouts/) · [Hugging Face](https://huggingface.co/mcp-tool-shop) · [Every tool](https://mcptoolshop.com/tools/)
+[mcptoolshop.com](https://mcptoolshop.com/) · [The Bench, the studio's research notes](https://mcp-tool-shop-org.github.io/rnd/) · [readouts, verified knowledge](https://mcp-tool-shop-org.github.io/readouts/) · [Hugging Face](https://huggingface.co/mcp-tool-shop) · [Every tool](https://mcptoolshop.com/tools/)
 
 </div>
 
@@ -18,7 +18,7 @@ The tools are what that research needs. The work lives at [mcp-tool-shop-org](ht
 ### Research
 
 - **[rnd](https://github.com/mcp-tool-shop-org/rnd)**: the research bench. Sourced entries, experiments run on the rig with their receipts, and a watch of NVIDIA, CUDA and the local-inference projects.
-- **[The Bench](https://mcp-tool-shop-org.github.io/rnd/)**: rnd's newsletter, one issue each weekday covering what the studio measured that day, with charts. Each issue is also published as a package ([npm](https://www.npmjs.com/package/@rnd-news/newsletter), [PyPI](https://pypi.org/project/mcptoolshop-rnd-newsletter/)) and as a [Hugging Face dataset](https://huggingface.co/datasets/mcp-tool-shop/rnd-newsletter).
+- **[The Bench](https://mcp-tool-shop-org.github.io/rnd/)**: rnd's published research notes. Research briefs take one question each: what was asked, what was found, the charts, the caveats and the receipts. The watch covers what changed in the tools and models the studio runs on.
 - **[readouts](https://github.com/mcp-tool-shop-org/readouts)**: verified, source-backed SQLite knowledge bases. A topic moves here from rnd once its claims are checked. [What's new](https://mcp-tool-shop-org.github.io/readouts/#whats-new).
 
 ### Datasets
@@ -35,7 +35,7 @@ Public datasets and models are on [Hugging Face](https://huggingface.co/mcp-tool
 
 ### Training
 
-- **[aspire-si](https://github.com/mcp-tool-shop-org/aspire-si)**: train a model to take on a teacher's judgment through adversarial dialogue, with a learned critic. Its reinforcement-learning study is running now, chunk by chunk, on the local card.
+- **[aspire-si](https://github.com/mcp-tool-shop-org/aspire-si)**: train a model to take on a teacher's judgment through adversarial dialogue, with a learned critic.
 - **[backpropagate](https://github.com/mcp-tool-shop-org/backpropagate)**: headless fine-tuning with VRAM-aware defaults and GGUF export for Ollama.
 
 ### Local inference and routing
@@ -50,6 +50,10 @@ Public datasets and models are on [Hugging Face](https://huggingface.co/mcp-tool
 - **[role-os](https://github.com/mcp-tool-shop-org/role-os)**: staffs coding-agent work through role contracts, missions and a critic jury.
 - **[loadout-os](https://github.com/mcp-tool-shop-org/loadout-os)**: routes the right context to the model when it's needed, instead of loading it all at once.
 - **[shipcheck](https://github.com/mcp-tool-shop-org/shipcheck)**: the release quality gate every repository passes before it ships.
+
+### Games
+
+- **[merchant-league](https://github.com/mcp-tool-shop-org/merchant-league)**: a slow-turn trading and politics game for four to six seats on the XRP Ledger Testnet. Seats can be people or AI players, at the same table and under the same rules, and a season replays exactly from its seed and its log. A prototype, under active design. [Site and handbook](https://mcp-tool-shop-org.github.io/merchant-league/).
 
 ### Media and music
 
