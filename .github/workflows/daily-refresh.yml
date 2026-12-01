@@ -42,11 +42,12 @@ jobs:
         run: npm run fetch:ecosystem
         continue-on-error: true
 
-      - name: Sync org metadata
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npm run sync
-
+      # Enrich and placeholders write into overrides.json, and the sync is what
+      # merges overrides into projects.json. They ran after the sync, so a new
+      # placeholder was committed while projects.json did not reference it yet,
+      # and main failed its own invariant suite until the next day's sync. They
+      # run first now, from the committed projects.json. A repository that is new
+      # today gets its draft and placeholder on the next run.
       - name: Enrich drafts
         run: npm run enrich
         continue-on-error: true
@@ -62,6 +63,11 @@ jobs:
         run: npm run placeholders
         continue-on-error: true
 
+      - name: Sync org metadata
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run sync
+
       - name: Generate daily dynamic content
         run: |
           npm run daily:dynamic
@@ -69,6 +75,11 @@ jobs:
         continue-on-error: true
 
       # ── Quality Gate ──────────────────────────────────────────
+      # The screenshot invariants read git's index, because the index is what
+      # gets served. Stage first, so they check what this run is about to commit.
+      - name: Stage the refresh
+        run: git add -A
+
       - name: Validate overrides.json
         run: node scripts/validate-overrides.mjs
 
