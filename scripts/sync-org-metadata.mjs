@@ -17,7 +17,9 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 import { applyEcosystem, loadEcosystem } from "./lib/ecosystem.mjs";
+import { describePrune, pruneLeftovers, retiredRepos } from "./lib/prune-leftovers.mjs";
 
 const ORG = process.env.ORG || "mcp-tool-shop-org";
 const TOKEN = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || "";
@@ -30,6 +32,9 @@ const STATS_PATH = path.join(DATA_DIR, "org-stats.json");
 const RELEASES_PATH = path.join(DATA_DIR, "releases.json");
 const OVERRIDES_PATH = path.join(DATA_DIR, "overrides.json");
 const IGNORE_PATH = path.join(DATA_DIR, "automation.ignore.json");
+const COLLECTIONS_PATH = path.join(DATA_DIR, "collections.json");
+const GALLERY_PATH = path.join(DATA_DIR, "screenshot-gallery.json");
+const SCREENSHOTS_DIR = path.join(process.cwd(), "site", "public", "screenshots");
 const REGISTRY_PATH = path.join(DATA_DIR, "registry", "registry.json");
 const ALIASES_PATH = path.join(DATA_DIR, "registry", "aliases.json");
 const CLEANUP_PATH = path.join(DATA_DIR, "registry", "cleanup.json");
@@ -390,6 +395,25 @@ function stableSort(projects) {
 // Main
 // ---------------------------------------------------------------------------
 
+/**
+ * Remove a screenshot from the working tree and from git's index. The invariant
+ * suite compares against the index, because the index is what gets served.
+ */
+function removeScreenshot(file) {
+  // The name comes from hand-edited JSON: accept a plain file name only.
+  if (!/^[\w-][\w.-]*$/.test(file)) return;
+  const abs = path.join(SCREENSHOTS_DIR, file);
+  try {
+    execFileSync("git", ["rm", "-q", "--ignore-unmatch", "--", abs], {
+      cwd: process.cwd(),
+      stdio: "ignore",
+    });
+  } catch {
+    // Not a git checkout, or git is unavailable: removing the file is enough.
+  }
+  fs.rmSync(abs, { force: true });
+}
+
 async function main() {
   const overrides = readJson(OVERRIDES_PATH) || {};
   const ignoreList = new Set(readJson(IGNORE_PATH) || []);
@@ -509,6 +533,24 @@ async function main() {
   const orphanCount = sorted.filter((p) => !p.registered).length;
 
   writeJson(OUT_PATH, sorted);
+
+  // A repository that was archived or skipped is no longer a project. Drop what
+  // it left in the hand-kept files, so its leftovers cannot fail the invariant
+  // suite and stop every later refresh.
+  const pruned = pruneLeftovers({
+    overrides,
+    collections: readJson(COLLECTIONS_PATH) || [],
+    gallery: readJson(GALLERY_PATH),
+    projects: sorted,
+    retired: retiredRepos({ projects: sorted, archivedRepos, ignoredRepos: ignoreList }),
+  });
+  if (pruned.changed) {
+    if (pruned.report.overrides.length) writeJson(OVERRIDES_PATH, pruned.overrides);
+    if (pruned.report.collections.length) writeJson(COLLECTIONS_PATH, pruned.collections);
+    if (pruned.report.gallery.length) writeJson(GALLERY_PATH, pruned.gallery);
+    for (const file of pruned.report.screenshots) removeScreenshot(file);
+    console.log(`Pruned leftovers of retired repositories: ${describePrune(pruned.report)}`);
+  }
   console.log(
     `Wrote ${sorted.length} projects to ${OUT_PATH} ` +
     `(${registeredCount} registered, ${orphanCount} org-only, ${unlistedCount} unlisted)`
