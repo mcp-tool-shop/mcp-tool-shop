@@ -4,5 +4,6 @@
   "old_voice-soundboard",
   "homebrew-core",
   "mcp-tool-registry",
-  "mcp-registry"
+  "mcp-registry",
+  "xrpl-rust"
 ]

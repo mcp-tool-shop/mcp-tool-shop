@@ -1125,21 +1125,6 @@
     "tagline": "Windows review of two machine-learning runs.",
     "needsHumanReview": true
   },
-  "schumann-surface": {
-    "tags": [
-      "dataset",
-      "elf",
-      "geophysics",
-      "huggingface",
-      "ionosphere",
-      "python"
-    ],
-    "category": "devtools",
-    "stability": "experimental",
-    "kind": "library",
-    "tagline": "Schumann resonance as a 3D time-frequency surface with event lanes and honest lagged...",
-    "needsHumanReview": true
-  },
   "sense-si": {
     "category": "devtools",
     "stability": "experimental",
@@ -1555,5 +1540,29 @@
     "screenshotType": "placeholder",
     "lane": "shipped",
     "surfaceEligible": true
+  },
+  "merchant-league": {
+    "tags": [
+      "game",
+      "multi-agent",
+      "rust",
+      "strategy",
+      "terminal",
+      "xrpl"
+    ],
+    "category": "games",
+    "stability": "experimental",
+    "kind": "cli",
+    "tagline": "A slow-turn trading and politics game for people and AI players on the XRP Ledger Testnet",
+    "goodFor": [
+      "A full 24 to 32 turn season at one terminal: four to six seats, people or bots",
+      "Measuring AI players: scripted baselines, talking and silent arms, exact replay from the seed and log",
+      "Tables you can audit: each is generated from a seed and checked for fairness before it is dealt"
+    ],
+    "notFor": [
+      "Anything of real value: it refuses every network except the XRPL Testnet",
+      "A one-command install: it is a source-only prototype, built with cargo",
+      "A finished game: the design is still changing"
+    ]
   }
 }
