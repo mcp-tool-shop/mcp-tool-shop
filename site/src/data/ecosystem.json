@@ -1,18 +1,18 @@
 {
   "schema": 1,
   "org": "mcp-tool-shop-org",
-  "generated": "2026-11-07",
+  "generated": "2026-12-01",
   "provenance": {
     "repos": "live gh repo list of mcp-tool-shop-org",
     "releases": "GitHub GraphQL latestRelease and releases.totalCount",
     "packages": "registry.npmjs.org and pypi.org probed per repository, and again from each repository manifest. Ownership is confirmed against the @mcptoolshop npm scope and maintainer account, and against the PyPI publishing identity of this organization. A package name that exists on a registry but belongs to someone else carries no install command."
   },
   "counts": {
-    "public_total": 118,
-    "public_unarchived": 114,
-    "public_archived": 4,
-    "catalogued": 112,
-    "forks_excluded": 1,
+    "public_total": 121,
+    "public_unarchived": 116,
+    "public_archived": 5,
+    "catalogued": 113,
+    "forks_excluded": 2,
     "org_config_excluded": 1
   },
   "excluded": [
@@ -41,6 +41,10 @@
     {
       "name": "mcp-tool-shop.github.io",
       "lane": "archive"
+    },
+    {
+      "name": "schumann-surface",
+      "lane": "archive"
     }
   ],
   "areas": [
@@ -48,7 +52,7 @@
       "id": "research",
       "title": "Research",
       "description": "The research bench, its data and receipts, and the instruments and studies that measure models, media and the world.",
-      "count": 5
+      "count": 4
     },
     {
       "id": "mcp-servers",
@@ -60,7 +64,7 @@
       "id": "training-and-datasets",
       "title": "Training and datasets",
       "description": "The local-model lifecycle: datasets, fine-tuning, training-step proof, device routing, rented GPUs and the apps that run local models.",
-      "count": 21
+      "count": 22
     },
     {
       "id": "image-and-media-pipelines",
@@ -84,7 +88,7 @@
       "id": "games-and-game-tooling",
       "title": "Games and game tooling",
       "description": "Shipped games and the authoring tools that produce them.",
-      "count": 21
+      "count": 22
     },
     {
       "id": "ledger-and-verification",
@@ -183,8 +187,8 @@
       "summary": "Teach your AI to play piano and guitar, sing, and listen. Two public-domain hymns sung on the beat by a synthetic voice, measured and passed by ear. 56 MCP tools, 109 annotated songs, 6 engines, a browser cockpit, an audio inspector, and two public tool-use datasets.",
       "url": "https://github.com/mcp-tool-shop-org/ai-jam-sessions",
       "docs": "https://mcp-tool-shop-org.github.io/ai-jam-sessions/",
-      "releases": 22,
-      "latest_release": "v2.9.0 (2026-11-05)",
+      "releases": 23,
+      "latest_release": "v2.10.0 (2026-11-25)",
       "package": {
         "npm": "@mcptoolshop/ai-jam-sessions"
       },
@@ -196,15 +200,15 @@
       "also": [
         "agent-infrastructure"
       ],
-      "lane": "in-development",
+      "lane": "shipped",
       "visibility": "public",
       "language": "TypeScript",
       "license": "MIT",
       "summary": "Family-diverse AI playtesting for turn-based games: model players, an author-off jury, and a report that says how much they saw.",
       "url": "https://github.com/mcp-tool-shop-org/ai-playtest",
       "docs": "https://mcp-tool-shop-org.github.io/ai-playtest/",
-      "releases": 1,
-      "latest_release": "v0.1.0 (2026-09-15)",
+      "releases": 2,
+      "latest_release": "v1.0.0 (2026-11-07)",
       "package": null,
       "install": null
     },
@@ -218,8 +222,8 @@
       "summary": "Simulation-native toolkit for building, analyzing, and balancing deterministic RPG worlds",
       "url": "https://github.com/mcp-tool-shop-org/ai-rpg-engine",
       "docs": "https://mcp-tool-shop-org.github.io/ai-rpg-engine/",
-      "releases": 28,
-      "latest_release": "v3.12.1 (2026-10-15)",
+      "releases": 30,
+      "latest_release": "v4.0.0 (2026-11-25)",
       "package": null,
       "install": null,
       "classification_note": "Ratified 2026-09-17. It is the simulation, not a title. Contributors looking for RPG tooling look under Games, so it stays here."
@@ -227,15 +231,15 @@
     {
       "name": "ai-rpg-stage",
       "area": "games-and-game-tooling",
-      "lane": "in-development",
+      "lane": "shipped",
       "visibility": "public",
       "language": "GDScript",
       "license": "MIT",
       "summary": "Godot 4 client for AI RPG Engine. Renders a sim it does not own.",
       "url": "https://github.com/mcp-tool-shop-org/ai-rpg-stage",
       "docs": "https://mcp-tool-shop-org.github.io/ai-rpg-stage/",
-      "releases": 1,
-      "latest_release": "v0.2.0 (2026-09-21)",
+      "releases": 2,
+      "latest_release": "v1.0.0 (2026-11-25)",
       "package": null,
       "install": null
     },
@@ -269,8 +273,8 @@
       "summary": "Train language models to internalize a teacher's judgment through adversarial dialogue, with a learned critic and ScalarScope training-dynamics export",
       "url": "https://github.com/mcp-tool-shop-org/aspire-si",
       "docs": "https://mcp-tool-shop-org.github.io/aspire-si/",
-      "releases": 4,
-      "latest_release": "v1.4.0 (2026-10-24)",
+      "releases": 5,
+      "latest_release": "v1.5.0 (2026-11-08)",
       "package": {
         "pypi": "aspire-si"
       },
@@ -341,8 +345,8 @@
       "summary": "Convert EPUB/TXT/PDF/DOCX books into professionally narrated, multi-voice audiobooks (M4B/MP3/Opus/FLAC/WAV), mastered to the ACX audio spec",
       "url": "https://github.com/mcp-tool-shop-org/audiobooker",
       "docs": "https://mcp-tool-shop-org.github.io/audiobooker/",
-      "releases": 6,
-      "latest_release": "v3.0.0 (2026-09-15)",
+      "releases": 7,
+      "latest_release": "v3.0.1 (2026-11-08)",
       "package": {
         "npm": "@mcptoolshop/audiobooker",
         "pypi": "audiobooker-ai"
@@ -379,8 +383,8 @@
       "summary": "Headless LLM fine-tuning in 3 lines — smart defaults, VRAM-aware batch sizing, multi-run SLAO, GGUF export for Ollama.",
       "url": "https://github.com/mcp-tool-shop-org/backpropagate",
       "docs": "https://mcp-tool-shop-org.github.io/backpropagate/",
-      "releases": 27,
-      "latest_release": "v1.8.5 (2026-10-15)",
+      "releases": 28,
+      "latest_release": "v1.9.0 (2026-11-12)",
       "package": {
         "npm": "@mcptoolshop/backpropagate",
         "pypi": "backpropagate"
@@ -486,8 +490,8 @@
       "summary": "Simulation-grounded narrative RPG where worlds are generated live, but truth remains coherent",
       "url": "https://github.com/mcp-tool-shop-org/claude-rpg",
       "docs": "https://mcp-tool-shop-org.github.io/claude-rpg/",
-      "releases": 5,
-      "latest_release": "v2.0.0 (2026-09-02)",
+      "releases": 6,
+      "latest_release": "v2.0.1 (2026-11-19)",
       "package": {
         "npm": "@mcptoolshop/claude-rpg"
       },
@@ -506,8 +510,8 @@
       "summary": "Local mirror of AI-dev-tool changelogs (Anthropic, Cursor, Aider, Continue, MCP SDKs, etc.) with hybrid FTS5 + sqlite-vec retrieval, MCP server, curated cross-product synergies, and a fine-tuned changelog→action synthesizer (cs-actions:v1).",
       "url": "https://github.com/mcp-tool-shop-org/claude-synergy",
       "docs": "https://mcp-tool-shop-org.github.io/claude-synergy/",
-      "releases": 8,
-      "latest_release": "v1.2.2 (2026-05-26)",
+      "releases": 11,
+      "latest_release": "v2.2.0 (2026-11-26)",
       "package": {
         "npm": "@mcptoolshop/claude-synergy"
       },
@@ -552,6 +556,21 @@
       "install": "npx @mcptoolshop/cognate"
     },
     {
+      "name": "colab-runner",
+      "area": "training-and-datasets",
+      "lane": "in-development",
+      "visibility": "public",
+      "language": "Python",
+      "license": "MIT",
+      "summary": "Shared runner for paid Google Colab windows: a detached job, a spending cap, token scrubbing, and a session that always gets stopped",
+      "url": "https://github.com/mcp-tool-shop-org/colab-runner",
+      "docs": "https://mcp-tool-shop-org.github.io/colab-runner/",
+      "releases": 0,
+      "latest_release": null,
+      "package": null,
+      "install": null
+    },
+    {
       "name": "comfy-headless",
       "area": "image-and-media-pipelines",
       "lane": "shipped",
@@ -588,8 +607,8 @@
       "summary": "A gate that runs on a ComfyUI workflow graph in the seconds before submission and halts a submission that would spend credits producing a known-wrong result.",
       "url": "https://github.com/mcp-tool-shop-org/comfy-preflight",
       "docs": "https://mcp-tool-shop-org.github.io/comfy-preflight/",
-      "releases": 1,
-      "latest_release": "v1.0.0 (2026-08-14)",
+      "releases": 2,
+      "latest_release": "v1.1.0 (2026-11-19)",
       "package": {
         "npm": "@mcptoolshop/comfy-preflight",
         "pypi": "comfy-preflight"
@@ -624,8 +643,8 @@
       "summary": "Make and review visual datasets: duplicates, outliers, search by words or picture, and a model-free gate for image descriptions.",
       "url": "https://github.com/mcp-tool-shop-org/dataset-desk",
       "docs": "https://mcp-tool-shop-org.github.io/dataset-desk/",
-      "releases": 7,
-      "latest_release": "v0.2.2 (2026-10-20)",
+      "releases": 8,
+      "latest_release": "v0.3.0 (2026-11-12)",
       "package": {
         "pypi": "dataset-desk"
       },
@@ -678,8 +697,8 @@
       "summary": "An Oregon-Trail survival game where an Ollama GM narrates, a deterministic engine decides outcomes, and the XRPL testnet is your receipt book.",
       "url": "https://github.com/mcp-tool-shop-org/escape-the-valley",
       "docs": "https://mcp-tool-shop-org.github.io/escape-the-valley/",
-      "releases": 8,
-      "latest_release": "v1.3.2 (2026-10-23)",
+      "releases": 9,
+      "latest_release": "v1.3.3 (2026-11-07)",
       "package": {
         "npm": "@mcptoolshop/escape-the-valley",
         "pypi": "escape-the-valley"
@@ -720,8 +739,8 @@
       "summary": "Adoption control plane for GitHub repos. MCP server + CLI: assess, choose path, fork or template, bootstrap, sync.",
       "url": "https://github.com/mcp-tool-shop-org/forkctl",
       "docs": "https://mcp-tool-shop-org.github.io/forkctl/",
-      "releases": 1,
-      "latest_release": "v2.1.0 (2026-04-21)",
+      "releases": 2,
+      "latest_release": "v2.1.1 (2026-11-07)",
       "package": {
         "npm": "@mcptoolshop/forkctl"
       },
@@ -760,8 +779,8 @@
       "summary": "Craft-first sprite studio for deterministic pixel editing, frame-by-frame animation, and future locomotion assistance",
       "url": "https://github.com/mcp-tool-shop-org/glyphstudio",
       "docs": "https://mcp-tool-shop-org.github.io/glyphstudio/",
-      "releases": 2,
-      "latest_release": "v1.0.1 (2026-09-08)",
+      "releases": 3,
+      "latest_release": "v1.0.2 (2026-11-08)",
       "package": null,
       "install": null
     },
@@ -875,8 +894,8 @@
       "summary": "Knowledge OS for AI coding agents — one CLI that routes the right context (memories + rules) to the model on demand, instead of dumping it all in the window. Kernel + adapters + runtime hook.",
       "url": "https://github.com/mcp-tool-shop-org/loadout-os",
       "docs": "https://mcp-tool-shop-org.github.io/loadout-os/",
-      "releases": 5,
-      "latest_release": "v1.0.4 (2026-10-07)",
+      "releases": 8,
+      "latest_release": "v1.2.0 (2026-11-26)",
       "package": {
         "npm": "@mcptoolshop/loadout-os"
       },
@@ -1001,6 +1020,24 @@
       ]
     },
     {
+      "name": "merchant-league",
+      "area": "games-and-game-tooling",
+      "also": [
+        "ledger-and-verification"
+      ],
+      "lane": "in-development",
+      "visibility": "public",
+      "language": "Rust",
+      "license": "MIT",
+      "summary": "A slow-turn trading and politics game for 4 to 6 seats, people or AI players, on the XRP Ledger Testnet. Source-only prototype: offline Club Mode, AI Evaluation Mode, and Game Mode Phases 0-4 (public XRPL Testnet + Caddy 2 VPS).",
+      "url": "https://github.com/mcp-tool-shop-org/merchant-league",
+      "docs": "https://mcp-tool-shop-org.github.io/merchant-league/",
+      "releases": 4,
+      "latest_release": "v0.4.0 (2026-12-01)",
+      "package": null,
+      "install": null
+    },
+    {
       "name": "motif",
       "area": "games-and-game-tooling",
       "lane": "shipped",
@@ -1065,8 +1102,8 @@
       "summary": "Run big models and GPU jobs on rented RunPod GPUs, never your own. A Windows app, CLI and MCP side-car: priced plans, a recipe ready only when it can answer, and an exact host CUDA pin.",
       "url": "https://github.com/mcp-tool-shop-org/offrig",
       "docs": "https://mcp-tool-shop-org.github.io/offrig/",
-      "releases": 7,
-      "latest_release": "v1.3.0 (2026-11-06)",
+      "releases": 9,
+      "latest_release": "v1.4.1 (2026-11-27)",
       "package": null,
       "install": null
     },
@@ -1120,8 +1157,8 @@
       "summary": "Local GPU translation MCP server — TranslateGemma via Ollama, 55 languages, zero cloud dependency",
       "url": "https://github.com/mcp-tool-shop-org/polyglot-mcp",
       "docs": "https://mcp-tool-shop-org.github.io/polyglot-mcp/",
-      "releases": 7,
-      "latest_release": "v1.11.0 (2026-11-06)",
+      "releases": 8,
+      "latest_release": "v1.12.0 (2026-11-25)",
       "package": {
         "npm": "@mcptoolshop/polyglot-mcp"
       },
@@ -1269,8 +1306,8 @@
       "summary": "A map-first lab for datasets of puzzles, quizzes and verification items, where code proves the answer key before any model words the item.",
       "url": "https://github.com/mcp-tool-shop-org/reasoning-dataset-lab",
       "docs": "https://mcp-tool-shop-org.github.io/reasoning-dataset-lab/",
-      "releases": 3,
-      "latest_release": "v0.6.0 (2026-11-07)",
+      "releases": 5,
+      "latest_release": "v0.8.0 (2026-11-26)",
       "package": {
         "pypi": "reasoning-dataset-lab"
       },
@@ -1357,8 +1394,8 @@
       "summary": "Repo knowledge system — relational catalog with full-text search, audit evidence, and MCP access",
       "url": "https://github.com/mcp-tool-shop-org/repo-knowledge",
       "docs": "https://mcp-tool-shop-org.github.io/repo-knowledge/",
-      "releases": 3,
-      "latest_release": "v2.1.1 (2026-06-22)",
+      "releases": 4,
+      "latest_release": "v2.1.2 (2026-11-08)",
       "package": {
         "npm": "@mcptoolshop/repo-knowledge"
       },
@@ -1454,8 +1491,8 @@
       "summary": "The studio's research bench: tiered-source Markdown entries, rig experiments, a searchable SQLite index, an instrument registry and rated catalogues. Verified topics graduate to readouts.",
       "url": "https://github.com/mcp-tool-shop-org/rnd",
       "docs": "https://mcp-tool-shop-org.github.io/rnd/",
-      "releases": 26,
-      "latest_release": "v1.1.23.1.55 (2026-11-03)",
+      "releases": 20,
+      "latest_release": "v1.3.0.0.0 (2026-11-20)",
       "package": {
         "pypi": "mcptoolshop-rnd"
       },
@@ -1528,13 +1565,13 @@
       "area": "games-and-game-tooling",
       "lane": "shipped",
       "visibility": "public",
-      "language": "TypeScript",
+      "language": "Rust",
       "license": "MIT",
       "summary": "RPG dice engine — expression parser, probability analyzer, loot tables, beautiful terminal output",
       "url": "https://github.com/mcp-tool-shop-org/roll",
       "docs": "https://mcp-tool-shop-org.github.io/roll/",
-      "releases": 4,
-      "latest_release": "v2.1.1 (2026-09-28)",
+      "releases": 6,
+      "latest_release": "v2.1.3 (2026-11-14)",
       "package": {
         "npm": "@mcptoolshop/roll"
       },
@@ -1609,21 +1646,6 @@
       "docs": "https://mcp-tool-shop-org.github.io/scalarscope/",
       "releases": 2,
       "latest_release": "v3.1.1.0 (2026-10-07)",
-      "package": null,
-      "install": null
-    },
-    {
-      "name": "schumann-surface",
-      "area": "research",
-      "lane": "in-development",
-      "visibility": "public",
-      "language": "HTML",
-      "license": "MIT",
-      "summary": "Schumann resonance as a 3D time-frequency surface with event lanes and honest lagged cross-correlation, from the Sierra Nevada ELF station's open raw archive",
-      "url": "https://github.com/mcp-tool-shop-org/schumann-surface",
-      "docs": "https://mcp-tool-shop-org.github.io/schumann-surface/",
-      "releases": 0,
-      "latest_release": null,
       "package": null,
       "install": null
     },
@@ -1772,8 +1794,8 @@
       "summary": "A board game about trust, trade, and keeping your word. Offline tabletop with optional XRPL proof-of-play anchoring.",
       "url": "https://github.com/mcp-tool-shop-org/sovereignty",
       "docs": "https://mcp-tool-shop-org.github.io/sovereignty/",
-      "releases": 24,
-      "latest_release": "v2.3.6 (2026-10-14)",
+      "releases": 26,
+      "latest_release": "v2.4.1 (2026-11-14)",
       "package": {
         "npm": "@mcptoolshop/sovereignty",
         "pypi": "sovereignty-game"
@@ -1968,8 +1990,8 @@
       "summary": "Visual canon and dataset production pipeline — snapshots, splits, training packages, eval scorecards, implementation packs, and closed-loop re-ingest for any image production domain",
       "url": "https://github.com/mcp-tool-shop-org/style-dataset-lab",
       "docs": "https://mcp-tool-shop-org.github.io/style-dataset-lab/",
-      "releases": 17,
-      "latest_release": "v3.5.1 (2026-11-05)",
+      "releases": 19,
+      "latest_release": "v3.7.0 (2026-11-19)",
       "package": {
         "npm": "@mcptoolshop/style-dataset-lab"
       },
@@ -2023,8 +2045,8 @@
       "summary": "Semantic MCP tool-discovery gateway — find tools by intent, not memory.",
       "url": "https://github.com/mcp-tool-shop-org/tool-compass",
       "docs": "https://mcp-tool-shop-org.github.io/tool-compass/",
-      "releases": 18,
-      "latest_release": "v2.5.5 (2026-10-15)",
+      "releases": 19,
+      "latest_release": "v2.5.6 (2026-11-13)",
       "package": {
         "npm": "@mcptoolshop/tool-compass",
         "pypi": "tool-compass"
@@ -2101,11 +2123,11 @@
       "visibility": "public",
       "language": "PowerShell",
       "license": "MIT",
-      "summary": "Windows VRAM/RAM/temp watchdog for NVIDIA GPUs. Kills guarded interpreters on a sustained breach.",
+      "summary": "A hard ceiling for long GPU jobs on Windows: VRAM, RAM and temperature limits that stop only the interpreters you allow.",
       "url": "https://github.com/mcp-tool-shop-org/watchdog",
       "docs": "https://mcp-tool-shop-org.github.io/watchdog/",
-      "releases": 1,
-      "latest_release": "v1.0.0 (2026-08-20)",
+      "releases": 5,
+      "latest_release": "v1.1.3 (2026-11-26)",
       "package": null,
       "install": null
     },
@@ -2136,8 +2158,8 @@
       "summary": "2D / 2.5D world authoring studio with peer export lanes for AI RPG Engine, Unreal Engine 5, and Godot 4.",
       "url": "https://github.com/mcp-tool-shop-org/world-forge",
       "docs": "https://mcp-tool-shop-org.github.io/world-forge/",
-      "releases": 9,
-      "latest_release": "v4.9.1 (2026-11-06)",
+      "releases": 11,
+      "latest_release": "v5.0.0 (2026-11-25)",
       "package": null,
       "install": null,
       "starter": true,
@@ -2158,8 +2180,8 @@
       "summary": "Learn the XRP Ledger in one sitting — real transactions, portable proof, 10 minutes.",
       "url": "https://github.com/mcp-tool-shop-org/xrpl-camp",
       "docs": "https://mcp-tool-shop-org.github.io/xrpl-camp/",
-      "releases": 14,
-      "latest_release": "v1.5.2 (2026-10-23)",
+      "releases": 15,
+      "latest_release": "v1.6.0 (2026-11-13)",
       "package": {
         "npm": "@mcptoolshop/xrpl-camp",
         "pypi": "xrpl-camp"
@@ -2191,8 +2213,8 @@
       "summary": "XRPL training workbook — learn by doing, prove by artifact",
       "url": "https://github.com/mcp-tool-shop-org/xrpl-lab",
       "docs": "https://mcp-tool-shop-org.github.io/xrpl-lab/",
-      "releases": 29,
-      "latest_release": "v2.7.9 (2026-10-22)",
+      "releases": 30,
+      "latest_release": "v2.8.0 (2026-11-13)",
       "package": {
         "npm": "@mcptoolshop/xrpl-lab",
         "pypi": "xrpl-lab"

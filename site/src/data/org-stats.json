@@ -13,14 +13,14 @@
     "PowerShell"
   ],
   "recentReleases": 50,
-  "updatedAt": "2026-11-13T00:01:42.282Z",
+  "updatedAt": "2026-12-01T06:26:13.311Z",
   "registryHealth": {
     "registryToolCount": 9,
     "registeredInProjects": 9,
     "orgOnlyRepos": 103,
     "registryArchived": 0,
     "registryMissing": 0,
-    "ignoredRepos": 6,
+    "ignoredRepos": 7,
     "aliasCount": 2,
     "warnings": 0
   }
