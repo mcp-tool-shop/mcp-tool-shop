@@ -404,7 +404,7 @@ function removeScreenshot(file) {
   if (!/^[\w-][\w.-]*$/.test(file)) return;
   const abs = path.join(SCREENSHOTS_DIR, file);
   try {
-    execFileSync("git", ["rm", "-q", "--ignore-unmatch", "--", abs], {
+    execFileSync("git", ["rm", "-q", "-f", "--ignore-unmatch", "--", abs], {
       cwd: process.cwd(),
       stdio: "ignore",
     });
