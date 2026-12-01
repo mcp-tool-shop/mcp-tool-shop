@@ -6,7 +6,8 @@
  * specific finding from the issue. Markup is generated client-side from the
  * params, so the JSON stays the single source of truth for content.
  *
- * kinds: working-set | forgetting-curve | needle | poison | quiz | bets | ship-it | dream-walk | jury | tie
+ * kinds: working-set | forgetting-curve | needle | poison | quiz | bets | ship-it | dream-walk | jury | tie |
+ *        coin-market | one-slip
  */
 interface Props {
   kind: string;
@@ -102,7 +103,14 @@ const { kind, title, caption = '', ...params } = Astro.props;
   .nw-pad { display: grid; grid-template-columns: repeat(3, 2.4rem); grid-template-rows: repeat(2, 2.2rem); gap: 4px; }
   .nw-pad .nw-btn { padding: 0; font-size: 1rem; }
   .nw-btn.on { border-color: var(--color-accent); color: var(--color-accent); }
+  .nw-rounds { display: grid; grid-template-columns: 4.5rem repeat(var(--n, 24), 1fr); gap: 3px; align-items: center; margin: .35rem 0; font-family: var(--font-mono); font-size: .7rem; color: var(--color-fg-subtle); }
+  .nw-round { aspect-ratio: 1; min-width: 0; padding: 0; border-radius: 3px; border: 1px solid var(--color-border-muted); background: var(--color-success-emphasis); cursor: pointer; }
+  .nw-round.d { background: var(--color-danger-emphasis); }
+  .nw-round.slip { outline: 2px solid var(--color-attention-fg); outline-offset: 1px; }
+  .nw-round:disabled { cursor: default; }
+  .nw-round:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 1px; }
   @media (max-width: 600px) { .nw-slots { grid-template-columns: repeat(10, 1fr); } .nw-note { grid-template-columns: 1fr; } .nw-bet-ctl { grid-template-columns: 5.5rem 1fr 2.6rem; } }
+  @media (max-width: 600px) { .nw-rounds { grid-template-columns: repeat(12, 1fr); } .nw-rounds > span { grid-column: 1 / -1; } }
 </style>
 
 <script>
@@ -613,8 +621,136 @@ const { kind, title, caption = '', ...params } = Astro.props;
     paint();
   }
 
+  /* ------------------------------------------------------------------ */
+  /* 11. Coin market — zero-intelligence traders in a double auction      */
+  /*     (Gode and Sunder, 1993). A toy: one unit per trader, one         */
+  /*     standing bid and one standing ask, the book clears on a trade.   */
+  /* ------------------------------------------------------------------ */
+  function coinMarket(root: HTMLElement, p: any) {
+    const N: number = p.traders ?? 12; const MAX: number = p.maxPrice ?? 200;
+    // Induced values: what each unit is worth to its buyer, and what it costs its seller.
+    const values = Array.from({ length: N }, (_, i) => Math.round(190 - (i * 130) / (N - 1)));
+    const costs = Array.from({ length: N }, (_, i) => Math.round(40 + (i * 130) / (N - 1)));
+    const pairs = values.map((v, i) => v - costs[i]).filter((g) => g > 0);
+    const best = pairs.reduce((a, b) => a + b, 0);                 // the most the room can gain
+    const eqPrice = (values[pairs.length - 1] + costs[pairs.length - 1]) / 2;
+    const kinds: { key: string; label: string }[] = [
+      { key: 'budget', label: 'Coin-flippers who cannot trade at a loss' },
+      { key: 'none', label: 'Coin-flippers with no limit' },
+    ];
+    let kind = 'budget'; let last: { prices: number[]; gain: number } | null = null; let avg: number | null = null;
+    const rnd = (lo: number, hi: number) => lo + Math.floor(Math.random() * (hi - lo + 1));
+    function day() {
+      const buyers = values.map((v) => ({ v, done: false })); const sellers = costs.map((c) => ({ c, done: false }));
+      let bid: { price: number; who: number } | null = null; let ask: { price: number; who: number } | null = null;
+      const prices: number[] = []; let gain = 0;
+      for (let step = 0; step < 4000; step++) {
+        if (Math.random() < 0.5) {
+          const open = buyers.map((b, i) => (b.done ? -1 : i)).filter((i) => i >= 0); if (!open.length) break;
+          const i = open[rnd(0, open.length - 1)]; const price = rnd(1, kind === 'budget' ? buyers[i].v : MAX);
+          if (ask && price >= ask.price) { prices.push(ask.price); gain += buyers[i].v - sellers[ask.who].c; buyers[i].done = true; sellers[ask.who].done = true; bid = null; ask = null; }
+          else if (!bid || price > bid.price) bid = { price, who: i };
+        } else {
+          const open = sellers.map((x, i) => (x.done ? -1 : i)).filter((i) => i >= 0); if (!open.length) break;
+          const i = open[rnd(0, open.length - 1)]; const price = rnd(kind === 'budget' ? sellers[i].c : 1, MAX);
+          if (bid && price <= bid.price) { prices.push(bid.price); gain += buyers[bid.who].v - sellers[i].c; sellers[i].done = true; buyers[bid.who].done = true; bid = null; ask = null; }
+          else if (!ask || price < ask.price) ask = { price, who: i };
+        }
+      }
+      return { prices, gain };
+    }
+    const cv = h('canvas', { width: 640, height: 200, role: 'img', 'aria-label': 'Trade prices over one trading day, against the price a textbook market would settle at.' }) as HTMLCanvasElement;
+    const stat = h('div', { class: 'nw-row', style: 'margin-top:.75rem' });
+    const chips = kinds.map((k) => h('button', { class: 'nw-btn', onclick: () => { kind = k.key; last = null; avg = null; chips.forEach((c) => c.classList.remove('on')); chips[kinds.indexOf(k)].classList.add('on'); paint(); } }, k.label));
+    chips[0].classList.add('on');
+    function paint() {
+      const ctx = cv.getContext('2d')!; const css = getComputedStyle(root);
+      const line = css.getPropertyValue('--color-border-default').trim() || '#444'; const text = css.getPropertyValue('--color-fg-subtle').trim() || '#888';
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      const y = (price: number) => 190 - (price / MAX) * 180;
+      ctx.strokeStyle = line; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(0, y(eqPrice)); ctx.lineTo(cv.width, y(eqPrice)); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = text; ctx.font = '12px monospace'; ctx.fillText(`textbook price ${Math.round(eqPrice)}`, 8, y(eqPrice) - 6);
+      if (last) {
+        const step = cv.width / (N + 1);
+        last.prices.forEach((price, i) => { ctx.fillStyle = '#58a6ff'; ctx.beginPath(); ctx.arc(step * (i + 1), y(price), 5, 0, Math.PI * 2); ctx.fill(); });
+      }
+      const eff = last ? last.gain / best : null;
+      stat.replaceChildren(...[
+        h('span', { class: 'nw-stat' }, 'traders ', h('b', {}, `${N} buyers, ${N} sellers`)),
+        last ? h('span', { class: 'nw-stat' }, 'trades today ', h('b', {}, String(last.prices.length))) : null,
+        eff !== null ? h('span', { class: `nw-badge ${eff > 0.9 ? 'ok' : eff > 0.6 ? 'warn' : 'bad'}` }, `${pct(Math.max(eff, 0))} OF THE POSSIBLE GAIN`) : h('span', { class: 'nw-badge warn' }, 'PRESS RUN'),
+        avg !== null ? h('span', { class: 'nw-stat' }, 'average over 200 days ', h('b', {}, pct(Math.max(avg, 0)))) : null,
+      ].filter((x): x is HTMLElement => x !== null));
+    }
+    root.append(
+      h('div', { class: 'nw-row' }, ...chips),
+      cv, stat,
+      h('div', { class: 'nw-row' },
+        h('button', { class: 'nw-btn primary', onclick: () => { last = day(); paint(); } }, 'Run a trading day'),
+        h('button', { class: 'nw-btn', onclick: () => { let sum = 0; for (let i = 0; i < 200; i++) { last = day(); sum += last.gain / best; } avg = sum / 200; paint(); } }, 'Run 200 days'),
+      ),
+    );
+    paint();
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 12. One slip — two copies of one strategy in a repeated prisoner's   */
+  /*     dilemma, and a single accidental defection. Payoffs are          */
+  /*     Axelrod's: 5 to exploit, 3 each to cooperate, 1 each to defect.  */
+  /* ------------------------------------------------------------------ */
+  function oneSlip(root: HTMLElement, p: any) {
+    const N: number = p.rounds ?? 24;
+    type Move = 'C' | 'D';
+    const pay = (me: Move, you: Move) => (me === 'C' ? (you === 'C' ? 3 : 0) : you === 'C' ? 5 : 1);
+    // Each rule sees the history so far and returns this round's intended move.
+    const rules: { key: string; label: string; next: (mine: Move[], yours: Move[], t: number) => Move }[] = [
+      { key: 'tft', label: 'Tit for tat', next: (_m, y, t) => (t === 0 ? 'C' : y[t - 1]) },
+      { key: 'grim', label: 'Never forgive', next: (_m, y) => (y.includes('D') ? 'D' : 'C') },
+      { key: 'gtft', label: 'Forgive every third time', next: (_m, y, t) => { if (t === 0 || y[t - 1] === 'C') return 'C'; return y.filter((x) => x === 'D').length % 3 === 0 ? 'C' : 'D'; } },
+      { key: 'wsls', label: 'Win, stay. Lose, shift', next: (m, y, t) => { if (t === 0) return 'C'; const won = pay(m[t - 1], y[t - 1]) >= 3; return won ? m[t - 1] : m[t - 1] === 'C' ? 'D' : 'C'; } },
+    ];
+    let rule = rules[0]; let slip: number | null = null;
+    function play() {
+      const a: Move[] = []; const b: Move[] = []; let total = 0;
+      for (let t = 0; t < N; t++) {
+        let ma = rule.next(a, b, t); const mb = rule.next(b, a, t);
+        if (t === slip) ma = 'D';                                 // the slip: A meant to cooperate
+        a.push(ma); b.push(mb); total += pay(ma, mb) + pay(mb, ma);
+      }
+      return { a, b, total };
+    }
+    const board = h('div', {}); const stat = h('div', { class: 'nw-row' });
+    const chips = rules.map((r) => h('button', { class: 'nw-btn', onclick: () => { rule = r; chips.forEach((c) => c.classList.remove('on')); chips[rules.indexOf(r)].classList.add('on'); paint(); } }, r.label));
+    chips[0].classList.add('on');
+    function paint() {
+      const g = play(); const peace = N * 6;
+      const row = (name: string, moves: Move[], clickable: boolean) => h('div', { class: 'nw-rounds', style: `--n:${N}` },
+        h('span', {}, name),
+        ...moves.map((m, t) => h('button', {
+          class: `nw-round${m === 'D' ? ' d' : ''}${clickable && t === slip ? ' slip' : ''}`,
+          ...(clickable ? { 'aria-label': `Round ${t + 1}: ${m === 'C' ? 'cooperated' : 'defected'}. Make player A slip here.`, onclick: () => { slip = slip === t ? null : t; paint(); } } : { disabled: true, 'aria-label': `Round ${t + 1}: ${m === 'C' ? 'cooperated' : 'defected'}` }),
+        })));
+      board.replaceChildren(row('Player A', g.a, true), row('Player B', g.b, false));
+      const after = slip === null ? [] : g.a.slice(slip + 1).map((m, i) => m === 'C' && g.b[slip! + 1 + i] === 'C');
+      const healed = after.length > 1 && after.slice(-2).every(Boolean);
+      const late = slip !== null && N - 1 - slip < 8;             // too few rounds left to judge
+      stat.replaceChildren(...[
+        h('span', { class: 'nw-stat' }, 'points earned by the pair ', h('b', {}, `${g.total} of ${peace}`)),
+        slip === null ? h('span', { class: 'nw-badge warn' }, 'CLICK A ROUND IN ROW A')
+          : healed ? h('span', { class: 'nw-badge ok' }, 'TRUST REBUILT')
+          : late ? h('span', { class: 'nw-badge warn' }, 'TOO LATE IN THE GAME TO TELL')
+          : h('span', { class: 'nw-badge bad' }, 'NEVER RECOVERED'),
+        slip !== null ? h('span', { class: 'nw-stat' }, 'cost of one slip ', h('b', {}, `${peace - g.total} points`)) : null,
+      ].filter((x): x is HTMLElement => x !== null));
+    }
+    root.append(h('div', { class: 'nw-row' }, ...chips), board, stat,
+      h('div', { class: 'nw-legend' }, h('span', {}, h('i', { style: 'background:var(--color-success-emphasis)' }), 'cooperated'), h('span', {}, h('i', { style: 'background:var(--color-danger-emphasis)' }), 'defected')));
+    paint();
+  }
+
   const registry: Record<string, (root: HTMLElement, p: any) => void> = {
     'working-set': workingSet, 'forgetting-curve': forgettingCurve, needle, poison, quiz, bets, 'ship-it': shipIt, 'dream-walk': dreamWalk, jury, tie,
+    'coin-market': coinMarket, 'one-slip': oneSlip,
   };
   for (const fig of document.querySelectorAll<HTMLElement>('.nw[data-widget]')) {
     const kind = fig.dataset.widget!; const body = fig.querySelector<HTMLElement>('.nw-body')!;
