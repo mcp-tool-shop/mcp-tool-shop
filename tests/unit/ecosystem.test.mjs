@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { applyEcosystem, siteLane, PATH_QUESTIONS } from "../../scripts/lib/ecosystem.mjs";
+import { applyEcosystem, docsSite, siteLane, PATH_QUESTIONS } from "../../scripts/lib/ecosystem.mjs";
 
 describe("siteLane", () => {
   it("maps catalog lanes onto the site filter vocabulary", () => {
@@ -65,5 +65,59 @@ describe("applyEcosystem", () => {
     applyEcosystem(projects, ecosystem);
     assert.equal(projects[0].install, "npx whatever");
     assert.equal(projects[0].catalogued, undefined);
+  });
+});
+
+describe("docsSite", () => {
+  it("accepts a Pages site of either organization", () => {
+    assert.equal(
+      docsSite("https://mcp-tool-shop-org.github.io/merchant-league/"),
+      "https://mcp-tool-shop-org.github.io/merchant-league/"
+    );
+    assert.equal(
+      docsSite("https://dogfood-lab.github.io/testing-os/"),
+      "https://dogfood-lab.github.io/testing-os/"
+    );
+  });
+
+  it("rejects a homepage that is not a docs site", () => {
+    assert.equal(docsSite("https://www.npmjs.com/package/@mcptoolshop/research-os"), null);
+    assert.equal(docsSite("http://mcp-tool-shop-org.github.io/roll/"), null);
+    assert.equal(docsSite("https://mcp-tool-shop-org.github.io.example.com/roll/"), null);
+    assert.equal(docsSite("javascript:alert(1)"), null);
+    assert.equal(docsSite("not a url"), null);
+    assert.equal(docsSite(undefined), null);
+    assert.equal(docsSite(null), null);
+  });
+});
+
+describe("applyEcosystem docs link", () => {
+  const ecosystem = {
+    repos: [
+      { name: "merchant-league", area: "games-and-game-tooling", lane: "in-development",
+        docs: "https://mcp-tool-shop-org.github.io/merchant-league/" },
+      { name: "research-os", area: "agent-infrastructure", lane: "shipped",
+        docs: "https://www.npmjs.com/package/@mcptoolshop/research-os" },
+      { name: "chips", area: "agent-infrastructure", lane: "in-development" },
+    ],
+  };
+
+  it("carries the repository's docs site onto the project", () => {
+    const projects = [{ repo: "merchant-league" }];
+    applyEcosystem(projects, ecosystem);
+    assert.equal(projects[0].docs, "https://mcp-tool-shop-org.github.io/merchant-league/");
+  });
+
+  it("sets no docs link for a registry homepage or a missing one", () => {
+    const projects = [{ repo: "research-os" }, { repo: "chips" }];
+    applyEcosystem(projects, ecosystem);
+    assert.equal(projects[0].docs, undefined);
+    assert.equal(projects[1].docs, undefined);
+  });
+
+  it("clears a docs link the catalog no longer carries", () => {
+    const projects = [{ repo: "chips", docs: "https://mcp-tool-shop-org.github.io/chips/" }];
+    applyEcosystem(projects, ecosystem);
+    assert.equal(projects[0].docs, undefined);
   });
 });

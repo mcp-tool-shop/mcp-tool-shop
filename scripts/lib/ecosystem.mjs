@@ -5,6 +5,7 @@
  *   - whether an install command is ours
  *   - lane (shipped = latest tag >= v1.0.0)
  *   - primary area
+ *   - the repository's docs site (landing page and handbook)
  *
  * Editorial overrides still win on tagline, screenshots, kind, etc.
  * They do not win on install: a guessed command for a stranger's package
@@ -24,6 +25,24 @@ export const PATH_QUESTIONS = {
   "d-verification": "I want verification and testing",
   "e-local-ai": "I want local AI workflows",
 };
+
+/**
+ * The catalog's `docs` is the repository's GitHub homepage. Most point at the
+ * repository's own Pages site (landing page and handbook). A homepage that
+ * points anywhere else, such as a registry page, is not documentation, so only
+ * the organizations' Pages sites get a Docs link.
+ */
+const DOCS_HOSTS = new Set(["mcp-tool-shop-org.github.io", "dogfood-lab.github.io"]);
+
+export function docsSite(url) {
+  if (typeof url !== "string") return null;
+  try {
+    const u = new URL(url);
+    return u.protocol === "https:" && DOCS_HOSTS.has(u.hostname) ? u.href : null;
+  } catch {
+    return null;
+  }
+}
 
 /** Catalog lane → the vocabulary /tools/ already filters on. */
 export function siteLane(catalogLane) {
@@ -71,6 +90,9 @@ export function applyEcosystem(projects, ecosystem) {
     }
     if (entry.package) p.package = entry.package;
     else delete p.package;
+    const docs = docsSite(entry.docs);
+    if (docs) p.docs = docs;
+    else delete p.docs;
     p.catalogued = true;
     applied += 1;
   }
