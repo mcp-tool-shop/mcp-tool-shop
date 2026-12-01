@@ -1,13 +1,13 @@
 {
   "meta": {
-    "generatedAt": "2026-11-13T00:01:49.510Z",
-    "runId": "44b747bd-c045-4f41-84c9-88c750ee5f23",
+    "generatedAt": "2026-12-01T06:39:58.637Z",
+    "runId": "5b8b6e1b-3e83-4a19-a9b9-741a9c805412",
     "version": "2.0",
     "checkedCount": 9,
     "strategy": {
       "recentDays": 7,
       "sampleSize": 10,
-      "seed": "2026-11-13"
+      "seed": "2026-12-01"
     }
   },
   "results": [
@@ -26,26 +26,8 @@
         "hasScreenshot": true
       },
       "checkStatus": "ok",
-      "checkedAt": "2026-11-13T00:01:49.510Z",
-      "lastCheckedAt": "2026-11-13T00:01:49.510Z"
-    },
-    {
-      "repo": "codecomfy-vscode",
-      "score": 90,
-      "status": "great",
-      "capReason": null,
-      "missing": [],
-      "evidence": {
-        "hasInstall": true,
-        "hasUsage": true,
-        "hasDescription": true,
-        "hasDocsLink": false,
-        "hasLicense": true,
-        "hasScreenshot": true
-      },
-      "checkStatus": "ok",
-      "checkedAt": "2026-11-13T00:01:49.510Z",
-      "lastCheckedAt": "2026-11-13T00:01:49.510Z"
+      "checkedAt": "2026-12-01T06:39:58.637Z",
+      "lastCheckedAt": "2026-12-01T06:39:58.637Z"
     },
     {
       "repo": "mcp-stress-test",
@@ -62,8 +44,8 @@
         "hasScreenshot": true
       },
       "checkStatus": "ok",
-      "checkedAt": "2026-11-13T00:01:49.510Z",
-      "lastCheckedAt": "2026-11-13T00:01:49.510Z"
+      "checkedAt": "2026-12-01T06:39:58.637Z",
+      "lastCheckedAt": "2026-12-01T06:39:58.637Z"
     },
     {
       "repo": "xrpl-camp",
@@ -80,8 +62,26 @@
         "hasScreenshot": true
       },
       "checkStatus": "ok",
-      "checkedAt": "2026-11-13T00:01:49.510Z",
-      "lastCheckedAt": "2026-11-13T00:01:49.510Z"
+      "checkedAt": "2026-12-01T06:39:58.637Z",
+      "lastCheckedAt": "2026-12-01T06:39:58.637Z"
+    },
+    {
+      "repo": "codecomfy-vscode",
+      "score": 90,
+      "status": "great",
+      "capReason": null,
+      "missing": [],
+      "evidence": {
+        "hasInstall": true,
+        "hasUsage": true,
+        "hasDescription": true,
+        "hasDocsLink": false,
+        "hasLicense": true,
+        "hasScreenshot": true
+      },
+      "checkStatus": "ok",
+      "checkedAt": "2026-12-01T06:39:58.637Z",
+      "lastCheckedAt": "2026-12-01T06:39:58.637Z"
     },
     {
       "repo": "comfy-headless",
@@ -98,8 +98,8 @@
         "hasScreenshot": true
       },
       "checkStatus": "ok",
-      "checkedAt": "2026-11-13T00:01:49.510Z",
-      "lastCheckedAt": "2026-11-13T00:01:49.510Z"
+      "checkedAt": "2026-12-01T06:39:58.637Z",
+      "lastCheckedAt": "2026-12-01T06:39:58.637Z"
     },
     {
       "repo": "backpropagate",
@@ -116,8 +116,8 @@
         "hasScreenshot": true
       },
       "checkStatus": "ok",
-      "checkedAt": "2026-11-13T00:01:49.510Z",
-      "lastCheckedAt": "2026-11-13T00:01:49.510Z"
+      "checkedAt": "2026-12-01T06:39:58.637Z",
+      "lastCheckedAt": "2026-12-01T06:39:58.637Z"
     },
     {
       "repo": "tool-compass",
@@ -134,8 +134,8 @@
         "hasScreenshot": true
       },
       "checkStatus": "ok",
-      "checkedAt": "2026-11-13T00:01:49.510Z",
-      "lastCheckedAt": "2026-11-13T00:01:49.510Z"
+      "checkedAt": "2026-12-01T06:39:58.637Z",
+      "lastCheckedAt": "2026-12-01T06:39:58.637Z"
     },
     {
       "repo": "accessibility-suite",
@@ -152,8 +152,8 @@
         "hasScreenshot": true
       },
       "checkStatus": "ok",
-      "checkedAt": "2026-11-13T00:01:49.510Z",
-      "lastCheckedAt": "2026-11-13T00:01:49.510Z"
+      "checkedAt": "2026-12-01T06:39:58.637Z",
+      "lastCheckedAt": "2026-12-01T06:39:58.637Z"
     },
     {
       "repo": "synthesis",
@@ -170,8 +170,8 @@
         "hasScreenshot": true
       },
       "checkStatus": "ok",
-      "checkedAt": "2026-11-13T00:01:49.510Z",
-      "lastCheckedAt": "2026-11-13T00:01:49.510Z"
+      "checkedAt": "2026-12-01T06:39:58.637Z",
+      "lastCheckedAt": "2026-12-01T06:39:58.637Z"
     }
   ]
 }

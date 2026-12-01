@@ -2,7 +2,7 @@
   "title": "AI: Answer Keys",
   "subtitle": "A short, no-fluff newsletter for curious minds",
   "issue": "November 2026 | Issue 9",
-  "updatedAt": "2026-11-14T04:19:47.652Z",
+  "updatedAt": "2026-12-01T06:39:58.602Z",
   "lede": "Every leaderboard you have ever trusted grades a model against an answer key, and nobody checks the key. When researchers finally did, one in sixteen MMLU questions turned out to be broken, and more than half of its virology section. The AI field is now rediscovering, one embarrassing audit at a time, what exam writers, survey designers and software testers learned decades ago: the question is not the hard part. The key is. So we built a lab that proves the key before a model writes a single word.",
   "sections": [
     {

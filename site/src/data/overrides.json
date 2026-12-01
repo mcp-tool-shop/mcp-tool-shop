@@ -84,6 +84,19 @@
     "surfaceEligible": false
   },
   "ai-rpg-stage": {
+    "tags": [
+      "client",
+      "game-client",
+      "game-development",
+      "gdscript",
+      "godot",
+      "godot4"
+    ],
+    "category": "mcp-core",
+    "stability": "stable",
+    "kind": "cli",
+    "tagline": "Godot 4 client for AI RPG Engine. Renders a sim it does not own.",
+    "needsHumanReview": true,
     "lane": "active_lab"
   },
   "armature": {
@@ -276,8 +289,20 @@
     "surfaceEligible": true
   },
   "claude-synergy": {
+    "tags": [
+      "agent-sdk",
+      "anthropic",
+      "changelog",
+      "claude",
+      "dataset",
+      "fine-tuning"
+    ],
+    "category": "ml",
+    "stability": "stable",
     "kind": "mcp-server",
     "install": "npm install -g @mcptoolshop/claude-synergy",
+    "tagline": "Local mirror of AI-dev-tool changelogs (Anthropic, Cursor, Aider, Continue, MCP SDKs,...",
+    "needsHumanReview": true,
     "lane": "shipped"
   },
   "codecomfy-vscode": {
@@ -626,6 +651,32 @@
     "flyio": "https://voice-soundboard-mcp.fly.dev",
     "lane": "shipped",
     "surfaceEligible": true
+  },
+  "merchant-league": {
+    "tags": [
+      "game",
+      "multi-agent",
+      "rust",
+      "strategy",
+      "terminal",
+      "xrpl"
+    ],
+    "category": "games",
+    "stability": "experimental",
+    "kind": "cli",
+    "tagline": "A slow-turn trading and politics game for people and AI players on the XRP Ledger Testnet",
+    "goodFor": [
+      "A full 24 to 32 turn season at one terminal: four to six seats, people or bots",
+      "Measuring AI players: scripted baselines, talking and silent arms, exact replay from the seed and log",
+      "Tables you can audit: each is generated from a seed and checked for fairness before it is dealt"
+    ],
+    "notFor": [
+      "Anything of real value: it refuses every network except the XRPL Testnet",
+      "A one-command install: it is a source-only prototype, built with cargo",
+      "A finished game: the design is still changing"
+    ],
+    "screenshot": "/screenshots/merchant-league.png",
+    "screenshotType": "placeholder"
   },
   "motif": {
     "tags": [
@@ -1540,29 +1591,5 @@
     "screenshotType": "placeholder",
     "lane": "shipped",
     "surfaceEligible": true
-  },
-  "merchant-league": {
-    "tags": [
-      "game",
-      "multi-agent",
-      "rust",
-      "strategy",
-      "terminal",
-      "xrpl"
-    ],
-    "category": "games",
-    "stability": "experimental",
-    "kind": "cli",
-    "tagline": "A slow-turn trading and politics game for people and AI players on the XRP Ledger Testnet",
-    "goodFor": [
-      "A full 24 to 32 turn season at one terminal: four to six seats, people or bots",
-      "Measuring AI players: scripted baselines, talking and silent arms, exact replay from the seed and log",
-      "Tables you can audit: each is generated from a seed and checked for fairness before it is dealt"
-    ],
-    "notFor": [
-      "Anything of real value: it refuses every network except the XRPL Testnet",
-      "A one-command install: it is a source-only prototype, built with cargo",
-      "A finished game: the design is still changing"
-    ]
   }
 }
