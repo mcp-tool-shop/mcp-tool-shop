@@ -1,5 +1,5 @@
 {
-  "repoCount": 112,
+  "repoCount": 113,
   "registeredCount": 9,
   "totalStars": 60,
   "languages": [
@@ -13,11 +13,11 @@
     "PowerShell"
   ],
   "recentReleases": 50,
-  "updatedAt": "2026-12-01T06:26:13.311Z",
+  "updatedAt": "2026-12-02T11:34:43.035Z",
   "registryHealth": {
     "registryToolCount": 9,
     "registeredInProjects": 9,
-    "orgOnlyRepos": 103,
+    "orgOnlyRepos": 104,
     "registryArchived": 0,
     "registryMissing": 0,
     "ignoredRepos": 7,

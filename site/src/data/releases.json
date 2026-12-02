@@ -1,5 +1,334 @@
 [
   {
+    "repo": "portlight-horizons",
+    "toolName": "Portlight Horizons",
+    "tag": "v0.1.0.0.0",
+    "name": "v0.1.0.0.0 — Initial Playable Release",
+    "body": [
+      "Initial playable Age-of-Sail 2.5D maritime trading, exploration, and naval combat RPG built in Godot 4.7 and illustrated in the Salt Road gouache aesthetic.",
+      "6 Playable Captains: Lorenzo Conti, Mateo Vale, Henrik Lind, Tariq Al-Mansur, Vasco Duarte, and Ernst Vermeer.",
+      "24,576 x 18,432 Living World Sea: 5 oceans, 20 flood-fill reachable coastal ports, polar sail physics, wind belts, 4 ocean currents, 5 cyclonic storms, merchant lanes, hunting corsairs, and Fog of War Atlas.",
+      "18-Good Fair Economy & 15 Discoveries: Monotonic unit-by-unit port pricing (zero buy/sell arbitrage), FIFO cargo lots, timed Guild delivery charters, Spyglass exploration, and 4 ship classes with hull refits.",
+      "58 Bespoke Salt Road Paintings: 20 unique walkable 2.5D harbour panoramas, 22 character portraits, 4 interiors, and 12 regional building modules."
+    ],
+    "publishedAt": "2026-12-02T09:23:55Z",
+    "url": "https://github.com/mcp-tool-shop-org/portlight-horizons/releases/tag/v0.1.0.0.0",
+    "prerelease": false
+  },
+  {
+    "repo": "colab-runner",
+    "toolName": "Colab Runner",
+    "tag": "v0.3.0",
+    "name": "v0.3.0",
+    "body": [
+      "Multi-pool resilient queue engine (per-card capacity backoff, \\--resume\\, pre-open \\--min-balance\\, opt-in non-comparative fallback cards, attempt archiving), TPU & host telemetry in \\ m_card.json\\, detached…"
+    ],
+    "publishedAt": "2026-12-01T15:24:51Z",
+    "url": "https://github.com/mcp-tool-shop-org/colab-runner/releases/tag/v0.3.0",
+    "prerelease": false
+  },
+  {
+    "repo": "lokey-typer",
+    "toolName": "Lokey Typer",
+    "tag": "v2.0.2",
+    "name": "v2.0.2",
+    "body": [
+      "Bump pinned Dockerfile \\ ode:22-alpine\\ builder digest to Node \\22.23.5\\ (satisfies Astro \\>=22.23.4\\)."
+    ],
+    "publishedAt": "2026-12-01T14:43:58Z",
+    "url": "https://github.com/mcp-tool-shop-org/lokey-typer/releases/tag/v2.0.2",
+    "prerelease": false
+  },
+  {
+    "repo": "merchant-league",
+    "toolName": "Merchant League",
+    "tag": "v0.4.1",
+    "name": "v0.4.1",
+    "body": [],
+    "publishedAt": "2026-12-01T13:37:27Z",
+    "url": "https://github.com/mcp-tool-shop-org/merchant-league/releases/tag/v0.4.1",
+    "prerelease": false
+  },
+  {
+    "repo": "db-cluster",
+    "toolName": "DB Cluster",
+    "tag": "v3.0.1",
+    "name": "db-cluster v3.0.1",
+    "body": [],
+    "publishedAt": "2026-12-01T13:14:57Z",
+    "url": "https://github.com/mcp-tool-shop-org/db-cluster/releases/tag/v3.0.1",
+    "prerelease": false
+  },
+  {
+    "repo": "ai-rpg-engine",
+    "toolName": "AI RPG Engine",
+    "tag": "v4.0.1",
+    "name": "v4.0.1",
+    "body": [],
+    "publishedAt": "2026-12-01T13:14:33Z",
+    "url": "https://github.com/mcp-tool-shop-org/ai-rpg-engine/releases/tag/v4.0.1",
+    "prerelease": false
+  },
+  {
+    "repo": "tool-compass",
+    "toolName": "Tool Compass",
+    "tag": "v2.5.7",
+    "name": "Tool Compass v2.5.7",
+    "body": [
+      "ci: enforce dated Pillow exception expiry gate (#159) (#166)"
+    ],
+    "publishedAt": "2026-12-01T13:13:45Z",
+    "url": "https://github.com/mcp-tool-shop-org/tool-compass/releases/tag/v2.5.7",
+    "prerelease": false
+  },
+  {
+    "repo": "roll",
+    "toolName": "Roll",
+    "tag": "v2.1.4",
+    "name": "roll v2.1.4",
+    "body": [],
+    "publishedAt": "2026-12-01T13:12:52Z",
+    "url": "https://github.com/mcp-tool-shop-org/roll/releases/tag/v2.1.4",
+    "prerelease": false
+  },
+  {
+    "repo": "ai-jam-sessions",
+    "toolName": "AI Jam Sessions",
+    "tag": "v2.10.1",
+    "name": "v2.10.1",
+    "body": [],
+    "publishedAt": "2026-12-01T13:09:59Z",
+    "url": "https://github.com/mcp-tool-shop-org/ai-jam-sessions/releases/tag/v2.10.1",
+    "prerelease": false
+  },
+  {
+    "repo": "interlock",
+    "toolName": "Interlock",
+    "tag": "v1.0.12",
+    "name": "v1.0.12",
+    "body": [],
+    "publishedAt": "2026-12-01T13:09:48Z",
+    "url": "https://github.com/mcp-tool-shop-org/interlock/releases/tag/v1.0.12",
+    "prerelease": false
+  },
+  {
+    "repo": "runforge-vscode",
+    "toolName": "RunForge VS Code",
+    "tag": "v1.2.3",
+    "name": "v1.2.3",
+    "body": [],
+    "publishedAt": "2026-12-01T13:08:26Z",
+    "url": "https://github.com/mcp-tool-shop-org/runforge-vscode/releases/tag/v1.2.3",
+    "prerelease": false
+  },
+  {
+    "repo": "xrpl-camp",
+    "toolName": "XRPL Camp",
+    "tag": "v1.6.1",
+    "name": "v1.6.1",
+    "body": [],
+    "publishedAt": "2026-12-01T13:07:02Z",
+    "url": "https://github.com/mcp-tool-shop-org/xrpl-camp/releases/tag/v1.6.1",
+    "prerelease": false
+  },
+  {
+    "repo": "escape-the-valley",
+    "toolName": "Escape The Valley",
+    "tag": "v1.3.4",
+    "name": "Escape the Valley v1.3.4",
+    "body": [
+      "fix(cli,ui): remove import-time stdio reconfigure and widen engine parity tests (#27) (#105)",
+      "feat(ui): accept camp action names/prefixes and show extended gear row (#22, #23) (#106)",
+      "fix(deps): resolve all 8 npm audit vulnerabilities in site/ (lockfile-only) (#107)",
+      "A Testnet reset no longer turns an honest save into a FAIL. The XRPL Testnet is wiped from time to time (next on 2026-11-25), which deletes every account. The backpack read the server's \"account not found\" reply as…",
+      "trail ledger proof reports INCONCLUSIVE and names the missing account (the player's or the issuer's), as long as the save agrees with itself; a save whose own totals or memos don't add up still reports FAIL;"
+    ],
+    "publishedAt": "2026-12-01T13:06:01Z",
+    "url": "https://github.com/mcp-tool-shop-org/escape-the-valley/releases/tag/v1.3.4",
+    "prerelease": false
+  },
+  {
+    "repo": "commandui",
+    "toolName": "Commandui",
+    "tag": "v1.0.3",
+    "name": "v1.0.3",
+    "body": [],
+    "publishedAt": "2026-12-01T13:03:40Z",
+    "url": "https://github.com/mcp-tool-shop-org/commandui/releases/tag/v1.0.3",
+    "prerelease": false
+  },
+  {
+    "repo": "polyglot-mcp",
+    "toolName": "Polyglot MCP",
+    "tag": "v1.12.1",
+    "name": "v1.12.1",
+    "body": [],
+    "publishedAt": "2026-12-01T13:03:28Z",
+    "url": "https://github.com/mcp-tool-shop-org/polyglot-mcp/releases/tag/v1.12.1",
+    "prerelease": false
+  },
+  {
+    "repo": "vocal-synth-engine",
+    "toolName": "Vocal Synth Engine",
+    "tag": "v1.1.2",
+    "name": "v1.1.2",
+    "body": [
+      "ci(docker): add Dockerfile build + /api/health boot smoke job (#25) (#58)",
+      "fix(deps): patch critical cross-spawn advisory (GHSA-ghv9-86vm-4v8m) (#59)",
+      "fix(deps): resolve cross-spawn, sharp, and postcss-selector-parser advisories (lockfile-only) (#60)",
+      "The release workflow publishes to npm through Trusted Publishing (OIDC) instead of an NPM_TOKEN secret. The 1.1.1 tag's publish failed on the expired token; a manual run of release.yml with tag now re-releases an…"
+    ],
+    "publishedAt": "2026-12-01T13:02:53Z",
+    "url": "https://github.com/mcp-tool-shop-org/vocal-synth-engine/releases/tag/v1.1.2",
+    "prerelease": false
+  },
+  {
+    "repo": "claude-synergy",
+    "toolName": "Claude Synergy",
+    "tag": "v2.2.1",
+    "name": "claude-synergy v2.2.1",
+    "body": [],
+    "publishedAt": "2026-12-01T12:57:04Z",
+    "url": "https://github.com/mcp-tool-shop-org/claude-synergy/releases/tag/v2.2.1",
+    "prerelease": false
+  },
+  {
+    "repo": "codecomfy-vscode",
+    "toolName": "CodeComfy VS Code",
+    "tag": "v1.4.1",
+    "name": "v1.4.1",
+    "body": [],
+    "publishedAt": "2026-12-01T12:55:13Z",
+    "url": "https://github.com/mcp-tool-shop-org/codecomfy-vscode/releases/tag/v1.4.1",
+    "prerelease": false
+  },
+  {
+    "repo": "motif",
+    "toolName": "Motif",
+    "tag": "v1.3.1",
+    "name": "v1.3.1",
+    "body": [],
+    "publishedAt": "2026-12-01T12:54:28Z",
+    "url": "https://github.com/mcp-tool-shop-org/motif/releases/tag/v1.3.1",
+    "prerelease": false
+  },
+  {
+    "repo": "mcp-voice-soundboard",
+    "toolName": "MCP Voice Soundboard",
+    "tag": "v2.5.6",
+    "name": "v2.5.6",
+    "body": [],
+    "publishedAt": "2026-12-01T12:54:17Z",
+    "url": "https://github.com/mcp-tool-shop-org/mcp-voice-soundboard/releases/tag/v2.5.6",
+    "prerelease": false
+  },
+  {
+    "repo": "attestia",
+    "toolName": "Attestia",
+    "tag": "v2.1.4",
+    "name": "@mcptoolshop/attestia v2.1.4",
+    "body": [],
+    "publishedAt": "2026-12-01T12:54:02Z",
+    "url": "https://github.com/mcp-tool-shop-org/attestia/releases/tag/v2.1.4",
+    "prerelease": false
+  },
+  {
+    "repo": "claude-guardian",
+    "toolName": "Claude Guardian",
+    "tag": "v1.2.3",
+    "name": "claude-guardian v1.2.3",
+    "body": [
+      "fix(watchdog): prevent overlapping hang recoveries and intentional-kill crash reports (#24) (#28)",
+      "fix(deps): resolve 2 critical and 12 high advisories via npm audit fix (#29)",
+      "fix(deps): resolve all 8 npm audit vulnerabilities in site/ (lockfile-only) (#30)"
+    ],
+    "publishedAt": "2026-12-01T12:53:39Z",
+    "url": "https://github.com/mcp-tool-shop-org/claude-guardian/releases/tag/v1.2.3",
+    "prerelease": false
+  },
+  {
+    "repo": "si-jam-sessions",
+    "toolName": "Si Jam Sessions",
+    "tag": "v0.2.2",
+    "name": "si-jam-sessions v0.2.2",
+    "body": [
+      "docs(host): add archive-only trust boundary to Salamander notice (#12) (#23)"
+    ],
+    "publishedAt": "2026-12-01T12:51:03Z",
+    "url": "https://github.com/mcp-tool-shop-org/si-jam-sessions/releases/tag/v0.2.2",
+    "prerelease": false
+  },
+  {
+    "repo": "registry-sync",
+    "toolName": "Registry Sync",
+    "tag": "v1.2.1",
+    "name": "v1.2.1",
+    "body": [],
+    "publishedAt": "2026-12-01T12:50:01Z",
+    "url": "https://github.com/mcp-tool-shop-org/registry-sync/releases/tag/v1.2.1",
+    "prerelease": false
+  },
+  {
+    "repo": "loadout-os",
+    "toolName": "Loadout OS",
+    "tag": "v1.2.1",
+    "name": "loadout-os v1.2.1",
+    "body": [],
+    "publishedAt": "2026-12-01T12:50:00Z",
+    "url": "https://github.com/mcp-tool-shop-org/loadout-os/releases/tag/v1.2.1",
+    "prerelease": false
+  },
+  {
+    "repo": "glyphstudio",
+    "toolName": "Glyphstudio",
+    "tag": "v1.0.3",
+    "name": "v1.0.3",
+    "body": [],
+    "publishedAt": "2026-12-01T12:49:51Z",
+    "url": "https://github.com/mcp-tool-shop-org/glyphstudio/releases/tag/v1.0.3",
+    "prerelease": false
+  },
+  {
+    "repo": "lokey-typer",
+    "toolName": "Lokey Typer",
+    "tag": "v2.0.1",
+    "name": "v2.0.1",
+    "body": [],
+    "publishedAt": "2026-12-01T12:44:17Z",
+    "url": "https://github.com/mcp-tool-shop-org/lokey-typer/releases/tag/v2.0.1",
+    "prerelease": false
+  },
+  {
+    "repo": "reasoning-dataset-lab",
+    "toolName": "Reasoning Dataset Lab",
+    "tag": "v0.8.1",
+    "name": "v0.8.1",
+    "body": [],
+    "publishedAt": "2026-12-01T12:44:12Z",
+    "url": "https://github.com/mcp-tool-shop-org/reasoning-dataset-lab/releases/tag/v0.8.1",
+    "prerelease": false
+  },
+  {
+    "repo": "mcp-tool-registry",
+    "toolName": "MCP Tool Registry",
+    "tag": "v1.1.5",
+    "name": "v1.1.5",
+    "body": [],
+    "publishedAt": "2026-12-01T12:39:56Z",
+    "url": "https://github.com/mcp-tool-shop-org/mcp-tool-registry/releases/tag/v1.1.5",
+    "prerelease": false
+  },
+  {
+    "repo": "colab-runner",
+    "toolName": "Colab Runner",
+    "tag": "v0.2.0",
+    "name": "v0.2.0",
+    "body": [],
+    "publishedAt": "2026-12-01T12:39:51Z",
+    "url": "https://github.com/mcp-tool-shop-org/colab-runner/releases/tag/v0.2.0",
+    "prerelease": false
+  },
+  {
     "repo": "merchant-league",
     "toolName": "Merchant League",
     "tag": "v0.4.0",
@@ -278,428 +607,6 @@
     ],
     "publishedAt": "2026-11-24T05:03:06Z",
     "url": "https://github.com/mcp-tool-shop-org/watchdog/releases/tag/v1.1.0",
-    "prerelease": false
-  },
-  {
-    "repo": "ai-rpg-engine",
-    "toolName": "AI RPG Engine",
-    "tag": "v3.12.2",
-    "name": "v3.12.2",
-    "body": [
-      "A patch on 3.12.1. The load gate's key check no longer refuses a pack for the 13 top-level keys a World Forge export carries. Simulation behaviour, the wire format and hashes are unchanged.",
-      "Thirteen evaluated ContentPack keys are now declared: connections, spawnPoints, playerTemplate, lootTables, landmarks, strata, stratumLinks, transitions, craftingStations, marketNodes, buildings, hubs and strongholds…",
-      "SECURITY.md describes 3.x. Its supported-versions table now lists 3.x as supported and everything before 3.0 as not; it still named 2.x and 1.x. Its scope section now lists every package that reaches the network, the…"
-    ],
-    "publishedAt": "2026-11-21T14:09:59Z",
-    "url": "https://github.com/mcp-tool-shop-org/ai-rpg-engine/releases/tag/v3.12.2",
-    "prerelease": false
-  },
-  {
-    "repo": "merchant-league",
-    "toolName": "Merchant League",
-    "tag": "v0.1.0",
-    "name": "v0.1.0",
-    "body": [
-      "First tagged prototype: offline Club Mode in league-tui, playable from source on one shared terminal (4-6 human and ClubBot seats, Lobby to end-of-season scoreboard and replay export). Source only: no published…"
-    ],
-    "publishedAt": "2026-11-21T05:10:12Z",
-    "url": "https://github.com/mcp-tool-shop-org/merchant-league/releases/tag/v0.1.0",
-    "prerelease": false
-  },
-  {
-    "repo": "rnd",
-    "toolName": "Rnd",
-    "tag": "v1.3.0.0.0",
-    "name": "rnd 1.3.0.0.0",
-    "body": [
-      "Add read-only rnd similar claim lookup and rnd digest history summary",
-      "Claims, check, sync, question quoting, and bump safety follow-ups",
-      "Security statements (README, SECURITY.md, handbook security page, SHIP_GATE.md) rewritten from an inventory of every place rnd writes: the index and its temporary file, the watch state in the home folder, the…",
-      "README translations refreshed for 1.3 (seven languages)"
-    ],
-    "publishedAt": "2026-11-20T11:53:34Z",
-    "url": "https://github.com/mcp-tool-shop-org/rnd/releases/tag/v1.3.0.0.0",
-    "prerelease": false
-  },
-  {
-    "repo": "rnd",
-    "toolName": "Rnd",
-    "tag": "v1.2.0.0.2",
-    "name": "rnd 1.2.0.0.2",
-    "body": [
-      "SECURITY.md scope brought up to rnd 1.2: the local-only usage log, and probe and watch named as network users"
-    ],
-    "publishedAt": "2026-11-20T05:40:35Z",
-    "url": "https://github.com/mcp-tool-shop-org/rnd/releases/tag/v1.2.0.0.2",
-    "prerelease": false
-  },
-  {
-    "repo": "rnd",
-    "toolName": "Rnd",
-    "tag": "v1.2.0.0.1",
-    "name": "rnd 1.2.0.0.1",
-    "body": [
-      "site handbook brought up to rnd 1.2: the local-only usage log and network use on the security page; change, sync, claims, reconcile, questions and new-question in the reference; claim links, bound numbers, questions…",
-      "Add changelog fragments (rnd change/bump), bound numbers (rnd sync), claim ids and relations (rnd claims/reconcile), question files (rnd new-question/questions), local search-miss log (rnd stats --usage), and…"
-    ],
-    "publishedAt": "2026-11-20T04:22:22Z",
-    "url": "https://github.com/mcp-tool-shop-org/rnd/releases/tag/v1.2.0.0.1",
-    "prerelease": false
-  },
-  {
-    "repo": "rnd",
-    "toolName": "Rnd",
-    "tag": "v1.1.24.0.16",
-    "name": "rnd 1.1.24.0.16",
-    "body": [
-      "site brief for the one-claim study: 'Can one claim with three sets of numbers remove a benchmark's shortcuts?'",
-      "one claim, three number-assignments: a prototype passes the audit's listed gate (0 must-fix on public seeds), fork family, a small difficulty pilot on local judges, grounded accuracy decided (not built)",
-      "Added 2026-11-19-one-claim-three-number-assignments-a-purpose-built-generator: One claim, three number-assignments: a prototype generator passes the audit's listed gate, and a pilot points at chain-finding"
-    ],
-    "publishedAt": "2026-11-20T01:13:34Z",
-    "url": "https://github.com/mcp-tool-shop-org/rnd/releases/tag/v1.1.24.0.16",
-    "prerelease": false
-  },
-  {
-    "repo": "comfy-preflight",
-    "toolName": "Comfy Preflight",
-    "tag": "v1.1.0",
-    "name": "comfy-preflight v1.1.0",
-    "body": [
-      "The first two STUDIO_MEASURED envelope entries, measured in August 2026 and unreleased until now. The envelope table shipped empty of measured entries at 1.0.0."
-    ],
-    "publishedAt": "2026-11-19T21:32:56Z",
-    "url": "https://github.com/mcp-tool-shop-org/comfy-preflight/releases/tag/v1.1.0",
-    "prerelease": false
-  },
-  {
-    "repo": "reasoning-dataset-lab",
-    "toolName": "Reasoning Dataset Lab",
-    "tag": "v0.7.0",
-    "name": "reasoning-dataset-lab 0.7.0",
-    "body": [
-      "The D5c judge windows, a kit that keeps its results on every VM failure path, and feature hooks for the shortcut probe. README.md, the seven translations (version and test count only) and the handbook status say 0.7.0.",
-      "Three-way --time-one whole-part scoring and item-limit backstop (#122 review B1, C1, C2)",
-      "Schedules-arm follow-ups and THREE_WAY_PARTIAL_UPLOAD launcher refusal (#120 follow-ups)",
-      "Golden prompt_sha256 pins and explicit addendum path for three_way_schedules (#119 follow-ups B5, C4)",
-      "Site npm audit: a reviewed, dated exception for GHSA-fc5q-39xc-vjpf (picomatch)"
-    ],
-    "publishedAt": "2026-11-19T18:48:55Z",
-    "url": "https://github.com/mcp-tool-shop-org/reasoning-dataset-lab/releases/tag/v0.7.0",
-    "prerelease": false
-  },
-  {
-    "repo": "style-dataset-lab",
-    "toolName": "Style Dataset Lab",
-    "tag": "v3.7.0",
-    "name": "style-dataset-lab 3.7.0",
-    "body": [
-      "The Colab lanes: a GPU render mode for lane 1, a detached runner that survives link blips, atomic and loud phase.txt writes, and a handbook page.",
-      "Handbook: a new Colab lanes page (site/src/content/docs/handbook/colab-lanes.md): what a lane does, the CPU rehearsal, picture licences and the phase file.",
-      "scripts/colab/README.md: a section on the phase.txt contract (atomic writers, PHASE_WRITE_FAILED exit 77, last-known phase, VITALS_PHASE_INVALID).",
-      "README.md: the Security section no longer says the kits have not completed a live window. They have completed real render and training windows on a Colab GPU; they stay experimental.",
-      "Colab kits: phase.txt write failures fail loudly (PHASE_WRITE_FAILED, exit 77), committed stuck-phase tests, and PR #85 follow-ups (C1–C4) — previously in scripts/colab/launch_lane1_stub.sh and…"
-    ],
-    "publishedAt": "2026-11-19T18:47:59Z",
-    "url": "https://github.com/mcp-tool-shop-org/style-dataset-lab/releases/tag/v3.7.0",
-    "prerelease": false
-  },
-  {
-    "repo": "claude-rpg",
-    "toolName": "Claude RPG",
-    "tag": "v2.0.1",
-    "name": "claude-rpg v2.0.1",
-    "body": [
-      "Ctrl+C during the opening narration is handled (src/bin.ts). runLoad, runPlay and runNew dispose their early SIGINT guard right before runGameLoop, whose own handler was registered only after the opening narration,…",
-      "CLI tests wait for the real prompt. CliHandle.waitForPrompt resolves only when stdout ends with the prompt itself, which ends two intermittent CI failures in the bin-CLI tests. A new test sends Ctrl+C during the…",
-      "Site moved to Astro 7, with dependency updates for the site's audit (devalue, brace-expansion). No change to the game."
-    ],
-    "publishedAt": "2026-11-19T18:41:29Z",
-    "url": "https://github.com/mcp-tool-shop-org/claude-rpg/releases/tag/v2.0.1",
-    "prerelease": false
-  },
-  {
-    "repo": "rnd",
-    "toolName": "Rnd",
-    "tag": "v1.1.24.0.14",
-    "name": "rnd 1.1.24.0.14",
-    "body": [
-      "Changes since v1.1.23.1.55 (from CHANGELOG.md).",
-      "class-tied-to-pair: root cause, consult, feasibility prototype",
-      "Added 2026-11-19-when-the-class-can-be-read-off-which-pair-is-asked-about-a-r: When the class can be read off which pair is asked about: a root-cause study of a balanced benchmark",
-      "seed 38 entry: corrections from the independent review (the queued-inbox arithmetic, one source line, scrollback)",
-      "Updated 2026-11-19-private-messages-at-a-shared-screen-what-a-deep-research-rep: Private messages at a shared screen: what a Deep Research report says for hot-seat play (seed 38)"
-    ],
-    "publishedAt": "2026-11-19T13:31:57Z",
-    "url": "https://github.com/mcp-tool-shop-org/rnd/releases/tag/v1.1.24.0.14",
-    "prerelease": false
-  },
-  {
-    "repo": "roll",
-    "toolName": "Roll",
-    "tag": "v2.1.3",
-    "name": "roll v2.1.3",
-    "body": [
-      "Stacked-explosion cost guards across analyze(), Monte Carlo, and roll() — estimateAstAnalyzeRolls accounts for stacked explosion modifiers (101^k per-sample roll amplification across explode / compound / penetrate)…",
-      "Subnormal IEEE-754 underflow guard in reroll_once — singleDieWithReroll preserves positive subnormal mass when pMatch * pFace would flush to 0 (1d2000r=1ro=1 retains bucket 1 with stats.min === 1, and…",
-      "Zero-dice caps metadata — tryExact short-circuits count === 0 (0d6!, 0d6r=1) to {0: 1} before per-die cap modelling so caps is omitted when zero dice are rolled.",
-      "Monte Carlo analysis counts draws per sample instead of per draw, and the dice pipeline skips work for groups with no modifiers; seeded results are unchanged.",
-      "roll() throws ParseError(\"Explosion roll limit of 10000 exceeded\") when one dice group's explosions pass MAX_EXPLOSION_ROLLS = 10,000. The CLI and the MCP roll_dice tool refuse a request, including a single roll,…"
-    ],
-    "publishedAt": "2026-11-14T17:45:35Z",
-    "url": "https://github.com/mcp-tool-shop-org/roll/releases/tag/v2.1.3",
-    "prerelease": false
-  },
-  {
-    "repo": "roll",
-    "toolName": "Roll",
-    "tag": "v2.1.2",
-    "name": "roll v2.1.2",
-    "body": [
-      "Exact analysis for combined dice modifiers and engine loop caps — tryExact now composes Stage 1 (roll), Stage 2 (reroll / reroll_once), and Stage 3 (min / max) per die before Stage 4 (explode / compound / penetrate),…",
-      "Division-by-zero parity between roll() and analyze() — divideDistribution, divideDistributions, and tryExact throw ParseError(\"Division by zero\") whenever an exact divisor is 0 or has positive probability of rolling…"
-    ],
-    "publishedAt": "2026-11-14T07:21:42Z",
-    "url": "https://github.com/mcp-tool-shop-org/roll/releases/tag/v2.1.2",
-    "prerelease": false
-  },
-  {
-    "repo": "sovereignty",
-    "toolName": "Sovereignty",
-    "tag": "v2.4.1",
-    "name": "v2.4.1",
-    "body": [
-      "Brings 2.4.0's network-reset handling to the desktop app.",
-      "The desktop app builds again. The v2.4.0 release built no desktop installers: tauri build refused, because the tauri crate was 2.11.0 while @tauri-apps/api was 2.12.3, and Tauri needs both on one major.minor. The…",
-      "A pull request now catches this. CI's Tauri job runs cargo check, clippy and cargo test, never tauri build, so the mismatch was first seen in the release run. A new test compares the Tauri crates in…"
-    ],
-    "publishedAt": "2026-11-14T02:55:04Z",
-    "url": "https://github.com/mcp-tool-shop-org/sovereignty/releases/tag/v2.4.1",
-    "prerelease": false
-  },
-  {
-    "repo": "sovereignty",
-    "toolName": "Sovereignty",
-    "tag": "v2.4.0",
-    "name": "v2.4.0",
-    "body": [
-      "The release for the 2026-11-25 Testnet and Devnet wipe. Checked live on Testnet on the release commit, including a proof made and anchored by 2.3.6: docs/receipts/2.4.0-reset-live-check-1016c26.",
-      "sov anchor --reanchor: put a game's rounds back on the ledger after a test network reset. Plain sov anchor only sends pending rounds, so a round already recorded as anchored could not be recovered without the…",
-      "It asks the ledger about every anchor recorded for the active game and sends again only the rounds whose transaction is gone. A round still on the ledger is never sent twice, and neither is one the ledger gave no…",
-      "Only a proof whose local hash still checks out is sent. The new transaction replaces the old one in anchors.json.",
-      "Exit code 0 when every lost round is anchored again or nothing was lost; 1 when a round was left out (no valid local proof, or no answer from the ledger)."
-    ],
-    "publishedAt": "2026-11-14T01:56:24Z",
-    "url": "https://github.com/mcp-tool-shop-org/sovereignty/releases/tag/v2.4.0",
-    "prerelease": false
-  },
-  {
-    "repo": "xrpl-camp",
-    "toolName": "XRPL Camp",
-    "tag": "v1.6.0",
-    "name": "v1.6.0",
-    "body": [
-      "Testnet and Devnet are wiped on 2026-11-25. This release is for that: a proof pack made before the wipe is not reported as a forgery afterwards, and the \"history gone\" verdict now says what it rests on.",
-      "Minor, not patch: proof verify --online has a new result status (history_unconfirmed), a new lesson status (miss_history_unconfirmed) and a new field (history_signal). A script that branches on the status string…",
-      "A proof pack from before a full network reset is no longer reported as a forgery. Testnet and Devnet are wiped on 2026-11-25 (xrpl.org notice): every ledger is deleted and the count starts again. proof verify…",
-      "A recorded ledger index more than 1,000 ledgers past the endpoint's newest one now also reads as history gone: the lesson is reported as unverifiable (exit code 3, as before for discarded history), not as…",
-      "The message now covers both cases: \"this endpoint does not hold ledger N, where this transaction was recorded as closing: the network was reset or its old history was discarded\"."
-    ],
-    "publishedAt": "2026-11-13T13:34:28Z",
-    "url": "https://github.com/mcp-tool-shop-org/xrpl-camp/releases/tag/v1.6.0",
-    "prerelease": false
-  },
-  {
-    "repo": "xrpl-lab",
-    "toolName": "XRPL Lab",
-    "tag": "v2.8.0",
-    "name": "XRPL Lab v2.8.0",
-    "body": [
-      "Testnet and Devnet are wiped on 2026-11-25. This release is for that: proof packs issued before the wipe are judged honestly afterwards, and the lab tells a learner what the wipe did to their work and how to carry on.",
-      "Proof packs survive a test network reset. Testnet and Devnet are wiped on 2026-11-25 (xrpl.org notice). Before this change, verify-artifact --live on a pack issued before the wipe would report every transaction as…",
-      "Live verification now reports such a transaction as RESET: \"can no longer be checked on-ledger\". The verdict is can't be checked (ledger reset after issuance) and the exit code is 4. It is not a pass: a pack with…",
-      "A reset is known from a list of announced resets (xrpl_lab/resets.py) or from the ledger going backwards: each run on Testnet or Devnet now records the highest validated ledger index it saw (ledger_marks in…",
-      "Packs sealed by 2.7.9 and earlier verify exactly as before."
-    ],
-    "publishedAt": "2026-11-13T12:58:58Z",
-    "url": "https://github.com/mcp-tool-shop-org/xrpl-lab/releases/tag/v2.8.0",
-    "prerelease": false
-  },
-  {
-    "repo": "tool-compass",
-    "toolName": "Tool Compass",
-    "tag": "v2.5.6",
-    "name": "Tool Compass v2.5.6",
-    "body": [
-      "The Gradio UI honours GRADIO_AUTH / --auth on every start, and refuses to start off loopback (including the Docker UI container) without a login. Loopback starts (127.0.0.1, localhost, ::1) continue to work without a…",
-      "Added a dated pip-audit exception in CI until 2026-12-10 (#157) for 39 unreachable pillow 12.3.0 advisories held below 13.0.0 by gradio 6.31.0's pillow<13.0 requirement, and raised the coverage floor…",
-      "The HTTP gateway off loopback (HOST other than 127.0.0.1, localhost, or ::1) — including the mcp-gateway Docker image, the docker-compose.yml gateway service, and fly.toml — now refuses to start (exits 2) unless a…",
-      "Site dependencies updated with npm audit fix (vite, undici, zod and related packages); npm audit now reports 0 vulnerabilities for site/.",
-      "The CI dependency audit is split in two: the core install is audited strictly with no exceptions, and the Web UI extra (gradio) keeps the dated Pillow exception."
-    ],
-    "publishedAt": "2026-11-13T01:27:26Z",
-    "url": "https://github.com/mcp-tool-shop-org/tool-compass/releases/tag/v2.5.6",
-    "prerelease": false
-  },
-  {
-    "repo": "backpropagate",
-    "toolName": "Backpropagate",
-    "tag": "v1.9.0",
-    "name": "Backpropagate v1.9.0",
-    "body": [
-      "Breaking: Python 3.10 is no longer supported (end of life 2026-10-01). Minimum is 3.11. Pillow 13.0.0 (five critical CVEs fixed) and certifi updated. CI test matrix is now 3.11 and 3.13 (3.11 is the floor and the…"
-    ],
-    "publishedAt": "2026-11-12T22:29:27Z",
-    "url": "https://github.com/mcp-tool-shop-org/backpropagate/releases/tag/v1.9.0",
-    "prerelease": false
-  },
-  {
-    "repo": "dataset-desk",
-    "toolName": "Dataset Desk",
-    "tag": "v0.3.0",
-    "name": "dataset-desk 0.3.0",
-    "body": [],
-    "publishedAt": "2026-11-12T12:13:05Z",
-    "url": "https://github.com/mcp-tool-shop-org/dataset-desk/releases/tag/v0.3.0",
-    "prerelease": false
-  },
-  {
-    "repo": "loadout-os",
-    "toolName": "Loadout OS",
-    "tag": "v1.1.1",
-    "name": "loadout-os v1.1.1",
-    "body": [],
-    "publishedAt": "2026-11-08T19:59:27Z",
-    "url": "https://github.com/mcp-tool-shop-org/loadout-os/releases/tag/v1.1.1",
-    "prerelease": false
-  },
-  {
-    "repo": "loadout-os",
-    "toolName": "Loadout OS",
-    "tag": "v1.1.0",
-    "name": "loadout-os v1.1.0",
-    "body": [],
-    "publishedAt": "2026-11-08T19:00:10Z",
-    "url": "https://github.com/mcp-tool-shop-org/loadout-os/releases/tag/v1.1.0",
-    "prerelease": false
-  },
-  {
-    "repo": "style-dataset-lab",
-    "toolName": "Style Dataset Lab",
-    "tag": "v3.6.0",
-    "name": "v3.6.0",
-    "body": [
-      "sdlab checkpoint-eval — paired evaluation of early style-LoRA checkpoints. It scores seed-matched sample trajectories (steps 0, 250, 500, ...) for two runs on CPU or Intel OpenVINO, never on an NVIDIA GPU, and…",
-      "Colab lane 3 GPU rung (launch_lane3_stub.sh --train --rung-job 20|500) — the lane-3 kit now runs ai-toolkit training on a GPU card, with every request value required and refused by name before any colab call.…",
-      "Colab windows state their GPU machine shape. --shape standard|high-mem is required (SHAPE_REQUIRED) and the opened session is checked against it (SHAPE_MISMATCH). Previously --high-mem was sent with every card, and…",
-      "Colab windows run on the live rate, with a cleanup reserve. A GPU window refuses to proceed when the post-open rate cannot be read (RATE_UNREAD) or exceeds --max-rate (RATE_ABOVE_MAX); both lanes share one rate gate.…",
-      "Colab cleanup is bounded. Every salvage, download and stop step has a named timeout and logs by name; a total salvage deadline skips remaining salvage and goes straight to colab stop; and an independent wall watcher…"
-    ],
-    "publishedAt": "2026-11-08T14:03:09Z",
-    "url": "https://github.com/mcp-tool-shop-org/style-dataset-lab/releases/tag/v3.6.0",
-    "prerelease": false
-  },
-  {
-    "repo": "repo-knowledge",
-    "toolName": "Repo Knowledge",
-    "tag": "v2.1.2",
-    "name": "v2.1.2",
-    "body": [
-      "Patch release: two behaviour fixes, a working build under TypeScript 6, and a dependency security refresh. No breaking changes.",
-      "rk audit import no longer drops a whole audit batch over one unknown finding domain. A finding whose domain is not one of the 19 allowed values (for example documentation, which the dogfood swarm emitted for docs…",
-      "The related-repos result is honest when there is nothing to show. rk show now always prints the Relationships section and says No relationships recorded when a repo has no edges, instead of leaving the heading out.…",
-      "The build runs again under TypeScript 6. The declaration (DTS) step of the tsup build was failing on a deprecated option that tsup injects; it is now handled for the declaration pass only, so npm run typecheck still…",
-      "Dependency refresh clears every advisory npm audit reported, including the production chain through the MCP SDK (proxy-addr, hono, body-parser, path-to-regexp, qs, zod, fast-uri, ip-address, nanoid,…"
-    ],
-    "publishedAt": "2026-11-08T13:10:40Z",
-    "url": "https://github.com/mcp-tool-shop-org/repo-knowledge/releases/tag/v2.1.2",
-    "prerelease": false
-  },
-  {
-    "repo": "glyphstudio",
-    "toolName": "Glyphstudio",
-    "tag": "v1.0.2",
-    "name": "v1.0.2",
-    "body": [],
-    "publishedAt": "2026-11-08T02:52:57Z",
-    "url": "https://github.com/mcp-tool-shop-org/glyphstudio/releases/tag/v1.0.2",
-    "prerelease": false
-  },
-  {
-    "repo": "audiobooker",
-    "toolName": "Audiobooker",
-    "tag": "v3.0.1",
-    "name": "v3.0.1",
-    "body": [
-      "Maintenance release. Nothing in the audiobooker program itself changes: the same commands, the same audio, the same cache. What changed is the machinery around it.",
-      "The documentation site's build tools are updated to versions that fix known advisories (a Vite file-exposure issue, Zod memory exhaustion on oversized input, several undici issues, a smol-toml and a source-map-js…",
-      "The release workflow now uses the patched PyPI publishing action (GHSA-5xjx-3w67-w9x9).",
-      "The documentation site is now built on pull requests, so a broken site change is caught before it merges.",
-      "Added a repository map (Atlas) that is checked in CI, and coverage reports are uploaded to Codecov."
-    ],
-    "publishedAt": "2026-11-08T02:48:40Z",
-    "url": "https://github.com/mcp-tool-shop-org/audiobooker/releases/tag/v3.0.1",
-    "prerelease": false
-  },
-  {
-    "repo": "aspire-si",
-    "toolName": "Aspire Si",
-    "tag": "v1.5.0",
-    "name": "v1.5.0",
-    "body": [
-      "This release changes the example tooling and the tests. The installed aspire package has no code changes.",
-      "Verifier-plan smoke test S1 (examples/verifier-distill/s1_nli_critic.py): an NLI critic run on the Intel NPU and iGPU, with its pre-registration and receipts. It failed its pass line on both devices (see the run note…",
-      "Verifier-plan smoke test S2 (examples/verifier-distill/s2_grpo_smoke.py): a GRPO memory-and-speed smoke on one GPU, with its pre-registration, an exclusive-GPU guard that works on Windows, memory flags, per-phase…",
-      "Prompt draws are recorded (s2_draw.py, --draw), and --rollout-only counts correct items per prompt.",
-      "Logging: save-all output (written crash-safe), logging and post-pass modes, --stop-after-new, and S2 sign diagnostics with a pre-pass baseline and seed."
-    ],
-    "publishedAt": "2026-11-08T02:45:04Z",
-    "url": "https://github.com/mcp-tool-shop-org/aspire-si/releases/tag/v1.5.0",
-    "prerelease": false
-  },
-  {
-    "repo": "escape-the-valley",
-    "toolName": "Escape The Valley",
-    "tag": "v1.3.3",
-    "name": "Escape the Valley v1.3.3",
-    "body": [
-      "Reloading a save at a fork no longer changes your run (#41). Loading a save made at a fork in the trail used to drop you straight into the route choice, which skipped the camp stop you were in and could change what…",
-      "Every death is now reported, whatever caused it (#42). A party member who died while resting, hunting, repairing the wagon, hard-rationing, or from an event outcome (a bandit or animal wound, for example) could slip…"
-    ],
-    "publishedAt": "2026-11-07T22:22:02Z",
-    "url": "https://github.com/mcp-tool-shop-org/escape-the-valley/releases/tag/v1.3.3",
-    "prerelease": false
-  },
-  {
-    "repo": "ai-playtest",
-    "toolName": "AI Playtest",
-    "tag": "v1.0.0",
-    "name": "v1.0.0",
-    "body": [
-      "First 1.0 release. The package stays \"private\": true and is not on npm; this is a GitHub release.",
-      "rpc can launch game.command. When the command is set, run starts that process, reads PLAYTEST_BRIDGE_PORT=<n> from its output, and connects there. The announced port wins over driver.port. --serial resets between…",
-      "Updated devalue to 5.9.3 or later, closing two published security advisories (GHSA-j22f-vq7h-c4qm, GHSA-mcm9-63f2-9j32).",
-      "Repository map (Atlas 1.24.0) is kept in atlas/ and checked in CI.",
-      "Test coverage and test results are reported to Codecov."
-    ],
-    "publishedAt": "2026-11-07T22:15:26Z",
-    "url": "https://github.com/mcp-tool-shop-org/ai-playtest/releases/tag/v1.0.0",
-    "prerelease": false
-  },
-  {
-    "repo": "forkctl",
-    "toolName": "Forkctl",
-    "tag": "v2.1.1",
-    "name": "v2.1.1",
-    "body": [
-      "Security: updated the dependencies that shipped with known advisories. devalue 5.9.3+ (GHSA-j22f-vq7h-c4qm, GHSA-mcm9-63f2-9j32), brace-expansion, and, in the packages that gate the build, hono, @hono/node-server,…",
-      "Changed: zod moved from 3 to 4.6.7 to clear GHSA-mrhx-c7xc-m3w5 (memory exhaustion on oversized collections); there is no fix in the 3 line. The MCP tool input schemas are now generated with zod's own converter, so…",
-      "The MCP tool list again advertises additionalProperties: false on every tool input, as it did before the zod 4 move: zod 4's JSON Schema output dropped it, which would have told clients that extra keys are allowed. A…",
-      "Build: CI now uploads coverage and test results to Codecov, runs the Atlas map check, and runs on every pull request.",
-      "Release: added release.yml, which publishes to npm with trusted publishing when a GitHub Release is published."
-    ],
-    "publishedAt": "2026-11-07T22:12:53Z",
-    "url": "https://github.com/mcp-tool-shop-org/forkctl/releases/tag/v2.1.1",
     "prerelease": false
   }
 ]

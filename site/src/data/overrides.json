@@ -370,10 +370,22 @@
     "surfaceEligible": true
   },
   "comfy-preflight": {
+    "tags": [
+      "cli",
+      "comfyui",
+      "guardrails",
+      "mcp",
+      "model-context-protocol",
+      "preflight"
+    ],
+    "category": "ml",
+    "stability": "stable",
     "kind": "cli",
     "install": "pip install comfy-preflight",
+    "tagline": "A gate that runs on a ComfyUI workflow graph in the seconds before submission and halts...",
     "screenshot": "/screenshots/comfy-preflight.png",
     "screenshotType": "placeholder",
+    "needsHumanReview": true,
     "lane": "shipped"
   },
   "commandui": {
