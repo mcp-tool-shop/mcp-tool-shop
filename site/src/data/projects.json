@@ -1244,7 +1244,7 @@
     "featured": false,
     "stars": 0,
     "language": "TypeScript",
-    "updatedAt": "2026-12-02T09:02:46Z",
+    "updatedAt": "2026-12-03T06:07:32Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
@@ -1336,7 +1336,7 @@
     "featured": false,
     "stars": 0,
     "language": "TypeScript",
-    "updatedAt": "2026-12-01T17:02:21Z",
+    "updatedAt": "2026-12-03T12:13:12Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
@@ -1405,8 +1405,7 @@
       "google-colab",
       "gpu",
       "job-runner",
-      "python",
-      "secret-scrubbing"
+      "python"
     ],
     "featured": false,
     "stars": 0,
@@ -1624,7 +1623,7 @@
     "featured": false,
     "stars": 0,
     "language": "Python",
-    "updatedAt": "2026-12-01T12:58:45Z",
+    "updatedAt": "2026-12-03T01:13:58Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
@@ -2070,7 +2069,7 @@
     "featured": false,
     "stars": 0,
     "language": "Rust",
-    "updatedAt": "2026-12-01T13:37:25Z",
+    "updatedAt": "2026-12-03T15:21:25Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
@@ -2350,11 +2349,7 @@
       "game",
       "gdscript",
       "godot",
-      "godot4",
-      "maritime",
-      "rpg",
-      "strategy-game",
-      "trading-game"
+      "godot4"
     ],
     "featured": false,
     "stars": 0,
@@ -2362,7 +2357,12 @@
     "updatedAt": "2026-12-02T09:23:54Z",
     "registered": false,
     "unlisted": true,
-    "deprecated": false
+    "deprecated": false,
+    "category": "games",
+    "stability": "beta",
+    "kind": "library",
+    "tagline": "Age-of-Sail 2.5D maritime trading, exploration, and naval combat RPG in Godot 4.7,...",
+    "needsHumanReview": true
   },
   {
     "name": "Portlight Ships",

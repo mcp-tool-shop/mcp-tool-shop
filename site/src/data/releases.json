@@ -1,5 +1,21 @@
 [
   {
+    "repo": "escape-the-valley",
+    "toolName": "Escape The Valley",
+    "tag": "v1.3.5",
+    "name": "Escape the Valley v1.3.5",
+    "body": [
+      "Mid-event save/reload fidelity & engine edge cases. Persisted RunState.pending_event across save and reload (include_pending_event=True on disk while preserving the 200-seed step-for-step state hash oracle), guarded…",
+      "XRPL Ledger Backpack & save sidecar resilience. Persisted Step 1 issuer state and partial minted_initial progress across interrupted enables, aborted pending-settlement retries immediately on network outages, guarded…",
+      "TUI compositor, overlay stacking, and narrow-terminal UX. Fixed #overlays layer visibility so the 3-column HUD renders cleanly on launch and remains visible behind modals and beside the right-docked Shift+J journal…",
+      "CLI, streaming GM, and POSIX voice hardening. Enforced wall-clock deadlines, byte caps, lazy httpx.Client creation, and SceneResponse/OutcomeResponse field normalization in gm.py; tracked and terminated POSIX Popen…",
+      "Landing page, Starlight handbook, and CI/release hygiene. Restored Starlight sidebar configuration and dist/404.html, added favicon.svg and apple-touch-icon links, unified light-mode parchment and dark-mode obsidian…"
+    ],
+    "publishedAt": "2026-12-03T01:16:30Z",
+    "url": "https://github.com/mcp-tool-shop-org/escape-the-valley/releases/tag/v1.3.5",
+    "prerelease": false
+  },
+  {
     "repo": "portlight-horizons",
     "toolName": "Portlight Horizons",
     "tag": "v0.1.0.0.0",
@@ -591,22 +607,6 @@
     ],
     "publishedAt": "2026-11-24T07:25:41Z",
     "url": "https://github.com/mcp-tool-shop-org/watchdog/releases/tag/v1.1.1",
-    "prerelease": false
-  },
-  {
-    "repo": "watchdog",
-    "toolName": "Watchdog",
-    "tag": "v1.1.0",
-    "name": "v1.1.0",
-    "body": [
-      "The landing page and handbook are back on GitHub Pages (Pages could not be enabled while the repository was private). The deploy workflow pins every action to a commit SHA, audits the site's dependencies, and checks…",
-      "WSL file-cache release (opt-in, WslCacheRelease). The poller drops the Linux page cache when the WSL VM crowds Windows memory, reading memory from the Windows side so it never wakes a stopped VM, and acting only when…",
-      "Coverage bar of 90%. verify.ps1 -Coverage measures line coverage of src/Watchdog and fails below 90%. CI runs it and uploads the JaCoCo report to Codecov through OIDC, with codecov.yml project and patch targets at…",
-      "The loop no longer dies when its heartbeat file is locked; it retries the write three times and logs a skipped write.",
-      "Register-WatchdogPoll registers with a 60 s minimum interval and a 10-year repetition duration (Windows rejects TimeSpan.MaxValue), and throws unless the task exists afterwards."
-    ],
-    "publishedAt": "2026-11-24T05:03:06Z",
-    "url": "https://github.com/mcp-tool-shop-org/watchdog/releases/tag/v1.1.0",
     "prerelease": false
   }
 ]

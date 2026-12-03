@@ -337,6 +337,14 @@
     "needsHumanReview": true
   },
   "colab-runner": {
+    "tags": [
+      "cli",
+      "cost-control",
+      "google-colab",
+      "gpu",
+      "job-runner",
+      "python"
+    ],
     "category": "devtools",
     "stability": "experimental",
     "kind": "library",
@@ -835,6 +843,21 @@
     "stability": "beta",
     "kind": "library",
     "tagline": "A trade game. The Rust simulation is the rules. The Godot chart is what you play.",
+    "needsHumanReview": true
+  },
+  "portlight-horizons": {
+    "tags": [
+      "age-of-sail",
+      "exploration",
+      "game",
+      "gdscript",
+      "godot",
+      "godot4"
+    ],
+    "category": "games",
+    "stability": "beta",
+    "kind": "library",
+    "tagline": "Age-of-Sail 2.5D maritime trading, exploration, and naval combat RPG in Godot 4.7,...",
     "needsHumanReview": true
   },
   "portlight-ships": {
