@@ -1,5 +1,51 @@
 [
   {
+    "repo": "rnd",
+    "toolName": "Rnd",
+    "tag": "v1.4.0.0.0",
+    "name": "v1.4.0.0.0",
+    "body": [
+      "Minor tool & site release hardening mcptoolshop-rnd across 15 dogfood waves (193 bug, security, UX, and documentation fixes + 8 zero-dependency, zero-new-write-site capabilities) while keeping dependencies = [] (100%…"
+    ],
+    "publishedAt": "2026-12-04T05:39:31Z",
+    "url": "https://github.com/mcp-tool-shop-org/rnd/releases/tag/v1.4.0.0.0",
+    "prerelease": false
+  },
+  {
+    "repo": "merchant-league",
+    "toolName": "Merchant League",
+    "tag": "v0.5.1",
+    "name": "v0.5.1",
+    "body": [
+      "Targeted real-boundary llama-server wire-protocol fix for local Evaluation Mode (league-eval + league-relay)."
+    ],
+    "publishedAt": "2026-12-04T01:19:33Z",
+    "url": "https://github.com/mcp-tool-shop-org/merchant-league/releases/tag/v0.5.1",
+    "prerelease": false
+  },
+  {
+    "repo": "mcp-arcade-cabinets",
+    "toolName": "MCP Arcade Cabinets",
+    "tag": "v0.14.0",
+    "name": "mcp-arcade-cabinets v0.14.0",
+    "body": [],
+    "publishedAt": "2026-12-03T22:36:13Z",
+    "url": "https://github.com/mcp-tool-shop-org/mcp-arcade-cabinets/releases/tag/v0.14.0",
+    "prerelease": false
+  },
+  {
+    "repo": "merchant-league",
+    "toolName": "Merchant League",
+    "tag": "v0.5.0",
+    "name": "v0.5.0",
+    "body": [
+      "Workspace-wide dogfood hardening (134 Stages A–D findings resolved), Steward reconcile and cleanup --dry-run operator tooling, Evaluation Mode seed-block --init-turn0 and joined report summaries, and in-TUI ?/F1…"
+    ],
+    "publishedAt": "2026-12-03T16:14:59Z",
+    "url": "https://github.com/mcp-tool-shop-org/merchant-league/releases/tag/v0.5.0",
+    "prerelease": false
+  },
+  {
     "repo": "escape-the-valley",
     "toolName": "Escape The Valley",
     "tag": "v1.3.5",
@@ -441,22 +487,6 @@
     "prerelease": false
   },
   {
-    "repo": "merchant-league",
-    "toolName": "Merchant League",
-    "tag": "v0.2.0",
-    "name": "v0.2.0",
-    "body": [
-      "Evaluation Mode gains a blind decision scorer. The league-scorer and league-eval crates build arm-independent candidates and peer postures, score decisions blind against a write-once freeze file, and unblind only in…",
-      "Scorer pilot timing benchmark, post-batch on-disk checkpoint verification, and §6 spec amendments (league-scorer, scripts/run-pilot-timing.mjs, docs/{decision-scorer.md, checkpoint-trust.md, club-mode-design.md,…",
-      "Post-batch on-disk checkpoint check & staged batch outputs (crates/league-scorer/src/{error.rs, rollout.rs, cli.rs, lib.rs}, crates/league-scorer/tests/checkpoint_gate3.rs): kept the single pre-batch read (2 reads…",
-      "Per-stage, cold-vs-warm, multi-process, and scoped-thread timing benchmark (crates/league-scorer/tests/timing_bench.rs, scripts/run-pilot-timing.mjs): extended timing_bench.rs (std::time::Instant only, zero new…",
-      "Spec amendments and neutral doc citations (docs/decision-scorer.md, docs/checkpoint-trust.md, docs/club-mode-design.md, docs/design-v2.md, docs/paper-test/design-ruling-1.md, CLAUDE.md,…"
-    ],
-    "publishedAt": "2026-11-26T04:14:00Z",
-    "url": "https://github.com/mcp-tool-shop-org/merchant-league/releases/tag/v0.2.0",
-    "prerelease": false
-  },
-  {
     "repo": "reasoning-dataset-lab",
     "toolName": "Reasoning Dataset Lab",
     "tag": "v0.8.0",
@@ -562,51 +592,6 @@
     ],
     "publishedAt": "2026-11-25T14:20:31Z",
     "url": "https://github.com/mcp-tool-shop-org/ai-rpg-engine/releases/tag/v4.0.0",
-    "prerelease": false
-  },
-  {
-    "repo": "watchdog",
-    "toolName": "Watchdog",
-    "tag": "v1.1.2",
-    "name": "v1.1.2",
-    "body": [
-      "Invoke-WatchdogPoll now creates Root before reading the heartbeat, reports the underlying cause via GetBaseException(), returns a structured error naming Root on failure, and uses -LiteralPath on the poll's own files…",
-      "Register-WatchdogPoll now verifies that Root is writable with a uniquely named probe file (cleaned up in finally even if probing or probe deletion fails) before creating or registering the scheduled task, reporting…",
-      "Unregister-WatchdogPoll now calls Get-ScheduledTask with -ErrorAction Stop, treats only ObjectNotFound / CmdletizationQuery_NotFound* as absent, and throws with an elevation hint when querying or unregistering is…",
-      "Invoke-ProcessWithTimeout now waits at most 5 s per stream after exit (configurable via -StreamDrainMs), avoids .Result on incomplete stream tasks, adds StreamsDrained to -PassThru, and reports an undrained stderr…",
-      "The loop's emergency WSL abort path now runs Test-WslDistroRunning (4 s timeout, 1 s stream drains) and Invoke-ProcessWithTimeout (5 s timeout, 1 s stream drains, -ArgumentList passing wsl.exe -d <distro> --exec…"
-    ],
-    "publishedAt": "2026-11-24T14:20:18Z",
-    "url": "https://github.com/mcp-tool-shop-org/watchdog/releases/tag/v1.1.2",
-    "prerelease": false
-  },
-  {
-    "repo": "world-forge",
-    "toolName": "World Forge",
-    "tag": "v4.10.0",
-    "name": "v4.10.0",
-    "body": [
-      "The Speed Panel series, AI RPG exports that AI RPG Engine 3.12.2 loads, a new logo, and a real editor screenshot. The AI RPG exporter in 4.9.1 writes packs the engine refuses at load: encounter types outside the…",
-      "The README lists them under \"The Forge→Engine content contract\". In short: the engine drops gated exits, so a zone reached only through one can't be entered there. NPC behaviour profiles don't resolve until this…",
-      "Real editor screenshot. site/public/screenshots/editor-canvas.jpg (shown in the README and the handbook index) is now a capture of the running editor: the Chapel Threshold sample with the Speed Panel open over a…",
-      "Overlapping scope chips, temporary canvas highlight & live announcements. @world-forge/editor (speed-panel-scope.ts, panels/SpeedPanel.tsx, speed-panel-ui.ts, speed-panel-gesture.ts, Canvas.tsx,…",
-      "Quick Fix row in Speed Panel. @world-forge/editor (speed-panel-quick-fix.ts, speed-panel-layout.ts, speed-panel-ui.ts, panels/SpeedPanel.tsx) renders a contextual Quick Fix row visually above Band 1 whenever the…"
-    ],
-    "publishedAt": "2026-11-24T10:01:29Z",
-    "url": "https://github.com/mcp-tool-shop-org/world-forge/releases/tag/v4.10.0",
-    "prerelease": false
-  },
-  {
-    "repo": "watchdog",
-    "toolName": "Watchdog",
-    "tag": "v1.1.1",
-    "name": "v1.1.1",
-    "body": [
-      "The poll task now starts. Register-WatchdogPoll registered a bare pwsh, which Task Scheduler looks up on the machine PATH only; with PowerShell installed from the Microsoft Store (an execution alias in the user's…",
-      "The Pages workflow deploys from main only. The github-pages environment lets only main deploy, so v1.1.0's release-event deploy was refused; site changes reach main in the release PR."
-    ],
-    "publishedAt": "2026-11-24T07:25:41Z",
-    "url": "https://github.com/mcp-tool-shop-org/watchdog/releases/tag/v1.1.1",
     "prerelease": false
   }
 ]
