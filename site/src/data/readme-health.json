@@ -1,13 +1,13 @@
 {
   "meta": {
-    "generatedAt": "2026-12-04T21:22:49.311Z",
-    "runId": "5eadcb88-22bb-4fb5-91d0-561e791a70a3",
+    "generatedAt": "2026-12-05T21:09:05.765Z",
+    "runId": "5e230b0b-8bd8-425b-99e5-503579dbf47a",
     "version": "2.0",
     "checkedCount": 9,
     "strategy": {
       "recentDays": 7,
       "sampleSize": 10,
-      "seed": "2026-12-04"
+      "seed": "2026-12-05"
     }
   },
   "results": [
@@ -26,8 +26,8 @@
         "hasScreenshot": true
       },
       "checkStatus": "ok",
-      "checkedAt": "2026-12-04T21:22:49.311Z",
-      "lastCheckedAt": "2026-12-04T21:22:49.311Z"
+      "checkedAt": "2026-12-05T21:09:05.765Z",
+      "lastCheckedAt": "2026-12-05T21:09:05.765Z"
     },
     {
       "repo": "codecomfy-vscode",
@@ -44,8 +44,8 @@
         "hasScreenshot": true
       },
       "checkStatus": "ok",
-      "checkedAt": "2026-12-04T21:22:49.311Z",
-      "lastCheckedAt": "2026-12-04T21:22:49.311Z"
+      "checkedAt": "2026-12-05T21:09:05.765Z",
+      "lastCheckedAt": "2026-12-05T21:09:05.765Z"
     },
     {
       "repo": "mcp-stress-test",
@@ -62,8 +62,8 @@
         "hasScreenshot": true
       },
       "checkStatus": "ok",
-      "checkedAt": "2026-12-04T21:22:49.311Z",
-      "lastCheckedAt": "2026-12-04T21:22:49.311Z"
+      "checkedAt": "2026-12-05T21:09:05.765Z",
+      "lastCheckedAt": "2026-12-05T21:09:05.765Z"
     },
     {
       "repo": "comfy-headless",
@@ -80,8 +80,8 @@
         "hasScreenshot": true
       },
       "checkStatus": "ok",
-      "checkedAt": "2026-12-04T21:22:49.311Z",
-      "lastCheckedAt": "2026-12-04T21:22:49.311Z"
+      "checkedAt": "2026-12-05T21:09:05.765Z",
+      "lastCheckedAt": "2026-12-05T21:09:05.765Z"
     },
     {
       "repo": "backpropagate",
@@ -98,8 +98,8 @@
         "hasScreenshot": true
       },
       "checkStatus": "ok",
-      "checkedAt": "2026-12-04T21:22:49.311Z",
-      "lastCheckedAt": "2026-12-04T21:22:49.311Z"
+      "checkedAt": "2026-12-05T21:09:05.765Z",
+      "lastCheckedAt": "2026-12-05T21:09:05.765Z"
     },
     {
       "repo": "tool-compass",
@@ -116,44 +116,8 @@
         "hasScreenshot": true
       },
       "checkStatus": "ok",
-      "checkedAt": "2026-12-04T21:22:49.311Z",
-      "lastCheckedAt": "2026-12-04T21:22:49.311Z"
-    },
-    {
-      "repo": "synthesis",
-      "score": 100,
-      "status": "great",
-      "capReason": null,
-      "missing": [],
-      "evidence": {
-        "hasInstall": true,
-        "hasUsage": true,
-        "hasDescription": true,
-        "hasDocsLink": true,
-        "hasLicense": true,
-        "hasScreenshot": true
-      },
-      "checkStatus": "ok",
-      "checkedAt": "2026-12-04T21:22:49.311Z",
-      "lastCheckedAt": "2026-12-04T21:22:49.311Z"
-    },
-    {
-      "repo": "xrpl-camp",
-      "score": 100,
-      "status": "great",
-      "capReason": null,
-      "missing": [],
-      "evidence": {
-        "hasInstall": true,
-        "hasUsage": true,
-        "hasDescription": true,
-        "hasDocsLink": true,
-        "hasLicense": true,
-        "hasScreenshot": true
-      },
-      "checkStatus": "ok",
-      "checkedAt": "2026-12-04T21:22:49.311Z",
-      "lastCheckedAt": "2026-12-04T21:22:49.311Z"
+      "checkedAt": "2026-12-05T21:09:05.765Z",
+      "lastCheckedAt": "2026-12-05T21:09:05.765Z"
     },
     {
       "repo": "accessibility-suite",
@@ -170,8 +134,44 @@
         "hasScreenshot": true
       },
       "checkStatus": "ok",
-      "checkedAt": "2026-12-04T21:22:49.311Z",
-      "lastCheckedAt": "2026-12-04T21:22:49.311Z"
+      "checkedAt": "2026-12-05T21:09:05.765Z",
+      "lastCheckedAt": "2026-12-05T21:09:05.765Z"
+    },
+    {
+      "repo": "synthesis",
+      "score": 100,
+      "status": "great",
+      "capReason": null,
+      "missing": [],
+      "evidence": {
+        "hasInstall": true,
+        "hasUsage": true,
+        "hasDescription": true,
+        "hasDocsLink": true,
+        "hasLicense": true,
+        "hasScreenshot": true
+      },
+      "checkStatus": "ok",
+      "checkedAt": "2026-12-05T21:09:05.765Z",
+      "lastCheckedAt": "2026-12-05T21:09:05.765Z"
+    },
+    {
+      "repo": "xrpl-camp",
+      "score": 100,
+      "status": "great",
+      "capReason": null,
+      "missing": [],
+      "evidence": {
+        "hasInstall": true,
+        "hasUsage": true,
+        "hasDescription": true,
+        "hasDocsLink": true,
+        "hasLicense": true,
+        "hasScreenshot": true
+      },
+      "checkStatus": "ok",
+      "checkedAt": "2026-12-05T21:09:05.765Z",
+      "lastCheckedAt": "2026-12-05T21:09:05.765Z"
     }
   ]
 }

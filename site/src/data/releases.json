@@ -1,5 +1,43 @@
 [
   {
+    "repo": "housekeeping",
+    "toolName": "Housekeeping",
+    "tag": "v1.6.1",
+    "name": "v1.6.1",
+    "body": [
+      "Fixes WF_NO_PATHS_FILTER false positive on tag-only push release workflows (isTagOnlyPush) and updates the Atlas pin to @dogfood-lab/atlas@1.28.0."
+    ],
+    "publishedAt": "2026-12-05T19:18:50Z",
+    "url": "https://github.com/mcp-tool-shop-org/housekeeping/releases/tag/v1.6.1",
+    "prerelease": false
+  },
+  {
+    "repo": "housekeeping",
+    "toolName": "Housekeeping",
+    "tag": "v1.6.0",
+    "name": "housekeeping v1.6.0",
+    "body": [
+      "Adds \\hk queue\\ / \\hk_queue\\ (deterministic 7-lane remediation planner) and \\hk atlas\\ / \\hk_atlas\\ (fleet-wide Atlas rollout & door-notice auditor), clears root \\cross-spawn\\ and \\site/\\ Astro (7.4.12) advisories (0…"
+    ],
+    "publishedAt": "2026-12-05T17:19:06Z",
+    "url": "https://github.com/mcp-tool-shop-org/housekeeping/releases/tag/v1.6.0",
+    "prerelease": false
+  },
+  {
+    "repo": "armature",
+    "toolName": "Armature",
+    "tag": "v0.6.0",
+    "name": "armature v0.6.0",
+    "body": [
+      "Campaign #6 dogfood-swarm health pass (Stages A–D: 207 findings fixed, 0 open) + Law 8 feature pass (15 capabilities), folding post-v0.5.0 shot diagnostics, gated weights, and route dispatch into lockstep v0.6.0…",
+      "Not 1.0.0: filled remains open (SHIP_GATE.md keeps the v0.x target). Verified at 8,602 passing tests, identical under -O.",
+      "Full details in CHANGELOG.md and the live handbook."
+    ],
+    "publishedAt": "2026-12-04T22:57:45Z",
+    "url": "https://github.com/mcp-tool-shop-org/armature/releases/tag/v0.6.0",
+    "prerelease": false
+  },
+  {
     "repo": "rnd",
     "toolName": "Rnd",
     "tag": "v1.4.0.0.0",
@@ -544,54 +582,6 @@
     ],
     "publishedAt": "2026-11-25T19:06:44Z",
     "url": "https://github.com/mcp-tool-shop-org/offrig/releases/tag/v1.4.0",
-    "prerelease": false
-  },
-  {
-    "repo": "ai-rpg-stage",
-    "toolName": "AI RPG Stage",
-    "tag": "v1.0.0",
-    "name": "v1.0.0",
-    "body": [
-      "The stage pairs with AI RPG Engine 4.x and World Forge 5.x. It checks each move the sim accepts against the authoritative state, runs the engine with --unresolved-ai-profile fail in debug and CI so an unknown AI…",
-      "Handshake reports the real client version: NetworkClient.attach() now sends clientVersion from application/config/version in project.godot (it sent a hard-coded 0.1.0) unless a caller passes one.",
-      "Salt Road manifest range: fixtures/salt-road.manifest.json declares engineVersion >=4.0.0 <5.0.0 (it said >=3.8.0), matching the range World Forge 5.x exports.",
-      "Upstream pins at the engine 4.0.0 and World Forge 5.0.0 releases: .github/upstream-pins.env now pins AI RPG Engine v4.0.0 (4a67c519) and World Forge v5.0.0 (38ca0772). CI regenerates fixtures/world.tscn and…",
-      "Site dependency audit: refreshed site/package-lock.json (npm audit fix; astro 7.4.13 with its sharp, source-map-js and undici updates) so the Pages workflow's npm audit --audit-level=high step passes again. The site…"
-    ],
-    "publishedAt": "2026-11-25T17:47:48Z",
-    "url": "https://github.com/mcp-tool-shop-org/ai-rpg-stage/releases/tag/v1.0.0",
-    "prerelease": false
-  },
-  {
-    "repo": "world-forge",
-    "toolName": "World Forge",
-    "tag": "v5.0.0",
-    "name": "v5.0.0",
-    "body": [
-      "Exports for AI RPG Engine 4.0, a breaking change. Packs this release writes declare >=4.0.0 <5.0.0, so engine 3.x refuses them, and @world-forge/export-ai-rpg and @world-forge/editor now depend on engine ^4.0.0. That…",
-      "ENGINE_VERSION_RANGE is >=4.0.0 <5.0.0 (@world-forge/export-ai-rpg), in every manifest and pack the exporter writes.",
-      "@ai-rpg-engine/* dependencies are ^4.0.0 (@world-forge/export-ai-rpg, @world-forge/editor), and the lockfile resolves every one at 4.0.0.",
-      "Importing an engine pack with a narration node no longer fails to compile against engine 4.0, where DialogueNode.speaker is optional. A node with no speaker imports as speaker: ''; on re-export, the exporter fills it…",
-      "README and handbook (export.md): known gaps re-measured by a boot test against engine 4.0.0 on 2026-11-25. Closed since 3.12.2: NPC behaviour profiles now resolve on the sidecar route, and the engine accepts an empty…"
-    ],
-    "publishedAt": "2026-11-25T15:42:21Z",
-    "url": "https://github.com/mcp-tool-shop-org/world-forge/releases/tag/v5.0.0",
-    "prerelease": false
-  },
-  {
-    "repo": "ai-rpg-engine",
-    "toolName": "AI RPG Engine",
-    "tag": "v4.0.0",
-    "name": "v4.0.0",
-    "body": [
-      "A major release, because every canonicalHash value changes: the canonical pre-image now scales numbers to integers (digest_spec_version: 2). It also adds two built-in AI intent profiles (passive and follower, six in…",
-      "Upgrading from 3.x: - Hashes. Recompute any stored canonicalHash and update clients to digest_spec_version: 2. Core stateHash is unchanged. The sidecar's per-tick stateHash changes only where a number's sixth decimal…",
-      "From the next engine release, World Forge's release workflow checks its exports against the published @ai-rpg-engine/cli.",
-      "Sidecar sim/resyncRequired notification & rebaseAfterLoad() result (@ai-rpg-engine/sidecar): Servers now emit NOTIFICATIONS.RESYNC_REQUIRED (sim/resyncRequired with { tick, snapshotSeq, reason: 'tick_skipped' |…",
-      "followerProfile built-in intent profile & CLI turn-loop routing (@ai-rpg-engine/modules, @ai-rpg-engine/cli): Sixth built-in intent profile (id: 'follower') exported from @ai-rpg-engine/modules and included in…"
-    ],
-    "publishedAt": "2026-11-25T14:20:31Z",
-    "url": "https://github.com/mcp-tool-shop-org/ai-rpg-engine/releases/tag/v4.0.0",
     "prerelease": false
   }
 ]
