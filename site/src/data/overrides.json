@@ -428,8 +428,20 @@
     "needsHumanReview": true
   },
   "db-cluster": {
+    "tags": [
+      "ai-native",
+      "audit-trail",
+      "claude",
+      "cli",
+      "database",
+      "federated"
+    ],
+    "category": "infrastructure",
+    "stability": "stable",
     "kind": "mcp-server",
     "install": "npx @mcptoolshop/db-cluster",
+    "tagline": "AI-native federated database cluster — specialized truth stores behaving as one...",
+    "needsHumanReview": true,
     "lane": "shipped"
   },
   "engine-room": {
@@ -1353,9 +1365,38 @@
     "lane": "active_lab",
     "surfaceEligible": true
   },
+  "sprite-foundry-2p5d": {
+    "tags": [
+      "game-art",
+      "gamedev",
+      "pipeline",
+      "python",
+      "sprites"
+    ],
+    "category": "games",
+    "stability": "experimental",
+    "kind": "library",
+    "install": "pip install sprite-foundry-2p5d",
+    "tagline": "The no-mesh 2.5D sprite pipeline: one front concept becomes an 8-direction, layered,...",
+    "needsHumanReview": true
+  },
   "sprite-foundry-packs": {
     "lane": "internal",
     "surfaceEligible": false
+  },
+  "sprite-motion": {
+    "tags": [
+      "animation",
+      "blender",
+      "gamedev",
+      "rigging",
+      "sprites"
+    ],
+    "category": "games",
+    "stability": "experimental",
+    "kind": "library",
+    "tagline": "Visual editor for placing skeletons, weapons and props on game-character sprites in the...",
+    "needsHumanReview": true
   },
   "sprite-motion-mcp": {
     "tags": [

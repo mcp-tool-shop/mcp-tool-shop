@@ -1,5 +1,271 @@
 [
   {
+    "repo": "audiobooker",
+    "toolName": "Audiobooker",
+    "tag": "v3.1.0",
+    "name": "v3.1.0",
+    "body": [
+      "v3.1.0: uvx namespace fix, strict full-tree dep-audit, real FFmpeg CI smoke + cp1252 Windows release smoke, 0 Pyright errors with retired baseline, project-local config trust gate + parser ZIP/page ceilings +…"
+    ],
+    "publishedAt": "2026-12-06T10:22:05Z",
+    "url": "https://github.com/mcp-tool-shop-org/audiobooker/releases/tag/v3.1.0",
+    "prerelease": false
+  },
+  {
+    "repo": "aspire-si",
+    "toolName": "Aspire Si",
+    "tag": "v2.0.0",
+    "name": "v2.0.0",
+    "body": [
+      "v2.0.0: hardened dependency floors, isolated [cloud]/[wandb]/[all] extras, weights_only=True + use_safetensors=True enforcement, strict dep-audit, aspire-si-gates>=1.8.0 identity parity, host page-cache & NPU…"
+    ],
+    "publishedAt": "2026-12-06T09:27:21Z",
+    "url": "https://github.com/mcp-tool-shop-org/aspire-si/releases/tag/v2.0.0",
+    "prerelease": false
+  },
+  {
+    "repo": "aspire-si-gates",
+    "toolName": "Aspire Si Gates",
+    "tag": "v1.8.0",
+    "name": "v1.8.0",
+    "body": [
+      "Lift standalone synthetic gate test coverage from 68% to 100% (194 tests) and ratchet CI coverage floor to 90%."
+    ],
+    "publishedAt": "2026-12-06T08:09:32Z",
+    "url": "https://github.com/mcp-tool-shop-org/aspire-si-gates/releases/tag/v1.8.0",
+    "prerelease": false
+  },
+  {
+    "repo": "ai-jam-sessions",
+    "toolName": "AI Jam Sessions",
+    "tag": "v2.10.2",
+    "name": "v2.10.2",
+    "body": [
+      "Bump version to v2.10.2 with updated metadata and dependencies."
+    ],
+    "publishedAt": "2026-12-06T08:08:13Z",
+    "url": "https://github.com/mcp-tool-shop-org/ai-jam-sessions/releases/tag/v2.10.2",
+    "prerelease": false
+  },
+  {
+    "repo": "polyglot-mcp",
+    "toolName": "Polyglot MCP",
+    "tag": "v1.12.2",
+    "name": "v1.12.2",
+    "body": [
+      "Bump version to v1.12.2 with refreshed Colab manifest SHA pins."
+    ],
+    "publishedAt": "2026-12-06T08:06:01Z",
+    "url": "https://github.com/mcp-tool-shop-org/polyglot-mcp/releases/tag/v1.12.2",
+    "prerelease": false
+  },
+  {
+    "repo": "mcp-arcade-cabinets",
+    "toolName": "MCP Arcade Cabinets",
+    "tag": "v0.14.1",
+    "name": "v0.14.1",
+    "body": [
+      "Bump version to v0.14.1 with updated dependencies and metadata."
+    ],
+    "publishedAt": "2026-12-06T08:00:31Z",
+    "url": "https://github.com/mcp-tool-shop-org/mcp-arcade-cabinets/releases/tag/v0.14.1",
+    "prerelease": false
+  },
+  {
+    "repo": "mcp-voice-soundboard",
+    "toolName": "MCP Voice Soundboard",
+    "tag": "v2.5.7",
+    "name": "v2.5.7",
+    "body": [
+      "Bump Python package to v2.5.7 and MCP server wrapper to v1.0.5 with updated metadata and dependencies."
+    ],
+    "publishedAt": "2026-12-06T08:00:23Z",
+    "url": "https://github.com/mcp-tool-shop-org/mcp-voice-soundboard/releases/tag/v2.5.7",
+    "prerelease": false
+  },
+  {
+    "repo": "housekeeping",
+    "toolName": "Housekeeping",
+    "tag": "v1.6.2",
+    "name": "v1.6.2",
+    "body": [
+      "Bump @mcptoolshop/housekeeping to v1.6.2."
+    ],
+    "publishedAt": "2026-12-06T07:56:48Z",
+    "url": "https://github.com/mcp-tool-shop-org/housekeeping/releases/tag/v1.6.2",
+    "prerelease": false
+  },
+  {
+    "repo": "prism-verify",
+    "toolName": "Prism Verify",
+    "tag": "v1.7.2",
+    "name": "v1.7.2",
+    "body": [
+      "Bump version to v1.7.2 with updated metadata and dependencies."
+    ],
+    "publishedAt": "2026-12-06T07:56:41Z",
+    "url": "https://github.com/mcp-tool-shop-org/prism-verify/releases/tag/v1.7.2",
+    "prerelease": false
+  },
+  {
+    "repo": "forkctl",
+    "toolName": "Forkctl",
+    "tag": "v2.1.2",
+    "name": "v2.1.2",
+    "body": [
+      "Bump version to v2.1.2 with updated metadata and dependencies."
+    ],
+    "publishedAt": "2026-12-06T07:56:12Z",
+    "url": "https://github.com/mcp-tool-shop-org/forkctl/releases/tag/v2.1.2",
+    "prerelease": false
+  },
+  {
+    "repo": "tool-compass",
+    "toolName": "Tool Compass",
+    "tag": "v2.5.8",
+    "name": "Tool Compass v2.5.8",
+    "body": [],
+    "publishedAt": "2026-12-06T07:52:11Z",
+    "url": "https://github.com/mcp-tool-shop-org/tool-compass/releases/tag/v2.5.8",
+    "prerelease": false
+  },
+  {
+    "repo": "db-cluster",
+    "toolName": "DB Cluster",
+    "tag": "v3.0.2",
+    "name": "db-cluster v3.0.2",
+    "body": [],
+    "publishedAt": "2026-12-06T07:50:25Z",
+    "url": "https://github.com/mcp-tool-shop-org/db-cluster/releases/tag/v3.0.2",
+    "prerelease": false
+  },
+  {
+    "repo": "roll",
+    "toolName": "Roll",
+    "tag": "v2.1.5",
+    "name": "roll v2.1.5",
+    "body": [],
+    "publishedAt": "2026-12-06T07:49:58Z",
+    "url": "https://github.com/mcp-tool-shop-org/roll/releases/tag/v2.1.5",
+    "prerelease": false
+  },
+  {
+    "repo": "attestia",
+    "toolName": "Attestia",
+    "tag": "v2.1.5",
+    "name": "@mcptoolshop/attestia v2.1.5",
+    "body": [],
+    "publishedAt": "2026-12-06T07:48:04Z",
+    "url": "https://github.com/mcp-tool-shop-org/attestia/releases/tag/v2.1.5",
+    "prerelease": false
+  },
+  {
+    "repo": "facet",
+    "toolName": "Facet",
+    "tag": "v0.8.2",
+    "name": "facet v0.8.2",
+    "body": [
+      "Patch release:",
+      "Align measure_mcp and ecord_mcp eadOnlyHint with behavior and declare explicit 4-hint ToolAnnotations across all MCP tools (#14)",
+      "Add M8ven Live Score badge (#13)",
+      "Resolve site/ dependency advisories (#12), update devalue >= 5.9.3 (#9), and pin pypa/gh-action-pypi-publish to 1.14.3 (#10)",
+      "Adopt Atlas 1.26.0 repository map (#11)"
+    ],
+    "publishedAt": "2026-12-06T07:47:40Z",
+    "url": "https://github.com/mcp-tool-shop-org/facet/releases/tag/v0.8.2",
+    "prerelease": false
+  },
+  {
+    "repo": "vocal-synth-engine",
+    "toolName": "Vocal Synth Engine",
+    "tag": "v1.1.3",
+    "name": "v1.1.3",
+    "body": [],
+    "publishedAt": "2026-12-06T07:44:06Z",
+    "url": "https://github.com/mcp-tool-shop-org/vocal-synth-engine/releases/tag/v1.1.3",
+    "prerelease": false
+  },
+  {
+    "repo": "ollama-intern-mcp",
+    "toolName": "Ollama Intern MCP",
+    "tag": "v2.10.3",
+    "name": "v2.10.3",
+    "body": [],
+    "publishedAt": "2026-12-06T07:42:02Z",
+    "url": "https://github.com/mcp-tool-shop-org/ollama-intern-mcp/releases/tag/v2.10.3",
+    "prerelease": false
+  },
+  {
+    "repo": "sensor-humor",
+    "toolName": "Sensor Humor",
+    "tag": "v1.3.3",
+    "name": "sensor-humor v1.3.3",
+    "body": [
+      "fix(mcp): add behavior-accurate 4-hint ToolAnnotations across all 11 tools (#29)",
+      "docs: add M8ven Live Score badge to README (#28)",
+      "security/ci: clear advisories (#23, #24, #25), add workflow_dispatch (#27), and pin Atlas 1.28.0 (#26)"
+    ],
+    "publishedAt": "2026-12-06T07:41:50Z",
+    "url": "https://github.com/mcp-tool-shop-org/sensor-humor/releases/tag/v1.3.3",
+    "prerelease": false
+  },
+  {
+    "repo": "repo-knowledge",
+    "toolName": "Repo Knowledge",
+    "tag": "v2.1.3",
+    "name": "v2.1.3",
+    "body": [],
+    "publishedAt": "2026-12-06T07:39:05Z",
+    "url": "https://github.com/mcp-tool-shop-org/repo-knowledge/releases/tag/v2.1.3",
+    "prerelease": false
+  },
+  {
+    "repo": "claude-synergy",
+    "toolName": "Claude Synergy",
+    "tag": "v2.2.2",
+    "name": "claude-synergy v2.2.2",
+    "body": [],
+    "publishedAt": "2026-12-06T07:35:06Z",
+    "url": "https://github.com/mcp-tool-shop-org/claude-synergy/releases/tag/v2.2.2",
+    "prerelease": false
+  },
+  {
+    "repo": "comfy-preflight",
+    "toolName": "Comfy Preflight",
+    "tag": "v1.1.1",
+    "name": "comfy-preflight v1.1.1",
+    "body": [],
+    "publishedAt": "2026-12-06T07:34:49Z",
+    "url": "https://github.com/mcp-tool-shop-org/comfy-preflight/releases/tag/v1.1.1",
+    "prerelease": false
+  },
+  {
+    "repo": "claude-guardian",
+    "toolName": "Claude Guardian",
+    "tag": "v1.2.4",
+    "name": "claude-guardian v1.2.4",
+    "body": [
+      "fix(mcp): declare behavior-accurate 4-hint ToolAnnotations across all 10 tools (#37)",
+      "docs: add M8ven Live Score badge to README (#36)",
+      "fix(deps): patch minimatch (GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4) and Pin Atlas 1.28.0 (#33, #35)"
+    ],
+    "publishedAt": "2026-12-06T07:33:31Z",
+    "url": "https://github.com/mcp-tool-shop-org/claude-guardian/releases/tag/v1.2.4",
+    "prerelease": false
+  },
+  {
+    "repo": "site-theme",
+    "toolName": "Site Theme",
+    "tag": "v2.2.1",
+    "name": "v2.2.1",
+    "body": [
+      "Patch release: explicit 4-hint MCP ToolAnnotations (#35), M8ven badge, site/ dependency security updates, Atlas 1.28.0."
+    ],
+    "publishedAt": "2026-12-06T07:24:53Z",
+    "url": "https://github.com/mcp-tool-shop-org/site-theme/releases/tag/v2.2.1",
+    "prerelease": false
+  },
+  {
     "repo": "housekeeping",
     "toolName": "Housekeeping",
     "tag": "v1.6.1",
@@ -310,278 +576,6 @@
     "body": [],
     "publishedAt": "2026-12-01T12:54:28Z",
     "url": "https://github.com/mcp-tool-shop-org/motif/releases/tag/v1.3.1",
-    "prerelease": false
-  },
-  {
-    "repo": "mcp-voice-soundboard",
-    "toolName": "MCP Voice Soundboard",
-    "tag": "v2.5.6",
-    "name": "v2.5.6",
-    "body": [],
-    "publishedAt": "2026-12-01T12:54:17Z",
-    "url": "https://github.com/mcp-tool-shop-org/mcp-voice-soundboard/releases/tag/v2.5.6",
-    "prerelease": false
-  },
-  {
-    "repo": "attestia",
-    "toolName": "Attestia",
-    "tag": "v2.1.4",
-    "name": "@mcptoolshop/attestia v2.1.4",
-    "body": [],
-    "publishedAt": "2026-12-01T12:54:02Z",
-    "url": "https://github.com/mcp-tool-shop-org/attestia/releases/tag/v2.1.4",
-    "prerelease": false
-  },
-  {
-    "repo": "claude-guardian",
-    "toolName": "Claude Guardian",
-    "tag": "v1.2.3",
-    "name": "claude-guardian v1.2.3",
-    "body": [
-      "fix(watchdog): prevent overlapping hang recoveries and intentional-kill crash reports (#24) (#28)",
-      "fix(deps): resolve 2 critical and 12 high advisories via npm audit fix (#29)",
-      "fix(deps): resolve all 8 npm audit vulnerabilities in site/ (lockfile-only) (#30)"
-    ],
-    "publishedAt": "2026-12-01T12:53:39Z",
-    "url": "https://github.com/mcp-tool-shop-org/claude-guardian/releases/tag/v1.2.3",
-    "prerelease": false
-  },
-  {
-    "repo": "si-jam-sessions",
-    "toolName": "Si Jam Sessions",
-    "tag": "v0.2.2",
-    "name": "si-jam-sessions v0.2.2",
-    "body": [
-      "docs(host): add archive-only trust boundary to Salamander notice (#12) (#23)"
-    ],
-    "publishedAt": "2026-12-01T12:51:03Z",
-    "url": "https://github.com/mcp-tool-shop-org/si-jam-sessions/releases/tag/v0.2.2",
-    "prerelease": false
-  },
-  {
-    "repo": "registry-sync",
-    "toolName": "Registry Sync",
-    "tag": "v1.2.1",
-    "name": "v1.2.1",
-    "body": [],
-    "publishedAt": "2026-12-01T12:50:01Z",
-    "url": "https://github.com/mcp-tool-shop-org/registry-sync/releases/tag/v1.2.1",
-    "prerelease": false
-  },
-  {
-    "repo": "loadout-os",
-    "toolName": "Loadout OS",
-    "tag": "v1.2.1",
-    "name": "loadout-os v1.2.1",
-    "body": [],
-    "publishedAt": "2026-12-01T12:50:00Z",
-    "url": "https://github.com/mcp-tool-shop-org/loadout-os/releases/tag/v1.2.1",
-    "prerelease": false
-  },
-  {
-    "repo": "glyphstudio",
-    "toolName": "Glyphstudio",
-    "tag": "v1.0.3",
-    "name": "v1.0.3",
-    "body": [],
-    "publishedAt": "2026-12-01T12:49:51Z",
-    "url": "https://github.com/mcp-tool-shop-org/glyphstudio/releases/tag/v1.0.3",
-    "prerelease": false
-  },
-  {
-    "repo": "lokey-typer",
-    "toolName": "Lokey Typer",
-    "tag": "v2.0.1",
-    "name": "v2.0.1",
-    "body": [],
-    "publishedAt": "2026-12-01T12:44:17Z",
-    "url": "https://github.com/mcp-tool-shop-org/lokey-typer/releases/tag/v2.0.1",
-    "prerelease": false
-  },
-  {
-    "repo": "reasoning-dataset-lab",
-    "toolName": "Reasoning Dataset Lab",
-    "tag": "v0.8.1",
-    "name": "v0.8.1",
-    "body": [],
-    "publishedAt": "2026-12-01T12:44:12Z",
-    "url": "https://github.com/mcp-tool-shop-org/reasoning-dataset-lab/releases/tag/v0.8.1",
-    "prerelease": false
-  },
-  {
-    "repo": "mcp-tool-registry",
-    "toolName": "MCP Tool Registry",
-    "tag": "v1.1.5",
-    "name": "v1.1.5",
-    "body": [],
-    "publishedAt": "2026-12-01T12:39:56Z",
-    "url": "https://github.com/mcp-tool-shop-org/mcp-tool-registry/releases/tag/v1.1.5",
-    "prerelease": false
-  },
-  {
-    "repo": "colab-runner",
-    "toolName": "Colab Runner",
-    "tag": "v0.2.0",
-    "name": "v0.2.0",
-    "body": [],
-    "publishedAt": "2026-12-01T12:39:51Z",
-    "url": "https://github.com/mcp-tool-shop-org/colab-runner/releases/tag/v0.2.0",
-    "prerelease": false
-  },
-  {
-    "repo": "merchant-league",
-    "toolName": "Merchant League",
-    "tag": "v0.4.0",
-    "name": "v0.4.0 — Game Mode Phase 4: Public XRPL Testnet Qualification & VPS Caddy 2 Pack",
-    "body": [
-      "Game Mode Phase 4 complete: live public XRPL Testnet qualification (network_id = 1, rippled 3.5.0-rc6), hardened single-writer SQLite WAL + hyper 1.12 server, and production league-steward daemon binary + Linux VPS /…"
-    ],
-    "publishedAt": "2026-12-01T01:12:32Z",
-    "url": "https://github.com/mcp-tool-shop-org/merchant-league/releases/tag/v0.4.0",
-    "prerelease": false
-  },
-  {
-    "repo": "merchant-league",
-    "toolName": "Merchant League",
-    "tag": "v0.3.0",
-    "name": "v0.3.0",
-    "body": [
-      "Game Mode Phases 0â€“3 on stand-alone xrpld 3.4.1, Evaluation Mode statistics, and Club Mode accessibility. Adds the league-steward crate (BatchV1_1 + Clawback clearing, DelegateSet Standing Regent, MemoData…",
-      "Full-treatment docs refresh & v0.3.0 release prep (Cargo.toml, Cargo.lock, README.md, README.*.md, CHANGELOG.md, SHIP_GATE.md, site/): bumped workspace version 0.2.0 -> 0.3.0 (publish = false), updated README.md,…",
-      "Identity-scan fixture cleanup (crates/league-relay/src/remote_table.rs, #128): constructed the synthetic Windows path fixture in scrub_personal_details_redacts_all_planted_synthetic_pii_and_preserves_game_numbers at…",
-      "Remote --join table mode, turn presets, and opt-in scrubbed transcript export (Phase 3 Step 7b, #127): added StewardTableCoordinator / StewardLoopbackServer (crates/league-steward/src/table_server.rs), league-tui…",
-      "Diplomatic Desk tab, [Verified on XRPL Ledger #...] drawer, and .league/ Ed25519 keystore (Phase 3 Step 7a, #126): enabled Tab 4: Diplomatic Desk in Game Mode with typed IntentHeader composer, bounded free-text…"
-    ],
-    "publishedAt": "2026-11-29T18:28:15Z",
-    "url": "https://github.com/mcp-tool-shop-org/merchant-league/releases/tag/v0.3.0",
-    "prerelease": false
-  },
-  {
-    "repo": "offrig",
-    "toolName": "Offrig",
-    "tag": "v1.4.1",
-    "name": "offrig 1.4.1",
-    "body": [
-      "Draft. Windows x64 only. Verify the zip against SHA256SUMS before use; see CHANGELOG.md for what changed."
-    ],
-    "publishedAt": "2026-11-27T22:25:22Z",
-    "url": "https://github.com/mcp-tool-shop-org/offrig/releases/tag/v1.4.1",
-    "prerelease": false
-  },
-  {
-    "repo": "claude-synergy",
-    "toolName": "Claude Synergy",
-    "tag": "v2.2.0",
-    "name": "claude-synergy v2.2.0",
-    "body": [],
-    "publishedAt": "2026-11-26T23:45:31Z",
-    "url": "https://github.com/mcp-tool-shop-org/claude-synergy/releases/tag/v2.2.0",
-    "prerelease": false
-  },
-  {
-    "repo": "watchdog",
-    "toolName": "Watchdog",
-    "tag": "v1.1.3",
-    "name": "v1.1.3",
-    "body": [
-      "A live watchdog is no longer reported dead after one bad heartbeat read, and the README, landing page and handbook are rewritten as a proper front door.",
-      "Get-WatchdogHeartbeatState (used by status, poll, start and stop) no longer declares the watchdog stale on a single failed read. It reads with full sharing; an empty read (Set-Content truncates before it writes) or…",
-      "A heartbeat timestamp must carry an explicit offset (Z or ±hh:mm); one cut off before its offset used to parse as local time and could read as hours fresh on a dead loop. An age more than 5 s in the future (a clock…",
-      "The heartbeat path is resolved through the PowerShell provider, so a caller sitting on a non-FileSystem drive (Env:, HKLM:) no longer errors.",
-      "README, landing page and handbook welcome page rewritten around what watchdog does for the user, with a quick start, how it works, commands, the required config and safety; the stated requirement is PowerShell 7,…"
-    ],
-    "publishedAt": "2026-11-26T18:36:10Z",
-    "url": "https://github.com/mcp-tool-shop-org/watchdog/releases/tag/v1.1.3",
-    "prerelease": false
-  },
-  {
-    "repo": "claude-synergy",
-    "toolName": "Claude Synergy",
-    "tag": "v2.1.0",
-    "name": "claude-synergy v2.1.0",
-    "body": [],
-    "publishedAt": "2026-11-26T14:15:05Z",
-    "url": "https://github.com/mcp-tool-shop-org/claude-synergy/releases/tag/v2.1.0",
-    "prerelease": false
-  },
-  {
-    "repo": "loadout-os",
-    "toolName": "Loadout OS",
-    "tag": "v1.2.0",
-    "name": "loadout-os v1.2.0",
-    "body": [],
-    "publishedAt": "2026-11-26T07:11:39Z",
-    "url": "https://github.com/mcp-tool-shop-org/loadout-os/releases/tag/v1.2.0",
-    "prerelease": false
-  },
-  {
-    "repo": "claude-synergy",
-    "toolName": "Claude Synergy",
-    "tag": "v2.0.1",
-    "name": "claude-synergy v2.0.1",
-    "body": [],
-    "publishedAt": "2026-11-26T06:23:55Z",
-    "url": "https://github.com/mcp-tool-shop-org/claude-synergy/releases/tag/v2.0.1",
-    "prerelease": false
-  },
-  {
-    "repo": "reasoning-dataset-lab",
-    "toolName": "Reasoning Dataset Lab",
-    "tag": "v0.8.0",
-    "name": "reasoning-dataset-lab 0.8.0",
-    "body": [
-      "The judge bake-off can run the Qwen3.6 judge on a rented RunPod GPU without building FlashInfer kernels on the pod. This release adds the qwen3.6-35b-a3b thinking judge, an offrig host path for RunPod, declared…",
-      "Cross-process EngineCore named stop propagation (src/reasoning_dataset_lab/pilot_b/bakeoff_judge.py, scripts/colab/vm_judges.py): added RDLAB_JUDGE_ENGINE_STOP_FILE alongside py_hook/sitecustomize.py,…",
-      "Launcher post-exec exit classes and no-none outcome guard (src/reasoning_dataset_lab/pilot_b/run_records.py, scripts/colab/launch_judges.sh): added classify_launcher_failure_class, resolve_outcome_failure_class, and…",
-      "Shim os.symlink named refusal and #148 changelog accuracy (bakeoff_judge.py, vm_judges.py, CHANGELOG.md): replaced bare/ignored OSError on CUDA toolkit directory os.symlink calls in FlashInferBuildShimGuard.install()…",
-      "Out-of-run fallback shim marker, FLASHINFER_DISABLE_JIT=1, CUDA_HOME fallback, CUDA_VISIBLE_DEVICES-aware nvidia-smi check, and named stop failure_class propagation…"
-    ],
-    "publishedAt": "2026-11-26T01:04:16Z",
-    "url": "https://github.com/mcp-tool-shop-org/reasoning-dataset-lab/releases/tag/v0.8.0",
-    "prerelease": false
-  },
-  {
-    "repo": "ai-jam-sessions",
-    "toolName": "AI Jam Sessions",
-    "tag": "v2.10.0",
-    "name": "v2.10.0",
-    "body": [
-      "Long LLM and SoulX MCP calls can be cancelled and report progress. Cancellation reaches compose_panel, auto_reharmonize and play_song with SoulX; Ollama calls made through the MCP tools have a timeout; SoulX child…"
-    ],
-    "publishedAt": "2026-11-25T20:26:43Z",
-    "url": "https://github.com/mcp-tool-shop-org/ai-jam-sessions/releases/tag/v2.10.0",
-    "prerelease": false
-  },
-  {
-    "repo": "polyglot-mcp",
-    "toolName": "Polyglot MCP",
-    "tag": "v1.12.0",
-    "name": "v1.12.0",
-    "body": [
-      "README translations can run on a Colab GPU, and most dense inline-code lines now translate instead of falling back to English. The Colab lane launches headless windows with per-README refusals and salvaged output;…",
-      "Span-bounded fallback rung, model-tag context resolution, and pt-BR CLI alias (splitSpanBounded, translateSentenceSpanBounded, exceedsSingleCallContext in src/translateMarkdown.ts; parseModelContextTag, resolveNumCtx…",
-      "Colab translation lane (scripts/colab/, docs/colab-translations.md, docs/colab-cli-contract.md) — headless Colab launcher (scripts/colab/launch_translate.sh) and shared window lifecycle library…",
-      "Structural translation comparison helper (scripts/colab/compare_translations.py) — compares two sets of translated READMEs across all target languages by ATX heading count, paragraph count, fenced code-block count…",
-      "Verified-file README nav-bar builder, written-file SHA-256 receipt, and structural verifier (#65) (parseMarkdownStructure, parseWriteReceipt, verifyTranslatedMarkdown, verifyTranslatedFile, resolveNavBarLangCodes,…"
-    ],
-    "publishedAt": "2026-11-25T20:26:26Z",
-    "url": "https://github.com/mcp-tool-shop-org/polyglot-mcp/releases/tag/v1.12.0",
-    "prerelease": false
-  },
-  {
-    "repo": "offrig",
-    "toolName": "Offrig",
-    "tag": "v1.4.0",
-    "name": "offrig 1.4.0",
-    "body": [
-      "Windows x64 only. Verify the zip against SHA256SUMS before use.",
-      "A pod offrig launches from a plan is never left running unseen, and MCP clients can follow a launch as a task. For planned launches, the watchdog now finds pods whose launching process died before the pod was…",
-      "MCP Tasks for offrig_launch (io.modelcontextprotocol/tasks) and static offrig-session skill (io.modelcontextprotocol/skills):",
-      "Raised the rmcp dependency floor in crates/offrig-mcp/Cargo.toml from 3.5.0 to 3.9.0 (while keeping Cargo.lock at 3.9.0) because io.modelcontextprotocol/skills (skills/list and skills/get) requires rmcp 3.9.0.",
-      "Declared io.modelcontextprotocol/tasks on the side-car server. Per-request when the client declares tasks support, offrig_launch returns a CreateTaskResult with an opaque OS-CSPRNG (getrandom) taskId mapped to the…"
-    ],
-    "publishedAt": "2026-11-25T19:06:44Z",
-    "url": "https://github.com/mcp-tool-shop-org/offrig/releases/tag/v1.4.0",
     "prerelease": false
   }
 ]
