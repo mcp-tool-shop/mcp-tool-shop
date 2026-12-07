@@ -1603,19 +1603,19 @@
   "world-forge": {
     "tags": [
       "game-dev",
-      "pixijs",
-      "react",
+      "godot",
+      "unreal",
       "rpg",
       "typescript",
       "world-building"
     ],
     "category": "games",
-    "stability": "experimental",
+    "stability": "stable",
     "kind": "library",
-    "tagline": "2D world authoring studio for AI RPG Engine.",
+    "tagline": "2D/2.5D RPG world studio compiling to AI RPG Engine, Godot 4, and Unreal Engine 5.",
     "screenshot": "/screenshots/world-forge.png",
     "screenshotType": "placeholder",
-    "lane": "active_lab",
+    "lane": "shipped",
     "surfaceEligible": true
   },
   "xrpl-camp": {
