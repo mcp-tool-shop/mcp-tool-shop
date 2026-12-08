@@ -5,11 +5,7 @@ on:
     - cron: "0 13 * * *" # daily 13:00 UTC
   workflow_dispatch: {}
 
-permissions:
-  contents: write
-  # A push made with GITHUB_TOKEN never triggers another workflow, so the
-  # refresh commit cannot start pages.yml by itself. Dispatching it can.
-  actions: write
+permissions: {}
 
 concurrency:
   group: daily-refresh
@@ -18,6 +14,11 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    # A push made with GITHUB_TOKEN never triggers another workflow, so the
+    # refresh commit cannot start pages.yml by itself. Dispatching it can.
+    permissions:
+      contents: write
+      actions: write
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
