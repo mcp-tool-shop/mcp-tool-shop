@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-06",
+  "date": "2026-12-08",
   "picks": [
     {
       "slug": "websketch-ir",
@@ -9,22 +9,15 @@
       ]
     },
     {
+      "slug": "comfy-headless",
+      "reason": "Run ComfyUI workflows without the UI — headless execution for automation",
+      "signals": [
+        "featured"
+      ]
+    },
+    {
       "slug": "mcp-stress-test",
       "reason": "Load and stress testing utilities for MCP servers and tool ecosystems",
-      "signals": [
-        "popular"
-      ]
-    },
-    {
-      "slug": "synthesis",
-      "reason": "Composable tool framework for building complex AI workflows",
-      "signals": [
-        "popular"
-      ]
-    },
-    {
-      "slug": "accessibility-suite",
-      "reason": "Unified monorepo for accessibility testing, evidence generation, and WCAG compliance tooling",
       "signals": [
         "popular"
       ]
@@ -41,6 +34,13 @@
       "reason": "Structured feedback loops for improving AI behavior through iteration",
       "signals": [
         "featured"
+      ]
+    },
+    {
+      "slug": "xrpl-camp",
+      "reason": "Learn the XRP Ledger in one sitting - six guided lessons on Testnet, ending in a record anyone can verify against the ledger",
+      "signals": [
+        "popular"
       ]
     }
   ]

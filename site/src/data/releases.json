@@ -1,5 +1,169 @@
 [
   {
+    "repo": "world-forge",
+    "toolName": "World Forge",
+    "tag": "v5.2.0",
+    "name": "v5.2.0",
+    "body": [
+      "New pure in-memory MCP stdio server (@world-forge/mcp) with 7 read-only annotated tools and MCP Registry server.json, pure in-memory Unreal pack diffing (diffPacks object overload), fast-check property-based schema…",
+      "@world-forge/mcp (packages/mcp, server.json, root npm run mcp): New workspace package shipping a pure in-memory Model Context Protocol (MCP) stdio server (world-forge-mcp, npx @world-forge/mcp, supporting --version /…",
+      "Pure in-memory Unreal pack diffing (@world-forge/export-unreal/diff): Added diffPackObjects() and an in-memory UnrealContentPack overload on diffPacks(prevPack, nextPack) so callers (including @world-forge/mcp) can…",
+      "Property-based schema fuzzing (packages/schema/src/tests/schema-fuzz.test.ts): Added fast-check property-based fuzz tests verifying total non-throwing invariants on validateProject(), normalizeProjectShape(),…",
+      "Draft-first immutable release workflow (.github/workflows/release.yml): Switched release trigger from release: published to push: tags: ['v*'] (plus workflow_dispatch), upgraded setup-node to Node 24 (using bundled…"
+    ],
+    "publishedAt": "2026-12-07T21:50:45Z",
+    "url": "https://github.com/mcp-tool-shop-org/world-forge/releases/tag/v5.2.0",
+    "prerelease": false
+  },
+  {
+    "repo": "glyphstudio",
+    "toolName": "Glyphstudio",
+    "tag": "v1.0.4",
+    "name": "v1.0.4",
+    "body": [],
+    "publishedAt": "2026-12-07T21:05:25Z",
+    "url": "https://github.com/mcp-tool-shop-org/glyphstudio/releases/tag/v1.0.4",
+    "prerelease": false
+  },
+  {
+    "repo": "prism-verify",
+    "toolName": "Prism Verify",
+    "tag": "v1.7.3",
+    "name": "prism-verify v1.7.3",
+    "body": [],
+    "publishedAt": "2026-12-07T21:03:58Z",
+    "url": "https://github.com/mcp-tool-shop-org/prism-verify/releases/tag/v1.7.3",
+    "prerelease": false
+  },
+  {
+    "repo": "si-rpg-engine",
+    "toolName": "Si RPG Engine",
+    "tag": "v0.4.2",
+    "name": "v0.4.2",
+    "body": [
+      "Release workflow fixes for npm OIDC Trusted Publishing and GitHub Immutable Releases. v0.4.1 was skipped on npm and release assets due to the immutable-release tag lock after node-version: 26 resolved to cached Node…",
+      "Draft-first immutable release publishing. Switched .github/workflows/release.yml to trigger on v* tag pushes (push: tags: ['v*'] plus workflow_dispatch), run npm OIDC publishing and Sigstore provenance attestation…",
+      "Pinned Node 26.14.0 in .github/workflows/release.yml. Explicitly pinned node-version: \"26.14.0\" (bundling npm 11.21.3) in actions/setup-node so OIDC npm dist-tag does not hit cached Node 26.13.1 (npm 11.20.0)."
+    ],
+    "publishedAt": "2026-12-07T20:30:56Z",
+    "url": "https://github.com/mcp-tool-shop-org/si-rpg-engine/releases/tag/v0.4.2",
+    "prerelease": false
+  },
+  {
+    "repo": "offrig",
+    "toolName": "Offrig",
+    "tag": "v1.4.3",
+    "name": "offrig 1.4.3",
+    "body": [
+      "Draft. Windows x64 only. Verify the zip against SHA256SUMS and offrig-1.4.3.sigstore.json (or gh attestation verify) before use; see CHANGELOG.md for what changed."
+    ],
+    "publishedAt": "2026-12-07T19:01:40Z",
+    "url": "https://github.com/mcp-tool-shop-org/offrig/releases/tag/v1.4.3",
+    "prerelease": false
+  },
+  {
+    "repo": "si-rpg-engine",
+    "toolName": "Si RPG Engine",
+    "tag": "v0.4.1",
+    "name": "v0.4.1",
+    "body": [
+      "Supply-chain hardening, Rust vulnerability remediation, fuzzing harnesses, and release provenance attestation.",
+      "Rust fuzzing harnesses and seed-corpus tests. Standalone fuzz/ workspace (cargo-fuzz / libfuzzer_sys::fuzz_target!) with three targets (fuzz_solver_step, fuzz_mesh_validate, fuzz_box_step) exercising si-solver's…",
+      "Automated security updates. .github/dependabot.yml configured with open-pull-requests-limit: 0 (security-updates-only) across github-actions, cargo (/solver), and npm (/ and /site).",
+      "Signed release provenance. .github/workflows/release.yml packs the staged npm tarballs, si-solver-0.4.1.wasm, and checksums-0.4.1.txt, attests them with SHA-pinned actions/attest-build-provenance, and uploads the…",
+      "Least-privilege tokens and SHA-pinned dependencies across all workflows. Enforced top-level permissions: {} with minimal job-level scopes on ci.yml, corpus.yml, pages.yml, and release.yml; pinned every GitHub Action…"
+    ],
+    "publishedAt": "2026-12-07T18:47:12Z",
+    "url": "https://github.com/mcp-tool-shop-org/si-rpg-engine/releases/tag/v0.4.1",
+    "prerelease": false
+  },
+  {
+    "repo": "scalarscope",
+    "toolName": "Scalarscope",
+    "tag": "v3.1.2.0",
+    "name": "v3.1.2.0",
+    "body": [
+      "All notable changes to ScalarScope will be documented in this file.",
+      "The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.",
+      "3.1.1 is about geometry reviews of drift exports, and about trusting a saved review. A drift export's steps are checkpoints × items, not time, so readings that depend on step order are now held back. A saved review…",
+      "Vector Field Grid: Background arrows showing local flow directions",
+      "12x12 grid with contextual velocity indicators"
+    ],
+    "publishedAt": "2026-12-07T18:37:13Z",
+    "url": "https://github.com/mcp-tool-shop-org/scalarscope/releases/tag/v3.1.2.0",
+    "prerelease": false
+  },
+  {
+    "repo": "world-forge",
+    "toolName": "World Forge",
+    "tag": "v5.1.0",
+    "name": "v5.1.0",
+    "body": [
+      "Hosted zero-install Studio on GitHub Pages (/world-forge/app/), npx @world-forge/editor local launcher with pre-built dist/, -90.1% npm tarball shrink across all 6 packages, minimap click-to-select & [ / ] zone…",
+      "Hosted zero-install Studio (/world-forge/app/) (@world-forge/editor, site/, .github/workflows/pages.yml, .github/workflows/ci.yml): @world-forge/editor now supports configurable subpath builds (VITE_BASE, relative…",
+      "Pre-built dist/ & zero-clone npx @world-forge/editor launcher (@world-forge/editor, scripts/check-pack.mjs): @world-forge/editor now compiles and packs its production Vite bundle alongside a zero-dependency Node…",
+      "Minimap click-to-select & [ / ] keyboard canvas zone cycling (@world-forge/editor, e2e/navigation-and-subpath.spec.ts): Clicking a zone rectangle on the bottom-right minimap now selects that zone (Shift+Click toggles…",
+      "Unreal Engine 5 pack 1.4.0 migrateUnrealPack() & HISM instancing hints (@world-forge/export-unreal): Added full-pack typed forward migration migrateUnrealPack(pack, targetVersion) (1.0.0 -> 1.1.0 -> 1.2.0 -> 1.3.0 ->…"
+    ],
+    "publishedAt": "2026-12-07T18:04:10Z",
+    "url": "https://github.com/mcp-tool-shop-org/world-forge/releases/tag/v5.1.0",
+    "prerelease": false
+  },
+  {
+    "repo": "tool-compass",
+    "toolName": "Tool Compass",
+    "tag": "v2.5.9",
+    "name": "Tool Compass v2.5.9",
+    "body": [],
+    "publishedAt": "2026-12-07T17:23:27Z",
+    "url": "https://github.com/mcp-tool-shop-org/tool-compass/releases/tag/v2.5.9",
+    "prerelease": false
+  },
+  {
+    "repo": "xrpl-lab",
+    "toolName": "XRPL Lab",
+    "tag": "v2.8.1",
+    "name": "XRPL Lab v2.8.1",
+    "body": [
+      "Supply-chain and OpenSSF Scorecard security hardening release. No runtime CLI, curriculum, or proof-pack format changes.",
+      "Resolve 30 filelock OSV advisories in uv.lock. Add a filelock>=4.3.3 dev security floor in pyproject.toml and upgrade uv.lock (4.2.10 -> 4.3.3), clearing all 30 advisories (e.g. GHSA-22wc-j8c9-7gxg, GHSA-386w-3w6q-9c53).",
+      "Eliminate workflow_run untrusted checkout patterns. Remove workflow_run triggers and untrusted ref: checkouts from publish-pypi.yml and release-binaries.yml; trigger publish-pypi.yml directly on version tags…",
+      "Enforce least-privilege workflow token permissions. Add explicit read-only or empty top-level permissions: across all workflows (pages.yml, publish-pypi.yml, release-binaries.yml, release.yml) and scope write…",
+      "Pin CI and release dependencies. Install Python dependencies from frozen uv.lock hashes in ci.yml and smoke.yml, build distributions with uv build in publish-pypi.yml, use Node 24 LTS (bundling npm >= 11.5) in…"
+    ],
+    "publishedAt": "2026-12-07T17:15:08Z",
+    "url": "https://github.com/mcp-tool-shop-org/xrpl-lab/releases/tag/v2.8.1",
+    "prerelease": false
+  },
+  {
+    "repo": "repomesh",
+    "toolName": "Repomesh",
+    "tag": "v2.5.2",
+    "name": "v2.5.2",
+    "body": [
+      "OpenSSF Scorecard CI & supply-chain hardening:",
+      "Removed the workflow_run.head_sha checkout ref in .github/workflows/registry-ci.yml so registry-ci always checks out the trusted default branch (main).",
+      "Declared least-privilege top-level permissions: {} across all 9 GitHub Actions workflows, scoping write permissions strictly to the jobs that need them.",
+      "Pinned all GitHub Actions across workflows, broadcast templates, and .github/actions/verify/action.yml to immutable 40-char commit SHAs; pinned Dockerfile node:22-bookworm-slim to its multi-arch OCI digest; removed…",
+      "Added SHA-pinned actions/attest-build-provenance (v4.2.2) in .github/workflows/repomesh-broadcast.yml to upload attestation.sigstore.json alongside sbom.json and provenance.json on GitHub Releases."
+    ],
+    "publishedAt": "2026-12-07T17:04:47Z",
+    "url": "https://github.com/mcp-tool-shop-org/repomesh/releases/tag/v2.5.2",
+    "prerelease": false
+  },
+  {
+    "repo": "merchant-league",
+    "toolName": "Merchant League",
+    "tag": "v0.5.2",
+    "name": "v0.5.2",
+    "body": [
+      "Workspace-wide v0.5.2 dogfood hardening (176 resolved findings/features across 23 waves, 1,079 workspace tests passing), Evaluation Mode r3 discriminated market_actions.items (oneOf) JSON Schema, per-item…"
+    ],
+    "publishedAt": "2026-12-07T08:09:54Z",
+    "url": "https://github.com/mcp-tool-shop-org/merchant-league/releases/tag/v0.5.2",
+    "prerelease": false
+  },
+  {
     "repo": "audiobooker",
     "toolName": "Audiobooker",
     "tag": "v3.1.0",
@@ -445,137 +609,6 @@
     ],
     "publishedAt": "2026-12-01T13:13:45Z",
     "url": "https://github.com/mcp-tool-shop-org/tool-compass/releases/tag/v2.5.7",
-    "prerelease": false
-  },
-  {
-    "repo": "roll",
-    "toolName": "Roll",
-    "tag": "v2.1.4",
-    "name": "roll v2.1.4",
-    "body": [],
-    "publishedAt": "2026-12-01T13:12:52Z",
-    "url": "https://github.com/mcp-tool-shop-org/roll/releases/tag/v2.1.4",
-    "prerelease": false
-  },
-  {
-    "repo": "ai-jam-sessions",
-    "toolName": "AI Jam Sessions",
-    "tag": "v2.10.1",
-    "name": "v2.10.1",
-    "body": [],
-    "publishedAt": "2026-12-01T13:09:59Z",
-    "url": "https://github.com/mcp-tool-shop-org/ai-jam-sessions/releases/tag/v2.10.1",
-    "prerelease": false
-  },
-  {
-    "repo": "interlock",
-    "toolName": "Interlock",
-    "tag": "v1.0.12",
-    "name": "v1.0.12",
-    "body": [],
-    "publishedAt": "2026-12-01T13:09:48Z",
-    "url": "https://github.com/mcp-tool-shop-org/interlock/releases/tag/v1.0.12",
-    "prerelease": false
-  },
-  {
-    "repo": "runforge-vscode",
-    "toolName": "RunForge VS Code",
-    "tag": "v1.2.3",
-    "name": "v1.2.3",
-    "body": [],
-    "publishedAt": "2026-12-01T13:08:26Z",
-    "url": "https://github.com/mcp-tool-shop-org/runforge-vscode/releases/tag/v1.2.3",
-    "prerelease": false
-  },
-  {
-    "repo": "xrpl-camp",
-    "toolName": "XRPL Camp",
-    "tag": "v1.6.1",
-    "name": "v1.6.1",
-    "body": [],
-    "publishedAt": "2026-12-01T13:07:02Z",
-    "url": "https://github.com/mcp-tool-shop-org/xrpl-camp/releases/tag/v1.6.1",
-    "prerelease": false
-  },
-  {
-    "repo": "escape-the-valley",
-    "toolName": "Escape The Valley",
-    "tag": "v1.3.4",
-    "name": "Escape the Valley v1.3.4",
-    "body": [
-      "fix(cli,ui): remove import-time stdio reconfigure and widen engine parity tests (#27) (#105)",
-      "feat(ui): accept camp action names/prefixes and show extended gear row (#22, #23) (#106)",
-      "fix(deps): resolve all 8 npm audit vulnerabilities in site/ (lockfile-only) (#107)",
-      "A Testnet reset no longer turns an honest save into a FAIL. The XRPL Testnet is wiped from time to time (next on 2026-11-25), which deletes every account. The backpack read the server's \"account not found\" reply as…",
-      "trail ledger proof reports INCONCLUSIVE and names the missing account (the player's or the issuer's), as long as the save agrees with itself; a save whose own totals or memos don't add up still reports FAIL;"
-    ],
-    "publishedAt": "2026-12-01T13:06:01Z",
-    "url": "https://github.com/mcp-tool-shop-org/escape-the-valley/releases/tag/v1.3.4",
-    "prerelease": false
-  },
-  {
-    "repo": "commandui",
-    "toolName": "Commandui",
-    "tag": "v1.0.3",
-    "name": "v1.0.3",
-    "body": [],
-    "publishedAt": "2026-12-01T13:03:40Z",
-    "url": "https://github.com/mcp-tool-shop-org/commandui/releases/tag/v1.0.3",
-    "prerelease": false
-  },
-  {
-    "repo": "polyglot-mcp",
-    "toolName": "Polyglot MCP",
-    "tag": "v1.12.1",
-    "name": "v1.12.1",
-    "body": [],
-    "publishedAt": "2026-12-01T13:03:28Z",
-    "url": "https://github.com/mcp-tool-shop-org/polyglot-mcp/releases/tag/v1.12.1",
-    "prerelease": false
-  },
-  {
-    "repo": "vocal-synth-engine",
-    "toolName": "Vocal Synth Engine",
-    "tag": "v1.1.2",
-    "name": "v1.1.2",
-    "body": [
-      "ci(docker): add Dockerfile build + /api/health boot smoke job (#25) (#58)",
-      "fix(deps): patch critical cross-spawn advisory (GHSA-ghv9-86vm-4v8m) (#59)",
-      "fix(deps): resolve cross-spawn, sharp, and postcss-selector-parser advisories (lockfile-only) (#60)",
-      "The release workflow publishes to npm through Trusted Publishing (OIDC) instead of an NPM_TOKEN secret. The 1.1.1 tag's publish failed on the expired token; a manual run of release.yml with tag now re-releases an…"
-    ],
-    "publishedAt": "2026-12-01T13:02:53Z",
-    "url": "https://github.com/mcp-tool-shop-org/vocal-synth-engine/releases/tag/v1.1.2",
-    "prerelease": false
-  },
-  {
-    "repo": "claude-synergy",
-    "toolName": "Claude Synergy",
-    "tag": "v2.2.1",
-    "name": "claude-synergy v2.2.1",
-    "body": [],
-    "publishedAt": "2026-12-01T12:57:04Z",
-    "url": "https://github.com/mcp-tool-shop-org/claude-synergy/releases/tag/v2.2.1",
-    "prerelease": false
-  },
-  {
-    "repo": "codecomfy-vscode",
-    "toolName": "CodeComfy VS Code",
-    "tag": "v1.4.1",
-    "name": "v1.4.1",
-    "body": [],
-    "publishedAt": "2026-12-01T12:55:13Z",
-    "url": "https://github.com/mcp-tool-shop-org/codecomfy-vscode/releases/tag/v1.4.1",
-    "prerelease": false
-  },
-  {
-    "repo": "motif",
-    "toolName": "Motif",
-    "tag": "v1.3.1",
-    "name": "v1.3.1",
-    "body": [],
-    "publishedAt": "2026-12-01T12:54:28Z",
-    "url": "https://github.com/mcp-tool-shop-org/motif/releases/tag/v1.3.1",
     "prerelease": false
   }
 ]

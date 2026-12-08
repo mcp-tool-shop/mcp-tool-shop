@@ -471,8 +471,20 @@
     "surfaceEligible": true
   },
   "facet": {
+    "tags": [
+      "3d",
+      "blender",
+      "comfyui",
+      "diffusion",
+      "game-assets",
+      "gltf"
+    ],
+    "category": "mcp-core",
+    "stability": "beta",
     "kind": "cli",
     "install": "npx @mcptoolshop/facet",
+    "tagline": "A styled 2D concept becomes a textured 3D asset - style applied on the asset in texture...",
+    "needsHumanReview": true,
     "lane": "shipped"
   },
   "forkctl": {
