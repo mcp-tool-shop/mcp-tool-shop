@@ -26,5 +26,8 @@
   },
   "dependencies": {
     "yazl": "^3.3.1"
+  },
+  "devDependencies": {
+    "fast-check": "^4.11.0"
   }
 }

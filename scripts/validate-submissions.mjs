@@ -94,12 +94,12 @@ function checkArray(errors, obj, field, { required = false, minItems = 0, maxIte
 export function validateSubmission(data) {
   const errors = [];
 
-  if (!data || typeof data !== "object") {
+  if (!data || typeof data !== "object" || Array.isArray(data)) {
     return { valid: false, errors: ["submission must be a non-null object"] };
   }
 
   // tool block
-  if (!data.tool || typeof data.tool !== "object") {
+  if (!data.tool || typeof data.tool !== "object" || Array.isArray(data.tool)) {
     errors.push("tool: required object");
   } else {
     checkString(errors, data, "tool.name", { required: true, min: 1, max: 60 });
@@ -141,7 +141,7 @@ export function validateSubmission(data) {
   } else {
     for (let i = 0; i < data.proof.length; i++) {
       const p = data.proof[i];
-      if (!p || typeof p !== "object") {
+      if (!p || typeof p !== "object" || Array.isArray(p)) {
         errors.push(`proof[${i}]: must be an object`);
         continue;
       }
@@ -164,7 +164,7 @@ export function validateSubmission(data) {
   checkString(errors, data, "quickstart", { max: 120 });
 
   // maintainer
-  if (!data.maintainer || typeof data.maintainer !== "object") {
+  if (!data.maintainer || typeof data.maintainer !== "object" || Array.isArray(data.maintainer)) {
     errors.push("maintainer: required object");
   } else {
     checkString(errors, data, "maintainer.handle", { required: true, min: 1 });
@@ -181,7 +181,7 @@ export function validateSubmission(data) {
 export function validateSubmissionsJson(data) {
   const errors = [];
 
-  if (!data || typeof data !== "object") {
+  if (!data || typeof data !== "object" || Array.isArray(data)) {
     return { valid: false, errors: ["submissions.json must be a non-null object"] };
   }
 
@@ -193,6 +193,11 @@ export function validateSubmissionsJson(data) {
   for (let i = 0; i < data.submissions.length; i++) {
     const s = data.submissions[i];
     const prefix = `submissions[${i}]`;
+
+    if (!s || typeof s !== "object" || Array.isArray(s)) {
+      errors.push(`${prefix}: must be a non-null object`);
+      continue;
+    }
 
     if (!s.slug || typeof s.slug !== "string") {
       errors.push(`${prefix}.slug: required string`);
