@@ -79,6 +79,7 @@ The catalog and publishing engine behind [mcptoolshop.com](https://mcptoolshop.c
 [![Deploy](https://github.com/mcp-tool-shop/mcp-tool-shop/actions/workflows/pages.yml/badge.svg)](https://github.com/mcp-tool-shop/mcp-tool-shop/actions/workflows/pages.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/mcp-tool-shop/mcp-tool-shop/badge)](https://scorecard.dev/viewer/?uri=github.com/mcp-tool-shop/mcp-tool-shop)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17847/badge)](https://www.bestpractices.dev/projects/17847)
 
 ### Quickstart
 
