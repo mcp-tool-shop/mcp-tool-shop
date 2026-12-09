@@ -1,6 +1,7 @@
 {
   "private": true,
   "name": "mcp-tool-shop",
+  "version": "1.0.1",
   "type": "module",
   "scripts": {
     "fetch:registry": "node scripts/fetch-registry.mjs",
