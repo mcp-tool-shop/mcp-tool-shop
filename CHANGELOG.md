@@ -7,8 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-08
+
+### Security
+
+- Hardened GitHub Actions workflows with SHA-pinned actions, minimal `permissions`,
+  and `persist-credentials: false` (#34)
+- Added CodeQL analysis, OpenSSF Scorecard workflow, Dependabot configuration, and
+  OpenSSF Best Practices badge (#34, #36)
+- Expanded `SECURITY.md` with supported versions, dependency posture, data handling,
+  and response SLAs (#34)
+- Validated `shields.io` badge URL hostnames in `scripts/promotion-readiness.mjs` (#35)
+- Added property-based fuzz tests (`tests/unit/fuzz.test.js`) with `fast-check` (#34, #36)
+
 ### Fixed
 
+- Kept archived repositories from freezing the site; added Docs links on tool pages
+  and refined About wording (#31)
 - Tool detail pages show a catalog-verified install command even when the tool is
   not in the MCP registry. Registry membership was proxying "do we own this
   package"; the catalog now answers that directly. 55 pages can render the command,
@@ -19,6 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- December 2026 newsletter: *AI: Cheap Talk* (Issue 10) (#32)
 - The site consumes the org [ecosystem catalog](https://github.com/mcp-tool-shop-org/.github/blob/main/docs/catalog.yaml)
   (`site/src/data/ecosystem.json`). Area, lane, and install commands are applied from that file;
   guessed install commands for packages this organization does not own are stripped.
@@ -29,6 +45,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Updated `world-forge` catalog metadata and stability to `v5.0.0` shipped (#33)
 - Homepage proof point is classified repositories (83), not a raw public-repo count that
   included org config and an upstream fork.
 - "How we ship" points at the ecosystem specification instead of the Trust Center.
