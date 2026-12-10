@@ -4,9 +4,11 @@ import PublicProof from '../../components/marketir/PublicProof.astro';
 import RealityPanel from '../../components/RealityPanel.astro';
 import TryItNow from '../../components/TryItNow.astro';
 import { shouldMountTryItNow } from '../../../../scripts/lib/try-now.mjs';
+import { resolveProjectLatestRelease } from '../../../../scripts/lib/project-releases.mjs';
 import projects from '../../data/projects.json';
 import proofs from '../../data/audit/proofs.json';
 import releases from '../../data/releases.json';
+import ecosystem from '../../data/ecosystem.json';
 import overrides from '../../data/overrides.json';
 import { getProofData, getPressData, loadSnapshot } from '../../lib/marketir/loader.mjs';
 import { areaLabel, laneLabel } from '../../lib/labels';
@@ -33,9 +35,9 @@ const installCmd = project.install || null;
 
 // Trust signals
 const hasInstall = Boolean(installCmd);
-const hasRelease = (releases as any[]).some((r: any) => r.repo === project.repo);
+const latestRelease = resolveProjectLatestRelease(project, releases as any[], ecosystem as any);
+const hasRelease = Boolean(latestRelease);
 const hasDescription = Boolean(project.tagline || project.description);
-const latestRelease = (releases as any[]).find((r: any) => r.repo === project.repo);
 
 // Related tools: share at least one tag, exclude self
 const projectTags = new Set(project.tags || []);

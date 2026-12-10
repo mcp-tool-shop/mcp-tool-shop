@@ -19,6 +19,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { applyEcosystem, loadEcosystem } from "./lib/ecosystem.mjs";
+import { attachLatestReleases } from "./lib/project-releases.mjs";
 import { describePrune, pruneLeftovers, retiredRepos } from "./lib/prune-leftovers.mjs";
 
 const ORG = process.env.ORG || "mcp-tool-shop-org";
@@ -527,10 +528,34 @@ async function main() {
     console.log(`Ecosystem catalog not applied: ${err.message}`);
   }
 
+  const previousProjects = readJson(OUT_PATH) || [];
+
   // Summary counts
   const registeredCount = sorted.filter((p) => p.registered).length;
   const unlistedCount = sorted.filter((p) => p.unlisted).length;
   const orphanCount = sorted.filter((p) => !p.registered).length;
+
+  // Fetch releases — only for repos active in the last 90 days
+  const cutoff = new Date();
+  cutoff.setDate(cutoff.getDate() - 90);
+  const recentRepos = active.filter((r) => new Date(r.pushed_at || 0) > cutoff);
+
+  console.log(`\nFetching releases for ${recentRepos.length} recently active repos...`);
+  const allReleases = [];
+  for (const repo of recentRepos) {
+    if (rateLimited) break;
+    const releases = await fetchRepoReleases(repo.full_name);
+    for (const rel of releases) {
+      allReleases.push(toRelease(rel, repo.name));
+    }
+  }
+
+  allReleases.sort((a, b) => (b.publishedAt || "").localeCompare(a.publishedAt || ""));
+  const capped = allReleases.slice(0, MAX_RELEASES);
+
+  // Attach per-project latestRelease before writing projects.json so tool pages
+  // keep their latest release even after newer org releases push them past MAX_RELEASES.
+  const { attached } = attachLatestReleases(sorted, allReleases, previousProjects);
 
   writeJson(OUT_PATH, sorted);
 
@@ -553,31 +578,13 @@ async function main() {
   }
   console.log(
     `Wrote ${sorted.length} projects to ${OUT_PATH} ` +
-    `(${registeredCount} registered, ${orphanCount} org-only, ${unlistedCount} unlisted)`
+    `(${registeredCount} registered, ${orphanCount} org-only, ${unlistedCount} unlisted, ${attached} with latestRelease)`
   );
 
   if (warnings.length > 0) {
     console.log(`\nRegistry warnings (${warnings.length}):`);
     for (const w of warnings) console.log(`  ⚠ ${w}`);
   }
-
-  // Fetch releases — only for repos active in the last 90 days
-  const cutoff = new Date();
-  cutoff.setDate(cutoff.getDate() - 90);
-  const recentRepos = active.filter((r) => new Date(r.pushed_at || 0) > cutoff);
-
-  console.log(`\nFetching releases for ${recentRepos.length} recently active repos...`);
-  const allReleases = [];
-  for (const repo of recentRepos) {
-    if (rateLimited) break;
-    const releases = await fetchRepoReleases(repo.full_name);
-    for (const rel of releases) {
-      allReleases.push(toRelease(rel, repo.name));
-    }
-  }
-
-  allReleases.sort((a, b) => (b.publishedAt || "").localeCompare(a.publishedAt || ""));
-  const capped = allReleases.slice(0, MAX_RELEASES);
 
   writeJson(RELEASES_PATH, capped);
   console.log(`Wrote ${capped.length} releases to ${RELEASES_PATH}`);
