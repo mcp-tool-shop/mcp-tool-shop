@@ -1,87 +1,268 @@
 [
   {
-    "repo": "world-forge",
-    "toolName": "World Forge",
-    "tag": "v5.2.0",
-    "name": "v5.2.0",
-    "body": [
-      "New pure in-memory MCP stdio server (@world-forge/mcp) with 7 read-only annotated tools and MCP Registry server.json, pure in-memory Unreal pack diffing (diffPacks object overload), fast-check property-based schema…",
-      "@world-forge/mcp (packages/mcp, server.json, root npm run mcp): New workspace package shipping a pure in-memory Model Context Protocol (MCP) stdio server (world-forge-mcp, npx @world-forge/mcp, supporting --version /…",
-      "Pure in-memory Unreal pack diffing (@world-forge/export-unreal/diff): Added diffPackObjects() and an in-memory UnrealContentPack overload on diffPacks(prevPack, nextPack) so callers (including @world-forge/mcp) can…",
-      "Property-based schema fuzzing (packages/schema/src/tests/schema-fuzz.test.ts): Added fast-check property-based fuzz tests verifying total non-throwing invariants on validateProject(), normalizeProjectShape(),…",
-      "Draft-first immutable release workflow (.github/workflows/release.yml): Switched release trigger from release: published to push: tags: ['v*'] (plus workflow_dispatch), upgraded setup-node to Node 24 (using bundled…"
-    ],
-    "publishedAt": "2026-12-07T21:50:45Z",
-    "url": "https://github.com/mcp-tool-shop-org/world-forge/releases/tag/v5.2.0",
-    "prerelease": false
-  },
-  {
-    "repo": "glyphstudio",
-    "toolName": "Glyphstudio",
-    "tag": "v1.0.4",
-    "name": "v1.0.4",
+    "repo": "storyboard-os",
+    "toolName": "Storyboard OS",
+    "tag": "v1.5.0",
+    "name": "storyboard-os v1.5.0",
     "body": [],
-    "publishedAt": "2026-12-07T21:05:25Z",
-    "url": "https://github.com/mcp-tool-shop-org/glyphstudio/releases/tag/v1.0.4",
+    "publishedAt": "2026-12-10T03:52:22Z",
+    "url": "https://github.com/mcp-tool-shop-org/storyboard-os/releases/tag/v1.5.0",
     "prerelease": false
   },
   {
-    "repo": "prism-verify",
-    "toolName": "Prism Verify",
-    "tag": "v1.7.3",
-    "name": "prism-verify v1.7.3",
+    "repo": "storyboard-os",
+    "toolName": "Storyboard OS",
+    "tag": "v1.4.0",
+    "name": "storyboard-os v1.4.0",
     "body": [],
-    "publishedAt": "2026-12-07T21:03:58Z",
-    "url": "https://github.com/mcp-tool-shop-org/prism-verify/releases/tag/v1.7.3",
+    "publishedAt": "2026-12-10T01:14:32Z",
+    "url": "https://github.com/mcp-tool-shop-org/storyboard-os/releases/tag/v1.4.0",
     "prerelease": false
   },
   {
-    "repo": "si-rpg-engine",
-    "toolName": "Si RPG Engine",
-    "tag": "v0.4.2",
-    "name": "v0.4.2",
+    "repo": "storyboard-os",
+    "toolName": "Storyboard OS",
+    "tag": "v1.3.3",
+    "name": "storyboard-os v1.3.3",
+    "body": [],
+    "publishedAt": "2026-12-09T23:00:50Z",
+    "url": "https://github.com/mcp-tool-shop-org/storyboard-os/releases/tag/v1.3.3",
+    "prerelease": false
+  },
+  {
+    "repo": "tool-compass",
+    "toolName": "Tool Compass",
+    "tag": "v2.5.12",
+    "name": "Tool Compass v2.5.12",
+    "body": [],
+    "publishedAt": "2026-12-09T19:56:16Z",
+    "url": "https://github.com/mcp-tool-shop-org/tool-compass/releases/tag/v2.5.12",
+    "prerelease": false
+  },
+  {
+    "repo": "storyboard-os",
+    "toolName": "Storyboard OS",
+    "tag": "v1.3.2",
+    "name": "storyboard-os v1.3.2",
+    "body": [],
+    "publishedAt": "2026-12-09T19:49:10Z",
+    "url": "https://github.com/mcp-tool-shop-org/storyboard-os/releases/tag/v1.3.2",
+    "prerelease": false
+  },
+  {
+    "repo": "xrpl-lab",
+    "toolName": "XRPL Lab",
+    "tag": "v2.8.3",
+    "name": "XRPL Lab v2.8.3",
     "body": [
-      "Release workflow fixes for npm OIDC Trusted Publishing and GitHub Immutable Releases. v0.4.1 was skipped on npm and release assets due to the immutable-release tag lock after node-version: 26 resolved to cached Node…",
-      "Draft-first immutable release publishing. Switched .github/workflows/release.yml to trigger on v* tag pushes (push: tags: ['v*'] plus workflow_dispatch), run npm OIDC publishing and Sigstore provenance attestation…",
-      "Pinned Node 26.14.0 in .github/workflows/release.yml. Explicitly pinned node-version: \"26.14.0\" (bundling npm 11.21.3) in actions/setup-node so OIDC npm dist-tag does not hit cached Node 26.13.1 (npm 11.20.0)."
+      "Release pipeline fix for GitHub Immutable Releases. No runtime CLI, curriculum, or proof-pack format changes.",
+      "Stage draft GitHub Release before binary upload and npm publish. Refactor .github/workflows/release.yml into ordered stage-release (--draft release creation) -> binaries (release-binaries.yml via workflow_call) ->…",
+      "Upload assets via gh release upload in release-binaries.yml. Replace softprops/action-gh-release and drop the post-publish trigger so binary uploads never mutate release metadata or fire on sealed immutable releases.",
+      "Align release manifests. Bump package manifests, lockfiles, and launcher config to 2.8.3."
     ],
-    "publishedAt": "2026-12-07T20:30:56Z",
-    "url": "https://github.com/mcp-tool-shop-org/si-rpg-engine/releases/tag/v0.4.2",
+    "publishedAt": "2026-12-09T19:36:13Z",
+    "url": "https://github.com/mcp-tool-shop-org/xrpl-lab/releases/tag/v2.8.3",
+    "prerelease": false
+  },
+  {
+    "repo": "commandui",
+    "toolName": "Commandui",
+    "tag": "v1.0.5",
+    "name": "v1.0.5",
+    "body": [
+      "fix(desktop): align @tauri-apps/api and @tauri-apps/cli (2.13.0) with Rust tauri 2.13.0 so tauri build passes version verification"
+    ],
+    "publishedAt": "2026-12-09T19:29:20Z",
+    "url": "https://github.com/mcp-tool-shop-org/commandui/releases/tag/v1.0.5",
+    "prerelease": false
+  },
+  {
+    "repo": "aspire-si-gates",
+    "toolName": "Aspire Si Gates",
+    "tag": "v1.8.3",
+    "name": "aspire-si-gates v1.8.3",
+    "body": [],
+    "publishedAt": "2026-12-09T19:10:06Z",
+    "url": "https://github.com/mcp-tool-shop-org/aspire-si-gates/releases/tag/v1.8.3",
+    "prerelease": false
+  },
+  {
+    "repo": "websketch-ir",
+    "toolName": "WebSketch IR",
+    "tag": "v2.3.2",
+    "name": "v2.3.2",
+    "body": [
+      "OpenSSF Scorecard & Best Practices hardening: Added weekly/dispatch scorecard.yml workflow, OpenSSF Best Practices badge (#17734), GitHub Private Vulnerability Reporting guidance in SECURITY.md, and dependabot.yml…",
+      "Supply-chain & immutable release hardening: SHA-pinned all GitHub Actions across ci.yml, pages.yml, release.yml, and scorecard.yml with persist-credentials: false and explicit minimal job permissions; upgraded…",
+      "Property-based fuzzing: Added deterministic fast-check fuzzing suite (tests/fuzz.property.test.ts and npm run test:fuzz) integrated into npm run validate.",
+      "CI fixes: Pinned @dogfood-lab/atlas@1.28.0 check in ci.yml and regenerated repository atlas/ map.",
+      "escapeMd escapes the backslash. The Markdown renderer's escape for untrusted page text covered |, the backtick, [ and ] but not \\, so the text \\| came out as \\\\|, a literal backslash followed by a live pipe, and \\[…"
+    ],
+    "publishedAt": "2026-12-09T18:34:44Z",
+    "url": "https://github.com/mcp-tool-shop-org/websketch-ir/releases/tag/v2.3.2",
     "prerelease": false
   },
   {
     "repo": "offrig",
     "toolName": "Offrig",
-    "tag": "v1.4.3",
-    "name": "offrig 1.4.3",
+    "tag": "v1.4.4",
+    "name": "offrig 1.4.4",
     "body": [
-      "Draft. Windows x64 only. Verify the zip against SHA256SUMS and offrig-1.4.3.sigstore.json (or gh attestation verify) before use; see CHANGELOG.md for what changed."
+      "Draft. Windows x64 only. Verify the zip against SHA256SUMS and offrig-1.4.4.sigstore.json (or gh attestation verify) before use; see CHANGELOG.md for what changed."
     ],
-    "publishedAt": "2026-12-07T19:01:40Z",
-    "url": "https://github.com/mcp-tool-shop-org/offrig/releases/tag/v1.4.3",
+    "publishedAt": "2026-12-09T18:34:42Z",
+    "url": "https://github.com/mcp-tool-shop-org/offrig/releases/tag/v1.4.4",
     "prerelease": false
   },
   {
-    "repo": "si-rpg-engine",
-    "toolName": "Si RPG Engine",
-    "tag": "v0.4.1",
-    "name": "v0.4.1",
+    "repo": "cognate",
+    "toolName": "Cognate",
+    "tag": "v1.1.1",
+    "name": "@mcptoolshop/cognate v1.1.1",
     "body": [
-      "Supply-chain hardening, Rust vulnerability remediation, fuzzing harnesses, and release provenance attestation.",
-      "Rust fuzzing harnesses and seed-corpus tests. Standalone fuzz/ workspace (cargo-fuzz / libfuzzer_sys::fuzz_target!) with three targets (fuzz_solver_step, fuzz_mesh_validate, fuzz_box_step) exercising si-solver's…",
-      "Automated security updates. .github/dependabot.yml configured with open-pull-requests-limit: 0 (security-updates-only) across github-actions, cargo (/solver), and npm (/ and /site).",
-      "Signed release provenance. .github/workflows/release.yml packs the staged npm tarballs, si-solver-0.4.1.wasm, and checksums-0.4.1.txt, attests them with SHA-pinned actions/attest-build-provenance, and uploads the…",
-      "Least-privilege tokens and SHA-pinned dependencies across all workflows. Enforced top-level permissions: {} with minimal job-level scopes on ci.yml, corpus.yml, pages.yml, and release.yml; pinned every GitHub Action…"
+      "Patch release hardening OpenSSF Scorecard compliance, supply-chain pinning, property fuzzing, and HTTP error handling. No changes to the HTTP API, signed-request format, or event and attestation formats.",
+      "Prevent stack trace exposure in @cognate/node HTTP responses (#31): errors returned from routes and server handlers omit internal stack traces and raw exception details.",
+      "Dependency advisory remediation (#25, #28): added pnpm-workspace.yaml overrides for ws (>=8.0.0 <8.23.0 -> 8.23.1) and esbuild (>=0.27.3 <0.28.1 -> 0.28.2), and bumped astro in site/ to ^7.4.14.",
+      "OpenSSF Scorecard & supply-chain hardening (#29, #30, #31): added .github/workflows/scorecard.yml, .github/dependabot.yml, CONTRIBUTING.md, SHA-pinned GitHub Actions, persist-credentials: false, explicit…",
+      "Property-based fuzzing suites (#30): added fast-check fuzz suites across civility-kernel, model-registry, node, policy, and prompt-store."
     ],
-    "publishedAt": "2026-12-07T18:47:12Z",
-    "url": "https://github.com/mcp-tool-shop-org/si-rpg-engine/releases/tag/v0.4.1",
+    "publishedAt": "2026-12-09T18:34:40Z",
+    "url": "https://github.com/mcp-tool-shop-org/cognate/releases/tag/v1.1.1",
+    "prerelease": false
+  },
+  {
+    "repo": "claude-rpg",
+    "toolName": "Claude RPG",
+    "tag": "v2.0.2",
+    "name": "claude-rpg v2.0.2",
+    "body": [
+      "OpenSSF Scorecard & Best Practices hardening: Added OpenSSF Scorecard workflow, Dependabot configuration, SLSA build provenance (actions/attest-build-provenance), Sigstore bundle staging, and SHA-pinned GitHub…",
+      "Supply-chain & dependency fixes: Upgraded vitest and @vitest/coverage-v8 to ^4.1.12 to clear tinypool critical advisories, cleared HIGH npm advisories in site/ (devalue, brace-expansion, cross-spawn, source-map-js,…",
+      "Release & CI hardening: Updated release.yml for Node 26 OIDC Trusted Publishing with draft immutable release staging, safe workflow_dispatch tag env handling, and Atlas 1.28.0 pin."
+    ],
+    "publishedAt": "2026-12-09T18:34:38Z",
+    "url": "https://github.com/mcp-tool-shop-org/claude-rpg/releases/tag/v2.0.2",
+    "prerelease": false
+  },
+  {
+    "repo": "colab-runner",
+    "toolName": "Colab Runner",
+    "tag": "v0.3.1",
+    "name": "v0.3.1",
+    "body": [],
+    "publishedAt": "2026-12-09T18:17:14Z",
+    "url": "https://github.com/mcp-tool-shop-org/colab-runner/releases/tag/v0.3.1",
+    "prerelease": false
+  },
+  {
+    "repo": "world-forge",
+    "toolName": "World Forge",
+    "tag": "v5.2.1",
+    "name": "v5.2.1",
+    "body": [
+      "Patch release shipping OpenSSF Scorecard / Best Practices security hardening, supply-chain pinning, property-based schema fuzzing, M8ven publisher verification, and CI/release alignment.",
+      "M8ven publisher verification (.well-known/m8ven-publisher.txt, README.md, atlas/): Added .well-known/m8ven-publisher.txt, assigned its Atlas boundary, and added the M8ven Verified Grade A badge to README.md.",
+      "Lockstep schema, package, and MCP Registry bump (5.2.0 -> 5.2.1): Bumped root package.json, all 7 packages/*/package.json workspaces, SCHEMA_VERSION, server.json, README.md, generated docs/c0-alignment/ artifacts,…"
+    ],
+    "publishedAt": "2026-12-09T06:18:19Z",
+    "url": "https://github.com/mcp-tool-shop-org/world-forge/releases/tag/v5.2.1",
+    "prerelease": false
+  },
+  {
+    "repo": "sovereignty",
+    "toolName": "Sovereignty",
+    "tag": "v2.4.2",
+    "name": "v2.4.2",
+    "body": [
+      "OpenSSF Scorecard and Best Practices security hardening, supply-chain pinning, fuzzing, and CI fixes.",
+      "OpenSSF Scorecard & Best Practices hardening (#126, #127, #128): Added OpenSSF Scorecard workflow (scorecard.yml) and OpenSSF Best Practices badge, hardened release and CI workflows with SHA-pinned GitHub Actions,…",
+      "Fuzzing & OSV remediation (#127): Added fuzz targets and seed corpus tests (fuzz/, tests/test_fuzz_corpus.py) covering auth/schemas, proof/hashing, and share codes/IDs, plus input-validation hardening in sov_engine.",
+      "Dependency & advisory updates (#106, #117, #122, #124, #125): Cleared HIGH/CRITICAL lockfile advisories across uv.lock, app/package-lock.json, site/package-lock.json, and app/src-tauri/Cargo.lock (including url 2.5.8…",
+      "CI & Atlas pin (#123, #125): Pinned Atlas 1.28.0 and regenerated atlas/ boundary maps; consolidated Dependabot grouping and version parity checks (tests/test_tauri_versions_in_step.py)."
+    ],
+    "publishedAt": "2026-12-09T06:12:53Z",
+    "url": "https://github.com/mcp-tool-shop-org/sovereignty/releases/tag/v2.4.2",
+    "prerelease": false
+  },
+  {
+    "repo": "xrpl-camp",
+    "toolName": "XRPL Camp",
+    "tag": "v1.6.2",
+    "name": "xrpl-camp v1.6.2",
+    "body": [],
+    "publishedAt": "2026-12-09T06:10:11Z",
+    "url": "https://github.com/mcp-tool-shop-org/xrpl-camp/releases/tag/v1.6.2",
+    "prerelease": false
+  },
+  {
+    "repo": "tool-compass",
+    "toolName": "Tool Compass",
+    "tag": "v2.5.10",
+    "name": "Tool Compass v2.5.10",
+    "body": [],
+    "publishedAt": "2026-12-09T06:01:58Z",
+    "url": "https://github.com/mcp-tool-shop-org/tool-compass/releases/tag/v2.5.10",
+    "prerelease": false
+  },
+  {
+    "repo": "xrpl-lab",
+    "toolName": "XRPL Lab",
+    "tag": "v2.8.2",
+    "name": "XRPL Lab v2.8.2",
+    "body": [
+      "OpenSSF Scorecard and Best Practices alignment release. No runtime CLI, curriculum, or proof-pack format changes.",
+      "Add OpenSSF Scorecard and Best Practices Passing badges. Surface the project's passing OpenSSF Best Practices (#17689) and Scorecard badges in README.md.",
+      "Quiet Dependabot to security-updates-only mode. Set open-pull-requests-limit: 0 across all ecosystems in .github/dependabot.yml and remove .github/CODEOWNERS for solo-maintainer hygiene.",
+      "Align release manifests. Bump package manifests, lockfiles, and launcher config to 2.8.2."
+    ],
+    "publishedAt": "2026-12-09T06:00:31Z",
+    "url": "https://github.com/mcp-tool-shop-org/xrpl-lab/releases/tag/v2.8.2",
+    "prerelease": false
+  },
+  {
+    "repo": "taste-engine",
+    "toolName": "Taste Engine",
+    "tag": "v1.0.4",
+    "name": "taste-engine v1.0.4",
+    "body": [
+      "OpenSSF Scorecard & Best Practices hardening. Added pinned SHA-locked GitHub Actions across CI, Pages, Scorecard, and Release workflows (persist-credentials: false, least-privilege permissions), added Dependabot…",
+      "Immutable release pipeline & supply-chain provenance. Upgraded release.yml to draft-first immutable release staging with SHA-256 checksums, SLSA build provenance (actions/attest-build-provenance), keyless Cosign…",
+      "Dependency & path-safety hardening. Upgraded zod (v4), vitest (v4), better-sqlite3 (v12), express, and site overrides to clear HIGH/CRITICAL lockfile advisories, and tightened path/input validation in restoreBackup…",
+      "Property-based fuzzing suite. Added fast-check fuzz tests (test/fuzz/taste-engine.fuzz.test.ts) covering backup path validation, policy/extraction/verdict synthesis, and core parsing invariants."
+    ],
+    "publishedAt": "2026-12-09T05:57:22Z",
+    "url": "https://github.com/mcp-tool-shop-org/taste-engine/releases/tag/v1.0.4",
+    "prerelease": false
+  },
+  {
+    "repo": "vocal-synth-engine",
+    "toolName": "Vocal Synth Engine",
+    "tag": "v1.1.4",
+    "name": "v1.1.4",
+    "body": [],
+    "publishedAt": "2026-12-09T05:57:04Z",
+    "url": "https://github.com/mcp-tool-shop-org/vocal-synth-engine/releases/tag/v1.1.4",
+    "prerelease": false
+  },
+  {
+    "repo": "si-jam-sessions",
+    "toolName": "Si Jam Sessions",
+    "tag": "v0.2.3",
+    "name": "si-jam-sessions v0.2.3",
+    "body": [
+      "OpenSSF Scorecard & Best Practices: Added the OpenSSF Scorecard workflow (scorecard.yml) and Best Practices passing badge, along with CONTRIBUTING.md and SECURITY.md updates (#27, #28, #29).",
+      "Supply-chain & release pinning: Hardened CI/container/Pages/release workflows with SHA-pinned actions and base image digests, Dependabot configuration, Atlas 1.28.0 pin + regenerated map, and immutable draft-and-seal…",
+      "Fuzzing & advisories: Added the cargo-fuzz harness (fuzz/) with fuzz_corpus regression tests for SMF ingest and law invariants, and resolved HIGH npm advisories in site/package-lock.json (#24, #28)."
+    ],
+    "publishedAt": "2026-12-09T05:56:17Z",
+    "url": "https://github.com/mcp-tool-shop-org/si-jam-sessions/releases/tag/v0.2.3",
     "prerelease": false
   },
   {
     "repo": "scalarscope",
     "toolName": "Scalarscope",
-    "tag": "v3.1.2.0",
-    "name": "v3.1.2.0",
+    "tag": "v3.1.2.1",
+    "name": "v3.1.2.1",
     "body": [
       "All notable changes to ScalarScope will be documented in this file.",
       "The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.",
@@ -89,526 +270,315 @@
       "Vector Field Grid: Background arrows showing local flow directions",
       "12x12 grid with contextual velocity indicators"
     ],
-    "publishedAt": "2026-12-07T18:37:13Z",
-    "url": "https://github.com/mcp-tool-shop-org/scalarscope/releases/tag/v3.1.2.0",
+    "publishedAt": "2026-12-09T05:55:15Z",
+    "url": "https://github.com/mcp-tool-shop-org/scalarscope/releases/tag/v3.1.2.1",
     "prerelease": false
   },
   {
-    "repo": "world-forge",
-    "toolName": "World Forge",
-    "tag": "v5.1.0",
-    "name": "v5.1.0",
-    "body": [
-      "Hosted zero-install Studio on GitHub Pages (/world-forge/app/), npx @world-forge/editor local launcher with pre-built dist/, -90.1% npm tarball shrink across all 6 packages, minimap click-to-select & [ / ] zone…",
-      "Hosted zero-install Studio (/world-forge/app/) (@world-forge/editor, site/, .github/workflows/pages.yml, .github/workflows/ci.yml): @world-forge/editor now supports configurable subpath builds (VITE_BASE, relative…",
-      "Pre-built dist/ & zero-clone npx @world-forge/editor launcher (@world-forge/editor, scripts/check-pack.mjs): @world-forge/editor now compiles and packs its production Vite bundle alongside a zero-dependency Node…",
-      "Minimap click-to-select & [ / ] keyboard canvas zone cycling (@world-forge/editor, e2e/navigation-and-subpath.spec.ts): Clicking a zone rectangle on the bottom-right minimap now selects that zone (Shift+Click toggles…",
-      "Unreal Engine 5 pack 1.4.0 migrateUnrealPack() & HISM instancing hints (@world-forge/export-unreal): Added full-pack typed forward migration migrateUnrealPack(pack, targetVersion) (1.0.0 -> 1.1.0 -> 1.2.0 -> 1.3.0 ->…"
-    ],
-    "publishedAt": "2026-12-07T18:04:10Z",
-    "url": "https://github.com/mcp-tool-shop-org/world-forge/releases/tag/v5.1.0",
-    "prerelease": false
-  },
-  {
-    "repo": "tool-compass",
-    "toolName": "Tool Compass",
-    "tag": "v2.5.9",
-    "name": "Tool Compass v2.5.9",
+    "repo": "synthesis",
+    "toolName": "Synthesis",
+    "tag": "v1.3.5",
+    "name": "v1.3.5",
     "body": [],
-    "publishedAt": "2026-12-07T17:23:27Z",
-    "url": "https://github.com/mcp-tool-shop-org/tool-compass/releases/tag/v2.5.9",
+    "publishedAt": "2026-12-09T05:54:04Z",
+    "url": "https://github.com/mcp-tool-shop-org/synthesis/releases/tag/v1.3.5",
     "prerelease": false
   },
   {
-    "repo": "xrpl-lab",
-    "toolName": "XRPL Lab",
-    "tag": "v2.8.1",
-    "name": "XRPL Lab v2.8.1",
-    "body": [
-      "Supply-chain and OpenSSF Scorecard security hardening release. No runtime CLI, curriculum, or proof-pack format changes.",
-      "Resolve 30 filelock OSV advisories in uv.lock. Add a filelock>=4.3.3 dev security floor in pyproject.toml and upgrade uv.lock (4.2.10 -> 4.3.3), clearing all 30 advisories (e.g. GHSA-22wc-j8c9-7gxg, GHSA-386w-3w6q-9c53).",
-      "Eliminate workflow_run untrusted checkout patterns. Remove workflow_run triggers and untrusted ref: checkouts from publish-pypi.yml and release-binaries.yml; trigger publish-pypi.yml directly on version tags…",
-      "Enforce least-privilege workflow token permissions. Add explicit read-only or empty top-level permissions: across all workflows (pages.yml, publish-pypi.yml, release-binaries.yml, release.yml) and scope write…",
-      "Pin CI and release dependencies. Install Python dependencies from frozen uv.lock hashes in ci.yml and smoke.yml, build distributions with uv build in publish-pypi.yml, use Node 24 LTS (bundling npm >= 11.5) in…"
-    ],
-    "publishedAt": "2026-12-07T17:15:08Z",
-    "url": "https://github.com/mcp-tool-shop-org/xrpl-lab/releases/tag/v2.8.1",
-    "prerelease": false
-  },
-  {
-    "repo": "repomesh",
-    "toolName": "Repomesh",
-    "tag": "v2.5.2",
-    "name": "v2.5.2",
-    "body": [
-      "OpenSSF Scorecard CI & supply-chain hardening:",
-      "Removed the workflow_run.head_sha checkout ref in .github/workflows/registry-ci.yml so registry-ci always checks out the trusted default branch (main).",
-      "Declared least-privilege top-level permissions: {} across all 9 GitHub Actions workflows, scoping write permissions strictly to the jobs that need them.",
-      "Pinned all GitHub Actions across workflows, broadcast templates, and .github/actions/verify/action.yml to immutable 40-char commit SHAs; pinned Dockerfile node:22-bookworm-slim to its multi-arch OCI digest; removed…",
-      "Added SHA-pinned actions/attest-build-provenance (v4.2.2) in .github/workflows/repomesh-broadcast.yml to upload attestation.sigstore.json alongside sbom.json and provenance.json on GitHub Releases."
-    ],
-    "publishedAt": "2026-12-07T17:04:47Z",
-    "url": "https://github.com/mcp-tool-shop-org/repomesh/releases/tag/v2.5.2",
-    "prerelease": false
-  },
-  {
-    "repo": "merchant-league",
-    "toolName": "Merchant League",
-    "tag": "v0.5.2",
-    "name": "v0.5.2",
-    "body": [
-      "Workspace-wide v0.5.2 dogfood hardening (176 resolved findings/features across 23 waves, 1,079 workspace tests passing), Evaluation Mode r3 discriminated market_actions.items (oneOf) JSON Schema, per-item…"
-    ],
-    "publishedAt": "2026-12-07T08:09:54Z",
-    "url": "https://github.com/mcp-tool-shop-org/merchant-league/releases/tag/v0.5.2",
-    "prerelease": false
-  },
-  {
-    "repo": "audiobooker",
-    "toolName": "Audiobooker",
-    "tag": "v3.1.0",
-    "name": "v3.1.0",
-    "body": [
-      "v3.1.0: uvx namespace fix, strict full-tree dep-audit, real FFmpeg CI smoke + cp1252 Windows release smoke, 0 Pyright errors with retired baseline, project-local config trust gate + parser ZIP/page ceilings +…"
-    ],
-    "publishedAt": "2026-12-06T10:22:05Z",
-    "url": "https://github.com/mcp-tool-shop-org/audiobooker/releases/tag/v3.1.0",
-    "prerelease": false
-  },
-  {
-    "repo": "aspire-si",
-    "toolName": "Aspire Si",
-    "tag": "v2.0.0",
-    "name": "v2.0.0",
-    "body": [
-      "v2.0.0: hardened dependency floors, isolated [cloud]/[wandb]/[all] extras, weights_only=True + use_safetensors=True enforcement, strict dep-audit, aspire-si-gates>=1.8.0 identity parity, host page-cache & NPU…"
-    ],
-    "publishedAt": "2026-12-06T09:27:21Z",
-    "url": "https://github.com/mcp-tool-shop-org/aspire-si/releases/tag/v2.0.0",
-    "prerelease": false
-  },
-  {
-    "repo": "aspire-si-gates",
-    "toolName": "Aspire Si Gates",
-    "tag": "v1.8.0",
-    "name": "v1.8.0",
-    "body": [
-      "Lift standalone synthetic gate test coverage from 68% to 100% (194 tests) and ratchet CI coverage floor to 90%."
-    ],
-    "publishedAt": "2026-12-06T08:09:32Z",
-    "url": "https://github.com/mcp-tool-shop-org/aspire-si-gates/releases/tag/v1.8.0",
-    "prerelease": false
-  },
-  {
-    "repo": "ai-jam-sessions",
-    "toolName": "AI Jam Sessions",
-    "tag": "v2.10.2",
-    "name": "v2.10.2",
-    "body": [
-      "Bump version to v2.10.2 with updated metadata and dependencies."
-    ],
-    "publishedAt": "2026-12-06T08:08:13Z",
-    "url": "https://github.com/mcp-tool-shop-org/ai-jam-sessions/releases/tag/v2.10.2",
-    "prerelease": false
-  },
-  {
-    "repo": "polyglot-mcp",
-    "toolName": "Polyglot MCP",
-    "tag": "v1.12.2",
-    "name": "v1.12.2",
-    "body": [
-      "Bump version to v1.12.2 with refreshed Colab manifest SHA pins."
-    ],
-    "publishedAt": "2026-12-06T08:06:01Z",
-    "url": "https://github.com/mcp-tool-shop-org/polyglot-mcp/releases/tag/v1.12.2",
-    "prerelease": false
-  },
-  {
-    "repo": "mcp-arcade-cabinets",
-    "toolName": "MCP Arcade Cabinets",
-    "tag": "v0.14.1",
-    "name": "v0.14.1",
-    "body": [
-      "Bump version to v0.14.1 with updated dependencies and metadata."
-    ],
-    "publishedAt": "2026-12-06T08:00:31Z",
-    "url": "https://github.com/mcp-tool-shop-org/mcp-arcade-cabinets/releases/tag/v0.14.1",
-    "prerelease": false
-  },
-  {
-    "repo": "mcp-voice-soundboard",
-    "toolName": "MCP Voice Soundboard",
-    "tag": "v2.5.7",
-    "name": "v2.5.7",
-    "body": [
-      "Bump Python package to v2.5.7 and MCP server wrapper to v1.0.5 with updated metadata and dependencies."
-    ],
-    "publishedAt": "2026-12-06T08:00:23Z",
-    "url": "https://github.com/mcp-tool-shop-org/mcp-voice-soundboard/releases/tag/v2.5.7",
-    "prerelease": false
-  },
-  {
-    "repo": "housekeeping",
-    "toolName": "Housekeeping",
-    "tag": "v1.6.2",
-    "name": "v1.6.2",
-    "body": [
-      "Bump @mcptoolshop/housekeeping to v1.6.2."
-    ],
-    "publishedAt": "2026-12-06T07:56:48Z",
-    "url": "https://github.com/mcp-tool-shop-org/housekeeping/releases/tag/v1.6.2",
-    "prerelease": false
-  },
-  {
-    "repo": "prism-verify",
-    "toolName": "Prism Verify",
-    "tag": "v1.7.2",
-    "name": "v1.7.2",
-    "body": [
-      "Bump version to v1.7.2 with updated metadata and dependencies."
-    ],
-    "publishedAt": "2026-12-06T07:56:41Z",
-    "url": "https://github.com/mcp-tool-shop-org/prism-verify/releases/tag/v1.7.2",
-    "prerelease": false
-  },
-  {
-    "repo": "forkctl",
-    "toolName": "Forkctl",
-    "tag": "v2.1.2",
-    "name": "v2.1.2",
-    "body": [
-      "Bump version to v2.1.2 with updated metadata and dependencies."
-    ],
-    "publishedAt": "2026-12-06T07:56:12Z",
-    "url": "https://github.com/mcp-tool-shop-org/forkctl/releases/tag/v2.1.2",
-    "prerelease": false
-  },
-  {
-    "repo": "tool-compass",
-    "toolName": "Tool Compass",
-    "tag": "v2.5.8",
-    "name": "Tool Compass v2.5.8",
+    "repo": "star-freight",
+    "toolName": "Star Freight",
+    "tag": "v1.0.4",
+    "name": "Star Freight v1.0.4",
     "body": [],
-    "publishedAt": "2026-12-06T07:52:11Z",
-    "url": "https://github.com/mcp-tool-shop-org/tool-compass/releases/tag/v2.5.8",
+    "publishedAt": "2026-12-09T05:51:02Z",
+    "url": "https://github.com/mcp-tool-shop-org/star-freight/releases/tag/v1.0.4",
     "prerelease": false
   },
   {
-    "repo": "db-cluster",
-    "toolName": "DB Cluster",
-    "tag": "v3.0.2",
-    "name": "db-cluster v3.0.2",
+    "repo": "sprite-foundry-packs",
+    "toolName": "Sprite Foundry Packs",
+    "tag": "pirate-raiders-3d-2-v1.0.1",
+    "name": "@sprite-foundry/pirate-raiders-3d-2 1.0.1",
     "body": [],
-    "publishedAt": "2026-12-06T07:50:25Z",
-    "url": "https://github.com/mcp-tool-shop-org/db-cluster/releases/tag/v3.0.2",
+    "publishedAt": "2026-12-09T05:50:58Z",
+    "url": "https://github.com/mcp-tool-shop-org/sprite-foundry-packs/releases/tag/pirate-raiders-3d-2-v1.0.1",
     "prerelease": false
   },
   {
-    "repo": "roll",
-    "toolName": "Roll",
-    "tag": "v2.1.5",
-    "name": "roll v2.1.5",
+    "repo": "runforge-vscode",
+    "toolName": "RunForge VS Code",
+    "tag": "v1.2.4",
+    "name": "v1.2.4",
     "body": [],
-    "publishedAt": "2026-12-06T07:49:58Z",
-    "url": "https://github.com/mcp-tool-shop-org/roll/releases/tag/v2.1.5",
+    "publishedAt": "2026-12-09T05:50:23Z",
+    "url": "https://github.com/mcp-tool-shop-org/runforge-vscode/releases/tag/v1.2.4",
     "prerelease": false
   },
   {
-    "repo": "attestia",
-    "toolName": "Attestia",
-    "tag": "v2.1.5",
-    "name": "@mcptoolshop/attestia v2.1.5",
-    "body": [],
-    "publishedAt": "2026-12-06T07:48:04Z",
-    "url": "https://github.com/mcp-tool-shop-org/attestia/releases/tag/v2.1.5",
-    "prerelease": false
-  },
-  {
-    "repo": "facet",
-    "toolName": "Facet",
-    "tag": "v0.8.2",
-    "name": "facet v0.8.2",
+    "repo": "sovereign",
+    "toolName": "Sovereign",
+    "tag": "v1.5.4",
+    "name": "Sovereign v1.5.4",
     "body": [
-      "Patch release:",
-      "Align measure_mcp and ecord_mcp eadOnlyHint with behavior and declare explicit 4-hint ToolAnnotations across all MCP tools (#14)",
-      "Add M8ven Live Score badge (#13)",
-      "Resolve site/ dependency advisories (#12), update devalue >= 5.9.3 (#9), and pin pypa/gh-action-pypi-publish to 1.14.3 (#10)",
-      "Adopt Atlas 1.26.0 repository map (#11)"
+      "Patch. Security hardening, supply-chain pinning, fuzzing, and CI/release improvements (no gameplay change):",
+      "OpenSSF Scorecard & Best Practices hardening: Added weekly scorecard.yml workflow, pinned GitHub Actions to full commit SHAs, narrowed workflow token permissions, hardened release/Pages workflows (Cosign keyless…",
+      "Fuzzing & CLI input hardening: Extracted bin/cli-args.js with parseCliArgs and added property-based fuzz tests (test/fuzz.test.js via fast-check) covering CLI argument parsing and game simulation paths.",
+      "Dependency & CI fixes: Remediated transitive advisories (glob, minimatch, cross-spawn, undici, source-map-js, devalue), updated Codecov OIDC reporting, and adopted @dogfood-lab/atlas repository map checks in CI.",
+      "Patch. Rewrote the README to lead with what the game is and why you'd play it (instead of a status block), and refreshed all seven translations to match. Documentation only — no gameplay change."
     ],
-    "publishedAt": "2026-12-06T07:47:40Z",
-    "url": "https://github.com/mcp-tool-shop-org/facet/releases/tag/v0.8.2",
+    "publishedAt": "2026-12-09T05:18:51Z",
+    "url": "https://github.com/mcp-tool-shop-org/sovereign/releases/tag/v1.5.4",
     "prerelease": false
   },
   {
-    "repo": "vocal-synth-engine",
-    "toolName": "Vocal Synth Engine",
-    "tag": "v1.1.3",
-    "name": "v1.1.3",
+    "repo": "saints-mile",
+    "toolName": "Saints Mile",
+    "tag": "v1.0.3",
+    "name": "Saint's Mile v1.0.3",
     "body": [],
-    "publishedAt": "2026-12-06T07:44:06Z",
-    "url": "https://github.com/mcp-tool-shop-org/vocal-synth-engine/releases/tag/v1.1.3",
-    "prerelease": false
-  },
-  {
-    "repo": "ollama-intern-mcp",
-    "toolName": "Ollama Intern MCP",
-    "tag": "v2.10.3",
-    "name": "v2.10.3",
-    "body": [],
-    "publishedAt": "2026-12-06T07:42:02Z",
-    "url": "https://github.com/mcp-tool-shop-org/ollama-intern-mcp/releases/tag/v2.10.3",
+    "publishedAt": "2026-12-09T05:18:42Z",
+    "url": "https://github.com/mcp-tool-shop-org/saints-mile/releases/tag/v1.0.3",
     "prerelease": false
   },
   {
     "repo": "sensor-humor",
     "toolName": "Sensor Humor",
-    "tag": "v1.3.3",
-    "name": "sensor-humor v1.3.3",
+    "tag": "v1.3.4",
+    "name": "sensor-humor v1.3.4",
     "body": [
-      "fix(mcp): add behavior-accurate 4-hint ToolAnnotations across all 11 tools (#29)",
-      "docs: add M8ven Live Score badge to README (#28)",
-      "security/ci: clear advisories (#23, #24, #25), add workflow_dispatch (#27), and pin Atlas 1.28.0 (#26)"
+      "security(ci): add OpenSSF Scorecard workflow and Best Practices passing badge (#31, #34)",
+      "security: SHA-pin CI/release/Pages GitHub Actions, pin Dockerfile base image digests, add SLSA build provenance + Cosign keyless signing, Dependabot config, and fast-check property fuzzing (#32)",
+      "fix(ci): restore 40-char cosign-installer commit SHA (#33) and include verify in release.yml downstream needs arrays so needs.verify.outputs.* resolves on tag pushes"
     ],
-    "publishedAt": "2026-12-06T07:41:50Z",
-    "url": "https://github.com/mcp-tool-shop-org/sensor-humor/releases/tag/v1.3.3",
+    "publishedAt": "2026-12-09T05:17:24Z",
+    "url": "https://github.com/mcp-tool-shop-org/sensor-humor/releases/tag/v1.3.4",
     "prerelease": false
   },
   {
-    "repo": "repo-knowledge",
-    "toolName": "Repo Knowledge",
-    "tag": "v2.1.3",
-    "name": "v2.1.3",
+    "repo": "reasoning-dataset-lab",
+    "toolName": "Reasoning Dataset Lab",
+    "tag": "v0.8.2",
+    "name": "reasoning-dataset-lab v0.8.2",
     "body": [],
-    "publishedAt": "2026-12-06T07:39:05Z",
-    "url": "https://github.com/mcp-tool-shop-org/repo-knowledge/releases/tag/v2.1.3",
+    "publishedAt": "2026-12-09T05:12:13Z",
+    "url": "https://github.com/mcp-tool-shop-org/reasoning-dataset-lab/releases/tag/v0.8.2",
     "prerelease": false
   },
   {
-    "repo": "claude-synergy",
-    "toolName": "Claude Synergy",
-    "tag": "v2.2.2",
-    "name": "claude-synergy v2.2.2",
+    "repo": "role-set",
+    "toolName": "Role Set",
+    "tag": "v0.3.1",
+    "name": "role-set v0.3.1",
     "body": [],
-    "publishedAt": "2026-12-06T07:35:06Z",
-    "url": "https://github.com/mcp-tool-shop-org/claude-synergy/releases/tag/v2.2.2",
-    "prerelease": false
-  },
-  {
-    "repo": "comfy-preflight",
-    "toolName": "Comfy Preflight",
-    "tag": "v1.1.1",
-    "name": "comfy-preflight v1.1.1",
-    "body": [],
-    "publishedAt": "2026-12-06T07:34:49Z",
-    "url": "https://github.com/mcp-tool-shop-org/comfy-preflight/releases/tag/v1.1.1",
-    "prerelease": false
-  },
-  {
-    "repo": "claude-guardian",
-    "toolName": "Claude Guardian",
-    "tag": "v1.2.4",
-    "name": "claude-guardian v1.2.4",
-    "body": [
-      "fix(mcp): declare behavior-accurate 4-hint ToolAnnotations across all 10 tools (#37)",
-      "docs: add M8ven Live Score badge to README (#36)",
-      "fix(deps): patch minimatch (GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4) and Pin Atlas 1.28.0 (#33, #35)"
-    ],
-    "publishedAt": "2026-12-06T07:33:31Z",
-    "url": "https://github.com/mcp-tool-shop-org/claude-guardian/releases/tag/v1.2.4",
-    "prerelease": false
-  },
-  {
-    "repo": "site-theme",
-    "toolName": "Site Theme",
-    "tag": "v2.2.1",
-    "name": "v2.2.1",
-    "body": [
-      "Patch release: explicit 4-hint MCP ToolAnnotations (#35), M8ven badge, site/ dependency security updates, Atlas 1.28.0."
-    ],
-    "publishedAt": "2026-12-06T07:24:53Z",
-    "url": "https://github.com/mcp-tool-shop-org/site-theme/releases/tag/v2.2.1",
-    "prerelease": false
-  },
-  {
-    "repo": "housekeeping",
-    "toolName": "Housekeeping",
-    "tag": "v1.6.1",
-    "name": "v1.6.1",
-    "body": [
-      "Fixes WF_NO_PATHS_FILTER false positive on tag-only push release workflows (isTagOnlyPush) and updates the Atlas pin to @dogfood-lab/atlas@1.28.0."
-    ],
-    "publishedAt": "2026-12-05T19:18:50Z",
-    "url": "https://github.com/mcp-tool-shop-org/housekeeping/releases/tag/v1.6.1",
-    "prerelease": false
-  },
-  {
-    "repo": "housekeeping",
-    "toolName": "Housekeeping",
-    "tag": "v1.6.0",
-    "name": "housekeeping v1.6.0",
-    "body": [
-      "Adds \\hk queue\\ / \\hk_queue\\ (deterministic 7-lane remediation planner) and \\hk atlas\\ / \\hk_atlas\\ (fleet-wide Atlas rollout & door-notice auditor), clears root \\cross-spawn\\ and \\site/\\ Astro (7.4.12) advisories (0…"
-    ],
-    "publishedAt": "2026-12-05T17:19:06Z",
-    "url": "https://github.com/mcp-tool-shop-org/housekeeping/releases/tag/v1.6.0",
-    "prerelease": false
-  },
-  {
-    "repo": "armature",
-    "toolName": "Armature",
-    "tag": "v0.6.0",
-    "name": "armature v0.6.0",
-    "body": [
-      "Campaign #6 dogfood-swarm health pass (Stages A–D: 207 findings fixed, 0 open) + Law 8 feature pass (15 capabilities), folding post-v0.5.0 shot diagnostics, gated weights, and route dispatch into lockstep v0.6.0…",
-      "Not 1.0.0: filled remains open (SHIP_GATE.md keeps the v0.x target). Verified at 8,602 passing tests, identical under -O.",
-      "Full details in CHANGELOG.md and the live handbook."
-    ],
-    "publishedAt": "2026-12-04T22:57:45Z",
-    "url": "https://github.com/mcp-tool-shop-org/armature/releases/tag/v0.6.0",
+    "publishedAt": "2026-12-09T04:47:48Z",
+    "url": "https://github.com/mcp-tool-shop-org/role-set/releases/tag/v0.3.1",
     "prerelease": false
   },
   {
     "repo": "rnd",
     "toolName": "Rnd",
-    "tag": "v1.4.0.0.0",
-    "name": "v1.4.0.0.0",
-    "body": [
-      "Minor tool & site release hardening mcptoolshop-rnd across 15 dogfood waves (193 bug, security, UX, and documentation fixes + 8 zero-dependency, zero-new-write-site capabilities) while keeping dependencies = [] (100%…"
-    ],
-    "publishedAt": "2026-12-04T05:39:31Z",
-    "url": "https://github.com/mcp-tool-shop-org/rnd/releases/tag/v1.4.0.0.0",
+    "tag": "v1.4.0.0.1",
+    "name": "mcptoolshop-rnd v1.4.0.0.1",
+    "body": [],
+    "publishedAt": "2026-12-09T04:39:53Z",
+    "url": "https://github.com/mcp-tool-shop-org/rnd/releases/tag/v1.4.0.0.1",
     "prerelease": false
   },
   {
-    "repo": "merchant-league",
-    "toolName": "Merchant League",
-    "tag": "v0.5.1",
-    "name": "v0.5.1",
+    "repo": "prompt-craft",
+    "toolName": "Prompt Craft",
+    "tag": "v1.0.2",
+    "name": "prompt-craft v1.0.2",
+    "body": [],
+    "publishedAt": "2026-12-09T04:39:42Z",
+    "url": "https://github.com/mcp-tool-shop-org/prompt-craft/releases/tag/v1.0.2",
+    "prerelease": false
+  },
+  {
+    "repo": "research-os",
+    "toolName": "Research OS",
+    "tag": "v0.15.3",
+    "name": "v0.15.3",
     "body": [
-      "Targeted real-boundary llama-server wire-protocol fix for local Evaluation Mode (league-eval + league-relay)."
+      "Linear-time string trimming in slugify and normalizeOllamaHost. Replaced polynomial backtracking regexes with bounded linear scans in src/intake/scaffold.ts and src/sources/extractors/ollama-intern.ts (fixes CodeQL…",
+      "OpenSSF Scorecard & Best Practices hardening. Added .github/workflows/scorecard.yml, OpenSSF Best Practices passing badge, CONTRIBUTING.md, updated SECURITY.md disclosure timeline and supported versions,…",
+      "Dependency security updates. Updated lockfiles and dependencies including minimatch (>=11.0.10), cross-spawn (7.1.2), commander (15.1.0), better-sqlite3 (13.2.0), @modelcontextprotocol/sdk (1.32.2), and yaml (2.9.1).",
+      "Property fuzzing & CI stability. Added fast-check property-based fuzzing tests (test/fuzz.test.ts), regression tests for slugify and normalizeOllamaHost, docs-only paths-ignore in ci.yml, Atlas 1.28.0 map pin, and an…"
     ],
-    "publishedAt": "2026-12-04T01:19:33Z",
-    "url": "https://github.com/mcp-tool-shop-org/merchant-league/releases/tag/v0.5.1",
+    "publishedAt": "2026-12-09T04:38:59Z",
+    "url": "https://github.com/mcp-tool-shop-org/research-os/releases/tag/v0.15.3",
+    "prerelease": false
+  },
+  {
+    "repo": "rnd-data",
+    "toolName": "Rnd Data",
+    "tag": "v0.1.1",
+    "name": "rnd-data v0.1.1",
+    "body": [],
+    "publishedAt": "2026-12-09T04:37:45Z",
+    "url": "https://github.com/mcp-tool-shop-org/rnd-data/releases/tag/v0.1.1",
+    "prerelease": false
+  },
+  {
+    "repo": "record-index",
+    "toolName": "Record Index",
+    "tag": "v0.1.1",
+    "name": "record-index v0.1.1",
+    "body": [],
+    "publishedAt": "2026-12-09T04:35:27Z",
+    "url": "https://github.com/mcp-tool-shop-org/record-index/releases/tag/v0.1.1",
+    "prerelease": false
+  },
+  {
+    "repo": "repomesh",
+    "toolName": "Repomesh",
+    "tag": "v2.5.3",
+    "name": "v2.5.3",
+    "body": [],
+    "publishedAt": "2026-12-09T04:34:24Z",
+    "url": "https://github.com/mcp-tool-shop-org/repomesh/releases/tag/v2.5.3",
+    "prerelease": false
+  },
+  {
+    "repo": "role-os",
+    "toolName": "Role OS",
+    "tag": "v2.12.2",
+    "name": "v2.12.2",
+    "body": [],
+    "publishedAt": "2026-12-09T04:33:41Z",
+    "url": "https://github.com/mcp-tool-shop-org/role-os/releases/tag/v2.12.2",
+    "prerelease": false
+  },
+  {
+    "repo": "portlight",
+    "toolName": "Portlight",
+    "tag": "v2.1.1",
+    "name": "portlight v2.1.1",
+    "body": [],
+    "publishedAt": "2026-12-09T04:21:46Z",
+    "url": "https://github.com/mcp-tool-shop-org/portlight/releases/tag/v2.1.1",
+    "prerelease": false
+  },
+  {
+    "repo": "motif",
+    "toolName": "Motif",
+    "tag": "v1.3.2",
+    "name": "v1.3.2",
+    "body": [],
+    "publishedAt": "2026-12-09T04:18:12Z",
+    "url": "https://github.com/mcp-tool-shop-org/motif/releases/tag/v1.3.2",
+    "prerelease": false
+  },
+  {
+    "repo": "mcp-arcade",
+    "toolName": "MCP Arcade",
+    "tag": "v0.2.1",
+    "name": "v0.2.1",
+    "body": [],
+    "publishedAt": "2026-12-09T04:14:55Z",
+    "url": "https://github.com/mcp-tool-shop-org/mcp-arcade/releases/tag/v0.2.1",
     "prerelease": false
   },
   {
     "repo": "mcp-arcade-cabinets",
     "toolName": "MCP Arcade Cabinets",
-    "tag": "v0.14.0",
-    "name": "mcp-arcade-cabinets v0.14.0",
+    "tag": "v0.14.2",
+    "name": "v0.14.2",
     "body": [],
-    "publishedAt": "2026-12-03T22:36:13Z",
-    "url": "https://github.com/mcp-tool-shop-org/mcp-arcade-cabinets/releases/tag/v0.14.0",
+    "publishedAt": "2026-12-09T04:14:44Z",
+    "url": "https://github.com/mcp-tool-shop-org/mcp-arcade-cabinets/releases/tag/v0.14.2",
     "prerelease": false
   },
   {
-    "repo": "merchant-league",
-    "toolName": "Merchant League",
-    "tag": "v0.5.0",
-    "name": "v0.5.0",
-    "body": [
-      "Workspace-wide dogfood hardening (134 Stages A–D findings resolved), Steward reconcile and cleanup --dry-run operator tooling, Evaluation Mode seed-block --init-turn0 and joined report summaries, and in-TUI ?/F1…"
-    ],
-    "publishedAt": "2026-12-03T16:14:59Z",
-    "url": "https://github.com/mcp-tool-shop-org/merchant-league/releases/tag/v0.5.0",
-    "prerelease": false
-  },
-  {
-    "repo": "escape-the-valley",
-    "toolName": "Escape The Valley",
-    "tag": "v1.3.5",
-    "name": "Escape the Valley v1.3.5",
-    "body": [
-      "Mid-event save/reload fidelity & engine edge cases. Persisted RunState.pending_event across save and reload (include_pending_event=True on disk while preserving the 200-seed step-for-step state hash oracle), guarded…",
-      "XRPL Ledger Backpack & save sidecar resilience. Persisted Step 1 issuer state and partial minted_initial progress across interrupted enables, aborted pending-settlement retries immediately on network outages, guarded…",
-      "TUI compositor, overlay stacking, and narrow-terminal UX. Fixed #overlays layer visibility so the 3-column HUD renders cleanly on launch and remains visible behind modals and beside the right-docked Shift+J journal…",
-      "CLI, streaming GM, and POSIX voice hardening. Enforced wall-clock deadlines, byte caps, lazy httpx.Client creation, and SceneResponse/OutcomeResponse field normalization in gm.py; tracked and terminated POSIX Popen…",
-      "Landing page, Starlight handbook, and CI/release hygiene. Restored Starlight sidebar configuration and dist/404.html, added favicon.svg and apple-touch-icon links, unified light-mode parchment and dark-mode obsidian…"
-    ],
-    "publishedAt": "2026-12-03T01:16:30Z",
-    "url": "https://github.com/mcp-tool-shop-org/escape-the-valley/releases/tag/v1.3.5",
-    "prerelease": false
-  },
-  {
-    "repo": "portlight-horizons",
-    "toolName": "Portlight Horizons",
-    "tag": "v0.1.0.0.0",
-    "name": "v0.1.0.0.0 — Initial Playable Release",
-    "body": [
-      "Initial playable Age-of-Sail 2.5D maritime trading, exploration, and naval combat RPG built in Godot 4.7 and illustrated in the Salt Road gouache aesthetic.",
-      "6 Playable Captains: Lorenzo Conti, Mateo Vale, Henrik Lind, Tariq Al-Mansur, Vasco Duarte, and Ernst Vermeer.",
-      "24,576 x 18,432 Living World Sea: 5 oceans, 20 flood-fill reachable coastal ports, polar sail physics, wind belts, 4 ocean currents, 5 cyclonic storms, merchant lanes, hunting corsairs, and Fog of War Atlas.",
-      "18-Good Fair Economy & 15 Discoveries: Monotonic unit-by-unit port pricing (zero buy/sell arbitrage), FIFO cargo lots, timed Guild delivery charters, Spyglass exploration, and 4 ship classes with hull refits.",
-      "58 Bespoke Salt Road Paintings: 20 unique walkable 2.5D harbour panoramas, 22 character portraits, 4 interiors, and 12 regional building modules."
-    ],
-    "publishedAt": "2026-12-02T09:23:55Z",
-    "url": "https://github.com/mcp-tool-shop-org/portlight-horizons/releases/tag/v0.1.0.0.0",
-    "prerelease": false
-  },
-  {
-    "repo": "colab-runner",
-    "toolName": "Colab Runner",
-    "tag": "v0.3.0",
-    "name": "v0.3.0",
-    "body": [
-      "Multi-pool resilient queue engine (per-card capacity backoff, \\--resume\\, pre-open \\--min-balance\\, opt-in non-comparative fallback cards, attempt archiving), TPU & host telemetry in \\ m_card.json\\, detached…"
-    ],
-    "publishedAt": "2026-12-01T15:24:51Z",
-    "url": "https://github.com/mcp-tool-shop-org/colab-runner/releases/tag/v0.3.0",
-    "prerelease": false
-  },
-  {
-    "repo": "lokey-typer",
-    "toolName": "Lokey Typer",
-    "tag": "v2.0.2",
-    "name": "v2.0.2",
-    "body": [
-      "Bump pinned Dockerfile \\ ode:22-alpine\\ builder digest to Node \\22.23.5\\ (satisfies Astro \\>=22.23.4\\)."
-    ],
-    "publishedAt": "2026-12-01T14:43:58Z",
-    "url": "https://github.com/mcp-tool-shop-org/lokey-typer/releases/tag/v2.0.2",
-    "prerelease": false
-  },
-  {
-    "repo": "merchant-league",
-    "toolName": "Merchant League",
-    "tag": "v0.4.1",
-    "name": "v0.4.1",
+    "repo": "prism-verify",
+    "toolName": "Prism Verify",
+    "tag": "v1.7.4",
+    "name": "prism-verify v1.7.4",
     "body": [],
-    "publishedAt": "2026-12-01T13:37:27Z",
-    "url": "https://github.com/mcp-tool-shop-org/merchant-league/releases/tag/v0.4.1",
+    "publishedAt": "2026-12-09T04:13:11Z",
+    "url": "https://github.com/mcp-tool-shop-org/prism-verify/releases/tag/v1.7.4",
+    "prerelease": false
+  },
+  {
+    "repo": "mcp-voice-soundboard",
+    "toolName": "MCP Voice Soundboard",
+    "tag": "v2.5.8",
+    "name": "v2.5.8",
+    "body": [],
+    "publishedAt": "2026-12-09T04:13:11Z",
+    "url": "https://github.com/mcp-tool-shop-org/mcp-voice-soundboard/releases/tag/v2.5.8",
+    "prerelease": false
+  },
+  {
+    "repo": "loadout-os",
+    "toolName": "Loadout OS",
+    "tag": "v1.2.2",
+    "name": "loadout-os v1.2.2",
+    "body": [],
+    "publishedAt": "2026-12-09T04:11:07Z",
+    "url": "https://github.com/mcp-tool-shop-org/loadout-os/releases/tag/v1.2.2",
+    "prerelease": false
+  },
+  {
+    "repo": "mcp-stress-test",
+    "toolName": "MCP Stress Test",
+    "tag": "v1.0.4",
+    "name": "mcp-stress-test v1.0.4",
+    "body": [],
+    "publishedAt": "2026-12-09T04:09:39Z",
+    "url": "https://github.com/mcp-tool-shop-org/mcp-stress-test/releases/tag/v1.0.4",
+    "prerelease": false
+  },
+  {
+    "repo": "npm-launcher",
+    "toolName": "npm Launcher",
+    "tag": "v1.2.1",
+    "name": "npm-launcher v1.2.1",
+    "body": [
+      "Input validation & path/URL hardening (#15): added validateConfig and assertSafeSegment (src/config.js) and tightened path, lockfile, checksum, and HTTPS redirect handling across src/cache.js, src/github.js,…",
+      "Supply-chain & CI/CD hardening (#14, #15, #16): pinned all GitHub Actions to commit SHAs, added Dependabot and .github/workflows/scorecard.yml, upgraded release.yml to immutable draft-first staging with SLSA build…",
+      "Site dependency audit fix (#12): resolved npm audit vulnerabilities in site/package-lock.json.",
+      "Property-based fuzzing & lint gate (#15): added fast-check fuzz tests (test/fuzz/fuzz.property.test.js), ESLint zero-warning configuration (eslint.config.mjs), npm run verify, and CONTRIBUTING.md.",
+      "Atlas pin (#11, #13): updated CI Atlas check to @dogfood-lab/atlas@1.28.0 and refreshed repository map."
+    ],
+    "publishedAt": "2026-12-09T04:09:11Z",
+    "url": "https://github.com/mcp-tool-shop-org/npm-launcher/releases/tag/v1.2.1",
+    "prerelease": false
+  },
+  {
+    "repo": "interlock",
+    "toolName": "Interlock",
+    "tag": "v1.0.13",
+    "name": "v1.0.13",
+    "body": [],
+    "publishedAt": "2026-12-09T04:05:18Z",
+    "url": "https://github.com/mcp-tool-shop-org/interlock/releases/tag/v1.0.13",
+    "prerelease": false
+  },
+  {
+    "repo": "facet",
+    "toolName": "Facet",
+    "tag": "v0.8.3",
+    "name": "facet v0.8.3",
+    "body": [
+      "Patch release:",
+      "Add OpenSSF Scorecard workflow (#18) and OpenSSF Best Practices passing badge (#20)",
+      "Harden supply chain with SHA-pinned GitHub Actions, frozen uv.lock and package-lock.json installs, keyless Cosign OIDC signing, build provenance attestations, and immutable draft-then-publish GitHub Releases (#19)",
+      "Add Atheris fuzzing harness (fuzz/fuzz_facet.py) with corpus regression tests (tests/test_fuzz_corpus.py), pip-audit and npm audit CI checks, and open3d headless CI fixes (#19)",
+      "Bump Atlas check pin to 1.28.0 (#17)"
+    ],
+    "publishedAt": "2026-12-09T04:01:00Z",
+    "url": "https://github.com/mcp-tool-shop-org/facet/releases/tag/v0.8.3",
     "prerelease": false
   },
   {
     "repo": "db-cluster",
     "toolName": "DB Cluster",
-    "tag": "v3.0.1",
-    "name": "db-cluster v3.0.1",
+    "tag": "v3.0.3",
+    "name": "db-cluster v3.0.3",
     "body": [],
-    "publishedAt": "2026-12-01T13:14:57Z",
-    "url": "https://github.com/mcp-tool-shop-org/db-cluster/releases/tag/v3.0.1",
-    "prerelease": false
-  },
-  {
-    "repo": "ai-rpg-engine",
-    "toolName": "AI RPG Engine",
-    "tag": "v4.0.1",
-    "name": "v4.0.1",
-    "body": [],
-    "publishedAt": "2026-12-01T13:14:33Z",
-    "url": "https://github.com/mcp-tool-shop-org/ai-rpg-engine/releases/tag/v4.0.1",
-    "prerelease": false
-  },
-  {
-    "repo": "tool-compass",
-    "toolName": "Tool Compass",
-    "tag": "v2.5.7",
-    "name": "Tool Compass v2.5.7",
-    "body": [
-      "ci: enforce dated Pillow exception expiry gate (#159) (#166)"
-    ],
-    "publishedAt": "2026-12-01T13:13:45Z",
-    "url": "https://github.com/mcp-tool-shop-org/tool-compass/releases/tag/v2.5.7",
+    "publishedAt": "2026-12-09T03:55:26Z",
+    "url": "https://github.com/mcp-tool-shop-org/db-cluster/releases/tag/v3.0.3",
     "prerelease": false
   }
 ]
