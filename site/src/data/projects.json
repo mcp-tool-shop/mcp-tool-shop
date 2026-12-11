@@ -350,14 +350,14 @@
   {
     "name": "AI Jam Sessions",
     "repo": "ai-jam-sessions",
-    "description": "Teach your AI to play piano and guitar, sing, and listen. Two public-domain hymns sung on the beat by a synthetic voice, measured and passed by ear. 56 MCP tools, 109 annotated songs, 6 engines, a browser cockpit, an audio inspector, and two public tool-use datasets.",
+    "description": "Teach your AI to play piano and guitar, sing, and listen. Three public-domain hymns sung on the beat by a synthetic voice, measured and passed by ear. 56 MCP tools, 109 annotated songs, 6 engines, a browser cockpit, an audio inspector, and two public tool-use datasets.",
     "tags": [
       "music"
     ],
     "featured": false,
     "stars": 6,
     "language": "TypeScript",
-    "updatedAt": "2026-12-09T01:52:26Z",
+    "updatedAt": "2026-12-11T21:34:44Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
@@ -365,7 +365,7 @@
     "stability": "stable",
     "kind": "library",
     "install": "npx @mcptoolshop/ai-jam-sessions",
-    "tagline": "Teach your AI to play, sing, and listen. 53 MCP tools over symbolic and acoustic music.",
+    "tagline": "Teach your AI to play, sing, and listen. 56 MCP tools over symbolic and acoustic music.",
     "screenshot": "/screenshots/ai-jam-sessions.png",
     "screenshotType": "placeholder",
     "lane": "shipped",
@@ -381,10 +381,10 @@
     "docs": "https://mcp-tool-shop-org.github.io/ai-jam-sessions/",
     "catalogued": true,
     "latestRelease": {
-      "tag": "v2.10.3",
-      "name": "v2.10.3",
-      "publishedAt": "2026-12-09T02:03:38Z",
-      "url": "https://github.com/mcp-tool-shop-org/ai-jam-sessions/releases/tag/v2.10.3",
+      "tag": "v2.10.4",
+      "name": "v2.10.4",
+      "publishedAt": "2026-12-11T21:34:44Z",
+      "url": "https://github.com/mcp-tool-shop-org/ai-jam-sessions/releases/tag/v2.10.4",
       "prerelease": false
     }
   },
@@ -4266,10 +4266,10 @@
     "docs": "https://mcp-tool-shop-org.github.io/vocal-synth-engine/",
     "catalogued": true,
     "latestRelease": {
-      "tag": "v1.1.4",
-      "name": "v1.1.4",
-      "publishedAt": "2026-12-09T05:57:04Z",
-      "url": "https://github.com/mcp-tool-shop-org/vocal-synth-engine/releases/tag/v1.1.4",
+      "tag": "v1.1.5",
+      "name": "v1.1.5",
+      "publishedAt": "2026-12-11T20:22:39Z",
+      "url": "https://github.com/mcp-tool-shop-org/vocal-synth-engine/releases/tag/v1.1.5",
       "prerelease": false
     }
   },

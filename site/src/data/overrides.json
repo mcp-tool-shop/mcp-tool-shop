@@ -43,7 +43,7 @@
     "stability": "stable",
     "kind": "library",
     "install": "npx @mcptoolshop/ai-jam-sessions",
-    "tagline": "Teach your AI to play, sing, and listen. 53 MCP tools over symbolic and acoustic music.",
+    "tagline": "Teach your AI to play, sing, and listen. 56 MCP tools over symbolic and acoustic music.",
     "screenshot": "/screenshots/ai-jam-sessions.png",
     "screenshotType": "placeholder",
     "lane": "shipped",
