@@ -184,11 +184,11 @@
       "visibility": "public",
       "language": "TypeScript",
       "license": "MIT",
-      "summary": "Teach your AI to play piano and guitar, sing, and listen. Two public-domain hymns sung on the beat by a synthetic voice, measured and passed by ear. 56 MCP tools, 109 annotated songs, 6 engines, a browser cockpit, an audio inspector, and two public tool-use datasets.",
+      "summary": "Teach your AI to play piano and guitar, sing, and listen. Three public-domain hymns sung on the beat by a synthetic voice, measured and passed by ear. 56 MCP tools, 109 annotated songs, 6 engines, a browser cockpit, an audio inspector, and two public tool-use datasets.",
       "url": "https://github.com/mcp-tool-shop-org/ai-jam-sessions",
       "docs": "https://mcp-tool-shop-org.github.io/ai-jam-sessions/",
-      "releases": 23,
-      "latest_release": "v2.10.0 (2026-11-25)",
+      "releases": 27,
+      "latest_release": "v2.10.4 (2026-12-11)",
       "package": {
         "npm": "@mcptoolshop/ai-jam-sessions"
       },
@@ -2106,8 +2106,8 @@
       "summary": "Deterministic vocal instrument engine — additive synthesis with formant control, real-time WebSocket streaming, MCP server, and cockpit UI",
       "url": "https://github.com/mcp-tool-shop-org/vocal-synth-engine",
       "docs": "https://mcp-tool-shop-org.github.io/vocal-synth-engine/",
-      "releases": 2,
-      "latest_release": "v1.1.1 (2026-10-14)",
+      "releases": 6,
+      "latest_release": "v1.1.5 (2026-12-11)",
       "package": {
         "npm": "@mcptoolshop/vocal-synth-engine"
       },
