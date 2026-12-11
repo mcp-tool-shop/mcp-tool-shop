@@ -1,5 +1,133 @@
 [
   {
+    "repo": "vocal-synth-engine",
+    "toolName": "Vocal Synth Engine",
+    "tag": "v1.1.6",
+    "name": "v1.1.6",
+    "body": [],
+    "publishedAt": "2026-12-11T23:08:56Z",
+    "url": "https://github.com/mcp-tool-shop-org/vocal-synth-engine/releases/tag/v1.1.6",
+    "prerelease": false
+  },
+  {
+    "repo": "ai-jam-sessions",
+    "toolName": "AI Jam Sessions",
+    "tag": "v2.10.4",
+    "name": "v2.10.4",
+    "body": [],
+    "publishedAt": "2026-12-11T21:34:44Z",
+    "url": "https://github.com/mcp-tool-shop-org/ai-jam-sessions/releases/tag/v2.10.4",
+    "prerelease": false
+  },
+  {
+    "repo": "vocal-synth-engine",
+    "toolName": "Vocal Synth Engine",
+    "tag": "v1.1.5",
+    "name": "v1.1.5",
+    "body": [],
+    "publishedAt": "2026-12-11T20:22:39Z",
+    "url": "https://github.com/mcp-tool-shop-org/vocal-synth-engine/releases/tag/v1.1.5",
+    "prerelease": false
+  },
+  {
+    "repo": "backpropagate",
+    "toolName": "Backpropagate",
+    "tag": "v1.10.0",
+    "name": "Backpropagate v1.10.0",
+    "body": [],
+    "publishedAt": "2026-12-11T19:34:41Z",
+    "url": "https://github.com/mcp-tool-shop-org/backpropagate/releases/tag/v1.10.0",
+    "prerelease": false
+  },
+  {
+    "repo": "sensor-humor",
+    "toolName": "Sensor Humor",
+    "tag": "v1.5.0",
+    "name": "sensor-humor v1.5.0",
+    "body": [],
+    "publishedAt": "2026-12-11T13:55:55Z",
+    "url": "https://github.com/mcp-tool-shop-org/sensor-humor/releases/tag/v1.5.0",
+    "prerelease": false
+  },
+  {
+    "repo": "polyglot-mcp",
+    "toolName": "Polyglot MCP",
+    "tag": "v1.13.0",
+    "name": "v1.13.0 — Google Colab T4 + 2x T4 Language Sharding",
+    "body": [
+      "Adds first-class Google Colab Compute Units backend (\\POLYGLOT_PROVIDER=colab\\, \\T4\\ + \\ ranslategemma:12b\\) and \\2x T4\\ horizontal 7-language sharding in \\ ranslateAll()\\ via \\@mcptoolshop/colab-compute@^0.1.0\\ (#111)."
+    ],
+    "publishedAt": "2026-12-11T13:44:29Z",
+    "url": "https://github.com/mcp-tool-shop-org/polyglot-mcp/releases/tag/v1.13.0",
+    "prerelease": false
+  },
+  {
+    "repo": "ollama-intern-mcp",
+    "toolName": "Ollama Intern MCP",
+    "tag": "v2.11.0",
+    "name": "v2.11.0",
+    "body": [],
+    "publishedAt": "2026-12-11T13:44:25Z",
+    "url": "https://github.com/mcp-tool-shop-org/ollama-intern-mcp/releases/tag/v2.11.0",
+    "prerelease": false
+  },
+  {
+    "repo": "sensor-humor",
+    "toolName": "Sensor Humor",
+    "tag": "v1.4.1",
+    "name": "sensor-humor v1.4.1",
+    "body": [],
+    "publishedAt": "2026-12-11T13:11:20Z",
+    "url": "https://github.com/mcp-tool-shop-org/sensor-humor/releases/tag/v1.4.1",
+    "prerelease": false
+  },
+  {
+    "repo": "colab-compute",
+    "toolName": "Colab Compute",
+    "tag": "v0.1.0",
+    "name": "v0.1.0",
+    "body": [],
+    "publishedAt": "2026-12-11T13:01:42Z",
+    "url": "https://github.com/mcp-tool-shop-org/colab-compute/releases/tag/v0.1.0",
+    "prerelease": false
+  },
+  {
+    "repo": "colab-runner",
+    "toolName": "Colab Runner",
+    "tag": "v0.4.0",
+    "name": "v0.4.0 — Horizontal 2x T4 Multi-VM Sharding",
+    "body": [],
+    "publishedAt": "2026-12-11T13:01:05Z",
+    "url": "https://github.com/mcp-tool-shop-org/colab-runner/releases/tag/v0.4.0",
+    "prerelease": false
+  },
+  {
+    "repo": "sensor-humor",
+    "toolName": "Sensor Humor",
+    "tag": "v1.4.0",
+    "name": "sensor-humor v1.4.0",
+    "body": [],
+    "publishedAt": "2026-12-11T12:08:33Z",
+    "url": "https://github.com/mcp-tool-shop-org/sensor-humor/releases/tag/v1.4.0",
+    "prerelease": false
+  },
+  {
+    "repo": "brand",
+    "toolName": "Brand",
+    "tag": "v1.1.3",
+    "name": "brand v1.1.3",
+    "body": [
+      "Restored 4 canonical logos clobbered by auto-sync PR #75 (f8b208b) and removed the ScalarScope / scalarscope case-only git tree collision. Restored aspire-si, mcp-tool-registry, comfy-headless, and motif to their…",
+      "Hardened scripts/sync-org-logos.sh and sync.yml (AUD-04). Added case-insensitive slug directory resolution, introduced .github/sync-brand-canonical.txt for acknowledged brand-canonical overrides, stopped…",
+      "Cleared withdrawn picomatch waiver and gated site/ dependencies (AUD-01). Removed 1247710 (GHSA-fc5q-39xc-vjpf, withdrawn upstream 2026-11-18) from .github/audit-allowlist.json and wired npm audit --prefix site…",
+      "Quota-aware Git LFS checkout (AUD-02). Enabled lfs: true selectively on the four workflow jobs that inspect logos/*/model/* bytes (ci.yml integrity, pages.yml build, release.yml verify, and sync.yml sync), preserving…",
+      "Documented Dependabot version-PR freeze (AUD-03). Recorded the intentional open-pull-requests-limit: 0 posture in .github/dependabot.yml, SECURITY.md, and SHIP_GATE.md."
+    ],
+    "publishedAt": "2026-12-11T07:28:17Z",
+    "url": "https://github.com/mcp-tool-shop-org/brand/releases/tag/v1.1.3",
+    "prerelease": false
+  },
+  {
     "repo": "cognate",
     "toolName": "Cognate",
     "tag": "v1.1.2",
@@ -283,11 +411,11 @@
   {
     "repo": "vocal-synth-engine",
     "toolName": "Vocal Synth Engine",
-    "tag": "v1.1.5",
-    "name": "v1.1.5",
+    "tag": "v1.1.4",
+    "name": "v1.1.4",
     "body": [],
-    "publishedAt": "2026-12-11T20:22:39Z",
-    "url": "https://github.com/mcp-tool-shop-org/vocal-synth-engine/releases/tag/v1.1.5",
+    "publishedAt": "2026-12-09T05:57:04Z",
+    "url": "https://github.com/mcp-tool-shop-org/vocal-synth-engine/releases/tag/v1.1.4",
     "prerelease": false
   },
   {
@@ -453,126 +581,6 @@
     ],
     "publishedAt": "2026-12-09T04:38:59Z",
     "url": "https://github.com/mcp-tool-shop-org/research-os/releases/tag/v0.15.3",
-    "prerelease": false
-  },
-  {
-    "repo": "rnd-data",
-    "toolName": "Rnd Data",
-    "tag": "v0.1.1",
-    "name": "rnd-data v0.1.1",
-    "body": [],
-    "publishedAt": "2026-12-09T04:37:45Z",
-    "url": "https://github.com/mcp-tool-shop-org/rnd-data/releases/tag/v0.1.1",
-    "prerelease": false
-  },
-  {
-    "repo": "record-index",
-    "toolName": "Record Index",
-    "tag": "v0.1.1",
-    "name": "record-index v0.1.1",
-    "body": [],
-    "publishedAt": "2026-12-09T04:35:27Z",
-    "url": "https://github.com/mcp-tool-shop-org/record-index/releases/tag/v0.1.1",
-    "prerelease": false
-  },
-  {
-    "repo": "repomesh",
-    "toolName": "Repomesh",
-    "tag": "v2.5.3",
-    "name": "v2.5.3",
-    "body": [],
-    "publishedAt": "2026-12-09T04:34:24Z",
-    "url": "https://github.com/mcp-tool-shop-org/repomesh/releases/tag/v2.5.3",
-    "prerelease": false
-  },
-  {
-    "repo": "role-os",
-    "toolName": "Role OS",
-    "tag": "v2.12.2",
-    "name": "v2.12.2",
-    "body": [],
-    "publishedAt": "2026-12-09T04:33:41Z",
-    "url": "https://github.com/mcp-tool-shop-org/role-os/releases/tag/v2.12.2",
-    "prerelease": false
-  },
-  {
-    "repo": "portlight",
-    "toolName": "Portlight",
-    "tag": "v2.1.1",
-    "name": "portlight v2.1.1",
-    "body": [],
-    "publishedAt": "2026-12-09T04:21:46Z",
-    "url": "https://github.com/mcp-tool-shop-org/portlight/releases/tag/v2.1.1",
-    "prerelease": false
-  },
-  {
-    "repo": "motif",
-    "toolName": "Motif",
-    "tag": "v1.3.2",
-    "name": "v1.3.2",
-    "body": [],
-    "publishedAt": "2026-12-09T04:18:12Z",
-    "url": "https://github.com/mcp-tool-shop-org/motif/releases/tag/v1.3.2",
-    "prerelease": false
-  },
-  {
-    "repo": "mcp-arcade",
-    "toolName": "MCP Arcade",
-    "tag": "v0.2.1",
-    "name": "v0.2.1",
-    "body": [],
-    "publishedAt": "2026-12-09T04:14:55Z",
-    "url": "https://github.com/mcp-tool-shop-org/mcp-arcade/releases/tag/v0.2.1",
-    "prerelease": false
-  },
-  {
-    "repo": "mcp-arcade-cabinets",
-    "toolName": "MCP Arcade Cabinets",
-    "tag": "v0.14.2",
-    "name": "v0.14.2",
-    "body": [],
-    "publishedAt": "2026-12-09T04:14:44Z",
-    "url": "https://github.com/mcp-tool-shop-org/mcp-arcade-cabinets/releases/tag/v0.14.2",
-    "prerelease": false
-  },
-  {
-    "repo": "prism-verify",
-    "toolName": "Prism Verify",
-    "tag": "v1.7.4",
-    "name": "prism-verify v1.7.4",
-    "body": [],
-    "publishedAt": "2026-12-09T04:13:11Z",
-    "url": "https://github.com/mcp-tool-shop-org/prism-verify/releases/tag/v1.7.4",
-    "prerelease": false
-  },
-  {
-    "repo": "mcp-voice-soundboard",
-    "toolName": "MCP Voice Soundboard",
-    "tag": "v2.5.8",
-    "name": "v2.5.8",
-    "body": [],
-    "publishedAt": "2026-12-09T04:13:11Z",
-    "url": "https://github.com/mcp-tool-shop-org/mcp-voice-soundboard/releases/tag/v2.5.8",
-    "prerelease": false
-  },
-  {
-    "repo": "loadout-os",
-    "toolName": "Loadout OS",
-    "tag": "v1.2.2",
-    "name": "loadout-os v1.2.2",
-    "body": [],
-    "publishedAt": "2026-12-09T04:11:07Z",
-    "url": "https://github.com/mcp-tool-shop-org/loadout-os/releases/tag/v1.2.2",
-    "prerelease": false
-  },
-  {
-    "repo": "mcp-stress-test",
-    "toolName": "MCP Stress Test",
-    "tag": "v1.0.4",
-    "name": "mcp-stress-test v1.0.4",
-    "body": [],
-    "publishedAt": "2026-12-09T04:09:39Z",
-    "url": "https://github.com/mcp-tool-shop-org/mcp-stress-test/releases/tag/v1.0.4",
     "prerelease": false
   }
 ]

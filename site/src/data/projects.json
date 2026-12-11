@@ -62,7 +62,7 @@
     "featured": true,
     "stars": 2,
     "language": "TypeScript",
-    "updatedAt": "2026-12-09T00:35:02Z",
+    "updatedAt": "2026-12-11T13:40:29Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
@@ -82,10 +82,10 @@
     "docs": "https://mcp-tool-shop-org.github.io/ollama-intern-mcp/",
     "catalogued": true,
     "latestRelease": {
-      "tag": "v2.10.4",
-      "name": "v2.10.4",
-      "publishedAt": "2026-12-09T00:36:03Z",
-      "url": "https://github.com/mcp-tool-shop-org/ollama-intern-mcp/releases/tag/v2.10.4",
+      "tag": "v2.11.0",
+      "name": "v2.11.0",
+      "publishedAt": "2026-12-11T13:44:25Z",
+      "url": "https://github.com/mcp-tool-shop-org/ollama-intern-mcp/releases/tag/v2.11.0",
       "prerelease": false
     }
   },
@@ -101,7 +101,7 @@
     "featured": true,
     "stars": 1,
     "language": "Python",
-    "updatedAt": "2026-12-09T19:07:08Z",
+    "updatedAt": "2026-12-11T19:02:23Z",
     "registered": true,
     "unlisted": false,
     "deprecated": false,
@@ -123,10 +123,10 @@
     "docs": "https://mcp-tool-shop-org.github.io/backpropagate/",
     "catalogued": true,
     "latestRelease": {
-      "tag": "v1.9.1",
-      "name": "Backpropagate v1.9.1",
-      "publishedAt": "2026-12-09T02:28:29Z",
-      "url": "https://github.com/mcp-tool-shop-org/backpropagate/releases/tag/v1.9.1",
+      "tag": "v1.10.0",
+      "name": "Backpropagate v1.10.0",
+      "publishedAt": "2026-12-11T19:34:41Z",
+      "url": "https://github.com/mcp-tool-shop-org/backpropagate/releases/tag/v1.10.0",
       "prerelease": false
     }
   },
@@ -350,16 +350,16 @@
   {
     "name": "AI Jam Sessions",
     "repo": "ai-jam-sessions",
-    "description": "Teach your AI to play piano and guitar, sing, and listen. Three public-domain hymns sung on the beat by a synthetic voice, measured and passed by ear. 56 MCP tools, 109 annotated songs, 6 engines, a browser cockpit, an audio inspector, and two public tool-use datasets.",
+    "description": "Teach your AI to play piano and guitar, sing, and listen — 56 MCP tools, 109 annotated songs, 6 engines, browser cockpit, audio inspector, and two public tool-use datasets",
     "tags": [
       "music"
     ],
     "featured": false,
     "stars": 6,
     "language": "TypeScript",
-    "updatedAt": "2026-12-11T21:34:44Z",
-    "registered": false,
-    "unlisted": true,
+    "updatedAt": "2026-12-11T22:58:22Z",
+    "registered": true,
+    "unlisted": false,
     "deprecated": false,
     "category": "voice",
     "stability": "stable",
@@ -1506,7 +1506,7 @@
     "featured": false,
     "stars": 0,
     "language": "TypeScript",
-    "updatedAt": "2026-12-10T01:35:48Z",
+    "updatedAt": "2026-12-11T07:26:47Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
@@ -1525,10 +1525,10 @@
     "docs": "https://mcp-tool-shop-org.github.io/brand/",
     "catalogued": true,
     "latestRelease": {
-      "tag": "v1.1.2",
-      "name": "brand v1.1.2",
-      "publishedAt": "2026-12-09T03:03:38Z",
-      "url": "https://github.com/mcp-tool-shop-org/brand/releases/tag/v1.1.2",
+      "tag": "v1.1.3",
+      "name": "brand v1.1.3",
+      "publishedAt": "2026-12-11T07:28:17Z",
+      "url": "https://github.com/mcp-tool-shop-org/brand/releases/tag/v1.1.3",
       "prerelease": false
     }
   },
@@ -1691,6 +1691,34 @@
     }
   },
   {
+    "name": "Colab Compute",
+    "repo": "colab-compute",
+    "description": "Zero-dependency Node.js/TypeScript engine and CLI for Google Colab Compute Units — T4-first fallback, Ollama-over-Colab, and 2x T4 horizontal sharding",
+    "tags": [
+      "colab",
+      "compute-units",
+      "google-colab",
+      "mcp",
+      "ollama",
+      "sharding",
+      "typescript"
+    ],
+    "featured": false,
+    "stars": 0,
+    "language": "TypeScript",
+    "updatedAt": "2026-12-11T12:59:17Z",
+    "registered": false,
+    "unlisted": true,
+    "deprecated": false,
+    "latestRelease": {
+      "tag": "v0.1.0",
+      "name": "v0.1.0",
+      "publishedAt": "2026-12-11T13:01:42Z",
+      "url": "https://github.com/mcp-tool-shop-org/colab-compute/releases/tag/v0.1.0",
+      "prerelease": false
+    }
+  },
+  {
     "name": "Colab Runner",
     "repo": "colab-runner",
     "description": "Shared runner for paid Google Colab windows: a detached job, a spending cap, token scrubbing, and a session that always gets stopped",
@@ -1705,7 +1733,7 @@
     "featured": false,
     "stars": 0,
     "language": "Python",
-    "updatedAt": "2026-12-09T18:17:13Z",
+    "updatedAt": "2026-12-11T13:01:04Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
@@ -1720,10 +1748,10 @@
     "docs": "https://mcp-tool-shop-org.github.io/colab-runner/",
     "catalogued": true,
     "latestRelease": {
-      "tag": "v0.3.1",
-      "name": "v0.3.1",
-      "publishedAt": "2026-12-09T18:17:14Z",
-      "url": "https://github.com/mcp-tool-shop-org/colab-runner/releases/tag/v0.3.1",
+      "tag": "v0.4.0",
+      "name": "v0.4.0 — Horizontal 2x T4 Multi-VM Sharding",
+      "publishedAt": "2026-12-11T13:01:05Z",
+      "url": "https://github.com/mcp-tool-shop-org/colab-runner/releases/tag/v0.4.0",
       "prerelease": false
     }
   },
@@ -1822,7 +1850,7 @@
     "featured": false,
     "stars": 0,
     "language": "Python",
-    "updatedAt": "2026-12-09T19:32:35Z",
+    "updatedAt": "2026-12-11T18:48:24Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
@@ -2697,7 +2725,7 @@
     "featured": false,
     "stars": 0,
     "language": "TypeScript",
-    "updatedAt": "2026-12-09T00:13:06Z",
+    "updatedAt": "2026-12-11T13:44:28Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
@@ -2718,10 +2746,10 @@
     "docs": "https://mcp-tool-shop-org.github.io/polyglot-mcp/",
     "catalogued": true,
     "latestRelease": {
-      "tag": "v1.12.3",
-      "name": "v1.12.3",
-      "publishedAt": "2026-12-09T00:13:15Z",
-      "url": "https://github.com/mcp-tool-shop-org/polyglot-mcp/releases/tag/v1.12.3",
+      "tag": "v1.13.0",
+      "name": "v1.13.0 — Google Colab T4 + 2x T4 Language Sharding",
+      "publishedAt": "2026-12-11T13:44:29Z",
+      "url": "https://github.com/mcp-tool-shop-org/polyglot-mcp/releases/tag/v1.13.0",
       "prerelease": false
     }
   },
@@ -3300,7 +3328,7 @@
     "featured": false,
     "stars": 0,
     "language": "Python",
-    "updatedAt": "2026-12-11T06:09:11Z",
+    "updatedAt": "2026-12-11T12:18:37Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
@@ -3601,7 +3629,7 @@
     "featured": false,
     "stars": 0,
     "language": "TypeScript",
-    "updatedAt": "2026-12-09T05:15:33Z",
+    "updatedAt": "2026-12-11T13:44:12Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
@@ -3616,10 +3644,10 @@
     "docs": "https://mcp-tool-shop-org.github.io/sensor-humor/",
     "catalogued": true,
     "latestRelease": {
-      "tag": "v1.3.4",
-      "name": "sensor-humor v1.3.4",
-      "publishedAt": "2026-12-09T05:17:24Z",
-      "url": "https://github.com/mcp-tool-shop-org/sensor-humor/releases/tag/v1.3.4",
+      "tag": "v1.5.0",
+      "name": "sensor-humor v1.5.0",
+      "publishedAt": "2026-12-11T13:55:55Z",
+      "url": "https://github.com/mcp-tool-shop-org/sensor-humor/releases/tag/v1.5.0",
       "prerelease": false
     }
   },
@@ -4236,7 +4264,7 @@
   {
     "name": "Vocal Synth Engine",
     "repo": "vocal-synth-engine",
-    "description": "Deterministic vocal instrument engine — additive synthesis with formant control, real-time WebSocket streaming, MCP server, and cockpit UI",
+    "description": "Deterministic vocal instrument engine — additive synthesis with formant control, 15 voice presets, real-time WebSocket streaming, MCP server, and cockpit UI",
     "tags": [
       "additive-synthesis",
       "audio",
@@ -4248,9 +4276,9 @@
     "featured": false,
     "stars": 0,
     "language": "TypeScript",
-    "updatedAt": "2026-12-09T05:54:26Z",
-    "registered": false,
-    "unlisted": true,
+    "updatedAt": "2026-12-11T23:08:00Z",
+    "registered": true,
+    "unlisted": false,
     "deprecated": false,
     "category": "devtools",
     "stability": "experimental",
@@ -4266,10 +4294,10 @@
     "docs": "https://mcp-tool-shop-org.github.io/vocal-synth-engine/",
     "catalogued": true,
     "latestRelease": {
-      "tag": "v1.1.5",
-      "name": "v1.1.5",
-      "publishedAt": "2026-12-11T20:22:39Z",
-      "url": "https://github.com/mcp-tool-shop-org/vocal-synth-engine/releases/tag/v1.1.5",
+      "tag": "v1.1.6",
+      "name": "v1.1.6",
+      "publishedAt": "2026-12-11T23:08:56Z",
+      "url": "https://github.com/mcp-tool-shop-org/vocal-synth-engine/releases/tag/v1.1.6",
       "prerelease": false
     }
   },

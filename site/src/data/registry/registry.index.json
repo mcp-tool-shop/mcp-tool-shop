@@ -28,6 +28,51 @@
     "capabilities": []
   },
   {
+    "id": "ai-jam-sessions",
+    "name": "AI Jam Sessions",
+    "description": "Teach your AI to play piano and guitar, sing, and listen — 56 MCP tools, 109 annotated songs, 6 engines, browser cockpit, audio inspector, and two public tool-use datasets",
+    "verification": "none",
+    "keywords": [
+      "109",
+      "and",
+      "annotated",
+      "audio",
+      "browser",
+      "cockpit",
+      "datasets",
+      "dsp",
+      "engines",
+      "guitar",
+      "inspector",
+      "jam",
+      "listen",
+      "mcp",
+      "midi",
+      "music",
+      "piano",
+      "play",
+      "public",
+      "sessions",
+      "sing",
+      "songs",
+      "teach",
+      "tool",
+      "tools",
+      "two",
+      "use",
+      "your"
+    ],
+    "tags": [
+      "audio",
+      "dsp",
+      "mcp",
+      "midi",
+      "music"
+    ],
+    "bundle_membership": [],
+    "capabilities": []
+  },
+  {
     "id": "audiobooker",
     "name": "Audiobooker",
     "description": "Audio book generation and management system",
@@ -215,6 +260,44 @@
       "agents",
       "core"
     ],
+    "capabilities": []
+  },
+  {
+    "id": "vocal-synth-engine",
+    "name": "Vocal Synth Engine",
+    "description": "Deterministic vocal instrument engine — additive synthesis with formant control, 15 voice presets, real-time WebSocket streaming, MCP server, and cockpit UI",
+    "verification": "none",
+    "keywords": [
+      "additive",
+      "and",
+      "audio",
+      "cockpit",
+      "control",
+      "deterministic",
+      "engine",
+      "formant",
+      "instrument",
+      "mcp",
+      "presets",
+      "real",
+      "server",
+      "streaming",
+      "synth",
+      "synthesis",
+      "time",
+      "vocal",
+      "voice",
+      "websocket",
+      "with"
+    ],
+    "tags": [
+      "audio",
+      "mcp",
+      "synthesis",
+      "vocal",
+      "websocket"
+    ],
+    "bundle_membership": [],
     "capabilities": []
   },
   {

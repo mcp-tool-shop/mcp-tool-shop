@@ -25,6 +25,27 @@
       }
     },
     {
+      "id": "ai-jam-sessions",
+      "name": "AI Jam Sessions",
+      "description": "Teach your AI to play piano and guitar, sing, and listen — 56 MCP tools, 109 annotated songs, 6 engines, browser cockpit, audio inspector, and two public tool-use datasets",
+      "repo": "https://github.com/mcp-tool-shop-org/ai-jam-sessions",
+      "install": {
+        "type": "git",
+        "url": "https://github.com/mcp-tool-shop-org/ai-jam-sessions.git",
+        "default_ref": "main"
+      },
+      "tags": [
+        "music",
+        "audio",
+        "midi",
+        "mcp",
+        "dsp"
+      ],
+      "defaults": {
+        "safe_run": true
+      }
+    },
+    {
       "id": "audiobooker",
       "name": "Audiobooker",
       "description": "Audio book generation and management system",
@@ -154,6 +175,27 @@
         "discovery",
         "ranking",
         "catalog"
+      ],
+      "defaults": {
+        "safe_run": true
+      }
+    },
+    {
+      "id": "vocal-synth-engine",
+      "name": "Vocal Synth Engine",
+      "description": "Deterministic vocal instrument engine — additive synthesis with formant control, 15 voice presets, real-time WebSocket streaming, MCP server, and cockpit UI",
+      "repo": "https://github.com/mcp-tool-shop-org/vocal-synth-engine",
+      "install": {
+        "type": "git",
+        "url": "https://github.com/mcp-tool-shop-org/vocal-synth-engine.git",
+        "default_ref": "main"
+      },
+      "tags": [
+        "audio",
+        "synthesis",
+        "vocal",
+        "mcp",
+        "websocket"
       ],
       "defaults": {
         "safe_run": true

@@ -2103,11 +2103,11 @@
       "visibility": "public",
       "language": "TypeScript",
       "license": "MIT",
-      "summary": "Deterministic vocal instrument engine — additive synthesis with formant control, real-time WebSocket streaming, MCP server, and cockpit UI",
+      "summary": "Deterministic vocal instrument engine - additive synthesis with formant control, real-time WebSocket streaming, MCP server, and cockpit UI",
       "url": "https://github.com/mcp-tool-shop-org/vocal-synth-engine",
       "docs": "https://mcp-tool-shop-org.github.io/vocal-synth-engine/",
-      "releases": 6,
-      "latest_release": "v1.1.5 (2026-12-11)",
+      "releases": 7,
+      "latest_release": "v1.1.6 (2026-12-11)",
       "package": {
         "npm": "@mcptoolshop/vocal-synth-engine"
       },
