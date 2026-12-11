@@ -38,7 +38,14 @@
       "pypi": "comfy-headless"
     },
     "docs": "https://mcp-tool-shop-org.github.io/comfy-headless/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v3.1.2",
+      "name": "v3.1.2",
+      "publishedAt": "2026-12-09T00:44:08Z",
+      "url": "https://github.com/mcp-tool-shop-org/comfy-headless/releases/tag/v3.1.2",
+      "prerelease": false
+    }
   },
   {
     "name": "Ollama Intern MCP",
@@ -73,7 +80,14 @@
       "npm": "ollama-intern-mcp"
     },
     "docs": "https://mcp-tool-shop-org.github.io/ollama-intern-mcp/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v2.10.4",
+      "name": "v2.10.4",
+      "publishedAt": "2026-12-09T00:36:03Z",
+      "url": "https://github.com/mcp-tool-shop-org/ollama-intern-mcp/releases/tag/v2.10.4",
+      "prerelease": false
+    }
   },
   {
     "name": "Backpropagate",
@@ -107,7 +121,14 @@
       "pypi": "backpropagate"
     },
     "docs": "https://mcp-tool-shop-org.github.io/backpropagate/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v1.9.1",
+      "name": "Backpropagate v1.9.1",
+      "publishedAt": "2026-12-09T02:28:29Z",
+      "url": "https://github.com/mcp-tool-shop-org/backpropagate/releases/tag/v1.9.1",
+      "prerelease": false
+    }
   },
   {
     "name": "Tool Compass",
@@ -151,7 +172,14 @@
       "pypi": "tool-compass"
     },
     "docs": "https://mcp-tool-shop-org.github.io/tool-compass/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v2.5.12",
+      "name": "Tool Compass v2.5.12",
+      "publishedAt": "2026-12-09T19:56:16Z",
+      "url": "https://github.com/mcp-tool-shop-org/tool-compass/releases/tag/v2.5.12",
+      "prerelease": false
+    }
   },
   {
     "name": "MCP Voice Soundboard",
@@ -189,7 +217,14 @@
       "pypi": "voice-soundboard"
     },
     "docs": "https://mcp-tool-shop-org.github.io/mcp-voice-soundboard/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v2.5.8",
+      "name": "v2.5.8",
+      "publishedAt": "2026-12-09T04:13:11Z",
+      "url": "https://github.com/mcp-tool-shop-org/mcp-voice-soundboard/releases/tag/v2.5.8",
+      "prerelease": false
+    }
   },
   {
     "name": "Shipcheck",
@@ -225,7 +260,14 @@
       "npm": "@mcptoolshop/shipcheck"
     },
     "docs": "https://mcp-tool-shop-org.github.io/shipcheck/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v1.0.10",
+      "name": "shipcheck v1.0.10",
+      "publishedAt": "2026-12-08T23:57:49Z",
+      "url": "https://github.com/mcp-tool-shop-org/shipcheck/releases/tag/v1.0.10",
+      "prerelease": false
+    }
   },
   {
     "name": "AI RPG Engine",
@@ -257,7 +299,14 @@
     "area": "games-and-game-tooling",
     "catalogLane": "shipped",
     "docs": "https://mcp-tool-shop-org.github.io/ai-rpg-engine/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v4.0.2",
+      "name": "v4.0.2",
+      "publishedAt": "2026-12-09T01:39:42Z",
+      "url": "https://github.com/mcp-tool-shop-org/ai-rpg-engine/releases/tag/v4.0.2",
+      "prerelease": false
+    }
   },
   {
     "name": "World Forge",
@@ -289,7 +338,14 @@
     "area": "games-and-game-tooling",
     "catalogLane": "shipped",
     "docs": "https://mcp-tool-shop-org.github.io/world-forge/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v5.2.1",
+      "name": "v5.2.1",
+      "publishedAt": "2026-12-09T06:18:19Z",
+      "url": "https://github.com/mcp-tool-shop-org/world-forge/releases/tag/v5.2.1",
+      "prerelease": false
+    }
   },
   {
     "name": "AI Jam Sessions",
@@ -323,7 +379,14 @@
       "npm": "@mcptoolshop/ai-jam-sessions"
     },
     "docs": "https://mcp-tool-shop-org.github.io/ai-jam-sessions/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v2.10.3",
+      "name": "v2.10.3",
+      "publishedAt": "2026-12-09T02:03:38Z",
+      "url": "https://github.com/mcp-tool-shop-org/ai-jam-sessions/releases/tag/v2.10.3",
+      "prerelease": false
+    }
   },
   {
     "name": "Armature",
@@ -359,7 +422,14 @@
       "pypi": "armature-studio"
     },
     "docs": "https://mcp-tool-shop-org.github.io/armature/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v0.6.1",
+      "name": "v0.6.1",
+      "publishedAt": "2026-12-09T02:14:03Z",
+      "url": "https://github.com/mcp-tool-shop-org/armature/releases/tag/v0.6.1",
+      "prerelease": false
+    }
   },
   {
     "name": "Audiobooker",
@@ -393,7 +463,14 @@
       "pypi": "audiobooker-ai"
     },
     "docs": "https://mcp-tool-shop-org.github.io/audiobooker/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v3.1.1",
+      "name": "audiobooker v3.1.1",
+      "publishedAt": "2026-12-09T01:44:12Z",
+      "url": "https://github.com/mcp-tool-shop-org/audiobooker/releases/tag/v3.1.1",
+      "prerelease": false
+    }
   },
   {
     "name": "Claude RPG",
@@ -437,7 +514,14 @@
       "npm": "@mcptoolshop/claude-rpg"
     },
     "docs": "https://mcp-tool-shop-org.github.io/claude-rpg/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v2.0.2",
+      "name": "claude-rpg v2.0.2",
+      "publishedAt": "2026-12-09T18:34:38Z",
+      "url": "https://github.com/mcp-tool-shop-org/claude-rpg/releases/tag/v2.0.2",
+      "prerelease": false
+    }
   },
   {
     "name": "CodeComfy VS Code",
@@ -470,7 +554,14 @@
     ],
     "catalogLane": "shipped",
     "docs": "https://mcp-tool-shop-org.github.io/codecomfy-vscode/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v1.4.2",
+      "name": "v1.4.2",
+      "publishedAt": "2026-12-09T03:01:50Z",
+      "url": "https://github.com/mcp-tool-shop-org/codecomfy-vscode/releases/tag/v1.4.2",
+      "prerelease": false
+    }
   },
   {
     "name": "Research OS",
@@ -504,7 +595,14 @@
     "package": {
       "npm": "@mcptoolshop/research-os"
     },
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v0.15.3",
+      "name": "v0.15.3",
+      "publishedAt": "2026-12-09T04:38:59Z",
+      "url": "https://github.com/mcp-tool-shop-org/research-os/releases/tag/v0.15.3",
+      "prerelease": false
+    }
   },
   {
     "name": "Saints Mile",
@@ -540,7 +638,14 @@
       "npm": "@mcptoolshop/saints-mile"
     },
     "docs": "https://mcp-tool-shop-org.github.io/saints-mile/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v1.0.3",
+      "name": "Saint's Mile v1.0.3",
+      "publishedAt": "2026-12-09T05:18:42Z",
+      "url": "https://github.com/mcp-tool-shop-org/saints-mile/releases/tag/v1.0.3",
+      "prerelease": false
+    }
   },
   {
     "name": "Site Theme",
@@ -571,7 +676,14 @@
       "npm": "@mcptoolshop/site-theme"
     },
     "docs": "https://mcp-tool-shop-org.github.io/site-theme/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v2.2.2",
+      "name": "site-theme v2.2.2",
+      "publishedAt": "2026-12-09T00:01:35Z",
+      "url": "https://github.com/mcp-tool-shop-org/site-theme/releases/tag/v2.2.2",
+      "prerelease": false
+    }
   },
   {
     "name": "Accessibility Suite",
@@ -603,7 +715,14 @@
     "area": "developer-tooling",
     "catalogLane": "shipped",
     "docs": "https://mcp-tool-shop-org.github.io/accessibility-suite/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v1.0.3",
+      "name": "v1.0.3",
+      "publishedAt": "2026-12-09T01:33:32Z",
+      "url": "https://github.com/mcp-tool-shop-org/accessibility-suite/releases/tag/v1.0.3",
+      "prerelease": false
+    }
   },
   {
     "name": "Attestia",
@@ -617,7 +736,7 @@
     "featured": false,
     "stars": 1,
     "language": "TypeScript",
-    "updatedAt": "2026-12-09T01:37:33Z",
+    "updatedAt": "2026-12-10T19:30:33Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
@@ -636,7 +755,14 @@
       "npm": "@mcptoolshop/attestia"
     },
     "docs": "https://mcp-tool-shop-org.github.io/attestia/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v2.1.7",
+      "name": "@mcptoolshop/attestia v2.1.7",
+      "publishedAt": "2026-12-10T19:32:25Z",
+      "url": "https://github.com/mcp-tool-shop-org/attestia/releases/tag/v2.1.7",
+      "prerelease": false
+    }
   },
   {
     "name": "Bytefit",
@@ -669,7 +795,14 @@
       "npm": "@mcptoolshop/bytefit"
     },
     "docs": "https://mcp-tool-shop-org.github.io/bytefit/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v1.0.1",
+      "name": "bytefit v1.0.1",
+      "publishedAt": "2026-12-09T03:03:23Z",
+      "url": "https://github.com/mcp-tool-shop-org/bytefit/releases/tag/v1.0.1",
+      "prerelease": false
+    }
   },
   {
     "name": "Glyphstudio",
@@ -702,7 +835,14 @@
     ],
     "catalogLane": "shipped",
     "docs": "https://mcp-tool-shop-org.github.io/glyphstudio/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v1.0.4",
+      "name": "v1.0.4",
+      "publishedAt": "2026-12-07T21:05:25Z",
+      "url": "https://github.com/mcp-tool-shop-org/glyphstudio/releases/tag/v1.0.4",
+      "prerelease": false
+    }
   },
   {
     "name": "LeaseGate Lite",
@@ -734,7 +874,14 @@
     "area": "developer-tooling",
     "catalogLane": "shipped",
     "docs": "https://mcp-tool-shop-org.github.io/LeaseGate-Lite/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v1.0.1",
+      "name": "v1.0.1",
+      "publishedAt": "2026-03-19T18:41:28Z",
+      "url": "https://github.com/mcp-tool-shop-org/LeaseGate-Lite/releases/tag/v1.0.1",
+      "prerelease": false
+    }
   },
   {
     "name": "MCP Stress Test",
@@ -767,7 +914,14 @@
       "pypi": "mcp-stress-test"
     },
     "docs": "https://mcp-tool-shop-org.github.io/mcp-stress-test/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v1.0.4",
+      "name": "mcp-stress-test v1.0.4",
+      "publishedAt": "2026-12-09T04:09:39Z",
+      "url": "https://github.com/mcp-tool-shop-org/mcp-stress-test/releases/tag/v1.0.4",
+      "prerelease": false
+    }
   },
   {
     "name": "Motif",
@@ -800,7 +954,14 @@
     "area": "games-and-game-tooling",
     "catalogLane": "shipped",
     "docs": "https://mcp-tool-shop-org.github.io/motif/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v1.3.2",
+      "name": "v1.3.2",
+      "publishedAt": "2026-12-09T04:18:12Z",
+      "url": "https://github.com/mcp-tool-shop-org/motif/releases/tag/v1.3.2",
+      "prerelease": false
+    }
   },
   {
     "name": "Portlight Horizons",
@@ -825,7 +986,14 @@
     "stability": "beta",
     "kind": "library",
     "tagline": "Age-of-Sail 2.5D maritime trading, exploration, and naval combat RPG in Godot 4.7,...",
-    "needsHumanReview": true
+    "needsHumanReview": true,
+    "latestRelease": {
+      "tag": "v0.1.0.0.0",
+      "name": "v0.1.0.0.0 — Initial Playable Release",
+      "publishedAt": "2026-12-02T09:23:55Z",
+      "url": "https://github.com/mcp-tool-shop-org/portlight-horizons/releases/tag/v0.1.0.0.0",
+      "prerelease": false
+    }
   },
   {
     "name": "Readouts",
@@ -898,7 +1066,14 @@
       "npm": "@mcptoolshop/registry-sync"
     },
     "docs": "https://mcp-tool-shop-org.github.io/registry-sync/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v1.2.2",
+      "name": "v1.2.2",
+      "publishedAt": "2026-12-09T00:33:30Z",
+      "url": "https://github.com/mcp-tool-shop-org/registry-sync/releases/tag/v1.2.2",
+      "prerelease": false
+    }
   },
   {
     "name": "Role OS",
@@ -935,7 +1110,14 @@
       "npm": "role-os"
     },
     "docs": "https://mcp-tool-shop-org.github.io/role-os/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v2.12.2",
+      "name": "v2.12.2",
+      "publishedAt": "2026-12-09T04:33:41Z",
+      "url": "https://github.com/mcp-tool-shop-org/role-os/releases/tag/v2.12.2",
+      "prerelease": false
+    }
   },
   {
     "name": "Sprite Foundry",
@@ -1003,12 +1185,19 @@
     ],
     "catalogLane": "shipped",
     "docs": "https://mcp-tool-shop-org.github.io/sprite-foundry-packs/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "pirate-raiders-3d-2-v1.0.1",
+      "name": "@sprite-foundry/pirate-raiders-3d-2 1.0.1",
+      "publishedAt": "2026-12-09T05:50:58Z",
+      "url": "https://github.com/mcp-tool-shop-org/sprite-foundry-packs/releases/tag/pirate-raiders-3d-2-v1.0.1",
+      "prerelease": false
+    }
   },
   {
     "name": "Storyboard OS",
     "repo": "storyboard-os",
-    "description": "Visual story-structure platform. Three shipped verticals: rpg-storyboard, marketing-storyboard, and cinematic-storyboard. One Konva canvas, domain-owned vocabularies.",
+    "description": "Visual story-structure platform across four verticals (RPG, marketing, cinematic, screenplay) with an air-gapped CLI sidecar and stdio MCP v2 server.",
     "tags": [
       "astro",
       "authoring-tool",
@@ -1020,7 +1209,7 @@
     "featured": false,
     "stars": 1,
     "language": "TypeScript",
-    "updatedAt": "2026-12-10T03:47:47Z",
+    "updatedAt": "2026-12-10T13:32:38Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
@@ -1032,7 +1221,14 @@
     "area": "games-and-game-tooling",
     "catalogLane": "shipped",
     "docs": "https://mcp-tool-shop-org.github.io/storyboard-os/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v1.6.0",
+      "name": "storyboard-os v1.6.0",
+      "publishedAt": "2026-12-10T13:40:29Z",
+      "url": "https://github.com/mcp-tool-shop-org/storyboard-os/releases/tag/v1.6.0",
+      "prerelease": false
+    }
   },
   {
     "name": "AI Playtest",
@@ -1065,7 +1261,14 @@
     "lane": "shipped",
     "catalogLane": "shipped",
     "docs": "https://mcp-tool-shop-org.github.io/ai-playtest/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v1.0.0",
+      "name": "v1.0.0",
+      "publishedAt": "2026-11-07T22:15:26Z",
+      "url": "https://github.com/mcp-tool-shop-org/ai-playtest/releases/tag/v1.0.0",
+      "prerelease": false
+    }
   },
   {
     "name": "AI RPG Stage",
@@ -1095,7 +1298,14 @@
     "area": "games-and-game-tooling",
     "catalogLane": "shipped",
     "docs": "https://mcp-tool-shop-org.github.io/ai-rpg-stage/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v1.0.0",
+      "name": "v1.0.0",
+      "publishedAt": "2026-11-25T17:47:48Z",
+      "url": "https://github.com/mcp-tool-shop-org/ai-rpg-stage/releases/tag/v1.0.0",
+      "prerelease": false
+    }
   },
   {
     "name": "Aspire Si",
@@ -1132,7 +1342,14 @@
       "pypi": "aspire-si"
     },
     "docs": "https://mcp-tool-shop-org.github.io/aspire-si/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v2.0.1",
+      "name": "aspire-si v2.0.1",
+      "publishedAt": "2026-12-09T01:54:03Z",
+      "url": "https://github.com/mcp-tool-shop-org/aspire-si/releases/tag/v2.0.1",
+      "prerelease": false
+    }
   },
   {
     "name": "Aspire Si Gates",
@@ -1161,7 +1378,14 @@
       "pypi": "aspire-si-gates"
     },
     "docs": "https://mcp-tool-shop-org.github.io/aspire-si-gates/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v1.8.3",
+      "name": "aspire-si-gates v1.8.3",
+      "publishedAt": "2026-12-09T19:10:06Z",
+      "url": "https://github.com/mcp-tool-shop-org/aspire-si-gates/releases/tag/v1.8.3",
+      "prerelease": false
+    }
   },
   {
     "name": "Asset Forge",
@@ -1228,7 +1452,14 @@
       "npm": "@mcptoolshop/backprop-trace"
     },
     "docs": "https://mcp-tool-shop-org.github.io/backprop-trace/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v1.0.1",
+      "name": "v1.0.1",
+      "publishedAt": "2026-12-09T01:51:21Z",
+      "url": "https://github.com/mcp-tool-shop-org/backprop-trace/releases/tag/v1.0.1",
+      "prerelease": false
+    }
   },
   {
     "name": "Blindpanel",
@@ -1292,7 +1523,14 @@
       "npm": "@mcptoolshop/brand"
     },
     "docs": "https://mcp-tool-shop-org.github.io/brand/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v1.1.2",
+      "name": "brand v1.1.2",
+      "publishedAt": "2026-12-09T03:03:38Z",
+      "url": "https://github.com/mcp-tool-shop-org/brand/releases/tag/v1.1.2",
+      "prerelease": false
+    }
   },
   {
     "name": "Chips",
@@ -1355,7 +1593,14 @@
       "npm": "@mcptoolshop/claude-guardian"
     },
     "docs": "https://mcp-tool-shop-org.github.io/claude-guardian/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v1.2.5",
+      "name": "claude-guardian v1.2.5",
+      "publishedAt": "2026-12-09T03:01:19Z",
+      "url": "https://github.com/mcp-tool-shop-org/claude-guardian/releases/tag/v1.2.5",
+      "prerelease": false
+    }
   },
   {
     "name": "Claude Synergy",
@@ -1392,7 +1637,14 @@
       "npm": "@mcptoolshop/claude-synergy"
     },
     "docs": "https://mcp-tool-shop-org.github.io/claude-synergy/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v2.2.3",
+      "name": "claude-synergy v2.2.3",
+      "publishedAt": "2026-12-09T03:09:53Z",
+      "url": "https://github.com/mcp-tool-shop-org/claude-synergy/releases/tag/v2.2.3",
+      "prerelease": false
+    }
   },
   {
     "name": "Cognate",
@@ -1409,7 +1661,7 @@
     "featured": false,
     "stars": 0,
     "language": "TypeScript",
-    "updatedAt": "2026-12-09T03:02:35Z",
+    "updatedAt": "2026-12-10T19:30:35Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
@@ -1429,7 +1681,14 @@
       "npm": "@mcptoolshop/cognate"
     },
     "docs": "https://mcp-tool-shop-org.github.io/cognate/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v1.1.2",
+      "name": "@mcptoolshop/cognate v1.1.2",
+      "publishedAt": "2026-12-10T19:34:04Z",
+      "url": "https://github.com/mcp-tool-shop-org/cognate/releases/tag/v1.1.2",
+      "prerelease": false
+    }
   },
   {
     "name": "Colab Runner",
@@ -1459,7 +1718,14 @@
     "lane": "active_lab",
     "catalogLane": "in-development",
     "docs": "https://mcp-tool-shop-org.github.io/colab-runner/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v0.3.1",
+      "name": "v0.3.1",
+      "publishedAt": "2026-12-09T18:17:14Z",
+      "url": "https://github.com/mcp-tool-shop-org/colab-runner/releases/tag/v0.3.1",
+      "prerelease": false
+    }
   },
   {
     "name": "Comfy Preflight",
@@ -1496,7 +1762,14 @@
       "pypi": "comfy-preflight"
     },
     "docs": "https://mcp-tool-shop-org.github.io/comfy-preflight/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v1.1.2",
+      "name": "comfy-preflight v1.1.2",
+      "publishedAt": "2026-12-09T03:04:46Z",
+      "url": "https://github.com/mcp-tool-shop-org/comfy-preflight/releases/tag/v1.1.2",
+      "prerelease": false
+    }
   },
   {
     "name": "Commandui",
@@ -1525,7 +1798,14 @@
     "area": "developer-tooling",
     "catalogLane": "shipped",
     "docs": "https://mcp-tool-shop-org.github.io/commandui/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v1.0.5",
+      "name": "v1.0.5",
+      "publishedAt": "2026-12-09T19:29:20Z",
+      "url": "https://github.com/mcp-tool-shop-org/commandui/releases/tag/v1.0.5",
+      "prerelease": false
+    }
   },
   {
     "name": "Dataset Desk",
@@ -1562,7 +1842,14 @@
       "pypi": "dataset-desk"
     },
     "docs": "https://mcp-tool-shop-org.github.io/dataset-desk/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v0.3.0",
+      "name": "dataset-desk 0.3.0",
+      "publishedAt": "2026-11-12T12:13:05Z",
+      "url": "https://github.com/mcp-tool-shop-org/dataset-desk/releases/tag/v0.3.0",
+      "prerelease": false
+    }
   },
   {
     "name": "DB Cluster",
@@ -1599,7 +1886,14 @@
       "npm": "@mcptoolshop/db-cluster"
     },
     "docs": "https://mcp-tool-shop-org.github.io/db-cluster/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v3.0.3",
+      "name": "db-cluster v3.0.3",
+      "publishedAt": "2026-12-09T03:55:26Z",
+      "url": "https://github.com/mcp-tool-shop-org/db-cluster/releases/tag/v3.0.3",
+      "prerelease": false
+    }
   },
   {
     "name": "Engine Room",
@@ -1633,7 +1927,14 @@
       "npm": "@mcptoolshop/engine-room"
     },
     "docs": "https://mcp-tool-shop-org.github.io/engine-room/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v1.0.2",
+      "name": "engine-room v1.0.2",
+      "publishedAt": "2026-12-09T03:46:12Z",
+      "url": "https://github.com/mcp-tool-shop-org/engine-room/releases/tag/v1.0.2",
+      "prerelease": false
+    }
   },
   {
     "name": "Escape The Valley",
@@ -1673,7 +1974,14 @@
       "pypi": "escape-the-valley"
     },
     "docs": "https://mcp-tool-shop-org.github.io/escape-the-valley/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v1.3.6",
+      "name": "Escape the Valley v1.3.6",
+      "publishedAt": "2026-12-09T03:52:05Z",
+      "url": "https://github.com/mcp-tool-shop-org/escape-the-valley/releases/tag/v1.3.6",
+      "prerelease": false
+    }
   },
   {
     "name": "Facet",
@@ -1711,7 +2019,14 @@
       "pypi": "facet-mcp"
     },
     "docs": "https://mcp-tool-shop-org.github.io/facet/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v0.8.3",
+      "name": "facet v0.8.3",
+      "publishedAt": "2026-12-09T04:01:00Z",
+      "url": "https://github.com/mcp-tool-shop-org/facet/releases/tag/v0.8.3",
+      "prerelease": false
+    }
   },
   {
     "name": "Forkctl",
@@ -1749,7 +2064,14 @@
       "npm": "@mcptoolshop/forkctl"
     },
     "docs": "https://mcp-tool-shop-org.github.io/forkctl/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v2.1.3",
+      "name": "forkctl v2.1.3",
+      "publishedAt": "2026-12-09T03:46:37Z",
+      "url": "https://github.com/mcp-tool-shop-org/forkctl/releases/tag/v2.1.3",
+      "prerelease": false
+    }
   },
   {
     "name": "FX Dub",
@@ -1786,7 +2108,14 @@
       "pypi": "fx-dub"
     },
     "docs": "https://mcp-tool-shop-org.github.io/fx-dub/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v1.2.1",
+      "name": "fx-dub v1.2.1",
+      "publishedAt": "2026-12-09T03:46:30Z",
+      "url": "https://github.com/mcp-tool-shop-org/fx-dub/releases/tag/v1.2.1",
+      "prerelease": false
+    }
   },
   {
     "name": "GPU Container",
@@ -1819,7 +2148,14 @@
       "pypi": "gpu-container"
     },
     "docs": "https://mcp-tool-shop-org.github.io/gpu-container/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v0.1.4",
+      "name": "gpu-container v0.1.4 — beta",
+      "publishedAt": "2026-06-08T08:40:53Z",
+      "url": "https://github.com/mcp-tool-shop-org/gpu-container/releases/tag/v0.1.4",
+      "prerelease": true
+    }
   },
   {
     "name": "Housekeeping",
@@ -1853,7 +2189,14 @@
       "npm": "@mcptoolshop/housekeeping"
     },
     "docs": "https://mcp-tool-shop-org.github.io/housekeeping/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v1.6.3",
+      "name": "housekeeping v1.6.3",
+      "publishedAt": "2026-12-09T03:45:23Z",
+      "url": "https://github.com/mcp-tool-shop-org/housekeeping/releases/tag/v1.6.3",
+      "prerelease": false
+    }
   },
   {
     "name": "Incontrol",
@@ -1883,7 +2226,14 @@
     "lane": "shipped",
     "catalogLane": "shipped",
     "docs": "https://mcp-tool-shop-org.github.io/incontrol/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v2.0.2",
+      "name": "InControl v2.0.2",
+      "publishedAt": "2026-12-09T03:49:30Z",
+      "url": "https://github.com/mcp-tool-shop-org/incontrol/releases/tag/v2.0.2",
+      "prerelease": false
+    }
   },
   {
     "name": "Interlock",
@@ -1920,7 +2270,14 @@
       "pypi": "mcptoolshop-interlock"
     },
     "docs": "https://mcp-tool-shop-org.github.io/interlock/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v1.0.13",
+      "name": "v1.0.13",
+      "publishedAt": "2026-12-09T04:05:18Z",
+      "url": "https://github.com/mcp-tool-shop-org/interlock/releases/tag/v1.0.13",
+      "prerelease": false
+    }
   },
   {
     "name": "Knowledge Core",
@@ -1982,7 +2339,14 @@
       "npm": "@mcptoolshop/loadout-os"
     },
     "docs": "https://mcp-tool-shop-org.github.io/loadout-os/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v1.2.2",
+      "name": "loadout-os v1.2.2",
+      "publishedAt": "2026-12-09T04:11:07Z",
+      "url": "https://github.com/mcp-tool-shop-org/loadout-os/releases/tag/v1.2.2",
+      "prerelease": false
+    }
   },
   {
     "name": "Lokey Typer",
@@ -2012,7 +2376,14 @@
     "lane": "shipped",
     "catalogLane": "shipped",
     "docs": "https://mcp-tool-shop-org.github.io/lokey-typer/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v2.0.2",
+      "name": "v2.0.2",
+      "publishedAt": "2026-12-01T14:43:58Z",
+      "url": "https://github.com/mcp-tool-shop-org/lokey-typer/releases/tag/v2.0.2",
+      "prerelease": false
+    }
   },
   {
     "name": "MCP Arcade",
@@ -2049,7 +2420,14 @@
       "pypi": "mcp-arcade"
     },
     "docs": "https://mcp-tool-shop-org.github.io/mcp-arcade/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v0.2.1",
+      "name": "v0.2.1",
+      "publishedAt": "2026-12-09T04:14:55Z",
+      "url": "https://github.com/mcp-tool-shop-org/mcp-arcade/releases/tag/v0.2.1",
+      "prerelease": false
+    }
   },
   {
     "name": "MCP Arcade Cabinets",
@@ -2082,7 +2460,14 @@
     "lane": "active_lab",
     "catalogLane": "in-development",
     "docs": "https://mcp-tool-shop-org.github.io/mcp-arcade-cabinets/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v0.14.2",
+      "name": "v0.14.2",
+      "publishedAt": "2026-12-09T04:14:44Z",
+      "url": "https://github.com/mcp-tool-shop-org/mcp-arcade-cabinets/releases/tag/v0.14.2",
+      "prerelease": false
+    }
   },
   {
     "name": "Merchant League",
@@ -2126,7 +2511,14 @@
     "lane": "active_lab",
     "catalogLane": "in-development",
     "docs": "https://mcp-tool-shop-org.github.io/merchant-league/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v0.5.2",
+      "name": "v0.5.2",
+      "publishedAt": "2026-12-07T08:09:54Z",
+      "url": "https://github.com/mcp-tool-shop-org/merchant-league/releases/tag/v0.5.2",
+      "prerelease": false
+    }
   },
   {
     "name": "Multi Claude",
@@ -2201,7 +2593,14 @@
       "npm": "@mcptoolshop/npm-launcher"
     },
     "docs": "https://mcp-tool-shop-org.github.io/npm-launcher/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v1.2.1",
+      "name": "npm-launcher v1.2.1",
+      "publishedAt": "2026-12-09T04:09:11Z",
+      "url": "https://github.com/mcp-tool-shop-org/npm-launcher/releases/tag/v1.2.1",
+      "prerelease": false
+    }
   },
   {
     "name": "Offrig",
@@ -2234,7 +2633,14 @@
     "lane": "shipped",
     "catalogLane": "shipped",
     "docs": "https://mcp-tool-shop-org.github.io/offrig/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v1.4.4",
+      "name": "offrig 1.4.4",
+      "publishedAt": "2026-12-09T18:34:42Z",
+      "url": "https://github.com/mcp-tool-shop-org/offrig/releases/tag/v1.4.4",
+      "prerelease": false
+    }
   },
   {
     "name": "Plain Sight",
@@ -2267,7 +2673,14 @@
     ],
     "catalogLane": "shipped",
     "docs": "https://mcp-tool-shop-org.github.io/plain-sight/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v1.1.0",
+      "name": "v1.1.0 — the dataset lane can no longer mislabel silently",
+      "publishedAt": "2026-08-20T20:25:46Z",
+      "url": "https://github.com/mcp-tool-shop-org/plain-sight/releases/tag/v1.1.0",
+      "prerelease": false
+    }
   },
   {
     "name": "Polyglot MCP",
@@ -2303,7 +2716,14 @@
       "npm": "@mcptoolshop/polyglot-mcp"
     },
     "docs": "https://mcp-tool-shop-org.github.io/polyglot-mcp/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v1.12.3",
+      "name": "v1.12.3",
+      "publishedAt": "2026-12-09T00:13:15Z",
+      "url": "https://github.com/mcp-tool-shop-org/polyglot-mcp/releases/tag/v1.12.3",
+      "prerelease": false
+    }
   },
   {
     "name": "Portlight",
@@ -2338,7 +2758,14 @@
       "pypi": "portlight"
     },
     "docs": "https://mcp-tool-shop-org.github.io/portlight/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v2.1.1",
+      "name": "portlight v2.1.1",
+      "publishedAt": "2026-12-09T04:21:46Z",
+      "url": "https://github.com/mcp-tool-shop-org/portlight/releases/tag/v2.1.1",
+      "prerelease": false
+    }
   },
   {
     "name": "Portlight Bounty",
@@ -2367,7 +2794,14 @@
     "lane": "active_lab",
     "catalogLane": "in-development",
     "docs": "https://mcp-tool-shop-org.github.io/portlight-bounty/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v0.3.2",
+      "name": "v0.3.2",
+      "publishedAt": "2026-10-18T18:04:57Z",
+      "url": "https://github.com/mcp-tool-shop-org/portlight-bounty/releases/tag/v0.3.2",
+      "prerelease": false
+    }
   },
   {
     "name": "Portlight Ships",
@@ -2467,7 +2901,14 @@
       "pypi": "prism-verify"
     },
     "docs": "https://mcp-tool-shop-org.github.io/prism-verify/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v1.7.4",
+      "name": "prism-verify v1.7.4",
+      "publishedAt": "2026-12-09T04:13:11Z",
+      "url": "https://github.com/mcp-tool-shop-org/prism-verify/releases/tag/v1.7.4",
+      "prerelease": false
+    }
   },
   {
     "name": "Prompt Craft",
@@ -2501,7 +2942,14 @@
       "pypi": "prompt-crafter"
     },
     "docs": "https://mcp-tool-shop-org.github.io/prompt-craft/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v1.0.2",
+      "name": "prompt-craft v1.0.2",
+      "publishedAt": "2026-12-09T04:39:42Z",
+      "url": "https://github.com/mcp-tool-shop-org/prompt-craft/releases/tag/v1.0.2",
+      "prerelease": false
+    }
   },
   {
     "name": "Reasoning Dataset Lab",
@@ -2538,7 +2986,14 @@
       "pypi": "reasoning-dataset-lab"
     },
     "docs": "https://mcp-tool-shop-org.github.io/reasoning-dataset-lab/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v0.8.2",
+      "name": "reasoning-dataset-lab v0.8.2",
+      "publishedAt": "2026-12-09T05:12:13Z",
+      "url": "https://github.com/mcp-tool-shop-org/reasoning-dataset-lab/releases/tag/v0.8.2",
+      "prerelease": false
+    }
   },
   {
     "name": "Record Index",
@@ -2570,7 +3025,14 @@
       "pypi": "record-index"
     },
     "docs": "https://mcp-tool-shop-org.github.io/record-index/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v0.1.1",
+      "name": "record-index v0.1.1",
+      "publishedAt": "2026-12-09T04:35:27Z",
+      "url": "https://github.com/mcp-tool-shop-org/record-index/releases/tag/v0.1.1",
+      "prerelease": false
+    }
   },
   {
     "name": "Registry Stats",
@@ -2613,7 +3075,14 @@
       "npm": "@mcptoolshop/registry-stats"
     },
     "docs": "https://mcp-tool-shop-org.github.io/registry-stats/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v3.5.1",
+      "name": "v3.5.1",
+      "publishedAt": "2026-12-09T00:34:52Z",
+      "url": "https://github.com/mcp-tool-shop-org/registry-stats/releases/tag/v3.5.1",
+      "prerelease": false
+    }
   },
   {
     "name": "Repo Dataset",
@@ -2649,7 +3118,14 @@
       "npm": "@mcptoolshop/repo-dataset"
     },
     "docs": "https://mcp-tool-shop-org.github.io/repo-dataset/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v1.2.2",
+      "name": "v1.2.2",
+      "publishedAt": "2026-12-09T00:33:19Z",
+      "url": "https://github.com/mcp-tool-shop-org/repo-dataset/releases/tag/v1.2.2",
+      "prerelease": false
+    }
   },
   {
     "name": "Repo Knowledge",
@@ -2688,7 +3164,14 @@
       "npm": "@mcptoolshop/repo-knowledge"
     },
     "docs": "https://mcp-tool-shop-org.github.io/repo-knowledge/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v2.1.4",
+      "name": "v2.1.4",
+      "publishedAt": "2026-12-09T00:37:18Z",
+      "url": "https://github.com/mcp-tool-shop-org/repo-knowledge/releases/tag/v2.1.4",
+      "prerelease": false
+    }
   },
   {
     "name": "Repomesh",
@@ -2705,7 +3188,7 @@
     "featured": false,
     "stars": 0,
     "language": "JavaScript",
-    "updatedAt": "2026-12-09T19:46:14Z",
+    "updatedAt": "2026-12-10T19:43:19Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
@@ -2724,7 +3207,14 @@
       "npm": "@mcptoolshop/repomesh"
     },
     "docs": "https://mcp-tool-shop-org.github.io/repomesh/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v2.5.4",
+      "name": "v2.5.4",
+      "publishedAt": "2026-12-10T19:30:30Z",
+      "url": "https://github.com/mcp-tool-shop-org/repomesh/releases/tag/v2.5.4",
+      "prerelease": false
+    }
   },
   {
     "name": "Research Packs",
@@ -2786,7 +3276,14 @@
       "npm": "@mcptoolshop/rig-bridge"
     },
     "docs": "https://mcp-tool-shop-org.github.io/rig-bridge/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v1.0.2",
+      "name": "v1.0.2",
+      "publishedAt": "2026-05-16T00:57:35Z",
+      "url": "https://github.com/mcp-tool-shop-org/rig-bridge/releases/tag/v1.0.2",
+      "prerelease": false
+    }
   },
   {
     "name": "Rnd",
@@ -2803,7 +3300,7 @@
     "featured": false,
     "stars": 0,
     "language": "Python",
-    "updatedAt": "2026-12-09T04:37:34Z",
+    "updatedAt": "2026-12-11T06:09:11Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
@@ -2820,7 +3317,14 @@
       "pypi": "mcptoolshop-rnd"
     },
     "docs": "https://mcp-tool-shop-org.github.io/rnd/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v1.4.0.0.1",
+      "name": "mcptoolshop-rnd v1.4.0.0.1",
+      "publishedAt": "2026-12-09T04:39:53Z",
+      "url": "https://github.com/mcp-tool-shop-org/rnd/releases/tag/v1.4.0.0.1",
+      "prerelease": false
+    }
   },
   {
     "name": "Rnd Data",
@@ -2837,7 +3341,7 @@
     "featured": false,
     "stars": 0,
     "language": "Python",
-    "updatedAt": "2026-12-09T04:33:52Z",
+    "updatedAt": "2026-12-10T09:34:22Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
@@ -2857,7 +3361,14 @@
       "pypi": "rnd-data"
     },
     "docs": "https://mcp-tool-shop-org.github.io/rnd-data/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v0.1.1",
+      "name": "rnd-data v0.1.1",
+      "publishedAt": "2026-12-09T04:37:45Z",
+      "url": "https://github.com/mcp-tool-shop-org/rnd-data/releases/tag/v0.1.1",
+      "prerelease": false
+    }
   },
   {
     "name": "Role Set",
@@ -2888,7 +3399,14 @@
       "pypi": "role-set"
     },
     "docs": "https://mcp-tool-shop-org.github.io/role-set/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v0.3.1",
+      "name": "role-set v0.3.1",
+      "publishedAt": "2026-12-09T04:47:48Z",
+      "url": "https://github.com/mcp-tool-shop-org/role-set/releases/tag/v0.3.1",
+      "prerelease": false
+    }
   },
   {
     "name": "Roll",
@@ -2924,7 +3442,14 @@
       "npm": "@mcptoolshop/roll"
     },
     "docs": "https://mcp-tool-shop-org.github.io/roll/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v2.1.6",
+      "name": "roll v2.1.6",
+      "publishedAt": "2026-12-09T00:27:24Z",
+      "url": "https://github.com/mcp-tool-shop-org/roll/releases/tag/v2.1.6",
+      "prerelease": false
+    }
   },
   {
     "name": "RunForge",
@@ -2983,7 +3508,14 @@
     ],
     "catalogLane": "shipped",
     "docs": "https://mcp-tool-shop-org.github.io/runforge-vscode/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v1.2.4",
+      "name": "v1.2.4",
+      "publishedAt": "2026-12-09T05:50:23Z",
+      "url": "https://github.com/mcp-tool-shop-org/runforge-vscode/releases/tag/v1.2.4",
+      "prerelease": false
+    }
   },
   {
     "name": "Scalarscope",
@@ -3011,7 +3543,14 @@
     "lane": "active_lab",
     "catalogLane": "in-development",
     "docs": "https://mcp-tool-shop-org.github.io/scalarscope/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v3.1.2.1",
+      "name": "v3.1.2.1",
+      "publishedAt": "2026-12-09T05:55:15Z",
+      "url": "https://github.com/mcp-tool-shop-org/scalarscope/releases/tag/v3.1.2.1",
+      "prerelease": false
+    }
   },
   {
     "name": "Sense Si",
@@ -3075,7 +3614,14 @@
       "npm": "@mcptoolshop/sensor-humor"
     },
     "docs": "https://mcp-tool-shop-org.github.io/sensor-humor/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v1.3.4",
+      "name": "sensor-humor v1.3.4",
+      "publishedAt": "2026-12-09T05:17:24Z",
+      "url": "https://github.com/mcp-tool-shop-org/sensor-humor/releases/tag/v1.3.4",
+      "prerelease": false
+    }
   },
   {
     "name": "Session Record",
@@ -3136,7 +3682,14 @@
       "npm": "@si-jam-sessions/si-jam-sessions"
     },
     "docs": "https://mcp-tool-shop-org.github.io/si-jam-sessions/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v0.2.3",
+      "name": "si-jam-sessions v0.2.3",
+      "publishedAt": "2026-12-09T05:56:17Z",
+      "url": "https://github.com/mcp-tool-shop-org/si-jam-sessions/releases/tag/v0.2.3",
+      "prerelease": false
+    }
   },
   {
     "name": "Si RPG Engine",
@@ -3166,7 +3719,14 @@
     "lane": "active_lab",
     "catalogLane": "in-development",
     "docs": "https://mcp-tool-shop-org.github.io/si-rpg-engine/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v0.4.2",
+      "name": "v0.4.2",
+      "publishedAt": "2026-12-07T20:30:56Z",
+      "url": "https://github.com/mcp-tool-shop-org/si-rpg-engine/releases/tag/v0.4.2",
+      "prerelease": false
+    }
   },
   {
     "name": "Sovereign",
@@ -3199,7 +3759,14 @@
       "npm": "@mcptoolshop/sovereign"
     },
     "docs": "https://mcp-tool-shop-org.github.io/sovereign/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v1.5.4",
+      "name": "Sovereign v1.5.4",
+      "publishedAt": "2026-12-09T05:18:51Z",
+      "url": "https://github.com/mcp-tool-shop-org/sovereign/releases/tag/v1.5.4",
+      "prerelease": false
+    }
   },
   {
     "name": "Sovereignty",
@@ -3244,7 +3811,14 @@
       "pypi": "sovereignty-game"
     },
     "docs": "https://mcp-tool-shop-org.github.io/sovereignty/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v2.4.2",
+      "name": "v2.4.2",
+      "publishedAt": "2026-12-09T06:12:53Z",
+      "url": "https://github.com/mcp-tool-shop-org/sovereignty/releases/tag/v2.4.2",
+      "prerelease": false
+    }
   },
   {
     "name": "Sprite Foundry 2p5d",
@@ -3368,7 +3942,14 @@
       "pypi": "star-freight"
     },
     "docs": "https://mcp-tool-shop-org.github.io/star-freight/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v1.0.4",
+      "name": "Star Freight v1.0.4",
+      "publishedAt": "2026-12-09T05:51:02Z",
+      "url": "https://github.com/mcp-tool-shop-org/star-freight/releases/tag/v1.0.4",
+      "prerelease": false
+    }
   },
   {
     "name": "Star Freight Client",
@@ -3425,7 +4006,14 @@
     "area": "image-and-media-pipelines",
     "catalogLane": "shipped",
     "docs": "https://mcp-tool-shop-org.github.io/stillpoint/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v1.1.0",
+      "name": "v1.1.0 — Dogfood Swarm",
+      "publishedAt": "2026-03-29T06:41:33Z",
+      "url": "https://github.com/mcp-tool-shop-org/stillpoint/releases/tag/v1.1.0",
+      "prerelease": false
+    }
   },
   {
     "name": "Studio Harness",
@@ -3491,7 +4079,14 @@
       "npm": "@mcptoolshop/style-dataset-lab"
     },
     "docs": "https://mcp-tool-shop-org.github.io/style-dataset-lab/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v3.7.1",
+      "name": "v3.7.1",
+      "publishedAt": "2026-12-08T23:59:36Z",
+      "url": "https://github.com/mcp-tool-shop-org/style-dataset-lab/releases/tag/v3.7.1",
+      "prerelease": false
+    }
   },
   {
     "name": "Synthesis",
@@ -3522,7 +4117,14 @@
       "npm": "@mcptoolshop/synthesis"
     },
     "docs": "https://mcp-tool-shop-org.github.io/synthesis/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v1.3.5",
+      "name": "v1.3.5",
+      "publishedAt": "2026-12-09T05:54:04Z",
+      "url": "https://github.com/mcp-tool-shop-org/synthesis/releases/tag/v1.3.5",
+      "prerelease": false
+    }
   },
   {
     "name": "Taste Engine",
@@ -3557,7 +4159,14 @@
       "npm": "@mcptoolshop/taste-engine"
     },
     "docs": "https://mcp-tool-shop-org.github.io/taste-engine/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v1.0.4",
+      "name": "taste-engine v1.0.4",
+      "publishedAt": "2026-12-09T05:57:22Z",
+      "url": "https://github.com/mcp-tool-shop-org/taste-engine/releases/tag/v1.0.4",
+      "prerelease": false
+    }
   },
   {
     "name": "Understanding Dataset Lab",
@@ -3590,7 +4199,14 @@
     "lane": "active_lab",
     "catalogLane": "in-development",
     "docs": "https://mcp-tool-shop-org.github.io/understanding-dataset-lab/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v0.1.0",
+      "name": "v0.1.0 (prototype)",
+      "publishedAt": "2026-11-04T02:08:32Z",
+      "url": "https://github.com/mcp-tool-shop-org/understanding-dataset-lab/releases/tag/v0.1.0",
+      "prerelease": true
+    }
   },
   {
     "name": "Visual Design Bible",
@@ -3648,7 +4264,14 @@
       "npm": "@mcptoolshop/vocal-synth-engine"
     },
     "docs": "https://mcp-tool-shop-org.github.io/vocal-synth-engine/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v1.1.4",
+      "name": "v1.1.4",
+      "publishedAt": "2026-12-09T05:57:04Z",
+      "url": "https://github.com/mcp-tool-shop-org/vocal-synth-engine/releases/tag/v1.1.4",
+      "prerelease": false
+    }
   },
   {
     "name": "Watchdog",
@@ -3681,7 +4304,14 @@
     "lane": "shipped",
     "catalogLane": "shipped",
     "docs": "https://mcp-tool-shop-org.github.io/watchdog/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v1.1.3",
+      "name": "v1.1.3",
+      "publishedAt": "2026-11-26T18:36:10Z",
+      "url": "https://github.com/mcp-tool-shop-org/watchdog/releases/tag/v1.1.3",
+      "prerelease": false
+    }
   },
   {
     "name": "WebSketch IR",
@@ -3715,7 +4345,14 @@
       "npm": "@mcptoolshop/websketch-ir"
     },
     "docs": "https://mcp-tool-shop-org.github.io/websketch-ir/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v2.3.2",
+      "name": "v2.3.2",
+      "publishedAt": "2026-12-09T18:34:44Z",
+      "url": "https://github.com/mcp-tool-shop-org/websketch-ir/releases/tag/v2.3.2",
+      "prerelease": false
+    }
   },
   {
     "name": "XRPL Camp",
@@ -3763,7 +4400,14 @@
       "pypi": "xrpl-camp"
     },
     "docs": "https://mcp-tool-shop-org.github.io/xrpl-camp/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v1.6.2",
+      "name": "xrpl-camp v1.6.2",
+      "publishedAt": "2026-12-09T06:10:11Z",
+      "url": "https://github.com/mcp-tool-shop-org/xrpl-camp/releases/tag/v1.6.2",
+      "prerelease": false
+    }
   },
   {
     "name": "XRPL Creator Capsule",
@@ -3796,7 +4440,14 @@
     "area": "ledger-and-verification",
     "catalogLane": "shipped",
     "docs": "https://mcp-tool-shop-org.github.io/xrpl-creator-capsule/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v1.1.0",
+      "name": "v1.1.0 — hardening and humanization",
+      "publishedAt": "2026-08-26T17:36:37Z",
+      "url": "https://github.com/mcp-tool-shop-org/xrpl-creator-capsule/releases/tag/v1.1.0",
+      "prerelease": false
+    }
   },
   {
     "name": "XRPL Lab",
@@ -3828,6 +4479,13 @@
       "pypi": "xrpl-lab"
     },
     "docs": "https://mcp-tool-shop-org.github.io/xrpl-lab/",
-    "catalogued": true
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v2.8.3",
+      "name": "XRPL Lab v2.8.3",
+      "publishedAt": "2026-12-09T19:36:13Z",
+      "url": "https://github.com/mcp-tool-shop-org/xrpl-lab/releases/tag/v2.8.3",
+      "prerelease": false
+    }
   }
 ]
