@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "picks": [
     {
       "slug": "websketch-ir",
@@ -9,8 +9,15 @@
       ]
     },
     {
-      "slug": "accessibility-suite",
-      "reason": "Unified monorepo for accessibility testing, evidence generation, and WCAG compliance tooling",
+      "slug": "xrpl-camp",
+      "reason": "Learn the XRP Ledger in one sitting - six guided lessons on Testnet, ending in a record anyone can verify against the ledger",
+      "signals": [
+        "popular"
+      ]
+    },
+    {
+      "slug": "vocal-synth-engine",
+      "reason": "Deterministic vocal instrument engine — additive synthesis with formant control, 15 voice presets, real-time WebSocket streaming, MCP server, and cockpit UI",
       "signals": [
         "popular"
       ]
@@ -34,13 +41,6 @@
       "reason": "Structured feedback loops for improving AI behavior through iteration",
       "signals": [
         "featured"
-      ]
-    },
-    {
-      "slug": "xrpl-camp",
-      "reason": "Learn the XRP Ledger in one sitting - six guided lessons on Testnet, ending in a record anyone can verify against the ledger",
-      "signals": [
-        "popular"
       ]
     }
   ]

@@ -1700,8 +1700,7 @@
       "google-colab",
       "mcp",
       "ollama",
-      "sharding",
-      "typescript"
+      "sharding"
     ],
     "featured": false,
     "stars": 0,
@@ -1710,6 +1709,12 @@
     "registered": false,
     "unlisted": true,
     "deprecated": false,
+    "category": "mcp-core",
+    "stability": "beta",
+    "kind": "cli",
+    "install": "npx colab-compute",
+    "tagline": "Zero-dependency Node.js/TypeScript engine and CLI for Google Colab Compute Units —...",
+    "needsHumanReview": true,
     "latestRelease": {
       "tag": "v0.1.0",
       "name": "v0.1.0",
@@ -3621,10 +3626,7 @@
       "llm",
       "mcp",
       "ollama",
-      "piper",
-      "piper-tts",
-      "tts",
-      "typescript"
+      "piper"
     ],
     "featured": false,
     "stars": 0,
@@ -3633,7 +3635,12 @@
     "registered": false,
     "unlisted": true,
     "deprecated": false,
+    "category": "voice",
+    "stability": "stable",
+    "kind": "library",
     "install": "npx @mcptoolshop/sensor-humor",
+    "tagline": "MCP comedy sidekick — gives LLMs a sense of humor via Ollama-powered comedic personality.",
+    "needsHumanReview": true,
     "lane": "shipped",
     "surfaceEligible": true,
     "area": "mcp-servers",

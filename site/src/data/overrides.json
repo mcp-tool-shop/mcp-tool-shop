@@ -336,6 +336,22 @@
     "tagline": "AI governance attestation layer — structural truth for autonomous systems.",
     "needsHumanReview": true
   },
+  "colab-compute": {
+    "tags": [
+      "colab",
+      "compute-units",
+      "google-colab",
+      "mcp",
+      "ollama",
+      "sharding"
+    ],
+    "category": "mcp-core",
+    "stability": "beta",
+    "kind": "cli",
+    "install": "npx colab-compute",
+    "tagline": "Zero-dependency Node.js/TypeScript engine and CLI for Google Colab Compute Units —...",
+    "needsHumanReview": true
+  },
   "colab-runner": {
     "tags": [
       "cli",
@@ -1244,7 +1260,20 @@
     "needsHumanReview": true
   },
   "sensor-humor": {
+    "tags": [
+      "comedy",
+      "humor",
+      "llm",
+      "mcp",
+      "ollama",
+      "piper"
+    ],
+    "category": "voice",
+    "stability": "stable",
+    "kind": "library",
     "install": "npx @mcptoolshop/sensor-humor",
+    "tagline": "MCP comedy sidekick — gives LLMs a sense of humor via Ollama-powered comedic personality.",
+    "needsHumanReview": true,
     "lane": "active_lab",
     "surfaceEligible": true
   },
