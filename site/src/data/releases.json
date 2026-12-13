@@ -1,5 +1,55 @@
 [
   {
+    "repo": "ai-rpg-engine",
+    "toolName": "AI RPG Engine",
+    "tag": "v4.1.0",
+    "name": "v4.1.0 — Browser-Pure Runtime & Conditional Exports",
+    "body": [],
+    "publishedAt": "2026-12-13T01:03:50Z",
+    "url": "https://github.com/mcp-tool-shop-org/ai-rpg-engine/releases/tag/v4.1.0",
+    "prerelease": false
+  },
+  {
+    "repo": "roll",
+    "toolName": "Roll",
+    "tag": "v2.1.7",
+    "name": "roll v2.1.7",
+    "body": [],
+    "publishedAt": "2026-12-13T01:03:29Z",
+    "url": "https://github.com/mcp-tool-shop-org/roll/releases/tag/v2.1.7",
+    "prerelease": false
+  },
+  {
+    "repo": "colab-compute",
+    "toolName": "Colab Compute",
+    "tag": "v0.2.0",
+    "name": "colab-compute v0.2.0",
+    "body": [],
+    "publishedAt": "2026-12-12T23:58:43Z",
+    "url": "https://github.com/mcp-tool-shop-org/colab-compute/releases/tag/v0.2.0",
+    "prerelease": false
+  },
+  {
+    "repo": "sensor-humor",
+    "toolName": "Sensor Humor",
+    "tag": "v1.6.0",
+    "name": "sensor-humor v1.6.0",
+    "body": [],
+    "publishedAt": "2026-12-12T23:27:55Z",
+    "url": "https://github.com/mcp-tool-shop-org/sensor-humor/releases/tag/v1.6.0",
+    "prerelease": false
+  },
+  {
+    "repo": "mcp-voice-soundboard",
+    "toolName": "MCP Voice Soundboard",
+    "tag": "v2.5.9",
+    "name": "v2.5.9 (npm @mcptoolshop/voice-soundboard-core & -mcp v1.2.0)",
+    "body": [],
+    "publishedAt": "2026-12-12T23:02:12Z",
+    "url": "https://github.com/mcp-tool-shop-org/mcp-voice-soundboard/releases/tag/v2.5.9",
+    "prerelease": false
+  },
+  {
     "repo": "vocal-synth-engine",
     "toolName": "Vocal Synth Engine",
     "tag": "v1.1.6",
@@ -526,61 +576,6 @@
     ],
     "publishedAt": "2026-12-09T05:17:24Z",
     "url": "https://github.com/mcp-tool-shop-org/sensor-humor/releases/tag/v1.3.4",
-    "prerelease": false
-  },
-  {
-    "repo": "reasoning-dataset-lab",
-    "toolName": "Reasoning Dataset Lab",
-    "tag": "v0.8.2",
-    "name": "reasoning-dataset-lab v0.8.2",
-    "body": [],
-    "publishedAt": "2026-12-09T05:12:13Z",
-    "url": "https://github.com/mcp-tool-shop-org/reasoning-dataset-lab/releases/tag/v0.8.2",
-    "prerelease": false
-  },
-  {
-    "repo": "role-set",
-    "toolName": "Role Set",
-    "tag": "v0.3.1",
-    "name": "role-set v0.3.1",
-    "body": [],
-    "publishedAt": "2026-12-09T04:47:48Z",
-    "url": "https://github.com/mcp-tool-shop-org/role-set/releases/tag/v0.3.1",
-    "prerelease": false
-  },
-  {
-    "repo": "rnd",
-    "toolName": "Rnd",
-    "tag": "v1.4.0.0.1",
-    "name": "mcptoolshop-rnd v1.4.0.0.1",
-    "body": [],
-    "publishedAt": "2026-12-09T04:39:53Z",
-    "url": "https://github.com/mcp-tool-shop-org/rnd/releases/tag/v1.4.0.0.1",
-    "prerelease": false
-  },
-  {
-    "repo": "prompt-craft",
-    "toolName": "Prompt Craft",
-    "tag": "v1.0.2",
-    "name": "prompt-craft v1.0.2",
-    "body": [],
-    "publishedAt": "2026-12-09T04:39:42Z",
-    "url": "https://github.com/mcp-tool-shop-org/prompt-craft/releases/tag/v1.0.2",
-    "prerelease": false
-  },
-  {
-    "repo": "research-os",
-    "toolName": "Research OS",
-    "tag": "v0.15.3",
-    "name": "v0.15.3",
-    "body": [
-      "Linear-time string trimming in slugify and normalizeOllamaHost. Replaced polynomial backtracking regexes with bounded linear scans in src/intake/scaffold.ts and src/sources/extractors/ollama-intern.ts (fixes CodeQL…",
-      "OpenSSF Scorecard & Best Practices hardening. Added .github/workflows/scorecard.yml, OpenSSF Best Practices passing badge, CONTRIBUTING.md, updated SECURITY.md disclosure timeline and supported versions,…",
-      "Dependency security updates. Updated lockfiles and dependencies including minimatch (>=11.0.10), cross-spawn (7.1.2), commander (15.1.0), better-sqlite3 (13.2.0), @modelcontextprotocol/sdk (1.32.2), and yaml (2.9.1).",
-      "Property fuzzing & CI stability. Added fast-check property-based fuzzing tests (test/fuzz.test.ts), regression tests for slugify and normalizeOllamaHost, docs-only paths-ignore in ci.yml, Atlas 1.28.0 map pin, and an…"
-    ],
-    "publishedAt": "2026-12-09T04:38:59Z",
-    "url": "https://github.com/mcp-tool-shop-org/research-os/releases/tag/v0.15.3",
     "prerelease": false
   }
 ]

@@ -193,7 +193,7 @@
     "featured": true,
     "stars": 0,
     "language": "Python",
-    "updatedAt": "2026-12-09T04:13:03Z",
+    "updatedAt": "2026-12-12T23:02:11Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
@@ -219,10 +219,10 @@
     "docs": "https://mcp-tool-shop-org.github.io/mcp-voice-soundboard/",
     "catalogued": true,
     "latestRelease": {
-      "tag": "v2.5.8",
-      "name": "v2.5.8",
-      "publishedAt": "2026-12-09T04:13:11Z",
-      "url": "https://github.com/mcp-tool-shop-org/mcp-voice-soundboard/releases/tag/v2.5.8",
+      "tag": "v2.5.9",
+      "name": "v2.5.9 (npm @mcptoolshop/voice-soundboard-core & -mcp v1.2.0)",
+      "publishedAt": "2026-12-12T23:02:12Z",
+      "url": "https://github.com/mcp-tool-shop-org/mcp-voice-soundboard/releases/tag/v2.5.9",
       "prerelease": false
     }
   },
@@ -284,7 +284,7 @@
     "featured": false,
     "stars": 11,
     "language": "TypeScript",
-    "updatedAt": "2026-12-09T01:39:35Z",
+    "updatedAt": "2026-12-13T01:03:50Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
@@ -301,10 +301,10 @@
     "docs": "https://mcp-tool-shop-org.github.io/ai-rpg-engine/",
     "catalogued": true,
     "latestRelease": {
-      "tag": "v4.0.2",
-      "name": "v4.0.2",
-      "publishedAt": "2026-12-09T01:39:42Z",
-      "url": "https://github.com/mcp-tool-shop-org/ai-rpg-engine/releases/tag/v4.0.2",
+      "tag": "v4.1.0",
+      "name": "v4.1.0 — Browser-Pure Runtime & Conditional Exports",
+      "publishedAt": "2026-12-13T01:03:50Z",
+      "url": "https://github.com/mcp-tool-shop-org/ai-rpg-engine/releases/tag/v4.1.0",
       "prerelease": false
     }
   },
@@ -1506,7 +1506,7 @@
     "featured": false,
     "stars": 0,
     "language": "TypeScript",
-    "updatedAt": "2026-12-11T07:26:47Z",
+    "updatedAt": "2026-12-12T23:52:53Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
@@ -1693,7 +1693,7 @@
   {
     "name": "Colab Compute",
     "repo": "colab-compute",
-    "description": "Zero-dependency Node.js/TypeScript engine and CLI for Google Colab Compute Units — T4-first fallback, Ollama-over-Colab, and 2x T4 horizontal sharding",
+    "description": "Zero-dependency Node.js/TypeScript engine and CLI for spending Google Colab Compute Units safely — T4-first capacity fallback, ToS-compliant Ollama-over-Colab, 2x T4 horizontal task sharding, CU budget caps, and orphan-VM cleanup.",
     "tags": [
       "colab",
       "compute-units",
@@ -1705,7 +1705,7 @@
     "featured": false,
     "stars": 0,
     "language": "TypeScript",
-    "updatedAt": "2026-12-11T12:59:17Z",
+    "updatedAt": "2026-12-13T00:13:23Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
@@ -1716,10 +1716,10 @@
     "tagline": "Zero-dependency Node.js/TypeScript engine and CLI for Google Colab Compute Units —...",
     "needsHumanReview": true,
     "latestRelease": {
-      "tag": "v0.1.0",
-      "name": "v0.1.0",
-      "publishedAt": "2026-12-11T13:01:42Z",
-      "url": "https://github.com/mcp-tool-shop-org/colab-compute/releases/tag/v0.1.0",
+      "tag": "v0.2.0",
+      "name": "colab-compute v0.2.0",
+      "publishedAt": "2026-12-12T23:58:43Z",
+      "url": "https://github.com/mcp-tool-shop-org/colab-compute/releases/tag/v0.2.0",
       "prerelease": false
     }
   },
@@ -3333,7 +3333,7 @@
     "featured": false,
     "stars": 0,
     "language": "Python",
-    "updatedAt": "2026-12-11T12:18:37Z",
+    "updatedAt": "2026-12-12T23:34:26Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
@@ -3456,7 +3456,7 @@
     "featured": false,
     "stars": 0,
     "language": "Rust",
-    "updatedAt": "2026-12-09T18:47:52Z",
+    "updatedAt": "2026-12-13T01:01:25Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
@@ -3477,10 +3477,10 @@
     "docs": "https://mcp-tool-shop-org.github.io/roll/",
     "catalogued": true,
     "latestRelease": {
-      "tag": "v2.1.6",
-      "name": "roll v2.1.6",
-      "publishedAt": "2026-12-09T00:27:24Z",
-      "url": "https://github.com/mcp-tool-shop-org/roll/releases/tag/v2.1.6",
+      "tag": "v2.1.7",
+      "name": "roll v2.1.7",
+      "publishedAt": "2026-12-13T01:03:29Z",
+      "url": "https://github.com/mcp-tool-shop-org/roll/releases/tag/v2.1.7",
       "prerelease": false
     }
   },
@@ -3631,7 +3631,7 @@
     "featured": false,
     "stars": 0,
     "language": "TypeScript",
-    "updatedAt": "2026-12-11T13:44:12Z",
+    "updatedAt": "2026-12-12T23:26:15Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
@@ -3651,10 +3651,10 @@
     "docs": "https://mcp-tool-shop-org.github.io/sensor-humor/",
     "catalogued": true,
     "latestRelease": {
-      "tag": "v1.5.0",
-      "name": "sensor-humor v1.5.0",
-      "publishedAt": "2026-12-11T13:55:55Z",
-      "url": "https://github.com/mcp-tool-shop-org/sensor-humor/releases/tag/v1.5.0",
+      "tag": "v1.6.0",
+      "name": "sensor-humor v1.6.0",
+      "publishedAt": "2026-12-12T23:27:55Z",
+      "url": "https://github.com/mcp-tool-shop-org/sensor-humor/releases/tag/v1.6.0",
       "prerelease": false
     }
   },
