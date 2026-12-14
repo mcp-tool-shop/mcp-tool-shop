@@ -1344,16 +1344,20 @@
   },
   "site-theme": {
     "tags": [
-      "mcp"
+      "astro",
+      "design-system",
+      "front-door",
+      "mcp",
+      "tailwind"
     ],
     "category": "mcp-core",
-    "stability": "experimental",
+    "stability": "stable",
     "kind": "library",
     "install": "npx @mcptoolshop/site-theme",
-    "tagline": "Shared Astro theme for MCP Tool Shop org repo landing pages.",
+    "tagline": "Multi-template Astro 7 toolkit plus front-door AI-native README / AGENTS.md verifier.",
     "screenshot": "/screenshots/site-theme.png",
     "screenshotType": "placeholder",
-    "lane": "active_lab",
+    "lane": "shipped",
     "surfaceEligible": true
   },
   "sovereign": {
