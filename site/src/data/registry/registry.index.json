@@ -207,6 +207,57 @@
     "capabilities": []
   },
   {
+    "id": "site-theme",
+    "name": "Site Theme",
+    "description": "Multi-template Astro 7 toolkit for landing pages, docs, portfolios, and SaaS dashboards — plus front-door, the zero-dependency AI-native README / AGENTS.md verifier and MCP server",
+    "verification": "none",
+    "keywords": [
+      "agents",
+      "agents.md",
+      "and",
+      "astro",
+      "dashboards",
+      "dependency",
+      "design-system",
+      "docs",
+      "door",
+      "evaluation",
+      "for",
+      "front",
+      "front-door",
+      "landing",
+      "mcp",
+      "multi",
+      "native",
+      "pages",
+      "plus",
+      "portfolios",
+      "readme",
+      "saas",
+      "server",
+      "site",
+      "template",
+      "the",
+      "theme",
+      "toolkit",
+      "verifier",
+      "zero"
+    ],
+    "tags": [
+      "agents",
+      "astro",
+      "design-system",
+      "evaluation",
+      "front-door",
+      "mcp"
+    ],
+    "bundle_membership": [
+      "agents",
+      "evaluation"
+    ],
+    "capabilities": []
+  },
+  {
     "id": "synthesis",
     "name": "Synthesis",
     "description": "Composable tool framework for building complex AI workflows",

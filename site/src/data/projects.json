@@ -62,7 +62,7 @@
     "featured": true,
     "stars": 2,
     "language": "TypeScript",
-    "updatedAt": "2026-12-11T13:40:29Z",
+    "updatedAt": "2026-12-13T21:24:46Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
@@ -82,10 +82,10 @@
     "docs": "https://mcp-tool-shop-org.github.io/ollama-intern-mcp/",
     "catalogued": true,
     "latestRelease": {
-      "tag": "v2.11.0",
-      "name": "v2.11.0",
-      "publishedAt": "2026-12-11T13:44:25Z",
-      "url": "https://github.com/mcp-tool-shop-org/ollama-intern-mcp/releases/tag/v2.11.0",
+      "tag": "v2.12.0",
+      "name": "v2.12.0",
+      "publishedAt": "2026-12-13T21:25:26Z",
+      "url": "https://github.com/mcp-tool-shop-org/ollama-intern-mcp/releases/tag/v2.12.0",
       "prerelease": false
     }
   },
@@ -141,7 +141,7 @@
     "featured": true,
     "stars": 1,
     "language": "Python",
-    "updatedAt": "2026-12-09T19:52:36Z",
+    "updatedAt": "2026-12-14T02:08:05Z",
     "registered": true,
     "unlisted": false,
     "deprecated": false,
@@ -174,10 +174,10 @@
     "docs": "https://mcp-tool-shop-org.github.io/tool-compass/",
     "catalogued": true,
     "latestRelease": {
-      "tag": "v2.5.12",
-      "name": "Tool Compass v2.5.12",
-      "publishedAt": "2026-12-09T19:56:16Z",
-      "url": "https://github.com/mcp-tool-shop-org/tool-compass/releases/tag/v2.5.12",
+      "tag": "v2.6.3",
+      "name": "Tool Compass v2.6.3",
+      "publishedAt": "2026-12-14T02:11:45Z",
+      "url": "https://github.com/mcp-tool-shop-org/tool-compass/releases/tag/v2.6.3",
       "prerelease": false
     }
   },
@@ -193,7 +193,7 @@
     "featured": true,
     "stars": 0,
     "language": "Python",
-    "updatedAt": "2026-12-12T23:02:11Z",
+    "updatedAt": "2026-12-13T21:39:38Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
@@ -219,10 +219,10 @@
     "docs": "https://mcp-tool-shop-org.github.io/mcp-voice-soundboard/",
     "catalogued": true,
     "latestRelease": {
-      "tag": "v2.5.9",
-      "name": "v2.5.9 (npm @mcptoolshop/voice-soundboard-core & -mcp v1.2.0)",
-      "publishedAt": "2026-12-12T23:02:12Z",
-      "url": "https://github.com/mcp-tool-shop-org/mcp-voice-soundboard/releases/tag/v2.5.9",
+      "tag": "v2.5.10",
+      "name": "v2.5.10 (npm @mcptoolshop/voice-soundboard-mcp v1.3.0)",
+      "publishedAt": "2026-12-13T21:39:40Z",
+      "url": "https://github.com/mcp-tool-shop-org/mcp-voice-soundboard/releases/tag/v2.5.10",
       "prerelease": false
     }
   },
@@ -323,7 +323,7 @@
     "featured": false,
     "stars": 7,
     "language": "TypeScript",
-    "updatedAt": "2026-12-09T05:58:05Z",
+    "updatedAt": "2026-12-13T20:50:49Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
@@ -340,10 +340,10 @@
     "docs": "https://mcp-tool-shop-org.github.io/world-forge/",
     "catalogued": true,
     "latestRelease": {
-      "tag": "v5.2.1",
-      "name": "v5.2.1",
-      "publishedAt": "2026-12-09T06:18:19Z",
-      "url": "https://github.com/mcp-tool-shop-org/world-forge/releases/tag/v5.2.1",
+      "tag": "v5.3.0",
+      "name": "v5.3.0",
+      "publishedAt": "2026-12-13T21:12:40Z",
+      "url": "https://github.com/mcp-tool-shop-org/world-forge/releases/tag/v5.3.0",
       "prerelease": false
     }
   },
@@ -357,7 +357,7 @@
     "featured": false,
     "stars": 6,
     "language": "TypeScript",
-    "updatedAt": "2026-12-11T22:58:22Z",
+    "updatedAt": "2026-12-13T20:06:20Z",
     "registered": true,
     "unlisted": false,
     "deprecated": false,
@@ -381,10 +381,10 @@
     "docs": "https://mcp-tool-shop-org.github.io/ai-jam-sessions/",
     "catalogued": true,
     "latestRelease": {
-      "tag": "v2.10.4",
-      "name": "v2.10.4",
-      "publishedAt": "2026-12-11T21:34:44Z",
-      "url": "https://github.com/mcp-tool-shop-org/ai-jam-sessions/releases/tag/v2.10.4",
+      "tag": "v2.11.0",
+      "name": "v2.11.0",
+      "publishedAt": "2026-12-13T20:16:03Z",
+      "url": "https://github.com/mcp-tool-shop-org/ai-jam-sessions/releases/tag/v2.11.0",
       "prerelease": false
     }
   },
@@ -443,7 +443,7 @@
     "featured": false,
     "stars": 3,
     "language": "Python",
-    "updatedAt": "2026-12-09T01:37:07Z",
+    "updatedAt": "2026-12-14T00:41:14Z",
     "registered": true,
     "unlisted": false,
     "deprecated": false,
@@ -465,10 +465,10 @@
     "docs": "https://mcp-tool-shop-org.github.io/audiobooker/",
     "catalogued": true,
     "latestRelease": {
-      "tag": "v3.1.1",
-      "name": "audiobooker v3.1.1",
-      "publishedAt": "2026-12-09T01:44:12Z",
-      "url": "https://github.com/mcp-tool-shop-org/audiobooker/releases/tag/v3.1.1",
+      "tag": "v3.2.0",
+      "name": "audiobooker v3.2.0",
+      "publishedAt": "2026-12-14T00:42:44Z",
+      "url": "https://github.com/mcp-tool-shop-org/audiobooker/releases/tag/v3.2.0",
       "prerelease": false
     }
   },
@@ -650,7 +650,7 @@
   {
     "name": "Site Theme",
     "repo": "site-theme",
-    "description": "Multi-template Astro toolkit for landing pages, docs, product sites, portfolios, and SaaS dashboards — plus front-door, the AI-native README / AGENTS.md verifier.",
+    "description": "Multi-template Astro 7 toolkit for landing pages, docs, portfolios, and SaaS dashboards — plus front-door, the zero-dependency AI-native README / AGENTS.md verifier and MCP server",
     "tags": [
       "astro",
       "design-system",
@@ -660,8 +660,8 @@
     ],
     "featured": false,
     "stars": 2,
-    "language": "TypeScript",
-    "updatedAt": "2026-12-14T02:45:00Z",
+    "language": "HTML",
+    "updatedAt": "2026-12-14T03:17:31Z",
     "registered": true,
     "unlisted": false,
     "deprecated": false,
@@ -684,10 +684,46 @@
     "latestRelease": {
       "tag": "v2.3.0",
       "name": "site-theme v2.3.0",
-      "publishedAt": "2026-12-14T02:50:00Z",
+      "publishedAt": "2026-12-14T03:18:32Z",
       "url": "https://github.com/mcp-tool-shop-org/site-theme/releases/tag/v2.3.0",
       "prerelease": false
     }
+  },
+  {
+    "name": "Sprite Foundry",
+    "repo": "sprite-foundry",
+    "description": "Headless sprite generation pipeline — ComfyUI + SQLite + Godot finish lab",
+    "tags": [
+      "8-direction",
+      "asset-pipeline",
+      "comfyui",
+      "controlnet",
+      "game-assets",
+      "godot",
+      "morphology",
+      "normal-maps",
+      "pixel-art",
+      "sprite"
+    ],
+    "featured": false,
+    "stars": 2,
+    "language": "Python",
+    "updatedAt": "2026-12-08T13:12:08Z",
+    "registered": false,
+    "unlisted": true,
+    "deprecated": false,
+    "tagline": "Headless sprite generation pipeline: ComfyUI, SQLite, and a Godot finish lab.",
+    "screenshot": "/screenshots/sprite-foundry.png",
+    "screenshotType": "placeholder",
+    "lane": "active_lab",
+    "surfaceEligible": true,
+    "area": "image-and-media-pipelines",
+    "also": [
+      "games-and-game-tooling"
+    ],
+    "catalogLane": "in-development",
+    "docs": "https://mcp-tool-shop-org.github.io/sprite-foundry/",
+    "catalogued": true
   },
   {
     "name": "Accessibility Suite",
@@ -823,7 +859,7 @@
     "featured": false,
     "stars": 1,
     "language": "TypeScript",
-    "updatedAt": "2026-12-07T21:50:52Z",
+    "updatedAt": "2026-12-13T21:42:34Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
@@ -841,10 +877,10 @@
     "docs": "https://mcp-tool-shop-org.github.io/glyphstudio/",
     "catalogued": true,
     "latestRelease": {
-      "tag": "v1.0.4",
-      "name": "v1.0.4",
-      "publishedAt": "2026-12-07T21:05:25Z",
-      "url": "https://github.com/mcp-tool-shop-org/glyphstudio/releases/tag/v1.0.4",
+      "tag": "v1.1.0",
+      "name": "v1.1.0",
+      "publishedAt": "2026-12-13T21:42:35Z",
+      "url": "https://github.com/mcp-tool-shop-org/glyphstudio/releases/tag/v1.1.0",
       "prerelease": false
     }
   },
@@ -1124,42 +1160,6 @@
     }
   },
   {
-    "name": "Sprite Foundry",
-    "repo": "sprite-foundry",
-    "description": "Headless sprite generation pipeline — ComfyUI + SQLite + Godot finish lab",
-    "tags": [
-      "8-direction",
-      "asset-pipeline",
-      "comfyui",
-      "controlnet",
-      "game-assets",
-      "godot",
-      "morphology",
-      "normal-maps",
-      "pixel-art",
-      "sprite"
-    ],
-    "featured": false,
-    "stars": 1,
-    "language": "Python",
-    "updatedAt": "2026-12-08T13:12:08Z",
-    "registered": false,
-    "unlisted": true,
-    "deprecated": false,
-    "tagline": "Headless sprite generation pipeline: ComfyUI, SQLite, and a Godot finish lab.",
-    "screenshot": "/screenshots/sprite-foundry.png",
-    "screenshotType": "placeholder",
-    "lane": "active_lab",
-    "surfaceEligible": true,
-    "area": "image-and-media-pipelines",
-    "also": [
-      "games-and-game-tooling"
-    ],
-    "catalogLane": "in-development",
-    "docs": "https://mcp-tool-shop-org.github.io/sprite-foundry/",
-    "catalogued": true
-  },
-  {
     "name": "Sprite Foundry Packs",
     "repo": "sprite-foundry-packs",
     "description": "Monorepo for all Sprite Foundry asset packs — 48px pixel-art sprites with albedo, normal, and depth maps",
@@ -1213,7 +1213,7 @@
     "featured": false,
     "stars": 1,
     "language": "TypeScript",
-    "updatedAt": "2026-12-10T13:32:38Z",
+    "updatedAt": "2026-12-13T20:33:50Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
@@ -1227,10 +1227,10 @@
     "docs": "https://mcp-tool-shop-org.github.io/storyboard-os/",
     "catalogued": true,
     "latestRelease": {
-      "tag": "v1.6.0",
-      "name": "storyboard-os v1.6.0",
-      "publishedAt": "2026-12-10T13:40:29Z",
-      "url": "https://github.com/mcp-tool-shop-org/storyboard-os/releases/tag/v1.6.0",
+      "tag": "v1.7.0",
+      "name": "storyboard-os v1.7.0",
+      "publishedAt": "2026-12-13T20:40:41Z",
+      "url": "https://github.com/mcp-tool-shop-org/storyboard-os/releases/tag/v1.7.0",
       "prerelease": false
     }
   },
@@ -2734,7 +2734,7 @@
     "featured": false,
     "stars": 0,
     "language": "TypeScript",
-    "updatedAt": "2026-12-11T13:44:28Z",
+    "updatedAt": "2026-12-13T21:56:30Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
@@ -2755,10 +2755,10 @@
     "docs": "https://mcp-tool-shop-org.github.io/polyglot-mcp/",
     "catalogued": true,
     "latestRelease": {
-      "tag": "v1.13.0",
-      "name": "v1.13.0 — Google Colab T4 + 2x T4 Language Sharding",
-      "publishedAt": "2026-12-11T13:44:29Z",
-      "url": "https://github.com/mcp-tool-shop-org/polyglot-mcp/releases/tag/v1.13.0",
+      "tag": "v1.14.0",
+      "name": "v1.14.0 — Tool Compass v2.6+ Progressive Gateway Integration",
+      "publishedAt": "2026-12-13T21:56:31Z",
+      "url": "https://github.com/mcp-tool-shop-org/polyglot-mcp/releases/tag/v1.14.0",
       "prerelease": false
     }
   },
@@ -3179,7 +3179,7 @@
     "featured": false,
     "stars": 0,
     "language": "TypeScript",
-    "updatedAt": "2026-12-09T00:34:59Z",
+    "updatedAt": "2026-12-13T21:38:57Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
@@ -3203,10 +3203,10 @@
     "docs": "https://mcp-tool-shop-org.github.io/repo-knowledge/",
     "catalogued": true,
     "latestRelease": {
-      "tag": "v2.1.4",
-      "name": "v2.1.4",
-      "publishedAt": "2026-12-09T00:37:18Z",
-      "url": "https://github.com/mcp-tool-shop-org/repo-knowledge/releases/tag/v2.1.4",
+      "tag": "v2.2.0",
+      "name": "v2.2.0",
+      "publishedAt": "2026-12-13T21:40:59Z",
+      "url": "https://github.com/mcp-tool-shop-org/repo-knowledge/releases/tag/v2.2.0",
       "prerelease": false
     }
   },
@@ -3225,7 +3225,7 @@
     "featured": false,
     "stars": 0,
     "language": "JavaScript",
-    "updatedAt": "2026-12-10T19:43:19Z",
+    "updatedAt": "2026-12-14T00:23:37Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
@@ -3337,7 +3337,7 @@
     "featured": false,
     "stars": 0,
     "language": "Python",
-    "updatedAt": "2026-12-12T23:34:26Z",
+    "updatedAt": "2026-12-13T16:11:42Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
@@ -3635,7 +3635,7 @@
     "featured": false,
     "stars": 0,
     "language": "TypeScript",
-    "updatedAt": "2026-12-12T23:26:15Z",
+    "updatedAt": "2026-12-13T21:40:13Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
@@ -3655,10 +3655,10 @@
     "docs": "https://mcp-tool-shop-org.github.io/sensor-humor/",
     "catalogued": true,
     "latestRelease": {
-      "tag": "v1.6.0",
-      "name": "sensor-humor v1.6.0",
-      "publishedAt": "2026-12-12T23:27:55Z",
-      "url": "https://github.com/mcp-tool-shop-org/sensor-humor/releases/tag/v1.6.0",
+      "tag": "v1.7.0",
+      "name": "sensor-humor v1.7.0",
+      "publishedAt": "2026-12-13T21:41:41Z",
+      "url": "https://github.com/mcp-tool-shop-org/sensor-humor/releases/tag/v1.7.0",
       "prerelease": false
     }
   },

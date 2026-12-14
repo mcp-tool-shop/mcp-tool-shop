@@ -143,6 +143,28 @@
       }
     },
     {
+      "id": "site-theme",
+      "name": "Site Theme",
+      "description": "Multi-template Astro 7 toolkit for landing pages, docs, portfolios, and SaaS dashboards — plus front-door, the zero-dependency AI-native README / AGENTS.md verifier and MCP server",
+      "repo": "https://github.com/mcp-tool-shop-org/site-theme",
+      "install": {
+        "type": "git",
+        "url": "https://github.com/mcp-tool-shop-org/site-theme.git",
+        "default_ref": "main"
+      },
+      "tags": [
+        "astro",
+        "design-system",
+        "front-door",
+        "mcp",
+        "agents",
+        "evaluation"
+      ],
+      "defaults": {
+        "safe_run": true
+      }
+    },
+    {
       "id": "synthesis",
       "name": "Synthesis",
       "description": "Composable tool framework for building complex AI workflows",
