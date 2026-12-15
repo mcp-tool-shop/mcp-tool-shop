@@ -1,5 +1,47 @@
 [
   {
+    "repo": "ai-jam-sessions",
+    "toolName": "AI Jam Sessions",
+    "tag": "v2.12.0",
+    "name": "v2.12.0",
+    "body": [],
+    "publishedAt": "2026-12-15T03:07:33Z",
+    "url": "https://github.com/mcp-tool-shop-org/ai-jam-sessions/releases/tag/v2.12.0",
+    "prerelease": false
+  },
+  {
+    "repo": "mcp-voice-soundboard",
+    "toolName": "MCP Voice Soundboard",
+    "tag": "v2.5.11",
+    "name": "v2.5.11 (npm @mcptoolshop/voice-soundboard-core v1.3.0 / @mcptoolshop/voice-soundboard-mcp v1.4.0)",
+    "body": [
+      "Ships @mcptoolshop/voice-soundboard-core@1.3.0 and @mcptoolshop/voice-soundboard-mcp@1.4.0 on npm alongside oice-soundboard==2.5.11 on PyPI and GHCR :2.5.11."
+    ],
+    "publishedAt": "2026-12-14T18:13:49Z",
+    "url": "https://github.com/mcp-tool-shop-org/mcp-voice-soundboard/releases/tag/v2.5.11",
+    "prerelease": false
+  },
+  {
+    "repo": "ai-jam-sessions",
+    "toolName": "AI Jam Sessions",
+    "tag": "v2.11.1",
+    "name": "v2.11.1",
+    "body": [],
+    "publishedAt": "2026-12-14T14:51:48Z",
+    "url": "https://github.com/mcp-tool-shop-org/ai-jam-sessions/releases/tag/v2.11.1",
+    "prerelease": false
+  },
+  {
+    "repo": "tool-compass",
+    "toolName": "Tool Compass",
+    "tag": "v2.6.4",
+    "name": "Tool Compass v2.6.4",
+    "body": [],
+    "publishedAt": "2026-12-14T14:31:06Z",
+    "url": "https://github.com/mcp-tool-shop-org/tool-compass/releases/tag/v2.6.4",
+    "prerelease": false
+  },
+  {
     "repo": "site-theme",
     "toolName": "Site Theme",
     "tag": "v2.3.0",
@@ -412,16 +454,6 @@
     "prerelease": false
   },
   {
-    "repo": "tool-compass",
-    "toolName": "Tool Compass",
-    "tag": "v2.5.12",
-    "name": "Tool Compass v2.5.12",
-    "body": [],
-    "publishedAt": "2026-12-09T19:56:16Z",
-    "url": "https://github.com/mcp-tool-shop-org/tool-compass/releases/tag/v2.5.12",
-    "prerelease": false
-  },
-  {
     "repo": "xrpl-lab",
     "toolName": "XRPL Lab",
     "tag": "v2.8.3",
@@ -514,46 +546,6 @@
     ],
     "publishedAt": "2026-12-09T18:34:38Z",
     "url": "https://github.com/mcp-tool-shop-org/claude-rpg/releases/tag/v2.0.2",
-    "prerelease": false
-  },
-  {
-    "repo": "colab-runner",
-    "toolName": "Colab Runner",
-    "tag": "v0.3.1",
-    "name": "v0.3.1",
-    "body": [],
-    "publishedAt": "2026-12-09T18:17:14Z",
-    "url": "https://github.com/mcp-tool-shop-org/colab-runner/releases/tag/v0.3.1",
-    "prerelease": false
-  },
-  {
-    "repo": "world-forge",
-    "toolName": "World Forge",
-    "tag": "v5.2.1",
-    "name": "v5.2.1",
-    "body": [
-      "Patch release shipping OpenSSF Scorecard / Best Practices security hardening, supply-chain pinning, property-based schema fuzzing, M8ven publisher verification, and CI/release alignment.",
-      "M8ven publisher verification (.well-known/m8ven-publisher.txt, README.md, atlas/): Added .well-known/m8ven-publisher.txt, assigned its Atlas boundary, and added the M8ven Verified Grade A badge to README.md.",
-      "Lockstep schema, package, and MCP Registry bump (5.2.0 -> 5.2.1): Bumped root package.json, all 7 packages/*/package.json workspaces, SCHEMA_VERSION, server.json, README.md, generated docs/c0-alignment/ artifacts,…"
-    ],
-    "publishedAt": "2026-12-09T06:18:19Z",
-    "url": "https://github.com/mcp-tool-shop-org/world-forge/releases/tag/v5.2.1",
-    "prerelease": false
-  },
-  {
-    "repo": "sovereignty",
-    "toolName": "Sovereignty",
-    "tag": "v2.4.2",
-    "name": "v2.4.2",
-    "body": [
-      "OpenSSF Scorecard and Best Practices security hardening, supply-chain pinning, fuzzing, and CI fixes.",
-      "OpenSSF Scorecard & Best Practices hardening (#126, #127, #128): Added OpenSSF Scorecard workflow (scorecard.yml) and OpenSSF Best Practices badge, hardened release and CI workflows with SHA-pinned GitHub Actions,…",
-      "Fuzzing & OSV remediation (#127): Added fuzz targets and seed corpus tests (fuzz/, tests/test_fuzz_corpus.py) covering auth/schemas, proof/hashing, and share codes/IDs, plus input-validation hardening in sov_engine.",
-      "Dependency & advisory updates (#106, #117, #122, #124, #125): Cleared HIGH/CRITICAL lockfile advisories across uv.lock, app/package-lock.json, site/package-lock.json, and app/src-tauri/Cargo.lock (including url 2.5.8…",
-      "CI & Atlas pin (#123, #125): Pinned Atlas 1.28.0 and regenerated atlas/ boundary maps; consolidated Dependabot grouping and version parity checks (tests/test_tauri_versions_in_step.py)."
-    ],
-    "publishedAt": "2026-12-09T06:12:53Z",
-    "url": "https://github.com/mcp-tool-shop-org/sovereignty/releases/tag/v2.4.2",
     "prerelease": false
   }
 ]

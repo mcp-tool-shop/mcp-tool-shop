@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "picks": [
     {
       "slug": "websketch-ir",
@@ -9,15 +9,22 @@
       ]
     },
     {
-      "slug": "vocal-synth-engine",
-      "reason": "Deterministic vocal instrument engine — additive synthesis with formant control, 15 voice presets, real-time WebSocket streaming, MCP server, and cockpit UI",
+      "slug": "backpropagate",
+      "reason": "Structured feedback loops for improving AI behavior through iteration",
+      "signals": [
+        "featured"
+      ]
+    },
+    {
+      "slug": "xrpl-camp",
+      "reason": "Learn the XRP Ledger in one sitting - six guided lessons on Testnet, ending in a record anyone can verify against the ledger",
       "signals": [
         "popular"
       ]
     },
     {
-      "slug": "audiobooker",
-      "reason": "Audio book generation and management system",
+      "slug": "mcp-stress-test",
+      "reason": "Load and stress testing utilities for MCP servers and tool ecosystems",
       "signals": [
         "popular"
       ]
@@ -30,15 +37,8 @@
       ]
     },
     {
-      "slug": "backpropagate",
-      "reason": "Structured feedback loops for improving AI behavior through iteration",
-      "signals": [
-        "featured"
-      ]
-    },
-    {
-      "slug": "accessibility-suite",
-      "reason": "Unified monorepo for accessibility testing, evidence generation, and WCAG compliance tooling",
+      "slug": "ai-jam-sessions",
+      "reason": "Teach your AI to play piano and guitar, sing, and listen — 56 MCP tools, 109 annotated songs, 6 engines, browser cockpit, audio inspector, and two public tool-use datasets",
       "signals": [
         "popular"
       ]
