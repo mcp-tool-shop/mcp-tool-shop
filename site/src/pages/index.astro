@@ -7,6 +7,7 @@ import stats from '../data/org-stats.json';
 import dogfoodLab from '../data/dogfood-lab.json';
 import ecosystem from '../data/ecosystem.json';
 import { kindLabel, relativeDate, PATH_QUESTIONS } from '../lib/labels';
+import { getPositioningData } from '../lib/marketir/loader.mjs';
 
 const all = projects as any[];
 const byRepo = new Map(all.map((p: any) => [p.repo, p]));
@@ -135,7 +136,10 @@ const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/EC
       <a href="/tools/" class="see-all">All tools</a>
     </div>
     <div class="project-grid">
-      {featured.map((project: any) => (
+      {featured.map((project: any) => {
+        const marketir = getPositioningData(project.repo);
+        const cardDesc = marketir?.webBlurb || marketir?.oneLiner || project.tagline || project.description;
+        return (
         <article class="project-card">
           <div class="card-header-home">
             <h3>
@@ -145,14 +149,15 @@ const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/EC
               <span class={`badge badge-${project.stability}`}>{project.stability}</span>
             )}
           </div>
-          <p>{project.tagline || project.description}</p>
+          <p>{cardDesc}</p>
           {project.install && <code class="install-line">{project.install}</code>}
           <div class="card-meta">
             {kindLabel(project.kind) && <span class="meta-item">{kindLabel(project.kind)}</span>}
             {project.language && <span class="meta-item">{project.language}</span>}
           </div>
         </article>
-      ))}
+        );
+      })}
     </div>
   </section>
 

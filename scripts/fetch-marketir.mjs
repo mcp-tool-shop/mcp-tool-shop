@@ -90,7 +90,8 @@ async function main() {
   const lockText = await fetchRaw("marketing/manifests/marketing.lock.json");
   const lock = JSON.parse(lockText);
   const lockSha256 = sha256(lockText);
-  console.log(`   lock: ${lock.files.length} files, generated ${lock.generatedAt}`);
+  const lockMeta = lock.generatedAt ? `generated ${lock.generatedAt}` : `schema v${lock.schemaVersion || "unknown"}`;
+  console.log(`   lock: ${lock.files.length} files, ${lockMeta}`);
 
   // Build a map of expected hashes from the lockfile
   const expectedHashes = new Map();

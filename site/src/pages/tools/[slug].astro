@@ -10,7 +10,7 @@ import proofs from '../../data/audit/proofs.json';
 import releases from '../../data/releases.json';
 import ecosystem from '../../data/ecosystem.json';
 import overrides from '../../data/overrides.json';
-import { getProofData, getPressData, loadSnapshot } from '../../lib/marketir/loader.mjs';
+import { getPositioningData, getProofData, getPressData, loadSnapshot } from '../../lib/marketir/loader.mjs';
 import { areaLabel, laneLabel } from '../../lib/labels';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -37,7 +37,9 @@ const installCmd = project.install || null;
 const hasInstall = Boolean(installCmd);
 const latestRelease = resolveProjectLatestRelease(project, releases as any[], ecosystem as any);
 const hasRelease = Boolean(latestRelease);
-const hasDescription = Boolean(project.tagline || project.description);
+const marketirCopy = getPositioningData(project.repo);
+const effectiveTagline = marketirCopy?.oneLiner || project.tagline || project.description;
+const hasDescription = Boolean(effectiveTagline);
 
 // Related tools: share at least one tag, exclude self
 const projectTags = new Set(project.tags || []);
@@ -47,8 +49,9 @@ const related = (projects as any[])
 
 // Public Proof (opt-in via overrides.json)
 const toolOverride = (overrides as any)[project.repo];
-const showProof = toolOverride?.publicProof === true;
-const proofData = showProof ? getProofData(project.repo) : null;
+const proofAllowed = toolOverride?.publicProof !== false;
+const proofData = proofAllowed ? getProofData(project.repo) : null;
+const showProof = Boolean(proofData) || toolOverride?.publicProof === true;
 const snapshot = showProof && proofData ? loadSnapshot() : null;
 const pressData = showProof ? getPressData(project.repo) : null;
 const presskitDir = path.resolve('public/presskit', project.repo);
@@ -61,7 +64,7 @@ const notFor: string[] | null = project.notFor ? (Array.isArray(project.notFor) 
 
 <Base
   title={`${project.name} - mcp-tool-shop`}
-  description={project.tagline || project.description}
+  description={effectiveTagline}
   currentPath={`/tools/${project.repo}/`}
 >
   <div class="tool-detail">
@@ -125,7 +128,7 @@ const notFor: string[] | null = project.notFor ? (Array.isArray(project.notFor) 
       </div>
     )}
 
-    <p class="tool-description">{project.tagline || project.description}</p>
+    <p class="tool-description">{effectiveTagline}</p>
 
     {project.description && project.tagline && project.tagline !== project.description && (
       <p class="tool-full-desc">{project.description}</p>
