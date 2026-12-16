@@ -32,6 +32,7 @@
     "screenshotType": "placeholder",
     "lane": "shipped",
     "surfaceEligible": true,
+    "publicProof": true,
     "area": "image-and-media-pipelines",
     "catalogLane": "shipped",
     "package": {
@@ -74,6 +75,7 @@
     "screenshot": "/screenshots/ollama-intern-mcp.png",
     "screenshotType": "placeholder",
     "lane": "shipped",
+    "publicProof": true,
     "area": "mcp-servers",
     "catalogLane": "shipped",
     "package": {
@@ -114,6 +116,7 @@
     "screenshotType": "placeholder",
     "lane": "shipped",
     "surfaceEligible": true,
+    "publicProof": true,
     "area": "training-and-datasets",
     "catalogLane": "shipped",
     "package": {
@@ -165,6 +168,7 @@
     "flyio": "https://tool-compass-gateway.fly.dev",
     "lane": "shipped",
     "surfaceEligible": true,
+    "publicProof": true,
     "area": "mcp-servers",
     "catalogLane": "shipped",
     "package": {
@@ -208,6 +212,7 @@
     "flyio": "https://voice-soundboard-mcp.fly.dev",
     "lane": "shipped",
     "surfaceEligible": true,
+    "publicProof": true,
     "area": "mcp-servers",
     "also": [
       "image-and-media-pipelines"
@@ -254,6 +259,7 @@
     "screenshotType": "placeholder",
     "lane": "shipped",
     "surfaceEligible": true,
+    "publicProof": true,
     "area": "developer-tooling",
     "catalogLane": "shipped",
     "package": {
@@ -357,7 +363,7 @@
     "featured": false,
     "stars": 6,
     "language": "TypeScript",
-    "updatedAt": "2026-12-16T06:16:33Z",
+    "updatedAt": "2026-12-16T12:05:18Z",
     "registered": true,
     "unlisted": false,
     "deprecated": false,
