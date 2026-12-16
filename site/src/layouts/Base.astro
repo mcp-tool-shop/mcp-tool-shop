@@ -15,7 +15,7 @@ const {
   title,
   description = kit.site.description || 'Open-source tooling for local-first AI development.',
   currentPath = '',
-  ogImage,
+  ogImage = '/og-image.png',
 } = Astro.props;
 
 const siteUrl = kit.site.url || 'https://mcptoolshop.com';
@@ -48,7 +48,8 @@ const syncDate = meta.lastSyncAt
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0d1117" />
-    <link rel="canonical" href={canonicalUrl} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+<link rel="canonical" href={canonicalUrl} />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:site_name" content={siteName} />
     <meta property="og:title" content={pageTitle} />
