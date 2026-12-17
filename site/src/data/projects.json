@@ -2494,7 +2494,7 @@
     "category": "games",
     "stability": "beta",
     "kind": "mcp-server",
-    "tagline": "Three wire-driven arcade cabinets on one deterministic chassis: Ghost on the Menu, Vibe Typer, and COMPACT!.",
+    "tagline": "Three wire-driven arcade cabinets: Ghost on the Menu, Vibe Typer, and COMPACT!.",
     "area": "games-and-game-tooling",
     "also": [
       "mcp-servers"

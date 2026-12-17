@@ -11,7 +11,7 @@
     "category": "desktop",
     "stability": "stable",
     "kind": "desktop-app",
-    "tagline": "A one-tab MAUI control surface and local daemon for throttling AI workloads on Windows …",
+    "tagline": "A one-tab MAUI control surface and local daemon for throttling AI workloads on Windows \u2026",
     "screenshot": "/screenshots/LeaseGate-Lite.png",
     "screenshotType": "placeholder",
     "lane": "active_lab",
@@ -236,7 +236,7 @@
     "stability": "beta",
     "kind": "cli",
     "install": "npx @mcptoolshop/brand",
-    "tagline": "Centralized brand asset management — migration, audit, org reconciliation, and integrity…",
+    "tagline": "Centralized brand asset management \u2014 migration, audit, org reconciliation, and integrity\u2026",
     "lane": "active_lab",
     "surfaceEligible": true
   },
@@ -249,7 +249,7 @@
     "category": "infrastructure",
     "stability": "experimental",
     "kind": "meta",
-    "tagline": "Chip registry — SHA-tracked background-task (spawn_task) discipline for the studio.",
+    "tagline": "Chip registry \u2014 SHA-tracked background-task (spawn_task) discipline for the studio.",
     "needsHumanReview": true
   },
   "claude-guardian": {
@@ -265,7 +265,7 @@
     "stability": "experimental",
     "kind": "library",
     "install": "npx @mcptoolshop/claude-guardian",
-    "tagline": "Flight computer for Claude Code — log rotation, watchdog, crash bundles, and MCP…",
+    "tagline": "Flight computer for Claude Code \u2014 log rotation, watchdog, crash bundles, and MCP\u2026",
     "screenshot": "/screenshots/claude-guardian.png",
     "screenshotType": "placeholder",
     "lane": "shipped",
@@ -276,13 +276,13 @@
     "stability": "stable",
     "kind": "cli",
     "install": "npx @mcptoolshop/claude-rpg",
-    "tagline": "Simulation-grounded campaign RPG — 10 worlds, streaming narration, runtime-proofed.",
+    "tagline": "Simulation-grounded campaign RPG \u2014 10 worlds, streaming narration, runtime-proofed.",
     "goodFor": [
       "Players who want AI narration grounded in deterministic simulation truth",
       "Developers building on the AI RPG Engine ecosystem"
     ],
     "notFor": [
-      "Casual chatbot RPGs — this is a full simulation engine, not a prompt wrapper"
+      "Casual chatbot RPGs \u2014 this is a full simulation engine, not a prompt wrapper"
     ],
     "screenshot": "/screenshots/claude-rpg.png",
     "screenshotType": "placeholder",
@@ -334,7 +334,7 @@
     "stability": "beta",
     "kind": "library",
     "install": "npm install cognate",
-    "tagline": "AI governance attestation layer — structural truth for autonomous systems.",
+    "tagline": "AI governance attestation layer \u2014 structural truth for autonomous systems.",
     "needsHumanReview": true
   },
   "colab-compute": {
@@ -350,7 +350,7 @@
     "stability": "beta",
     "kind": "cli",
     "install": "npx colab-compute",
-    "tagline": "Zero-dependency Node.js/TypeScript engine and CLI for Google Colab Compute Units —...",
+    "tagline": "Zero-dependency Node.js/TypeScript engine and CLI for Google Colab Compute Units \u2014...",
     "needsHumanReview": true
   },
   "colab-runner": {
@@ -458,7 +458,7 @@
     "stability": "stable",
     "kind": "mcp-server",
     "install": "npx @mcptoolshop/db-cluster",
-    "tagline": "AI-native federated database cluster — specialized truth stores behaving as one...",
+    "tagline": "AI-native federated database cluster \u2014 specialized truth stores behaving as one...",
     "needsHumanReview": true,
     "lane": "shipped"
   },
@@ -475,7 +475,7 @@
     "stability": "stable",
     "kind": "cli",
     "install": "npx @mcptoolshop/engine-room",
-    "tagline": "Recipe-driven provisioner for local AI engines — the executor over the tensor-engine...",
+    "tagline": "Recipe-driven provisioner for local AI engines \u2014 the executor over the tensor-engine...",
     "needsHumanReview": true,
     "lane": "shipped"
   },
@@ -536,7 +536,7 @@
     "stability": "stable",
     "kind": "cli",
     "install": "pip install fx-dub",
-    "tagline": "Verify a generated dub before anyone hears it — container receipts and spoken-content...",
+    "tagline": "Verify a generated dub before anyone hears it \u2014 container receipts and spoken-content...",
     "needsHumanReview": true,
     "lane": "shipped"
   },
@@ -552,7 +552,7 @@
     "category": "devtools",
     "stability": "experimental",
     "kind": "library",
-    "tagline": "Craft-first sprite studio for deterministic pixel editing, frame-by-frame animation, and…",
+    "tagline": "Craft-first sprite studio for deterministic pixel editing, frame-by-frame animation, and\u2026",
     "lane": "active_lab",
     "surfaceEligible": true
   },
@@ -625,7 +625,7 @@
     "stability": "stable",
     "kind": "cli",
     "install": "npm install -g @mcptoolshop/loadout-os",
-    "tagline": "Knowledge OS for AI coding agents — one CLI that routes the right context (memories +...",
+    "tagline": "Knowledge OS for AI coding agents \u2014 one CLI that routes the right context (memories +...",
     "screenshot": "/screenshots/loadout-os.png",
     "screenshotType": "placeholder",
     "needsHumanReview": true,
@@ -675,7 +675,7 @@
     "category": "games",
     "stability": "beta",
     "kind": "mcp-server",
-    "tagline": "Three wire-driven arcade cabinets on one deterministic chassis: Ghost on the Menu, Vibe Typer, and COMPACT!."
+    "tagline": "Three wire-driven arcade cabinets: Ghost on the Menu, Vibe Typer, and COMPACT!."
   },
   "mcp-stress-test": {
     "tags": [
@@ -925,7 +925,7 @@
     "stability": "stable",
     "kind": "cli",
     "install": "pip install prism-verify",
-    "tagline": "Runtime LLM verifier — family-different, reasoning-stripped, multi-lens adjudication...",
+    "tagline": "Runtime LLM verifier \u2014 family-different, reasoning-stripped, multi-lens adjudication...",
     "screenshot": "/screenshots/prism-verify.png",
     "screenshotType": "placeholder",
     "needsHumanReview": true,
@@ -952,7 +952,7 @@
     "category": "infrastructure",
     "stability": "experimental",
     "kind": "library",
-    "tagline": "Ten verified, ai-loadout-routed SQLite knowledge bases — 1,771 entries with per-wave...",
+    "tagline": "Ten verified, ai-loadout-routed SQLite knowledge bases \u2014 1,771 entries with per-wave...",
     "needsHumanReview": true
   },
   "reasoning-dataset-lab": {
@@ -1017,7 +1017,7 @@
     "stability": "stable",
     "kind": "cli",
     "install": "npx @mcptoolshop/repo-dataset",
-    "tagline": "Turn code repos and curated visual repos into contamination-checked training datasets…",
+    "tagline": "Turn code repos and curated visual repos into contamination-checked training datasets\u2026",
     "screenshot": "/screenshots/repo-dataset.png",
     "screenshotType": "placeholder",
     "lane": "shipped",
@@ -1036,7 +1036,7 @@
     "stability": "experimental",
     "kind": "mcp-server",
     "install": "npm install -g @mcptoolshop/repo-knowledge",
-    "tagline": "Repo knowledge system — relational catalog with full-text search, audit evidence, and…",
+    "tagline": "Repo knowledge system \u2014 relational catalog with full-text search, audit evidence, and\u2026",
     "screenshot": "/screenshots/repo-knowledge.png",
     "screenshotType": "placeholder",
     "lane": "active_lab",
@@ -1055,7 +1055,7 @@
     "stability": "experimental",
     "kind": "library",
     "install": "npx @mcptoolshop/repomesh",
-    "tagline": "Trust infrastructure for repo networks — verify releases, check anchors, and onboard…",
+    "tagline": "Trust infrastructure for repo networks \u2014 verify releases, check anchors, and onboard\u2026",
     "screenshot": "/screenshots/repomesh.png",
     "screenshotType": "placeholder",
     "lane": "active_lab",
@@ -1074,7 +1074,7 @@
     "stability": "beta",
     "kind": "library",
     "install": "npm install -g @mcptoolshop/research-os",
-    "tagline": "Local-first research control plane for gated source packs, claim truth, contradiction…",
+    "tagline": "Local-first research control plane for gated source packs, claim truth, contradiction\u2026",
     "screenshot": "/screenshots/research-os.png",
     "screenshotType": "placeholder",
     "lane": "shipped"
@@ -1188,7 +1188,7 @@
     "stability": "stable",
     "kind": "cli",
     "install": "npx @mcptoolshop/roll",
-    "tagline": "RPG dice engine — expression parser, probability analyzer, loot tables, beautiful…",
+    "tagline": "RPG dice engine \u2014 expression parser, probability analyzer, loot tables, beautiful\u2026",
     "screenshot": "/screenshots/roll.png",
     "screenshotType": "placeholder",
     "lane": "shipped",
@@ -1216,7 +1216,7 @@
     "category": "ml",
     "stability": "beta",
     "kind": "vscode-extension",
-    "tagline": "Push-button ML training with presets, indexed runs, and artifact inspection — all…",
+    "tagline": "Push-button ML training with presets, indexed runs, and artifact inspection \u2014 all\u2026",
     "screenshot": "/screenshots/runforge-vscode.png",
     "screenshotType": "placeholder",
     "lane": "shipped"
@@ -1274,7 +1274,7 @@
     "stability": "stable",
     "kind": "library",
     "install": "npx @mcptoolshop/sensor-humor",
-    "tagline": "MCP comedy sidekick — gives LLMs a sense of humor via Ollama-powered comedic personality.",
+    "tagline": "MCP comedy sidekick \u2014 gives LLMs a sense of humor via Ollama-powered comedic personality.",
     "needsHumanReview": true,
     "lane": "active_lab",
     "surfaceEligible": true
@@ -1376,7 +1376,7 @@
     "stability": "stable",
     "kind": "library",
     "install": "npx @mcptoolshop/sovereign",
-    "tagline": "Sovereign — a Hamilton-system economic board game and its solo / digital adaptation.",
+    "tagline": "Sovereign \u2014 a Hamilton-system economic board game and its solo / digital adaptation.",
     "lane": "shipped"
   },
   "sovereignty": {
@@ -1392,11 +1392,11 @@
     "stability": "stable",
     "kind": "cli",
     "install": "pipx install sovereignty-game",
-    "tagline": "A strategy game about governance, trust, and trade — tabletop + XRPL verification.",
+    "tagline": "A strategy game about governance, trust, and trade \u2014 tabletop + XRPL verification.",
     "goodFor": [
       "Teaching governance, negotiation, and trust through gameplay",
       "Board game nights with cryptographic proof of every promise",
-      "Three tiers: Campfire (beginner) â†’ Town Hall â†’ Treaty Table (advanced)",
+      "Three tiers: Campfire (beginner) \u00e2\u2020\u2019 Town Hall \u00e2\u2020\u2019 Treaty Table (advanced)",
       "Offline-first play with optional XRPL Testnet anchoring for online proofs"
     ],
     "notFor": [
@@ -1454,7 +1454,7 @@
     "stability": "experimental",
     "kind": "mcp-server",
     "install": "pip install sprite-motion-mcp",
-    "tagline": "MCP server that productizes the sprite-motion rigged-character pipeline: decimate →...",
+    "tagline": "MCP server that productizes the sprite-motion rigged-character pipeline: decimate \u2192...",
     "needsHumanReview": true
   },
   "star-freight": {
@@ -1479,7 +1479,7 @@
     "category": "voice",
     "stability": "experimental",
     "kind": "library",
-    "tagline": "Ambient sound mixer for focus and regulation — 50 layered sounds, per-layer volume…",
+    "tagline": "Ambient sound mixer for focus and regulation \u2014 50 layered sounds, per-layer volume\u2026",
     "lane": "active_lab",
     "surfaceEligible": true
   },
@@ -1571,7 +1571,7 @@
     "goodFor": [
       "Discovering tools across large MCP ecosystems",
       "Intent-based tool selection (describe the task, get the tool)",
-      "Progressive disclosure — see summaries first, details on demand"
+      "Progressive disclosure \u2014 see summaries first, details on demand"
     ],
     "notFor": [
       "Running tools directly (it finds them, you run them)",
@@ -1614,7 +1614,7 @@
     "stability": "experimental",
     "kind": "library",
     "install": "npm install @mcptoolshop/vocal-synth-engine",
-    "tagline": "Deterministic vocal instrument engine — additive synthesis with formant control…",
+    "tagline": "Deterministic vocal instrument engine \u2014 additive synthesis with formant control\u2026",
     "lane": "shipped"
   },
   "watchdog": {
@@ -1680,17 +1680,17 @@
     "stability": "stable",
     "kind": "cli",
     "install": "npx @mcptoolshop/xrpl-camp start",
-    "tagline": "Learn the XRP Ledger in one sitting — real transactions, portable proof, 10 minutes.",
+    "tagline": "Learn the XRP Ledger in one sitting \u2014 real transactions, portable proof, 10 minutes.",
     "goodFor": [
-      "First contact with the XRP Ledger — six lessons, about ten minutes",
+      "First contact with the XRP Ledger \u2014 six lessons, about ten minutes",
       "Classrooms and workshops: npx, pipx or a container, no shared setup",
-      "Learning the failure modes for free — `try` simulates them, costs nothing",
+      "Learning the failure modes for free \u2014 `try` simulates them, costs nothing",
       "A completion record anyone can check against the ledger, not just a hash"
     ],
     "notFor": [
       "Production XRPL wallets or Mainnet transactions",
       "Running a Testnet node or validator",
-      "Anything needing funds of real value — Testnet only, by design"
+      "Anything needing funds of real value \u2014 Testnet only, by design"
     ],
     "screenshot": "/screenshots/xrpl-camp.png",
     "screenshotType": "placeholder",
