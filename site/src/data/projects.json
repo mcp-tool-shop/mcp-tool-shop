@@ -2491,11 +2491,10 @@
     "registered": false,
     "unlisted": true,
     "deprecated": false,
-    "category": "ml",
+    "category": "games",
     "stability": "beta",
     "kind": "mcp-server",
-    "tagline": "Ghost on the Menu: an arcade shooter that replays what your MCP server said on the wire.",
-    "needsHumanReview": true,
+    "tagline": "Three wire-driven arcade cabinets on one deterministic chassis: Ghost on the Menu, Vibe Typer, and COMPACT!.",
     "area": "games-and-game-tooling",
     "also": [
       "mcp-servers"
