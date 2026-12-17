@@ -1269,6 +1269,33 @@
     "screenshotType": "placeholder",
     "needsHumanReview": true
   },
+  "sensor-dramaturg": {
+    "tags": [
+      "dramaturgy",
+      "game-design",
+      "mcp",
+      "narrative-design",
+      "screenwriting",
+      "storyboard"
+    ],
+    "category": "mcp-core",
+    "stability": "stable",
+    "kind": "mcp-server",
+    "install": "npx -y @mcptoolshop/sensor-dramaturg",
+    "tagline": "Twelve-persona dramaturgy, BWS pitch ranking, and table-read MCP server.",
+    "goodFor": [
+      "Critiquing RPG quests, marketing campaigns, cinematics, and screenplays with 12 domain-tuned dramaturgical personas",
+      "Generating and BWS-ranking 2-4 contrastive Feature Pass C3 .storyboard-patch.json variants without board auto-mutation",
+      "Checking narrative canon/motifs and planning disjoint Kokoro/Piper Voice Soundboard table reads"
+    ],
+    "notFor": [
+      "Directly mutating or overwriting .storyboard.json Project Packs without human PatchReviewDrawer review",
+      "Replacing a visual storyboard editor (pair with Storyboard OS across its four verticals)"
+    ],
+    "lane": "shipped",
+    "surfaceEligible": true,
+    "publicProof": true
+  },
   "sensor-humor": {
     "tags": [
       "comedy",

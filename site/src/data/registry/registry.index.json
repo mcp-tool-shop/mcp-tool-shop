@@ -207,6 +207,50 @@
     "capabilities": []
   },
   {
+    "id": "sensor-dramaturg",
+    "name": "Sensor Dramaturg",
+    "description": "Narrative voice, pitch-room critique, Best-Worst Scaling, canon verification, and Voice Soundboard table-read MCP sidecar for Storyboard OS",
+    "verification": "none",
+    "keywords": [
+      "agents",
+      "and",
+      "best",
+      "canon",
+      "critique",
+      "dramaturg",
+      "dramaturgy",
+      "for",
+      "mcp",
+      "narrative",
+      "narrative-design",
+      "pitch",
+      "read",
+      "room",
+      "scaling",
+      "screenwriting",
+      "sensor",
+      "sidecar",
+      "soundboard",
+      "storyboard",
+      "table",
+      "verification",
+      "voice",
+      "worst"
+    ],
+    "tags": [
+      "agents",
+      "dramaturgy",
+      "mcp",
+      "narrative-design",
+      "screenwriting",
+      "storyboard"
+    ],
+    "bundle_membership": [
+      "agents"
+    ],
+    "capabilities": []
+  },
+  {
     "id": "site-theme",
     "name": "Site Theme",
     "description": "Multi-template Astro 7 toolkit for landing pages, docs, portfolios, and SaaS dashboards — plus front-door, the zero-dependency AI-native README / AGENTS.md verifier and MCP server",
