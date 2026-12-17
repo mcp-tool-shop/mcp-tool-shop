@@ -1210,24 +1210,39 @@
     "description": "Visual story-structure platform across four verticals (RPG, marketing, cinematic, screenplay) with an air-gapped CLI sidecar and stdio MCP v2 server.",
     "tags": [
       "astro",
-      "authoring-tool",
-      "campaign",
       "game-design",
-      "game-narrative",
-      "konva"
+      "mcp",
+      "narrative-design",
+      "screenwriting",
+      "storyboard"
     ],
     "featured": false,
     "stars": 1,
     "language": "TypeScript",
-    "updatedAt": "2026-12-13T20:33:50Z",
-    "registered": false,
-    "unlisted": true,
+    "updatedAt": "2026-12-17T15:32:30Z",
+    "registered": true,
+    "unlisted": false,
     "deprecated": false,
     "category": "games",
     "stability": "stable",
-    "kind": "library",
-    "tagline": "Visual story-structure platform.",
+    "kind": "mcp-server",
+    "install": "npx -y @storyboard-os/mcp",
+    "package": {
+      "npm": "@storyboard-os/mcp"
+    },
+    "tagline": "Four-vertical story-structure studio with air-gapped CLI sidecar and MCP v2 server.",
+    "goodFor": [
+      "Authoring RPG quests, campaigns, cinematics, and screenplays as executable specs",
+      "Proposing 2-4 contrastive C3 storyboard patches via stdio MCP without auto-wiring",
+      "Compiling C4 handoffs to Godot 4, World Forge, Unreal Sequencer, OTIO, Fountain, and FDX"
+    ],
+    "notFor": [
+      "Freeform diagramming or generic whiteboarding without structured beat contracts",
+      "Silent AI graph auto-mutation without human PatchReviewDrawer approval"
+    ],
     "lane": "shipped",
+    "surfaceEligible": true,
+    "publicProof": true,
     "area": "games-and-game-tooling",
     "catalogLane": "shipped",
     "docs": "https://mcp-tool-shop-org.github.io/storyboard-os/",
