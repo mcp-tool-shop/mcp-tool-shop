@@ -165,6 +165,28 @@
       }
     },
     {
+      "id": "storyboard-os",
+      "name": "Storyboard OS",
+      "description": "Visual story-structure authoring platform across four verticals (RPG, marketing, cinematic, screenplay) with an air-gapped CLI sidecar and stdio MCP v2 server",
+      "repo": "https://github.com/mcp-tool-shop-org/storyboard-os",
+      "install": {
+        "type": "git",
+        "url": "https://github.com/mcp-tool-shop-org/storyboard-os.git",
+        "default_ref": "main"
+      },
+      "tags": [
+        "storyboard",
+        "narrative-design",
+        "game-design",
+        "screenwriting",
+        "mcp",
+        "agents"
+      ],
+      "defaults": {
+        "safe_run": true
+      }
+    },
+    {
       "id": "synthesis",
       "name": "Synthesis",
       "description": "Composable tool framework for building complex AI workflows",

@@ -1486,17 +1486,29 @@
   "storyboard-os": {
     "tags": [
       "astro",
-      "authoring-tool",
-      "campaign",
       "game-design",
-      "game-narrative",
-      "konva"
+      "mcp",
+      "narrative-design",
+      "screenwriting",
+      "storyboard"
     ],
     "category": "games",
     "stability": "stable",
-    "kind": "library",
-    "tagline": "Visual story-structure platform.",
-    "lane": "shipped"
+    "kind": "mcp-server",
+    "install": "npx -y @storyboard-os/mcp",
+    "tagline": "Four-vertical story-structure studio with air-gapped CLI sidecar and MCP v2 server.",
+    "goodFor": [
+      "Authoring RPG quests, campaigns, cinematics, and screenplays as executable specs",
+      "Proposing 2-4 contrastive C3 storyboard patches via stdio MCP without auto-wiring",
+      "Compiling C4 handoffs to Godot 4, World Forge, Unreal Sequencer, OTIO, Fountain, and FDX"
+    ],
+    "notFor": [
+      "Freeform diagramming or generic whiteboarding without structured beat contracts",
+      "Silent AI graph auto-mutation without human PatchReviewDrawer approval"
+    ],
+    "lane": "shipped",
+    "surfaceEligible": true,
+    "publicProof": true
   },
   "studio-harness": {
     "category": "devtools",

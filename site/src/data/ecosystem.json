@@ -1955,13 +1955,15 @@
       "visibility": "public",
       "language": "TypeScript",
       "license": "MIT",
-      "summary": "Visual story-structure platform. Three shipped verticals: rpg-storyboard, marketing-storyboard, and cinematic-storyboard. One Konva canvas, domain-owned vocabularies.",
+      "summary": "Visual story-structure platform across four verticals (RPG, marketing, cinematic, screenplay) with an air-gapped CLI sidecar and stdio MCP v2 server.",
       "url": "https://github.com/mcp-tool-shop-org/storyboard-os",
       "docs": "https://mcp-tool-shop-org.github.io/storyboard-os/",
-      "releases": 7,
-      "latest_release": "v1.3.0 (2026-09-15)",
-      "package": null,
-      "install": null
+      "releases": 11,
+      "latest_release": "v1.7.0 (2026-12-13)",
+      "package": {
+        "npm": "@storyboard-os/mcp"
+      },
+      "install": "npx -y @storyboard-os/mcp"
     },
     {
       "name": "studio-harness",

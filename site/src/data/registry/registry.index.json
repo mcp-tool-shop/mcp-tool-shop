@@ -258,6 +258,52 @@
     "capabilities": []
   },
   {
+    "id": "storyboard-os",
+    "name": "Storyboard OS",
+    "description": "Visual story-structure authoring platform across four verticals (RPG, marketing, cinematic, screenplay) with an air-gapped CLI sidecar and stdio MCP v2 server",
+    "verification": "none",
+    "keywords": [
+      "(rpg",
+      "across",
+      "agents",
+      "air",
+      "and",
+      "authoring",
+      "cinematic",
+      "cli",
+      "four",
+      "game-design",
+      "gapped",
+      "marketing",
+      "mcp",
+      "narrative-design",
+      "platform",
+      "screenplay)",
+      "screenwriting",
+      "server",
+      "sidecar",
+      "stdio",
+      "story",
+      "storyboard",
+      "structure",
+      "verticals",
+      "visual",
+      "with"
+    ],
+    "tags": [
+      "agents",
+      "game-design",
+      "mcp",
+      "narrative-design",
+      "screenwriting",
+      "storyboard"
+    ],
+    "bundle_membership": [
+      "agents"
+    ],
+    "capabilities": []
+  },
+  {
     "id": "synthesis",
     "name": "Synthesis",
     "description": "Composable tool framework for building complex AI workflows",
