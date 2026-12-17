@@ -27,6 +27,7 @@ const LANE_LABELS: Record<string, string> = {
 };
 
 const AREA_LABELS: Record<string, string> = {
+  research: 'Research',
   'mcp-servers': 'MCP servers',
   'training-and-datasets': 'Training and datasets',
   'image-and-media-pipelines': 'Image and media pipelines',

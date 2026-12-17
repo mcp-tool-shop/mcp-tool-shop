@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { applyEcosystem, docsSite, siteLane, PATH_QUESTIONS } from "../../scripts/lib/ecosystem.mjs";
+import { applyEcosystem, docsSite, isVerifiedInstall, siteLane, PATH_QUESTIONS } from "../../scripts/lib/ecosystem.mjs";
 
 describe("siteLane", () => {
   it("maps catalog lanes onto the site filter vocabulary", () => {
@@ -65,6 +65,42 @@ describe("applyEcosystem", () => {
     applyEcosystem(projects, ecosystem);
     assert.equal(projects[0].install, "npx whatever");
     assert.equal(projects[0].catalogued, undefined);
+  });
+
+  it("preserves a verified PyPI override on dual-published Python packages", () => {
+    const dualEco = {
+      repos: [
+        {
+          name: "backpropagate",
+          area: "training-and-datasets",
+          lane: "shipped",
+          install: "npx @mcptoolshop/backpropagate",
+          package: { npm: "@mcptoolshop/backpropagate", pypi: "backpropagate" },
+        },
+      ],
+    };
+    const projects = [{ repo: "backpropagate", install: "pip install backpropagate" }];
+    applyEcosystem(projects, dualEco);
+    assert.equal(projects[0].install, "pip install backpropagate");
+    assert.equal(isVerifiedInstall("pip install backpropagate", dualEco.repos[0].package), true);
+    assert.equal(isVerifiedInstall("pip install stranger-pkg", dualEco.repos[0].package), false);
+  });
+
+  it("replaces an unverified override with the catalog install even on dual-published packages", () => {
+    const dualEco = {
+      repos: [
+        {
+          name: "backpropagate",
+          area: "training-and-datasets",
+          lane: "shipped",
+          install: "npx @mcptoolshop/backpropagate",
+          package: { npm: "@mcptoolshop/backpropagate", pypi: "backpropagate" },
+        },
+      ],
+    };
+    const projects = [{ repo: "backpropagate", install: "pip install stranger-pkg" }];
+    applyEcosystem(projects, dualEco);
+    assert.equal(projects[0].install, "npx @mcptoolshop/backpropagate");
   });
 });
 

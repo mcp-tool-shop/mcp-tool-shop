@@ -12,6 +12,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { execSync } from "node:child_process";
 import { validateUrl } from "../../scripts/lib/sanitize.mjs";
+import { isVerifiedInstall } from "../../scripts/lib/ecosystem.mjs";
 import { KIT_VERSION_SUPPORTED } from "../../scripts/lib/config.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -144,8 +145,11 @@ describe("collections.json", () => {
 
   it("collection ids match ecosystem catalog areas", () => {
     const areaIds = new Set((ecosystem?.areas || []).map((a) => a.id));
+    const colIds = new Set(collections.map((c) => c.id));
     const unknown = collections.map((c) => c.id).filter((id) => !areaIds.has(id));
+    const missing = (ecosystem?.areas || []).map((a) => a.id).filter((id) => !colIds.has(id));
     assert.equal(unknown.length, 0, `collection ids not in catalog: ${unknown.join(", ")}`);
+    assert.equal(missing.length, 0, `catalog areas missing from collections.json: ${missing.join(", ")}`);
   });
 });
 
@@ -169,8 +173,8 @@ describe("ecosystem.json", () => {
       const entry = byName.get(p.repo);
       if (!entry) continue;
       if (entry.install) {
-        if (p.install !== entry.install) {
-          violations.push(`${p.repo}: site "${p.install}" != catalog "${entry.install}"`);
+        if (p.install !== entry.install && !isVerifiedInstall(p.install, entry.package)) {
+          violations.push(`${p.repo}: site "${p.install}" is neither catalog "${entry.install}" nor verified in ${JSON.stringify(entry.package)}`);
         }
       } else if (p.install) {
         violations.push(`${p.repo}: site has "${p.install}" but catalog install is null`);

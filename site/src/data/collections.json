@@ -1,5 +1,16 @@
 [
   {
+    "id": "research",
+    "title": "Research",
+    "description": "Measured hardware studies, verified readouts, blind evaluation harnesses, and source-backed benchmarks.",
+    "repos": [
+      "rnd",
+      "rnd-data",
+      "blindpanel",
+      "sense-si"
+    ]
+  },
+  {
     "id": "mcp-servers",
     "title": "MCP servers",
     "description": "Tool discovery, local-model delegation, speech, translation, and vision for any MCP client.",
