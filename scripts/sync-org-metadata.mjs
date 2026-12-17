@@ -7,6 +7,7 @@
  *   1. Registry  — canonical tool list + curated names/descriptions
  *   2. GitHub    — live signals (stars, language, updatedAt)
  *   3. Overrides — editorial polish (tagline, goodFor, screenshots)
+ *   4. Ecosystem catalog — area, lane, verified install (wins over guessed installs)
  *
  * Outputs:
  *   projects.json   — all tools + org repos, merged
@@ -16,6 +17,10 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
+import { applyEcosystem, loadEcosystem } from "./lib/ecosystem.mjs";
+import { attachLatestReleases } from "./lib/project-releases.mjs";
+import { describePrune, pruneLeftovers, retiredRepos } from "./lib/prune-leftovers.mjs";
 
 const ORG = process.env.ORG || "mcp-tool-shop-org";
 const TOKEN = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || "";
@@ -28,6 +33,9 @@ const STATS_PATH = path.join(DATA_DIR, "org-stats.json");
 const RELEASES_PATH = path.join(DATA_DIR, "releases.json");
 const OVERRIDES_PATH = path.join(DATA_DIR, "overrides.json");
 const IGNORE_PATH = path.join(DATA_DIR, "automation.ignore.json");
+const COLLECTIONS_PATH = path.join(DATA_DIR, "collections.json");
+const GALLERY_PATH = path.join(DATA_DIR, "screenshot-gallery.json");
+const SCREENSHOTS_DIR = path.join(process.cwd(), "site", "public", "screenshots");
 const REGISTRY_PATH = path.join(DATA_DIR, "registry", "registry.json");
 const ALIASES_PATH = path.join(DATA_DIR, "registry", "aliases.json");
 const CLEANUP_PATH = path.join(DATA_DIR, "registry", "cleanup.json");
@@ -268,10 +276,23 @@ function buildProject({ registryTool, ghRepo, override, registered, aliases, isA
   return base;
 }
 
+// Segments that read as acronyms or brand tokens when a repo has no registry name.
+const NAME_TOKENS = {
+  ai: "AI", mcp: "MCP", xrpl: "XRPL", rpg: "RPG", os: "OS", db: "DB", gpu: "GPU", fx: "FX",
+  ir: "IR", ue5: "UE5", "2d": "2D", "3d": "3D", npm: "npm", vscode: "VS Code", codecomfy: "CodeComfy",
+  runforge: "RunForge", websketch: "WebSketch", comfyui: "ComfyUI", tts: "TTS", llm: "LLM", cli: "CLI",
+};
+
 function formatName(slug) {
   return slug
     .split("-")
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .map((w) => {
+      const key = w.toLowerCase();
+      if (NAME_TOKENS[key]) return NAME_TOKENS[key];
+      // Preserve deliberate mixed case (LeaseGate, ClaimLedger) instead of flattening it.
+      if (/[a-z][A-Z]/.test(w)) return w;
+      return w.charAt(0).toUpperCase() + w.slice(1);
+    })
     .join(" ");
 }
 
@@ -288,21 +309,79 @@ function toRelease(release, repoName) {
   };
 }
 
-/** Extract first ~6 bullet points from a release body */
+const LIST_MARKER = /^(\s*)([-*•]|\d+[.)])\s+/;
+
+function stripMarkdown(s) {
+  return s
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, "") // images
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1") // links -> link text
+    .replace(/\*\*([^*]+)\*\*/g, "$1") // bold
+    .replace(/__([^_]+)__/g, "$1")
+    .replace(/`([^`]+)`/g, "$1") // inline code
+    .replace(/\*\*/g, "") // emphasis markers orphaned by paragraph splits
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/**
+ * Extract the first few plain-text bullet points from a release body.
+ *
+ * Release bodies are markdown with soft-wrapped paragraphs, so the unit of
+ * extraction is the block (paragraph or list item), not the line. Headings,
+ * blockquotes, HTML, tables, code fences and rules are dropped; emphasis and
+ * links are flattened to text.
+ */
 function summarizeBody(body) {
   if (!body) return [];
-  const lines = body.split("\n");
   const bullets = [];
-  for (const line of lines) {
-    const trimmed = line.replace(/^[\s*\-•]+/, "").trim();
-    if (!trimmed) continue;
-    if (trimmed.startsWith("#")) continue;
-    if (trimmed.toLowerCase().includes("full changelog")) continue;
-    if (/^\[.*\]\(.*\)$/.test(trimmed)) continue;
-    bullets.push(trimmed);
-    if (bullets.length >= 6) break;
+  const blocks = body.replace(/\r\n?/g, "\n").split(/\n\s*\n/);
+  let inFence = false;
+
+  const push = (text) => {
+    let t = stripMarkdown(text);
+    if (!t) return;
+    if (t.toLowerCase().includes("full changelog")) return;
+    if (/^https?:\/\/\S+$/.test(t)) return; // bare URLs
+    if (t.length > 220) t = t.slice(0, 217).replace(/\s+\S*$/, "") + "…";
+    bullets.push(t);
+  };
+
+  for (const block of blocks) {
+    if (bullets.length >= 5) break;
+    const lines = block.split("\n").filter((l) => l.trim());
+    if (lines.length === 0) continue;
+
+    // Code fences can span blank lines; track them across blocks.
+    if (lines.some((l) => l.trim().startsWith("```"))) {
+      const fenceCount = lines.filter((l) => l.trim().startsWith("```")).length;
+      if (fenceCount % 2 === 1) inFence = !inFence;
+      continue;
+    }
+    if (inFence) continue;
+
+    const first = lines[0].trim();
+    if (/^(#|>|<|\||!\[)/.test(first)) continue; // heading, quote, HTML, table, image
+    if (/^(-{3,}|\*{3,}|_{3,})$/.test(first)) continue; // horizontal rule
+
+    if (LIST_MARKER.test(first)) {
+      // A list: each marker starts an item; indented lines continue the previous one.
+      let current = "";
+      for (const line of lines) {
+        if (LIST_MARKER.test(line)) {
+          if (current) push(current);
+          if (bullets.length >= 5) break;
+          current = line.replace(LIST_MARKER, "");
+        } else {
+          current += " " + line.trim();
+        }
+      }
+      if (current && bullets.length < 5) push(current);
+    } else {
+      // A paragraph: soft-wrapped lines are one sentence group.
+      push(lines.map((l) => l.trim()).join(" "));
+    }
   }
-  return bullets;
+  return bullets.slice(0, 5);
 }
 
 function stableSort(projects) {
@@ -316,6 +395,25 @@ function stableSort(projects) {
 // ---------------------------------------------------------------------------
 // Main
 // ---------------------------------------------------------------------------
+
+/**
+ * Remove a screenshot from the working tree and from git's index. The invariant
+ * suite compares against the index, because the index is what gets served.
+ */
+function removeScreenshot(file) {
+  // The name comes from hand-edited JSON: accept a plain file name only.
+  if (!/^[\w-][\w.-]*$/.test(file)) return;
+  const abs = path.join(SCREENSHOTS_DIR, file);
+  try {
+    execFileSync("git", ["rm", "-q", "-f", "--ignore-unmatch", "--", abs], {
+      cwd: process.cwd(),
+      stdio: "ignore",
+    });
+  } catch {
+    // Not a git checkout, or git is unavailable: removing the file is enough.
+  }
+  fs.rmSync(abs, { force: true });
+}
 
 async function main() {
   const overrides = readJson(OVERRIDES_PATH) || {};
@@ -419,21 +517,23 @@ async function main() {
 
   const sorted = stableSort(projects);
 
+  try {
+    const ecosystem = loadEcosystem(DATA_DIR);
+    const report = applyEcosystem(sorted, ecosystem);
+    console.log(
+      `Ecosystem catalog: ${report.applied}/${report.catalogued} classified, ` +
+        `${report.installsSet} installs set, ${report.installsCleared} stranger/guessed installs cleared`
+    );
+  } catch (err) {
+    console.log(`Ecosystem catalog not applied: ${err.message}`);
+  }
+
+  const previousProjects = readJson(OUT_PATH) || [];
+
   // Summary counts
   const registeredCount = sorted.filter((p) => p.registered).length;
   const unlistedCount = sorted.filter((p) => p.unlisted).length;
   const orphanCount = sorted.filter((p) => !p.registered).length;
-
-  writeJson(OUT_PATH, sorted);
-  console.log(
-    `Wrote ${sorted.length} projects to ${OUT_PATH} ` +
-    `(${registeredCount} registered, ${orphanCount} org-only, ${unlistedCount} unlisted)`
-  );
-
-  if (warnings.length > 0) {
-    console.log(`\nRegistry warnings (${warnings.length}):`);
-    for (const w of warnings) console.log(`  ⚠ ${w}`);
-  }
 
   // Fetch releases — only for repos active in the last 90 days
   const cutoff = new Date();
@@ -452,6 +552,39 @@ async function main() {
 
   allReleases.sort((a, b) => (b.publishedAt || "").localeCompare(a.publishedAt || ""));
   const capped = allReleases.slice(0, MAX_RELEASES);
+
+  // Attach per-project latestRelease before writing projects.json so tool pages
+  // keep their latest release even after newer org releases push them past MAX_RELEASES.
+  const { attached } = attachLatestReleases(sorted, allReleases, previousProjects);
+
+  writeJson(OUT_PATH, sorted);
+
+  // A repository that was archived or skipped is no longer a project. Drop what
+  // it left in the hand-kept files, so its leftovers cannot fail the invariant
+  // suite and stop every later refresh.
+  const pruned = pruneLeftovers({
+    overrides,
+    collections: readJson(COLLECTIONS_PATH) || [],
+    gallery: readJson(GALLERY_PATH),
+    projects: sorted,
+    retired: retiredRepos({ projects: sorted, archivedRepos, ignoredRepos: ignoreList }),
+  });
+  if (pruned.changed) {
+    if (pruned.report.overrides.length) writeJson(OVERRIDES_PATH, pruned.overrides);
+    if (pruned.report.collections.length) writeJson(COLLECTIONS_PATH, pruned.collections);
+    if (pruned.report.gallery.length) writeJson(GALLERY_PATH, pruned.gallery);
+    for (const file of pruned.report.screenshots) removeScreenshot(file);
+    console.log(`Pruned leftovers of retired repositories: ${describePrune(pruned.report)}`);
+  }
+  console.log(
+    `Wrote ${sorted.length} projects to ${OUT_PATH} ` +
+    `(${registeredCount} registered, ${orphanCount} org-only, ${unlistedCount} unlisted, ${attached} with latestRelease)`
+  );
+
+  if (warnings.length > 0) {
+    console.log(`\nRegistry warnings (${warnings.length}):`);
+    for (const w of warnings) console.log(`  ⚠ ${w}`);
+  }
 
   writeJson(RELEASES_PATH, capped);
   console.log(`Wrote ${capped.length} releases to ${RELEASES_PATH}`);

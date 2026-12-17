@@ -5,8 +5,7 @@ on:
     - cron: "0 13 * * *" # daily 13:00 UTC
   workflow_dispatch: {}
 
-permissions:
-  contents: write
+permissions: {}
 
 concurrency:
   group: daily-refresh
@@ -15,6 +14,11 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    # A push made with GITHUB_TOKEN never triggers another workflow, so the
+    # refresh commit cannot start pages.yml by itself. Dispatching it can.
+    permissions:
+      contents: write
+      actions: write
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
@@ -35,18 +39,35 @@ jobs:
         run: npm run fetch:registry
         continue-on-error: true
 
-      - name: Sync org metadata
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npm run sync
+      - name: Fetch ecosystem catalog
+        run: npm run fetch:ecosystem
+        continue-on-error: true
 
+      # Enrich and placeholders write into overrides.json, and the sync is what
+      # merges overrides into projects.json. They ran after the sync, so a new
+      # placeholder was committed while projects.json did not reference it yet,
+      # and main failed its own invariant suite until the next day's sync. They
+      # run first now, from the committed projects.json. A repository that is new
+      # today gets its draft and placeholder on the next run.
       - name: Enrich drafts
         run: npm run enrich
         continue-on-error: true
 
+      # gen-placeholders.mjs resolves sharp from the repo root and then from
+      # site/node_modules. This job only runs `npm ci` at the root, so neither
+      # path existed and the step below failed every day behind its
+      # continue-on-error. screenshots-weekly.yml installs it the same way.
+      - name: Install sharp (needed for PNG generation)
+        run: cd site && npm install sharp --no-save
+
       - name: Generate placeholders
         run: npm run placeholders
         continue-on-error: true
+
+      - name: Sync org metadata
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run sync
 
       - name: Generate daily dynamic content
         run: |
@@ -55,6 +76,14 @@ jobs:
         continue-on-error: true
 
       # ── Quality Gate ──────────────────────────────────────────
+      # The screenshot invariants read git's index, because the index is what
+      # gets served. Stage first, so they check what this run is about to commit.
+      - name: Stage the refresh
+        run: git add -A
+
+      - name: Validate overrides.json
+        run: node scripts/validate-overrides.mjs
+
       - name: Readiness check
         run: npm run readiness
 
@@ -69,6 +98,7 @@ jobs:
 
       # ── Commit ────────────────────────────────────────────────
       - name: Commit changes if any
+        id: commit
         run: |
           if [ -n "$(git status --porcelain)" ]; then
             git config user.name "mcpt-bot"
@@ -76,6 +106,13 @@ jobs:
             git add -A
             git commit -m "chore(site): daily refresh"
             git push
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
           else
             echo "No changes to commit."
           fi
+
+      - name: Deploy the refreshed site
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main

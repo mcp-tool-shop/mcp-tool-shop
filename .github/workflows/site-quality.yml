@@ -1,19 +1,12 @@
 name: Site quality checks
 
 on:
-  pull_request:
-    paths:
-      - 'site/**'
-      - 'scripts/**'
-      - 'tests/**'
-      - 'submissions/**'
-      - 'examples/**'
-      - '.github/workflows/site-quality.yml'
+  push:
+    branches: [main]
+  pull_request: {}
   workflow_dispatch: {}
 
-permissions:
-  contents: read
-  pull-requests: write
+permissions: {}
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -22,109 +15,47 @@ concurrency:
 jobs:
   quality:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: site/package-lock.json
+          cache-dependency-path: |
+            package-lock.json
+            site/package-lock.json
 
       - name: Install root dependencies
         run: npm ci
+
+      - name: Audit root dependencies
+        run: npm audit --audit-level=high
 
       - run: npm ci
         working-directory: site
 
       # ── Unit + Invariant Tests ────────────────────────────────
-      - name: Run unit tests
-        run: npm test
-
-      - name: Run invariant tests
-        run: npm run test:invariants
+      - name: Run all tests (unit + invariants)
+        run: npm run test:all
 
       # ── Build ──────────────────────────────────────────────────
       - name: Build site
         run: npm run build
         working-directory: site
 
+      # ── Kit Self-Test ──────────────────────────────────────────
+      - name: Run kit self-test
+        run: npm run kit:selftest
+
       # ── JSON Schema Validation ─────────────────────────────────
       - name: Validate overrides.json
-        run: |
-          node -e "
-          const fs = require('fs');
-
-          const VALID_KINDS = ['mcp-server', 'cli', 'library', 'plugin', 'desktop-app', 'vscode-extension', 'homebrew-tap', 'template', 'meta'];
-          const VALID_STABILITY = ['stable', 'beta', 'experimental'];
-          const VALID_CATEGORIES = ['mcp-core', 'voice', 'security', 'ml', 'infrastructure', 'desktop', 'devtools', 'web', 'games'];
-
-          const overrides = JSON.parse(fs.readFileSync('site/src/data/overrides.json', 'utf8'));
-          let errors = 0;
-
-          for (const [repo, entry] of Object.entries(overrides)) {
-            // kind enum
-            if (entry.kind && !VALID_KINDS.includes(entry.kind)) {
-              console.error('ERROR: ' + repo + '.kind = \"' + entry.kind + '\" (invalid)');
-              errors++;
-            }
-
-            // stability enum
-            if (entry.stability && !VALID_STABILITY.includes(entry.stability)) {
-              console.error('ERROR: ' + repo + '.stability = \"' + entry.stability + '\" (invalid)');
-              errors++;
-            }
-
-            // category enum
-            if (entry.category && !VALID_CATEGORIES.includes(entry.category)) {
-              console.error('ERROR: ' + repo + '.category = \"' + entry.category + '\" (invalid)');
-              errors++;
-            }
-
-            // tagline length
-            if (entry.tagline && entry.tagline.length > 90) {
-              console.error('ERROR: ' + repo + '.tagline is ' + entry.tagline.length + ' chars (max 90)');
-              errors++;
-            }
-
-            // tags max 6
-            if (entry.tags && entry.tags.length > 6) {
-              console.error('ERROR: ' + repo + '.tags has ' + entry.tags.length + ' items (max 6)');
-              errors++;
-            }
-
-            // goodFor max 4
-            if (entry.goodFor && entry.goodFor.length > 4) {
-              console.error('ERROR: ' + repo + '.goodFor has ' + entry.goodFor.length + ' items (max 4)');
-              errors++;
-            }
-
-            // notFor max 3
-            if (entry.notFor && entry.notFor.length > 3) {
-              console.error('ERROR: ' + repo + '.notFor has ' + entry.notFor.length + ' items (max 3)');
-              errors++;
-            }
-
-            // screenshotType enum
-            if (entry.screenshotType && !['real', 'placeholder'].includes(entry.screenshotType)) {
-              console.error('ERROR: ' + repo + '.screenshotType = \"' + entry.screenshotType + '\" (must be real|placeholder)');
-              errors++;
-            }
-
-            // screenshot path format
-            if (entry.screenshot && !entry.screenshot.startsWith('/screenshots/')) {
-              console.error('ERROR: ' + repo + '.screenshot must start with /screenshots/');
-              errors++;
-            }
-          }
-
-          if (errors > 0) {
-            console.error('\n' + errors + ' validation error(s) found.');
-            process.exit(1);
-          } else {
-            console.log('overrides.json: ' + Object.keys(overrides).length + ' entries, all valid.');
-          }
-          "
+        run: node scripts/validate-overrides.mjs
 
       # ── Collections Validation ─────────────────────────────────
       - name: Validate collections.json
@@ -205,7 +136,12 @@ jobs:
               if (href.startsWith('/#') || href.startsWith('/_astro/')) continue;
 
               // Normalize: /tools/ → /tools/index.html
-              let target = href;
+              // A query string or fragment never changes which file serves the
+              // URL: /tools/?area=mcp-servers is served by /tools/index.html and
+              // filtered client-side. Strip both before resolving to a path, or
+              // every filter link reads as broken.
+              let target = href.split('#')[0].split('?')[0];
+              if (!target) continue;
               if (target.endsWith('/')) target += 'index.html';
               if (!path.extname(target)) target += '/index.html';
 
@@ -259,8 +195,10 @@ jobs:
         if: github.event_name == 'pull_request'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BASE_REF: ${{ github.base_ref }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
-          CHANGED=$(git diff --name-only origin/${{ github.base_ref }}...HEAD -- 'submissions/*.json' 2>/dev/null || true)
+          CHANGED=$(git diff --name-only "origin/${BASE_REF}...HEAD" -- 'submissions/*.json' 2>/dev/null || true)
           if [ -z "$CHANGED" ]; then
             echo "No submission files changed — skipping lint"
             exit 0
@@ -268,7 +206,7 @@ jobs:
           echo "Linting changed submissions: $CHANGED"
           node scripts/lint-submission.mjs --ci --files $CHANGED
           if [ -f lint-report.md ]; then
-            gh pr comment "${{ github.event.pull_request.number }}" --body-file lint-report.md
+            gh pr comment "$PR_NUMBER" --body-file lint-report.md
           fi
 
       # ── Projects Registry Flags ──────────────────────────────
@@ -422,8 +360,12 @@ jobs:
   # ── Kit Pilot Org Validation ──────────────────────────────────
   kit-pilot:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
         with:

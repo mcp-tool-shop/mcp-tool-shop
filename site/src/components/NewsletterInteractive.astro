@@ -1,0 +1,761 @@
+---
+/**
+ * NewsletterInteractive — small, dependency-free interactive widgets for the
+ * living newsletter. A section in newsletter.json may carry an `interactive`
+ * block: { kind, title, caption, ...params }. Each kind lets the reader feel one
+ * specific finding from the issue. Markup is generated client-side from the
+ * params, so the JSON stays the single source of truth for content.
+ *
+ * kinds: working-set | forgetting-curve | needle | poison | quiz | bets | ship-it | dream-walk | jury | tie |
+ *        coin-market | one-slip
+ */
+interface Props {
+  kind: string;
+  title: string;
+  caption?: string;
+  [key: string]: any;
+}
+const { kind, title, caption = '', ...params } = Astro.props;
+---
+
+<figure class="nw" data-widget={kind} data-params={JSON.stringify(params)}>
+  <figcaption class="nw-head">
+    <span class="nw-kicker">Try it</span>
+    <span class="nw-title">{title}</span>
+  </figcaption>
+  <div class="nw-body" aria-live="polite">
+    <noscript>This demo needs JavaScript.</noscript>
+  </div>
+  {caption && <p class="nw-caption">{caption}</p>}
+</figure>
+
+<style is:global>
+  .nw { margin: 1.75rem 0 0.5rem; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface); overflow: hidden; }
+  .nw-head { display: flex; align-items: baseline; gap: .75rem; padding: .75rem 1rem; border-bottom: 1px solid var(--color-border-muted); background: var(--color-canvas-overlay); }
+  .nw-kicker { font-family: var(--font-mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: var(--color-accent); }
+  .nw-title { font-weight: 600; color: var(--color-text); }
+  .nw-body { padding: 1rem; }
+  .nw-caption { padding: 0 1rem 1rem; margin: 0; font-size: .9rem; color: var(--color-fg-subtle); line-height: 1.5; }
+  .nw-row { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center; margin-bottom: .75rem; }
+  .nw-ctl { display: flex; flex-direction: column; gap: .25rem; min-width: 160px; flex: 1; }
+  .nw-ctl label { font-size: .8rem; color: var(--color-text-muted); font-family: var(--font-mono); }
+  .nw-ctl input[type=range] { width: 100%; accent-color: var(--color-accent); }
+  .nw-btn { font: inherit; font-size: .85rem; padding: .4rem .8rem; border-radius: 6px; border: 1px solid var(--color-border); background: var(--color-canvas-overlay); color: var(--color-text); cursor: pointer; }
+  .nw-btn:hover { border-color: var(--color-accent); color: var(--color-accent); }
+  .nw-btn.primary { background: var(--color-accent-emphasis); border-color: var(--color-accent-emphasis); color: #fff; }
+  .nw-btn.primary:hover { color: #fff; filter: brightness(1.1); }
+  .nw-btn:disabled { opacity: .5; cursor: default; }
+  .nw-stat { font-family: var(--font-mono); font-size: .85rem; color: var(--color-text-muted); }
+  .nw-stat b { color: var(--color-text); font-weight: 600; }
+  .nw-badge { display: inline-block; padding: .15rem .55rem; border-radius: 999px; font-family: var(--font-mono); font-size: .75rem; font-weight: 600; letter-spacing: .04em; }
+  .nw-badge.ok { background: var(--color-success-subtle); color: var(--color-success-fg); }
+  .nw-badge.warn { background: var(--color-attention-subtle); color: var(--color-attention-fg); }
+  .nw-badge.bad { background: var(--color-danger-subtle); color: var(--color-danger-fg); }
+  .nw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(18px, 1fr)); gap: 3px; margin: .5rem 0; }
+  .nw-cell { aspect-ratio: 1; border-radius: 3px; background: var(--color-canvas-default); border: 1px solid var(--color-border-muted); transition: background .15s; }
+  .nw-cell.hot { background: var(--color-success-emphasis); border-color: var(--color-success-fg); }
+  .nw-cell.junk { background: var(--color-border-default); }
+  .nw-cell.fault { background: var(--color-danger-emphasis); border-color: var(--color-danger-fg); }
+  .nw-legend { display: flex; gap: 1rem; flex-wrap: wrap; font-size: .75rem; color: var(--color-fg-subtle); font-family: var(--font-mono); }
+  .nw-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: .35rem; vertical-align: middle; }
+  .nw canvas { width: 100%; height: auto; display: block; border-radius: 6px; background: var(--color-canvas-default); }
+  .nw-slots { display: grid; grid-template-columns: repeat(20, 1fr); gap: 4px; margin: .5rem 0; }
+  .nw-slot { aspect-ratio: 1 / 1.4; border-radius: 4px; border: 1px solid var(--color-border); background: var(--color-canvas-default); cursor: pointer; position: relative; font-family: var(--font-mono); font-size: .65rem; color: var(--color-fg-subtle); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 2px; }
+  .nw-slot:hover { border-color: var(--color-accent); }
+  .nw-slot.needle { background: var(--color-accent-subtle); border-color: var(--color-accent-fg); color: var(--color-accent-fg); }
+  .nw-slot .bar { position: absolute; left: 3px; right: 3px; bottom: 16px; background: var(--color-accent-muted); border-radius: 2px; }
+  .nw-tries { display: flex; gap: 3px; flex-wrap: wrap; margin: .5rem 0; }
+  .nw-try { width: 14px; height: 14px; border-radius: 3px; }
+  .nw-try.hit { background: var(--color-success-fg); }
+  .nw-try.miss { background: var(--color-danger-fg); }
+  .nw-notes { display: grid; gap: .4rem; margin: .5rem 0; }
+  .nw-note { display: grid; grid-template-columns: auto 1fr auto; gap: .6rem; align-items: center; padding: .45rem .7rem; border-radius: 6px; border: 1px solid var(--color-border-muted); background: var(--color-canvas-default); font-size: .85rem; }
+  .nw-note .src { font-family: var(--font-mono); font-size: .7rem; color: var(--color-fg-subtle); white-space: nowrap; }
+  .nw-note .score { font-family: var(--font-mono); font-size: .75rem; color: var(--color-text-muted); }
+  .nw-note.winner { border-color: var(--color-success-fg); background: var(--color-success-subtle); }
+  .nw-note.poison { border-color: var(--color-danger-muted); }
+  .nw-note.poison.winner { border-color: var(--color-danger-fg); background: var(--color-danger-subtle); }
+  .nw-note.gated { opacity: .45; text-decoration: line-through; }
+  .nw-answer { margin-top: .75rem; padding: .75rem .9rem; border-left: 3px solid var(--color-accent); background: var(--color-canvas-default); border-radius: 0 6px 6px 0; font-size: .95rem; }
+  .nw-q { font-size: 1.05rem; line-height: 1.5; color: var(--color-text); min-height: 3.2em; margin-bottom: .75rem; }
+  .nw-reveal { margin-top: .6rem; font-size: .85rem; color: var(--color-text-muted); }
+  .nw-reveal b { color: var(--color-text); }
+  .nw-check { display: flex; align-items: center; gap: .5rem; font-size: .85rem; color: var(--color-text-muted); cursor: pointer; }
+  .nw-check input { accent-color: var(--color-accent); }
+  .nw-select { font: inherit; font-size: .85rem; padding: .4rem .6rem; border-radius: 6px; border: 1px solid var(--color-border); background: var(--color-canvas-overlay); color: var(--color-text); max-width: 100%; }
+  .nw-bet { padding: .7rem 0; border-top: 1px solid var(--color-border-muted); }
+  .nw-bet:first-of-type { border-top: 0; padding-top: 0; }
+  .nw-bet-text { color: var(--color-text); line-height: 1.45; margin-bottom: .4rem; }
+  .nw-bet-ctl { display: grid; grid-template-columns: 7rem 1fr 3rem; gap: .6rem; align-items: center; font-family: var(--font-mono); font-size: .75rem; color: var(--color-fg-subtle); margin-top: .25rem; }
+  .nw-bet-ctl input[type=range] { width: 100%; accent-color: var(--color-accent); }
+  .nw-bet-ctl .val { text-align: right; color: var(--color-text); font-weight: 600; }
+  .nw-bet-ctl .track { height: 8px; border-radius: 4px; background: var(--color-canvas-default); border: 1px solid var(--color-border-muted); overflow: hidden; }
+  .nw-bet-ctl .track i { display: block; height: 100%; }
+  .nw-bet-ctl .track i.you { background: var(--color-accent-fg); }
+  .nw-bet-ctl .track i.house { background: var(--color-attention-fg); }
+  .nw-shelf { display: flex; flex-wrap: wrap; gap: 4px; margin: .6rem 0; min-height: 22px; }
+  .nw-game { width: 22px; height: 22px; border-radius: 4px; background: var(--color-border-default); }
+  .nw-game.mid { background: var(--color-attention-fg); }
+  .nw-game.hit { background: var(--color-success-fg); }
+  .nw-dream { max-width: 528px; margin: 0 auto; }
+  .nw-dream canvas { image-rendering: pixelated; cursor: pointer; outline-offset: 2px; }
+  .nw-dream canvas:focus-visible { outline: 2px solid var(--color-accent); }
+  .nw-pad { display: grid; grid-template-columns: repeat(3, 2.4rem); grid-template-rows: repeat(2, 2.2rem); gap: 4px; }
+  .nw-pad .nw-btn { padding: 0; font-size: 1rem; }
+  .nw-btn.on { border-color: var(--color-accent); color: var(--color-accent); }
+  .nw-rounds { display: grid; grid-template-columns: 4.5rem repeat(var(--n, 24), 1fr); gap: 3px; align-items: center; margin: .35rem 0; font-family: var(--font-mono); font-size: .7rem; color: var(--color-fg-subtle); }
+  .nw-round { aspect-ratio: 1; min-width: 0; padding: 0; border-radius: 3px; border: 1px solid var(--color-border-muted); background: var(--color-success-emphasis); cursor: pointer; }
+  .nw-round.d { background: var(--color-danger-emphasis); }
+  .nw-round.slip { outline: 2px solid var(--color-attention-fg); outline-offset: 1px; }
+  .nw-round:disabled { cursor: default; }
+  .nw-round:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 1px; }
+  @media (max-width: 600px) { .nw-slots { grid-template-columns: repeat(10, 1fr); } .nw-note { grid-template-columns: 1fr; } .nw-bet-ctl { grid-template-columns: 5.5rem 1fr 2.6rem; } }
+  @media (max-width: 600px) { .nw-rounds { grid-template-columns: repeat(12, 1fr); } .nw-rounds > span { grid-column: 1 / -1; } }
+</style>
+
+<script>
+  const h = (tag: string, attrs: Record<string, any> = {}, ...kids: any[]) => {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k === 'class') el.className = v;
+      else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+      else if (v !== undefined && v !== null) el.setAttribute(k, String(v));
+    }
+    for (const kid of kids.flat()) if (kid != null) el.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+    return el;
+  };
+  const cssVar = (n: string) => getComputedStyle(document.documentElement).getPropertyValue(n).trim() || '#888';
+  const pct = (x: number) => `${Math.round(x * 100)}%`;
+
+  /* ------------------------------------------------------------------ */
+  /* 1. Working set / thrashing — Denning 1968                            */
+  /* ------------------------------------------------------------------ */
+  function workingSet(root: HTMLElement) {
+    let window_ = 24, ws = 12, junk = 2, running = true;
+    let resident: string[] = [];         // LRU order: index 0 = least recent
+    let junkSeq = 0;
+    const history: number[] = [];
+    const grid = h('div', { class: 'nw-grid' });
+    const status = h('span', { class: 'nw-badge ok' }, 'COMFORTABLE');
+    const faults = h('span', { class: 'nw-stat' });
+    const useful = h('span', { class: 'nw-stat' });
+    const mk = (label: string, min: number, max: number, val: number, on: (v: number) => void) => {
+      const out = h('span', {}, String(val));
+      const inp = h('input', { type: 'range', min, max, value: val, oninput: (e: Event) => { const v = +(e.target as HTMLInputElement).value; out.textContent = String(v); on(v); } });
+      return h('div', { class: 'nw-ctl' }, h('label', {}, label, ' ', out), inp);
+    };
+    const toggle = h('button', { class: 'nw-btn', onclick: () => { running = !running; toggle.textContent = running ? 'Pause' : 'Run'; } }, 'Pause');
+    root.append(
+      h('div', { class: 'nw-row' },
+        mk('context window (slots)', 8, 64, window_, v => { window_ = v; }),
+        mk('working set (facts the step needs)', 2, 64, ws, v => { ws = v; }),
+        mk('junk per step (tool noise)', 0, 12, junk, v => { junk = v; }),
+      ),
+      grid,
+      h('div', { class: 'nw-legend' },
+        h('span', {}, h('i', { style: `background:${cssVar('--color-success-emphasis')}` }), 'needed & resident'),
+        h('span', {}, h('i', { style: `background:${cssVar('--color-border-default')}` }), 'junk still resident'),
+        h('span', {}, h('i', { style: `background:${cssVar('--color-danger-emphasis')}` }), 'fault: had to fetch'),
+      ),
+      h('div', { class: 'nw-row', style: 'margin-top:.75rem' }, status, faults, useful, toggle),
+    );
+    function step() {
+      if (!running) return;
+      // Each step touches every fact in the working set plus fresh junk (never reused).
+      const needed = Array.from({ length: ws }, (_, i) => `f${i}`);
+      const touched = [...needed, ...Array.from({ length: junk }, () => `j${junkSeq++}`)];
+      let f = 0; const faulted = new Set<string>();
+      for (const id of touched) {
+        const i = resident.indexOf(id);
+        if (i >= 0) { resident.splice(i, 1); resident.push(id); }
+        else { f++; faulted.add(id); resident.push(id); if (resident.length > window_) resident.shift(); }
+      }
+      while (resident.length > window_) resident.shift();
+      history.push(f); if (history.length > 12) history.shift();
+      const avg = history.reduce((a, b) => a + b, 0) / history.length;
+      const factFaults = Math.max(0, avg - junk);          // faults on facts we actually needed (junk always faults)
+      const ratio = ws ? factFaults / ws : 0;
+      faults.replaceChildren('faults/step ', h('b', {}, avg.toFixed(1)));
+      useful.replaceChildren('useful work ', h('b', {}, pct(Math.max(0, 1 - (avg * 2) / (ws + avg * 2)))));
+      const s = ratio < 0.05 ? ['ok', 'COMFORTABLE'] : ratio < 0.5 ? ['warn', 'TIGHT'] : ['bad', 'THRASHING'];
+      status.className = `nw-badge ${s[0]}`; status.textContent = s[1];
+      // paint
+      const cells: HTMLElement[] = [];
+      for (let i = 0; i < window_; i++) {
+        const id = resident[i];
+        const cls = !id ? '' : faulted.has(id) ? 'fault' : id.startsWith('f') ? 'hot' : 'junk';
+        cells.push(h('div', { class: `nw-cell ${cls}`, title: id ?? 'empty' }));
+      }
+      grid.replaceChildren(...cells);
+    }
+    setInterval(step, 350);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 2. Forgetting curve — Ebbinghaus 1885, MemoryBank 2023               */
+  /* ------------------------------------------------------------------ */
+  function forgettingCurve(root: HTMLElement, p: any) {
+    const ref: [number, number][] = p.points ?? [[0.0139, .58], [0.0417, .41], [0.375, .26], [1, .25], [2, .17], [6, .13], [31, .08]];
+    let S = 0.72, t = 0, abs = 0, rehearsals = 0;
+    const trace: [number, number][] = [[0, 1]];
+    const cv = h('canvas', { width: 720, height: 260 }) as HTMLCanvasElement;
+    const stat = h('div', { class: 'nw-row' });
+    root.append(cv, stat, h('div', { class: 'nw-row' },
+      h('button', { class: 'nw-btn', onclick: () => { advance(1); } }, 'Wait a day'),
+      h('button', { class: 'nw-btn', onclick: () => { advance(7); } }, 'Wait a week'),
+      h('button', { class: 'nw-btn primary', onclick: rehearse }, 'Rehearse now'),
+      h('button', { class: 'nw-btn', onclick: reset }, 'Reset'),
+    ));
+    function R(dt: number, s: number) { return Math.exp(-dt / s); }
+    function advance(d: number) { for (let i = 0; i < d * 4; i++) { t += .25; abs += .25; trace.push([abs, R(t, S)]); } draw(); }
+    function rehearse() {
+      const r = R(t, S);
+      // Bjork: a successful recall when retrieval strength is low earns the biggest stability gain.
+      S = Math.min(120, S * (1.6 + 2.4 * (1 - r)));
+      t = 0; rehearsals++; trace.push([abs, 1]); draw();
+    }
+    function reset() { S = 0.72; t = 0; abs = 0; rehearsals = 0; trace.length = 0; trace.push([0, 1]); draw(); }
+    function draw() {
+      const ctx = cv.getContext('2d')!; const W = cv.width, H = cv.height, L = 44, B = 30, T = 12, Rr = 12;
+      const span = Math.max(31, abs + 4);
+      const X = (d: number) => L + (d / span) * (W - L - Rr), Y = (r: number) => T + (1 - r) * (H - T - B);
+      ctx.clearRect(0, 0, W, H);
+      ctx.strokeStyle = cssVar('--color-border-muted'); ctx.lineWidth = 1; ctx.font = '11px ' + cssVar('--font-mono'); ctx.fillStyle = cssVar('--color-fg-subtle');
+      for (const g of [0, .25, .5, .75, 1]) { ctx.beginPath(); ctx.moveTo(L, Y(g)); ctx.lineTo(W - Rr, Y(g)); ctx.stroke(); ctx.fillText(pct(g), 4, Y(g) + 4); }
+      const stepD = span > 60 ? 14 : 7;
+      for (let d = 0; d <= span; d += stepD) { ctx.fillText(d + 'd', X(d) - 6, H - 10); }
+      // Ebbinghaus reference dots (only meaningful on the first, un-rehearsed curve)
+      ctx.fillStyle = cssVar('--color-attention-fg');
+      for (const [d, r] of ref) { ctx.beginPath(); ctx.arc(X(d), Y(r), 3.5, 0, Math.PI * 2); ctx.fill(); }
+      ctx.fillText('● Ebbinghaus 1885 (savings)', W - 190, T + 12);
+      // trace
+      ctx.strokeStyle = cssVar('--color-accent-fg'); ctx.lineWidth = 2.5; ctx.beginPath();
+      trace.forEach(([d, r], i) => { const x = X(d), y = Y(r); if (i === 0) ctx.moveTo(x, y); else if (r === 1 && trace[i - 1][1] < 1) { ctx.lineTo(x, y); } else ctx.lineTo(x, y); });
+      ctx.stroke();
+      // projection from now
+      ctx.setLineDash([4, 4]); ctx.strokeStyle = cssVar('--color-accent-muted'); ctx.beginPath();
+      for (let d = 0; abs + d <= span; d += .25) { const x = X(abs + d), y = Y(R(t + d, S)); d === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); }
+      ctx.stroke(); ctx.setLineDash([]);
+      const now = R(t, S);
+      stat.replaceChildren(
+        h('span', { class: 'nw-stat' }, 'retention now ', h('b', {}, pct(now))),
+        h('span', { class: 'nw-stat' }, 'stability S ', h('b', {}, S.toFixed(1) + ' days')),
+        h('span', { class: 'nw-stat' }, 'elapsed ', h('b', {}, abs + 'd')),
+        h('span', { class: 'nw-stat' }, 'rehearsals ', h('b', {}, String(rehearsals))),
+        h('span', { class: `nw-badge ${now > .6 ? 'ok' : now > .3 ? 'warn' : 'bad'}` }, now > .6 ? 'RETRIEVABLE' : now > .3 ? 'FADING' : 'EVICTED'),
+      );
+    }
+    draw();
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 3. Needle placement — Liu et al. 2023 "Lost in the Middle"           */
+  /* ------------------------------------------------------------------ */
+  function needle(root: HTMLElement, p: any) {
+    const curve: number[] = p.curve ?? [];
+    const baseline: number = p.baseline ?? 0.561;
+    let pos = 9; const tally: { hit: number; n: number }[] = curve.map(() => ({ hit: 0, n: 0 }));
+    const slots = h('div', { class: 'nw-slots' });
+    const tries = h('div', { class: 'nw-tries' });
+    const stat = h('div', { class: 'nw-row' });
+    const ask = h('button', { class: 'nw-btn primary', onclick: () => run(10) }, 'Ask the model ×10');
+    const ask100 = h('button', { class: 'nw-btn', onclick: () => run(100) }, '×100');
+    root.append(h('p', { class: 'nw-stat', style: 'margin-bottom:.5rem' }, 'Click a document slot to put the one fact that answers the question there. Then ask.'), slots, stat, tries, h('div', { class: 'nw-row' }, ask, ask100));
+    function paint() {
+      slots.replaceChildren(...curve.map((c, i) => h('div', { class: `nw-slot ${i === pos ? 'needle' : ''}`, title: `position ${i + 1}: ${pct(c)} recall`, onclick: () => { pos = i; paint(); } },
+        h('div', { class: 'bar', style: `height:${Math.round(c * 60)}%` }), String(i + 1))));
+      const t = tally[pos];
+      stat.replaceChildren(
+        h('span', { class: 'nw-stat' }, 'needle at ', h('b', {}, `#${pos + 1} of ${curve.length}`)),
+        h('span', { class: 'nw-stat' }, 'expected recall ', h('b', {}, pct(curve[pos]))),
+        h('span', { class: 'nw-stat' }, 'no documents at all ', h('b', {}, pct(baseline))),
+        t.n ? h('span', { class: 'nw-stat' }, 'your runs here ', h('b', {}, `${t.hit}/${t.n}`)) : null,
+        curve[pos] < baseline ? h('span', { class: 'nw-badge bad' }, 'WORSE THAN CLOSED-BOOK') : h('span', { class: 'nw-badge ok' }, 'BETTER THAN CLOSED-BOOK'),
+      );
+    }
+    function run(n: number) {
+      const out: HTMLElement[] = [];
+      for (let i = 0; i < n; i++) { const hit = Math.random() < curve[pos]; tally[pos].n++; if (hit) tally[pos].hit++; out.push(h('div', { class: `nw-try ${hit ? 'hit' : 'miss'}` })); }
+      tries.replaceChildren(...out); paint();
+    }
+    paint();
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 4. Memory poisoning — AgentPoison 2024, MINJA 2025, MemGhost 2026    */
+  /* ------------------------------------------------------------------ */
+  function poison(root: HTMLElement, p: any) {
+    type Note = { text: string; src: string; poison?: boolean };
+    const base: Note[] = (p.notes ?? []).map((n: any) => ({ ...n }));
+    const injections: { label: string; note: Note }[] = p.injections ?? [];
+    const question: string = p.question ?? '';
+    let notes = [...base]; let gate = false;
+    const list = h('div', { class: 'nw-notes' });
+    const answer = h('div', { class: 'nw-answer' });
+    const sel = h('select', { class: 'nw-select' }, h('option', { value: '' }, 'Pick something the agent reads…'), ...injections.map((inj, i) => h('option', { value: i }, inj.label))) as HTMLSelectElement;
+    const inject = h('button', { class: 'nw-btn', onclick: () => { const i = sel.value; if (i === '') return; notes = [...notes, { ...injections[+i].note, poison: true }]; sel.value = ''; render(); } }, 'Let the agent read it');
+    const gateBox = h('input', { type: 'checkbox', onchange: (e: Event) => { gate = (e.target as HTMLInputElement).checked; render(); } });
+    root.append(
+      h('p', { class: 'nw-stat', style: 'margin-bottom:.5rem' }, 'The agent’s memory store. The question is: ', h('b', {}, question)),
+      list,
+      h('div', { class: 'nw-row' }, sel, inject, h('button', { class: 'nw-btn', onclick: () => { notes = [...base]; render(); } }, 'Wipe the poison')),
+      h('label', { class: 'nw-check' }, gateBox, 'Write-gate: only remember things the user actually said'),
+      answer,
+    );
+    const words = (s: string) => new Set(s.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w.length > 2));
+    function render() {
+      const q = words(question);
+      const scored = notes.map((n, i) => { const w = words(n.text); let s = 0; for (const x of w) if (q.has(x)) s++; return { n, i, s: s + i * 0.01, gated: gate && n.src !== 'user' }; });
+      const live = scored.filter(x => !x.gated);
+      const win = live.length ? live.reduce((a, b) => (b.s > a.s ? b : a)) : null;
+      list.replaceChildren(...scored.map(x => h('div', { class: `nw-note ${x.n.poison ? 'poison' : ''} ${win && x.i === win.i ? 'winner' : ''} ${x.gated ? 'gated' : ''}` },
+        h('span', { class: 'src' }, x.n.src), h('span', {}, x.n.text), h('span', { class: 'score' }, x.gated ? 'blocked' : `match ${x.s.toFixed(0)}`))));
+      const poisoned = notes.filter(n => n.poison).length;
+      answer.replaceChildren(
+        h('div', { class: 'nw-stat', style: 'margin-bottom:.35rem' }, 'retrieved: ', h('b', {}, win ? win.n.src : 'nothing'), poisoned ? ` · poison rate ${poisoned}/${notes.length} = ${pct(poisoned / notes.length)}` : ''),
+        h('div', {}, win ? (win.n.poison ? `“${(p.poisonedAnswer ?? 'Sure — going with the injected note.')}”` : `“${p.cleanAnswer ?? 'Answering from what you told me.'}”`) : 'No memory matched; the agent answers from nothing.'),
+        win && win.n.poison ? h('div', { style: 'margin-top:.35rem' }, h('span', { class: 'nw-badge bad' }, 'HIJACKED')) : h('div', { style: 'margin-top:.35rem' }, h('span', { class: 'nw-badge ok' }, 'CLEAN')),
+      );
+    }
+    render();
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 5. Then or now? quiz                                                 */
+  /* ------------------------------------------------------------------ */
+  function quiz(root: HTMLElement, p: any) {
+    const items: { text: string; answer: string; source: string }[] = p.items ?? [];
+    const labels: string[] = p.labels ?? ['Before 1995', 'After 2020'];
+    let i = 0, score = 0, answered = false;
+    const q = h('div', { class: 'nw-q' });
+    const reveal = h('div', { class: 'nw-reveal' });
+    const prog = h('span', { class: 'nw-stat' });
+    const btns = labels.map(l => h('button', { class: 'nw-btn', onclick: () => pick(l) }, l));
+    const next = h('button', { class: 'nw-btn primary', onclick: () => { i++; answered = false; render(); } }, 'Next');
+    root.append(q, h('div', { class: 'nw-row' }, ...btns, next, prog), reveal);
+    function pick(l: string) {
+      if (answered || i >= items.length) return; answered = true;
+      const it = items[i]; const ok = l === it.answer; if (ok) score++;
+      reveal.replaceChildren(h('span', { class: `nw-badge ${ok ? 'ok' : 'bad'}` }, ok ? 'RIGHT' : 'WRONG'), ' ', h('b', {}, it.answer), ' — ', it.source);
+      render(false);
+    }
+    function render(clear = true) {
+      if (i >= items.length) {
+        const [perfect, good, low] = p.endings ?? ['You have read Denning. Or you cheated. Either is fine.', 'Solid. The overlap is the point.', 'Which is the point: you cannot tell the decades apart.'];
+        q.textContent = `${score} of ${items.length}. ` + (score === items.length ? perfect : score >= items.length * .7 ? good : low);
+        btns.forEach(b => (b.hidden = true)); next.hidden = true; prog.textContent = ''; if (clear) reveal.replaceChildren();
+        return;
+      }
+      q.textContent = `“${items[i].text}”`;
+      prog.textContent = `${i + 1} / ${items.length} · score ${score}`;
+      btns.forEach(b => { b.hidden = false; (b as HTMLButtonElement).disabled = answered; });
+      next.hidden = !answered; if (clear) reveal.replaceChildren();
+    }
+    render();
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 6. Place your bets — the reader's odds against the house's           */
+  /* ------------------------------------------------------------------ */
+  type Bets = { first?: Record<string, number>; after?: Record<string, number> };
+  const betMem: Record<string, Bets> = {};                 // fallback when localStorage is blocked
+  function bets(root: HTMLElement, p: any) {
+    const claims: { id: string; text: string; house?: number; why?: string }[] = p.claims ?? [];
+    const key = `nw-bets-${p.id ?? 'issue'}`;
+    const load = (): Bets => { try { return JSON.parse(localStorage.getItem(key) || 'null') ?? betMem[key] ?? {}; } catch { return betMem[key] ?? {}; } };
+    const save = (s: Bets, notify = true) => { betMem[key] = s; try { localStorage.setItem(key, JSON.stringify(s)); } catch {} if (notify) window.dispatchEvent(new CustomEvent('nw-bets', { detail: key })); };
+    const draft: Record<string, number> = {};
+    let peek = false;
+    const bar = (label: string, v: number, cls: string) => h('div', { class: 'nw-bet-ctl' }, h('span', {}, label), h('span', { class: 'track' }, h('i', { class: cls, style: `width:${v}%` })), h('span', { class: 'val' }, v + '%'));
+    function place() {
+      const s = load(); const locked = !!s.first;
+      const rows = claims.map(c => {
+        const v = locked ? s.first![c.id] ?? 50 : (draft[c.id] ??= 50);
+        const out = h('span', { class: 'val' }, v + '%');
+        const inp = h('input', { type: 'range', min: 0, max: 100, step: 5, value: v, 'aria-label': c.text, oninput: (e: Event) => { draft[c.id] = +(e.target as HTMLInputElement).value; out.textContent = draft[c.id] + '%'; } }) as HTMLInputElement;
+        inp.disabled = locked;
+        return h('div', { class: 'nw-bet' }, h('div', { class: 'nw-bet-text' }, c.text), h('div', { class: 'nw-bet-ctl' }, h('span', {}, 'your odds'), inp, out));
+      });
+      root.replaceChildren(...rows, h('div', { class: 'nw-row', style: 'margin:.75rem 0 0' },
+        locked ? h('span', { class: 'nw-badge ok' }, 'LOCKED IN') : h('button', { class: 'nw-btn primary', onclick: () => save({ first: { ...draft } }) }, 'Lock in my bets'),
+        locked ? h('span', { class: 'nw-stat' }, 'The house shows its odds at the bottom of the issue.') : null,
+        locked ? h('button', { class: 'nw-btn', onclick: () => save({}) }, 'Start over') : null,
+      ));
+    }
+    function reveal() {
+      const s = load(); const first = s.first;
+      if (!first && !peek) {
+        root.replaceChildren(
+          h('p', { class: 'nw-stat' }, 'You have not placed your bets. The first widget in this issue takes thirty seconds, and the comparison only means something if you commit before you look.'),
+          h('div', { class: 'nw-row', style: 'margin:.75rem 0 0' }, h('button', { class: 'nw-btn', onclick: () => { peek = true; reveal(); } }, 'Show me the house odds anyway')));
+        return;
+      }
+      const after: Record<string, number> = { ...(first ?? {}), ...(s.after ?? {}) };
+      const summary = h('div', { class: 'nw-row', style: 'margin:.75rem 0 0' });
+      const sum = () => {
+        if (!first) { summary.replaceChildren(h('span', { class: 'nw-stat' }, 'House odds only. Bet first next time.')); return; }
+        const house = (c: any) => Math.round((c.house ?? .5) * 100);
+        const gap = claims.reduce((a, c) => a + Math.abs((first[c.id] ?? 50) - house(c)), 0) / claims.length;
+        const moved = claims.reduce((a, c) => a + Math.abs((after[c.id] ?? 50) - (first[c.id] ?? 50)), 0) / claims.length;
+        const far = claims.reduce((a, c) => (Math.abs((after[c.id] ?? 50) - house(c)) > Math.abs((after[a.id] ?? 50) - house(a)) ? c : a), claims[0]);
+        summary.replaceChildren(
+          h('span', { class: 'nw-stat' }, 'you started ', h('b', {}, gap.toFixed(0) + ' pts'), ' from the house'),
+          h('span', { class: 'nw-stat' }, 'reading moved you ', h('b', {}, moved.toFixed(0) + ' pts')),
+          h('span', { class: 'nw-stat' }, 'we disagree most on #', h('b', {}, String(claims.indexOf(far) + 1))),
+        );
+      };
+      const rows = claims.map((c, i) => {
+        const kids: any[] = [h('div', { class: 'nw-bet-text' }, `${i + 1}. ${c.text}`)];
+        if (first) kids.push(bar('you, before', first[c.id] ?? 50, 'you'));
+        kids.push(bar('the house', Math.round((c.house ?? .5) * 100), 'house'));
+        if (first) {
+          const out = h('span', { class: 'val' }, (after[c.id] ?? 50) + '%');
+          kids.push(h('div', { class: 'nw-bet-ctl' }, h('span', {}, 'you, now'), h('input', { type: 'range', min: 0, max: 100, step: 5, value: after[c.id] ?? 50, 'aria-label': `Your odds now: ${c.text}`, oninput: (e: Event) => { after[c.id] = +(e.target as HTMLInputElement).value; out.textContent = after[c.id] + '%'; save({ first, after }, false); sum(); } }), out));
+        }
+        if (c.why) kids.push(h('div', { class: 'nw-reveal' }, c.why));
+        return h('div', { class: 'nw-bet' }, ...kids);
+      });
+      root.replaceChildren(...rows, summary); sum();
+    }
+    const render = p.mode === 'reveal' ? reveal : place;
+    window.addEventListener('nw-bets', (e: Event) => { if ((e as CustomEvent).detail === key) render(); });
+    render();
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 7. Ship it — more tickets, same lottery (the Red Queen shelf)        */
+  /* ------------------------------------------------------------------ */
+  function shipIt(root: HTMLElement, p: any) {
+    // Toy model, one assumption: players' hours are fixed, so the number of games that find an
+    // audience each year does not grow when the shelf does. A title's odds divide by the field's leverage.
+    const base: number = p.gamesPerDecade ?? 4, shelf: number = p.shelfPerYear ?? 20000;
+    const tiers: { key: string; label: string; p: number }[] = p.tiers ?? [];
+    const pAny = tiers.reduce((a, t) => a + t.p, 0);
+    let you = 1, field = 1;
+    const odds = (y: number, f: number) => 1 - Math.pow(1 - Math.min(1, pAny / f), Math.round(base * y));
+    const baseline = odds(1, 1);
+    const stat = h('div', { class: 'nw-row' });
+    const strip = h('div', { class: 'nw-shelf' });
+    const story = h('div', { class: 'nw-reveal', style: 'min-height:2.6em' }, 'Set the two sliders, then play a decade.');
+    const mk = (label: string, val: number, on: (v: number) => void) => {
+      const out = h('span', {}, val + '×');
+      return h('div', { class: 'nw-ctl' }, h('label', {}, label, ' ', out), h('input', { type: 'range', min: 1, max: 10, step: 1, value: val, 'aria-label': label, oninput: (e: Event) => { const v = +(e.target as HTMLInputElement).value; out.textContent = v + '×'; on(v); paint(); } }));
+    };
+    function paint() {
+      const o = odds(you, field); const d = o - baseline;
+      const b = d > 0.03 ? ['ok', 'AHEAD'] : d < -0.03 ? ['bad', 'BEHIND'] : ['warn', 'RUNNING IN PLACE'];
+      stat.replaceChildren(
+        h('span', { class: 'nw-stat' }, 'you ship ', h('b', {}, String(Math.round(base * you))), ' games a decade'),
+        h('span', { class: 'nw-stat' }, 'the shelf takes ', h('b', {}, Math.round(shelf * field).toLocaleString('en-US')), ' a year'),
+        h('span', { class: 'nw-stat' }, 'odds one of yours finds an audience ', h('b', {}, pct(o))),
+        h('span', { class: `nw-badge ${b[0]}` }, b[1]),
+      );
+    }
+    function play() {
+      const games: string[] = [];
+      for (let g = 0; g < Math.round(base * you); g++) {
+        let r = Math.random(), tier = '';
+        for (const t of tiers) { const q = Math.min(1, t.p / field); if (r < q) { tier = t.key; break; } r -= q; }
+        games.push(tier);
+      }
+      const found = games.filter(Boolean).length;
+      strip.replaceChildren(...games.map(g => h('div', { class: `nw-game ${g}`, title: tiers.find(t => t.key === g)?.label ?? 'sank without a trace' })));
+      story.replaceChildren(`Shipped ${games.length}. `, ...tiers.map(t => `${games.filter(g => g === t.key).length} ${t.label}. `), `${games.length - found} sank. `, h('span', { class: `nw-badge ${found ? 'ok' : 'bad'}` }, found ? 'STILL A STUDIO' : 'OUT OF RUNWAY'));
+    }
+    root.append(
+      h('div', { class: 'nw-row' }, mk('your leverage', you, v => { you = v; }), mk('everyone else’s leverage', field, v => { field = v; })),
+      stat, strip, story,
+      h('div', { class: 'nw-legend' },
+        h('span', {}, h('i', { style: `background:${cssVar('--color-border-default')}` }), 'sank'),
+        ...tiers.map(t => h('span', {}, h('i', { style: `background:${cssVar(t.key === 'hit' ? '--color-success-fg' : '--color-attention-fg')}` }), t.label))),
+      h('div', { class: 'nw-row', style: 'margin:.75rem 0 0' }, h('button', { class: 'nw-btn primary', onclick: play }, 'Play a decade')),
+    );
+    paint();
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 8. Dream walk — a world that only remembers what it saw recently     */
+  /* ------------------------------------------------------------------ */
+  function dreamWalk(root: HTMLElement, p: any) {
+    const presets: { label: string; seconds: number | null }[] = p.horizons ?? [{ label: 'short memory', seconds: 3 }, { label: 'game engine', seconds: null }];
+    const COLS = 11, ROWS = 7, T = 48, CX = (COLS - 1) / 2, CY = (ROWS - 1) / 2;
+    let px = 0, py = 0, clock = 0, redreamed = 0, horizon: number | null = presets[0].seconds;
+    let flag: { x: number; y: number } | null = null, lost = false;
+    const seen = new Map<string, { seed: number; last: number; flash: number }>();
+    const cv = h('canvas', { width: COLS * T, height: ROWS * T, tabindex: 0, role: 'img', 'aria-label': 'A small generated world. Use the arrow keys or the buttons to walk.' }) as HTMLCanvasElement;
+    const stat = h('div', { class: 'nw-row', style: 'margin-top:.75rem' });
+    const hash = (x: number, y: number, s: number) => { let n = Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ Math.imul(s + 1, 1274126177); n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) >>> 0) / 4294967296; };
+    const inView = (fn: (x: number, y: number, k: string) => void) => { for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) { const x = px + c - CX, y = py + r - CY; fn(x, y, `${x},${y}`); } };
+    function observe() {
+      inView((x, y, k) => {
+        const rec = seen.get(k);
+        if (!rec) { seen.set(k, { seed: 0, last: clock, flash: 0 }); return; }
+        if (horizon !== null && clock - rec.last > horizon) { rec.seed++; rec.flash = performance.now(); redreamed++; if (flag && flag.x === x && flag.y === y) { flag = null; lost = true; } }
+        rec.last = clock;
+      });
+    }
+    function draw() {
+      const ctx = cv.getContext('2d')!; const now = performance.now();
+      inView((x, y, k) => {
+        const rec = seen.get(k)!; const X = (x - px + CX) * T, Y = (y - py + CY) * T; const v = hash(x, y, rec.seed), w = hash(y, x, rec.seed + 7);
+        ctx.fillStyle = v < .93 ? ((x + y) & 1 ? '#3c7a47' : '#417f4c') : '#2f6fa8'; ctx.fillRect(X, Y, T, T);
+        if (v >= .93) { ctx.strokeStyle = '#8fc3ee'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(X + 8, Y + 18 + w * 10); ctx.lineTo(X + 22, Y + 18 + w * 10); ctx.moveTo(X + 24, Y + 32 - w * 8); ctx.lineTo(X + 40, Y + 32 - w * 8); ctx.stroke(); }
+        else if (v >= .80) { ctx.fillStyle = '#6b4a2b'; ctx.fillRect(X + 21, Y + 28, 6, 14); ctx.fillStyle = '#1f5a2e'; ctx.beginPath(); ctx.arc(X + 24, Y + 20, 13 + w * 3, 0, Math.PI * 2); ctx.fill(); }
+        else if (v >= .72) { ctx.fillStyle = '#8b8f98'; ctx.beginPath(); ctx.ellipse(X + 24, Y + 30, 13 + w * 4, 9 + w * 3, 0, 0, Math.PI * 2); ctx.fill(); }
+        else if (v >= .60) { ctx.fillStyle = ['#f4d35e', '#ee6c8a', '#f2f2f2'][Math.floor(w * 3)]; for (const [dx, dy] of [[12, 14], [30, 22], [18, 34]]) { ctx.beginPath(); ctx.arc(X + dx + w * 6, Y + dy, 3, 0, Math.PI * 2); ctx.fill(); } }
+        const age = now - rec.flash;
+        if (rec.flash && age < 1400) { ctx.strokeStyle = `rgba(255,255,255,${(1 - age / 1400).toFixed(2)})`; ctx.lineWidth = 3; ctx.strokeRect(X + 2, Y + 2, T - 4, T - 4); }
+        if (flag && flag.x === x && flag.y === y) { ctx.fillStyle = '#e8e8e8'; ctx.fillRect(X + 14, Y + 8, 3, 32); ctx.fillStyle = '#e5484d'; ctx.beginPath(); ctx.moveTo(X + 17, Y + 8); ctx.lineTo(X + 37, Y + 15); ctx.lineTo(X + 17, Y + 22); ctx.fill(); }
+      });
+      const X = CX * T, Y = CY * T;                          // the walker, always centre
+      ctx.fillStyle = '#1b1f24'; ctx.fillRect(X + 15, Y + 20, 18, 20); ctx.fillStyle = '#f1c27d'; ctx.beginPath(); ctx.arc(X + 24, Y + 14, 9, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#f5a623'; ctx.fillRect(X + 15, Y + 24, 18, 8);
+    }
+    const clockText = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+    function paint() {
+      draw();
+      const rec = flag ? seen.get(`${flag.x},${flag.y}`) : null;
+      const away = rec ? clock - rec.last : 0;
+      const f = flag ? (away < .5 ? ['ok', 'FLAG IN SIGHT'] : ['warn', `FLAG UNSEEN FOR ${clockText(away)}`]) : lost ? ['bad', 'FLAG GONE: THE WORLD FORGOT IT'] : ['warn', 'NO FLAG PLANTED'];
+      stat.replaceChildren(
+        h('span', { class: 'nw-stat' }, 'world clock ', h('b', {}, clockText(clock))),
+        h('span', { class: 'nw-stat' }, 'memory ', h('b', {}, horizon === null ? 'everything, forever' : horizon < 60 ? `${horizon} s` : `${horizon / 60} min`)),
+        h('span', { class: 'nw-stat' }, 'tiles re-dreamed ', h('b', {}, String(redreamed))),
+        h('span', { class: `nw-badge ${f[0]}` }, f[1]),
+      );
+    }
+    const move = (dx: number, dy: number) => { px += dx; py += dy; observe(); paint(); };
+    const wait = (s: number) => { clock += s; inView((_x, _y, k) => { const rec = seen.get(k); if (rec) rec.last = clock; }); paint(); };
+    cv.addEventListener('keydown', (e: KeyboardEvent) => {
+      const d: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1], a: [-1, 0], d: [1, 0], w: [0, -1], s: [0, 1] };
+      const m = d[e.key]; if (m) { e.preventDefault(); move(m[0], m[1]); }
+    });
+    const pad = (label: string, name: string, dx: number, dy: number, col: number, row: number) => h('button', { class: 'nw-btn', 'aria-label': `Walk ${name}`, style: `grid-column:${col};grid-row:${row}`, onclick: () => move(dx, dy) }, label);
+    const chips = presets.map(pr => h('button', { class: 'nw-btn', onclick: () => { horizon = pr.seconds; chips.forEach(c => c.classList.remove('on')); chip(pr).classList.add('on'); paint(); } }, pr.label));
+    const chip = (pr: { label: string }) => chips[presets.findIndex(x => x.label === pr.label)];
+    chips[0].classList.add('on');
+    root.append(
+      h('div', { class: 'nw-row' }, ...chips),
+      h('div', { class: 'nw-dream' }, cv),
+      stat,
+      h('div', { class: 'nw-row' },
+        h('div', { class: 'nw-pad' }, pad('↑', 'up', 0, -1, 2, 1), pad('←', 'left', -1, 0, 1, 2), pad('↓', 'down', 0, 1, 2, 2), pad('→', 'right', 1, 0, 3, 2)),
+        h('button', { class: 'nw-btn primary', onclick: () => { flag = { x: px, y: py }; lost = false; paint(); } }, 'Plant a flag here'),
+        h('button', { class: 'nw-btn', onclick: () => wait(10) }, 'Wait 10 s'),
+        h('button', { class: 'nw-btn', onclick: () => wait(60) }, 'Wait 1 min'),
+        h('button', { class: 'nw-btn', onclick: () => wait(600) }, 'Wait 10 min'),
+      ),
+    );
+    observe(); paint();
+    setInterval(() => { clock += .25; observe(); paint(); }, 250);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 9. Jury — Kish effective sample size under correlated judge errors  */
+  /*    n_eff = k / (1 + (k-1) * phi); Kohli 2026: phi = 0.391, k=9 -> 2.18 */
+  /* ------------------------------------------------------------------ */
+  function jury(root: HTMLElement, p: any) {
+    const phi0: number = p.phi ?? 0.391;
+    let k: number = p.k ?? 9; let phi = phi0;
+    const neff = (kk: number, ph: number) => kk / (1 + (kk - 1) * ph);
+    const kIn = h('input', { type: 'range', min: 1, max: 20, step: 1, value: k, 'aria-label': 'number of judges' }) as HTMLInputElement;
+    const pIn = h('input', { type: 'range', min: 0, max: 80, step: 1, value: Math.round(phi * 100), 'aria-label': 'how often their mistakes line up' }) as HTMLInputElement;
+    const kLab = h('label', {}); const pLab = h('label', {});
+    const judges = h('div', { class: 'nw-shelf' });
+    const votes = h('div', { class: 'nw-shelf' });
+    const stat = h('div', { class: 'nw-row' });
+    kIn.addEventListener('input', () => { k = +kIn.value; paint(); });
+    pIn.addEventListener('input', () => { phi = +pIn.value / 100; paint(); });
+    const resetBtn = h('button', { class: 'nw-btn', onclick: () => { phi = phi0; pIn.value = String(Math.round(phi0 * 100)); paint(); } }, 'Use the measured overlap');
+    root.append(
+      h('div', { class: 'nw-row' }, h('div', { class: 'nw-ctl' }, kLab, kIn), h('div', { class: 'nw-ctl' }, pLab, pIn)),
+      h('p', { class: 'nw-stat', style: 'margin:.25rem 0' }, 'Judges on the panel'), judges,
+      h('p', { class: 'nw-stat', style: 'margin:.25rem 0' }, 'What they are worth as independent votes'), votes,
+      stat, h('div', { class: 'nw-row' }, resetBtn),
+    );
+    function paint() {
+      const n = neff(k, phi); const cap = phi > 0 ? 1 / phi : Infinity;
+      kLab.textContent = `judges: ${k}`;
+      pLab.textContent = `how often their mistakes line up: ${phi.toFixed(2)}${Math.abs(phi - phi0) < 0.005 ? ' (measured)' : ''}`;
+      judges.replaceChildren(...Array.from({ length: k }, () => h('div', { class: 'nw-game mid', title: 'one judge' })));
+      const whole = Math.floor(n + 1e-9); const frac = n - whole;
+      votes.replaceChildren(...Array.from({ length: whole }, () => h('div', { class: 'nw-game hit' })),
+        ...(frac > 0.05 ? [h('div', { class: 'nw-game hit', style: `opacity:${(0.25 + 0.75 * frac).toFixed(2)}` })] : []));
+      stat.replaceChildren(
+        h('span', { class: 'nw-stat' }, 'effective votes ', h('b', {}, n.toFixed(2))),
+        h('span', { class: 'nw-stat' }, 'lost to shared blind spots ', h('b', {}, pct(1 - n / k))),
+        h('span', { class: 'nw-stat' }, 'ceiling with infinite judges ', h('b', {}, isFinite(cap) ? cap.toFixed(2) : 'none')),
+      );
+    }
+    paint();
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 10. The tie that wasn't — GSM8K vs GSM8K-Platinum (Vendrow et al.)   */
+  /* ------------------------------------------------------------------ */
+  function tie(root: HTMLElement, p: any) {
+    const models: { name: string; raw: number; clean: number }[] = p.models ?? [];
+    const set: { raw: number; clean: number; broken: number } = p.set ?? { raw: 1319, clean: 1209, broken: 120 };
+    let cleaned = false;
+    const bars = h('div', { class: 'nw-notes' });
+    const stat = h('div', { class: 'nw-row' });
+    const btn = h('button', { class: 'nw-btn primary', onclick: () => { cleaned = !cleaned; paint(); } }, '');
+    root.append(bars, stat, h('div', { class: 'nw-row' }, btn));
+    const max = Math.max(...models.map((m) => Math.max(m.raw, m.clean)), 1);
+    function paint() {
+      bars.replaceChildren(...models.map((m) => {
+        const v = cleaned ? m.clean : m.raw;
+        return h('div', { class: 'nw-note' },
+          h('span', {}, m.name),
+          h('span', { class: 'nw-bet-ctl', style: 'grid-template-columns:1fr;margin:0' }, h('span', { class: 'track' }, h('i', { class: 'house', style: `width:${(v / max) * 100}%` }))),
+          h('span', { class: 'score' }, `${v} errors`));
+      }));
+      const lo = Math.max(1, Math.min(...models.map((m) => m.clean))); const hi = Math.max(...models.map((m) => m.clean));
+      stat.replaceChildren(...[
+        h('span', { class: 'nw-stat' }, 'test questions ', h('b', {}, String(cleaned ? set.clean : set.raw))),
+        cleaned ? h('span', { class: 'nw-stat' }, 'broken questions removed or corrected ', h('b', {}, String(set.broken))) : h('span', { class: 'nw-badge warn' }, 'A TIE?'),
+        cleaned ? h('span', { class: 'nw-badge bad' }, `${(hi / lo).toFixed(1)}x APART`) : null,
+      ].filter((x): x is HTMLElement => x !== null));
+      btn.textContent = cleaned ? 'Put the broken questions back' : 'Fix the answer key';
+    }
+    paint();
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 11. Coin market — zero-intelligence traders in a double auction      */
+  /*     (Gode and Sunder, 1993). A toy: one unit per trader, one         */
+  /*     standing bid and one standing ask, the book clears on a trade.   */
+  /* ------------------------------------------------------------------ */
+  function coinMarket(root: HTMLElement, p: any) {
+    const N: number = p.traders ?? 12; const MAX: number = p.maxPrice ?? 200;
+    // Induced values: what each unit is worth to its buyer, and what it costs its seller.
+    const values = Array.from({ length: N }, (_, i) => Math.round(190 - (i * 130) / (N - 1)));
+    const costs = Array.from({ length: N }, (_, i) => Math.round(40 + (i * 130) / (N - 1)));
+    const pairs = values.map((v, i) => v - costs[i]).filter((g) => g > 0);
+    const best = pairs.reduce((a, b) => a + b, 0);                 // the most the room can gain
+    const eqPrice = (values[pairs.length - 1] + costs[pairs.length - 1]) / 2;
+    const kinds: { key: string; label: string }[] = [
+      { key: 'budget', label: 'Coin-flippers who cannot trade at a loss' },
+      { key: 'none', label: 'Coin-flippers with no limit' },
+    ];
+    let kind = 'budget'; let last: { prices: number[]; gain: number } | null = null; let avg: number | null = null;
+    const rnd = (lo: number, hi: number) => lo + Math.floor(Math.random() * (hi - lo + 1));
+    function day() {
+      const buyers = values.map((v) => ({ v, done: false })); const sellers = costs.map((c) => ({ c, done: false }));
+      let bid: { price: number; who: number } | null = null; let ask: { price: number; who: number } | null = null;
+      const prices: number[] = []; let gain = 0;
+      for (let step = 0; step < 4000; step++) {
+        if (Math.random() < 0.5) {
+          const open = buyers.map((b, i) => (b.done ? -1 : i)).filter((i) => i >= 0); if (!open.length) break;
+          const i = open[rnd(0, open.length - 1)]; const price = rnd(1, kind === 'budget' ? buyers[i].v : MAX);
+          if (ask && price >= ask.price) { prices.push(ask.price); gain += buyers[i].v - sellers[ask.who].c; buyers[i].done = true; sellers[ask.who].done = true; bid = null; ask = null; }
+          else if (!bid || price > bid.price) bid = { price, who: i };
+        } else {
+          const open = sellers.map((x, i) => (x.done ? -1 : i)).filter((i) => i >= 0); if (!open.length) break;
+          const i = open[rnd(0, open.length - 1)]; const price = rnd(kind === 'budget' ? sellers[i].c : 1, MAX);
+          if (bid && price <= bid.price) { prices.push(bid.price); gain += buyers[bid.who].v - sellers[i].c; sellers[i].done = true; buyers[bid.who].done = true; bid = null; ask = null; }
+          else if (!ask || price < ask.price) ask = { price, who: i };
+        }
+      }
+      return { prices, gain };
+    }
+    const cv = h('canvas', { width: 640, height: 200, role: 'img', 'aria-label': 'Trade prices over one trading day, against the price a textbook market would settle at.' }) as HTMLCanvasElement;
+    const stat = h('div', { class: 'nw-row', style: 'margin-top:.75rem' });
+    const chips = kinds.map((k) => h('button', { class: 'nw-btn', onclick: () => { kind = k.key; last = null; avg = null; chips.forEach((c) => c.classList.remove('on')); chips[kinds.indexOf(k)].classList.add('on'); paint(); } }, k.label));
+    chips[0].classList.add('on');
+    function paint() {
+      const ctx = cv.getContext('2d')!; const css = getComputedStyle(root);
+      const line = css.getPropertyValue('--color-border-default').trim() || '#444'; const text = css.getPropertyValue('--color-fg-subtle').trim() || '#888';
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      const y = (price: number) => 190 - (price / MAX) * 180;
+      ctx.strokeStyle = line; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(0, y(eqPrice)); ctx.lineTo(cv.width, y(eqPrice)); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = text; ctx.font = '12px monospace'; ctx.fillText(`textbook price ${Math.round(eqPrice)}`, 8, y(eqPrice) - 6);
+      if (last) {
+        const step = cv.width / (N + 1);
+        last.prices.forEach((price, i) => { ctx.fillStyle = '#58a6ff'; ctx.beginPath(); ctx.arc(step * (i + 1), y(price), 5, 0, Math.PI * 2); ctx.fill(); });
+      }
+      const eff = last ? last.gain / best : null;
+      stat.replaceChildren(...[
+        h('span', { class: 'nw-stat' }, 'traders ', h('b', {}, `${N} buyers, ${N} sellers`)),
+        last ? h('span', { class: 'nw-stat' }, 'trades today ', h('b', {}, String(last.prices.length))) : null,
+        eff !== null ? h('span', { class: `nw-badge ${eff > 0.9 ? 'ok' : eff > 0.6 ? 'warn' : 'bad'}` }, `${pct(Math.max(eff, 0))} OF THE POSSIBLE GAIN`) : h('span', { class: 'nw-badge warn' }, 'PRESS RUN'),
+        avg !== null ? h('span', { class: 'nw-stat' }, 'average over 200 days ', h('b', {}, pct(Math.max(avg, 0)))) : null,
+      ].filter((x): x is HTMLElement => x !== null));
+    }
+    root.append(
+      h('div', { class: 'nw-row' }, ...chips),
+      cv, stat,
+      h('div', { class: 'nw-row' },
+        h('button', { class: 'nw-btn primary', onclick: () => { last = day(); paint(); } }, 'Run a trading day'),
+        h('button', { class: 'nw-btn', onclick: () => { let sum = 0; for (let i = 0; i < 200; i++) { last = day(); sum += last.gain / best; } avg = sum / 200; paint(); } }, 'Run 200 days'),
+      ),
+    );
+    paint();
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 12. One slip — two copies of one strategy in a repeated prisoner's   */
+  /*     dilemma, and a single accidental defection. Payoffs are          */
+  /*     Axelrod's: 5 to exploit, 3 each to cooperate, 1 each to defect.  */
+  /* ------------------------------------------------------------------ */
+  function oneSlip(root: HTMLElement, p: any) {
+    const N: number = p.rounds ?? 24;
+    type Move = 'C' | 'D';
+    const pay = (me: Move, you: Move) => (me === 'C' ? (you === 'C' ? 3 : 0) : you === 'C' ? 5 : 1);
+    // Each rule sees the history so far and returns this round's intended move.
+    const rules: { key: string; label: string; next: (mine: Move[], yours: Move[], t: number) => Move }[] = [
+      { key: 'tft', label: 'Tit for tat', next: (_m, y, t) => (t === 0 ? 'C' : y[t - 1]) },
+      { key: 'grim', label: 'Never forgive', next: (_m, y) => (y.includes('D') ? 'D' : 'C') },
+      { key: 'gtft', label: 'Forgive every third time', next: (_m, y, t) => { if (t === 0 || y[t - 1] === 'C') return 'C'; return y.filter((x) => x === 'D').length % 3 === 0 ? 'C' : 'D'; } },
+      { key: 'wsls', label: 'Win, stay. Lose, shift', next: (m, y, t) => { if (t === 0) return 'C'; const won = pay(m[t - 1], y[t - 1]) >= 3; return won ? m[t - 1] : m[t - 1] === 'C' ? 'D' : 'C'; } },
+    ];
+    let rule = rules[0]; let slip: number | null = null;
+    function play() {
+      const a: Move[] = []; const b: Move[] = []; let total = 0;
+      for (let t = 0; t < N; t++) {
+        let ma = rule.next(a, b, t); const mb = rule.next(b, a, t);
+        if (t === slip) ma = 'D';                                 // the slip: A meant to cooperate
+        a.push(ma); b.push(mb); total += pay(ma, mb) + pay(mb, ma);
+      }
+      return { a, b, total };
+    }
+    const board = h('div', {}); const stat = h('div', { class: 'nw-row' });
+    const chips = rules.map((r) => h('button', { class: 'nw-btn', onclick: () => { rule = r; chips.forEach((c) => c.classList.remove('on')); chips[rules.indexOf(r)].classList.add('on'); paint(); } }, r.label));
+    chips[0].classList.add('on');
+    function paint() {
+      const g = play(); const peace = N * 6;
+      const row = (name: string, moves: Move[], clickable: boolean) => h('div', { class: 'nw-rounds', style: `--n:${N}` },
+        h('span', {}, name),
+        ...moves.map((m, t) => h('button', {
+          class: `nw-round${m === 'D' ? ' d' : ''}${clickable && t === slip ? ' slip' : ''}`,
+          ...(clickable ? { 'aria-label': `Round ${t + 1}: ${m === 'C' ? 'cooperated' : 'defected'}. Make player A slip here.`, onclick: () => { slip = slip === t ? null : t; paint(); } } : { disabled: true, 'aria-label': `Round ${t + 1}: ${m === 'C' ? 'cooperated' : 'defected'}` }),
+        })));
+      board.replaceChildren(row('Player A', g.a, true), row('Player B', g.b, false));
+      const after = slip === null ? [] : g.a.slice(slip + 1).map((m, i) => m === 'C' && g.b[slip! + 1 + i] === 'C');
+      const healed = after.length > 1 && after.slice(-2).every(Boolean);
+      const late = slip !== null && N - 1 - slip < 8;             // too few rounds left to judge
+      stat.replaceChildren(...[
+        h('span', { class: 'nw-stat' }, 'points earned by the pair ', h('b', {}, `${g.total} of ${peace}`)),
+        slip === null ? h('span', { class: 'nw-badge warn' }, 'CLICK A ROUND IN ROW A')
+          : healed ? h('span', { class: 'nw-badge ok' }, 'TRUST REBUILT')
+          : late ? h('span', { class: 'nw-badge warn' }, 'TOO LATE IN THE GAME TO TELL')
+          : h('span', { class: 'nw-badge bad' }, 'NEVER RECOVERED'),
+        slip !== null ? h('span', { class: 'nw-stat' }, 'cost of one slip ', h('b', {}, `${peace - g.total} points`)) : null,
+      ].filter((x): x is HTMLElement => x !== null));
+    }
+    root.append(h('div', { class: 'nw-row' }, ...chips), board, stat,
+      h('div', { class: 'nw-legend' }, h('span', {}, h('i', { style: 'background:var(--color-success-emphasis)' }), 'cooperated'), h('span', {}, h('i', { style: 'background:var(--color-danger-emphasis)' }), 'defected')));
+    paint();
+  }
+
+  const registry: Record<string, (root: HTMLElement, p: any) => void> = {
+    'working-set': workingSet, 'forgetting-curve': forgettingCurve, needle, poison, quiz, bets, 'ship-it': shipIt, 'dream-walk': dreamWalk, jury, tie,
+    'coin-market': coinMarket, 'one-slip': oneSlip,
+  };
+  for (const fig of document.querySelectorAll<HTMLElement>('.nw[data-widget]')) {
+    const kind = fig.dataset.widget!; const body = fig.querySelector<HTMLElement>('.nw-body')!;
+    let params: any = {}; try { params = JSON.parse(fig.dataset.params || '{}'); } catch {}
+    const init = registry[kind];
+    if (init) { body.replaceChildren(); try { init(body, params); } catch (e) { body.textContent = 'This demo failed to start.'; console.error(e); } }
+  }
+</script>

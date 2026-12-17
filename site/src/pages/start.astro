@@ -1,54 +1,30 @@
 ---
 import Base from '../layouts/Base.astro';
 import projects from '../data/projects.json';
+import ecosystem from '../data/ecosystem.json';
+import { defaultToolCount, PATH_QUESTIONS } from '../lib/labels';
 
-const validSlugs = new Set((projects as any[]).map((p: any) => p.repo));
+const byRepo = new Map((projects as any[]).map((p: any) => [p.repo, p]));
+const toolCount = defaultToolCount(projects as any[]);
+const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/ECOSYSTEM.md';
 
-const stacksSource = [
-  {
-    question: "I want to find and use MCP tools",
-    tools: [
-      { name: "Tool Compass", repo: "tool-compass", why: "Find tools by describing what you need" },
-      { name: "mcpt", repo: "mcpt", why: "CLI for discovering and running MCP tools" },
-      { name: "File Compass", repo: "file-compass", why: "Semantic search across your codebase" },
-    ],
-  },
-  {
-    question: "I want to build MCP tools",
-    tools: [
-      { name: "Brain-Dev", repo: "brain-dev", why: "Code analysis patterns to learn from" },
-      { name: "Tool Scan", repo: "tool-scan", why: "Security-test your tool before shipping" },
-    ],
-  },
-  {
-    question: "I want to add voice to Claude Code",
-    tools: [
-      { name: "Soundboard Plugin", repo: "soundboard-plugin", why: "Drop-in TTS for Claude Code" },
-      { name: "MCP Voice Soundboard", repo: "mcp-voice-soundboard", why: "MCP-native voice server" },
-      { name: "Voice Soundboard", repo: "voice-soundboard", why: "Underlying TTS library" },
-    ],
-  },
-  {
-    question: "I want to train or fine-tune models locally",
-    tools: [
-      { name: "Backpropagate", repo: "backpropagate", why: "Headless fine-tuning with smart defaults" },
-      { name: "Comfy-Headless", repo: "comfy-headless", why: "Batch image generation without the UI" },
-      { name: "Aspire AI", repo: "aspire-ai", why: "Adversarial training engine" },
-    ],
-  },
-  {
-    question: "I want to audit MCP security",
-    tools: [
-      { name: "Tool Scan", repo: "tool-scan", why: "Security scanner for MCP tools" },
-      { name: "MCP Stress Test", repo: "mcp-stress-test", why: "Red team toolkit" },
-      { name: "Stresskit MCP", repo: "stresskit-mcp", why: "Load testing for MCP servers" },
-    ],
-  },
-];
-
-const stacks = stacksSource
-  .map((s) => ({ ...s, tools: s.tools.filter((t) => validSlugs.has(t.repo)) }))
-  .filter((s) => s.tools.length > 0);
+const stacks = ((ecosystem as any).paths || [])
+  .map((p: any) => ({
+    question: PATH_QUESTIONS[p.id] || p.title,
+    tools: (p.starters || [])
+      .map((repo: string) => {
+        const proj: any = byRepo.get(repo);
+        if (!proj) return null;
+        return {
+          name: proj.name,
+          repo,
+          why: proj.tagline || proj.description || '',
+          install: proj.install || null,
+        };
+      })
+      .filter(Boolean),
+  }))
+  .filter((s: any) => s.tools.length > 0);
 ---
 
 <Base
@@ -58,17 +34,22 @@ const stacks = stacksSource
 >
   <div class="start-page">
     <h1>Get started</h1>
-    <p class="start-intro">Pick what you're trying to do. Each stack is a curated set of tools that work well together.</p>
+    <p class="start-intro">
+      Pick what you are trying to do. Each path is three or four repositories from the
+      <a href={SPEC_URL} rel="noopener">ecosystem specification</a>.
+      The catalog has {toolCount} tools; you do not need all of them.
+    </p>
 
     <div class="stack-list">
       {stacks.map((stack) => (
         <details class="stack-card">
           <summary class="stack-question">{stack.question}</summary>
           <div class="stack-tools">
-            {stack.tools.map((tool) => (
+            {stack.tools.map((tool: any) => (
               <a href={`/tools/${tool.repo}/`} class="stack-tool">
                 <span class="stack-tool-name">{tool.name}</span>
                 <span class="stack-tool-why">{tool.why}</span>
+                {tool.install && <code class="stack-tool-install">{tool.install}</code>}
               </a>
             ))}
           </div>
@@ -77,7 +58,7 @@ const stacks = stacksSource
     </div>
 
     <div class="start-fallback">
-      <p>Don't see what you need? <a href="/tools/">Browse all {80} tools</a> or <a href="https://github.com/orgs/mcp-tool-shop-org/discussions" rel="noopener">ask in Discussions</a>.</p>
+      <p>Don't see what you need? <a href="/tools/">Browse all {toolCount} tools</a> or <a href="https://github.com/orgs/mcp-tool-shop-org/discussions" rel="noopener">ask in Discussions</a>.</p>
     </div>
   </div>
 </Base>
@@ -174,6 +155,19 @@ const stacks = stacksSource
   .stack-tool-why {
     font-size: 0.75rem;
     color: var(--color-text-muted);
+  }
+
+  .stack-tool-install {
+    display: block;
+    grid-column: 1 / -1;
+    font-size: 0.6875rem;
+    color: var(--color-text-muted);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    padding: 0.2rem 0.4rem;
+    overflow-x: auto;
+    white-space: nowrap;
   }
 
   .start-fallback {

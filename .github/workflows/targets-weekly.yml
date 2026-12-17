@@ -6,9 +6,7 @@ on:
     # Every Friday at 08:00 UTC — staggered from Mon overrides, Wed screenshots
     - cron: '0 8 * * 5'
 
-permissions:
-  contents: write
-  pull-requests: write
+permissions: {}
 
 concurrency:
   group: targets-weekly
@@ -17,6 +15,9 @@ concurrency:
 jobs:
   discover:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
 
@@ -70,6 +71,8 @@ jobs:
         if: steps.diff.outputs.has_targets == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TOTAL: ${{ steps.diff.outputs.total }}
+          SLUGS: ${{ steps.diff.outputs.slugs }}
         run: |
           BRANCH="auto/targets-weekly"
 
@@ -89,9 +92,6 @@ jobs:
 
           git commit -m "chore(auto): weekly target discovery"
           git push --force origin "$BRANCH"
-
-          TOTAL="${{ steps.diff.outputs.total }}"
-          SLUGS="${{ steps.diff.outputs.slugs }}"
 
           PR_BODY="## Weekly target discovery
 

@@ -15,9 +15,7 @@ on:
   # schedule:
   #   - cron: '0 6 * * 2'   # Tuesday 06:00 UTC
 
-permissions:
-  contents: write
-  pull-requests: write
+permissions: {}
 
 concurrency:
   group: nameops-scheduled
@@ -27,6 +25,9 @@ jobs:
   clearance:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
       - name: Checkout marketing repo
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
@@ -75,12 +76,14 @@ jobs:
           " >> "$GITHUB_OUTPUT"
 
       - name: Run NameOps pipeline
+        env:
+          MAX_NAMES: ${{ steps.caps.outputs.max_names }}
         run: |
           node _nameops/src/run.mjs \
             --out /tmp/nameops-output \
             --profile _nameops/data/profile.json \
             --names _nameops/data/names.txt \
-            --max-names "${{ steps.caps.outputs.max_names }}"
+            --max-names "$MAX_NAMES"
 
       - name: Enforce fail mode
         if: steps.caps.outputs.fail_mode == 'fail-closed'
@@ -97,14 +100,19 @@ jobs:
         run: node scripts/ingest-clearance.mjs /tmp/nameops-output/published
 
       - name: Ingest ops metrics
+        env:
+          MARKETING_SHA: ${{ steps.shas.outputs.marketing_sha }}
+          NAMEOPS_SHA: ${{ steps.shas.outputs.nameops_sha }}
         run: |
           node scripts/ingest-ops.mjs /tmp/nameops-output \
-            --commit-sha "${{ steps.shas.outputs.marketing_sha }}" \
-            --nameops-sha "${{ steps.shas.outputs.nameops_sha }}"
+            --commit-sha "$MARKETING_SHA" \
+            --nameops-sha "$NAMEOPS_SHA"
 
       - name: Determine run mode
         id: mode
-        run: echo "value=${{ github.event.inputs.mode || 'fast' }}" >> "$GITHUB_OUTPUT"
+        env:
+          INPUT_MODE: ${{ github.event.inputs.mode }}
+        run: echo "value=${INPUT_MODE:-fast}" >> "$GITHUB_OUTPUT"
 
       - name: Compute input hash
         id: input_hash
@@ -187,7 +195,9 @@ jobs:
 
       - name: Save generator sentinel
         if: steps.gen_cache.outputs.cache-hit != 'true'
-        run: mkdir -p .gen-cache && echo "${{ steps.input_hash.outputs.hash }}" > .gen-cache/sentinel
+        env:
+          INPUT_HASH: ${{ steps.input_hash.outputs.hash }}
+        run: mkdir -p .gen-cache && echo "$INPUT_HASH" > .gen-cache/sentinel
 
       - name: Build PR body
         id: pr_body
@@ -196,11 +206,13 @@ jobs:
           echo "body_path=/tmp/nameops-output/pr-body.md" >> "$GITHUB_OUTPUT"
 
       - name: Append operator brief to PR body
+        env:
+          BODY_PATH: ${{ steps.pr_body.outputs.body_path }}
         run: |
           BRIEF="site/public/lab/decisions/operator-brief.md"
           if [ -f "$BRIEF" ]; then
-            printf "\n---\n## Operator Brief\n" >> "${{ steps.pr_body.outputs.body_path }}"
-            cat "$BRIEF" >> "${{ steps.pr_body.outputs.body_path }}"
+            printf "\n---\n## Operator Brief\n" >> "$BODY_PATH"
+            cat "$BRIEF" >> "$BODY_PATH"
           fi
 
       - name: Check for changes
@@ -216,6 +228,7 @@ jobs:
         if: steps.diff.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BODY_PATH: ${{ steps.pr_body.outputs.body_path }}
         run: |
           DATE=$(date +%Y-%m-%d)
           BRANCH="auto/nameops-clearance-${DATE}"
@@ -238,7 +251,7 @@ jobs:
           git commit -m "chore(auto): nameops clearance run ${DATE}"
           git push --force origin "$BRANCH"
 
-          BODY=$(cat "${{ steps.pr_body.outputs.body_path }}" 2>/dev/null || echo "NameOps clearance run ${DATE}")
+          BODY=$(cat "$BODY_PATH" 2>/dev/null || echo "NameOps clearance run ${DATE}")
 
           EXISTING=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
 

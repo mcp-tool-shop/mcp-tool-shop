@@ -3,5 +3,7 @@
   "mcp-tool-shop.github.io",
   "old_voice-soundboard",
   "homebrew-core",
-  "mcp-tool-registry"
+  "mcp-tool-registry",
+  "mcp-registry",
+  "xrpl-rust"
 ]

@@ -12,9 +12,7 @@ on:
         required: true
         type: string
 
-permissions:
-  contents: write
-  pull-requests: write
+permissions: {}
 
 concurrency:
   group: apply-submission-status
@@ -24,6 +22,9 @@ jobs:
   apply-status:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
 
@@ -35,7 +36,9 @@ jobs:
         run: npm ci
 
       - name: Validate and apply status
-        run: node scripts/apply-submission-status.mjs '${{ inputs.patch_json }}'
+        env:
+          PATCH_JSON: ${{ inputs.patch_json }}
+        run: node scripts/apply-submission-status.mjs "$PATCH_JSON"
 
       - name: Run invariant tests
         run: node --test tests/invariants/*.test.mjs
@@ -53,31 +56,19 @@ jobs:
         if: steps.changes.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PATCH_JSON: ${{ inputs.patch_json }}
+          REASON: ${{ inputs.reason }}
         run: |
           BRANCH="submission-status/$(date +%Y%m%d-%H%M%S)"
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git checkout -B "$BRANCH"
           git add site/src/data/submissions.json
-          git commit -m "chore(submissions): update submission status
-
-          Reason: ${{ inputs.reason }}"
+          git commit -m "chore(submissions): update submission status" -m "Reason: ${REASON}"
           git push origin "$BRANCH"
           RISK_NOTES=$(cat /tmp/submission-status-risk-notes.txt 2>/dev/null || echo 'No risk notes')
+          BODY=$(printf '## Submission Status Update\n\n**Reason:** %s\n\n### Patch Applied\n```json\n%s\n```\n\n### Risk Notes\n%s\n' "$REASON" "$PATCH_JSON" "$RISK_NOTES")
           gh pr create \
             --title "chore(submissions): update submission status" \
-            --body "$(cat <<'EOF'
-          ## Submission Status Update
-
-          **Reason:** ${{ inputs.reason }}
-
-          ### Patch Applied
-          ```json
-          ${{ inputs.patch_json }}
-          ```
-
-          ### Risk Notes
-          '"${RISK_NOTES}"'
-          EOF
-          )" \
+            --body "$BODY" \
             --base main --head "$BRANCH"

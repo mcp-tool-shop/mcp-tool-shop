@@ -13,7 +13,8 @@
 | `site/src/data/projects.json` | **Generated** | `scripts/sync-org-metadata.mjs` via Sync workflow |
 | `site/src/data/org-stats.json` | **Generated** | same sync script |
 | `site/src/data/releases.json` | **Generated** | same sync script |
-| `site/src/data/overrides.json` | **Human-curated** | Hand-edited; automation may append drafts |
+| `site/src/data/ecosystem.json` | **Generated** | `scripts/fetch-ecosystem.mjs` from `mcp-tool-shop-org/.github` `docs/catalog.yaml`. Canonical for area, lane, and install. |
+| `site/src/data/overrides.json` | **Human-curated** | Hand-edited; automation may append drafts, and the sync removes the entry of a retired repository (see section 5) |
 | `site/src/data/collections.json` | **Human-curated** | Hand-edited only |
 | `site/src/data/automation.ignore.json` | **Human-curated** | Hand-edited only |
 | `site/src/data/registry/registry.json` | **Generated** | `scripts/fetch-registry.mjs` from mcp-tool-registry |
@@ -26,6 +27,22 @@
 | `site/src/data/promo-queue.json` | **Human-curated** | Weekly promotion queue — slugs + channels + type |
 | `site/src/data/worthy.json` | **Human-curated** | Repo worthiness rubric — criteria, scores, assessment |
 | `site/src/data/recommendation-patch.json` | **Generated** | `scripts/gen-recommendation-patch.mjs` — audit artifact for recommendation patches |
+
+### Overrides schema on Daily Refresh
+
+`node scripts/validate-overrides.mjs` runs in `site-quality.yml` (PRs) **and**
+in `daily-refresh.yml` before the commit step, as a hard fail. Site quality is
+pull-request-only; without this, a hand-edit that breaks the schema (a seventh
+tag, an overlong tagline) can land on `main` via Daily Refresh and sit on the
+front door until some other PR happens to look.
+
+### Install-command authority
+
+`ecosystem.json` wins over `overrides.json` for `install`, `lane`, and `area`.
+An override may still propose an install (with `needsHumanReview: true`), but
+sync will not publish it unless the catalog lists that command as owned by this
+organization. Catalog `install: null` clears a guessed command. That is how
+`npm install motif` (justinvdm/motif) is kept off the site.
 
 ### Draft override rule
 
@@ -253,6 +270,22 @@ Format: flat JSON array of repo names (strings).
 
 To add a repo: edit `automation.ignore.json` directly. The sync and enrichment
 scripts read this file at startup and skip any listed repo.
+
+### Retired repositories
+
+A repository that is archived on GitHub, or added to the skip list, stops being a
+project on the next sync. The sync then removes what it left in the hand-kept
+files: its key in `overrides.json`, its entries in `collections.json`, its item in
+`screenshot-gallery.json`, and its screenshot when nothing else uses it
+(`scripts/lib/prune-leftovers.mjs`). The removal is in that refresh's commit.
+
+This is the one case where automation deletes from a human-curated file. It exists
+because the leftovers fail the invariant suite, and a failing suite stops every
+later refresh: the site froze that way three times in the autumn of 2026.
+
+A key that matches no repository at all is never removed. It is more likely a
+typo, a rename or a deletion, so the invariant suite still reports it and a person
+decides. `mcp-tool-registry` keeps its override although it is on the skip list.
 
 ---
 

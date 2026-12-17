@@ -50,6 +50,20 @@ export function getToolBySlug(slug) {
 }
 
 /**
+ * Get positioning copy (oneLiner, valueProps, webBlurb) for a tool, or null if absent.
+ */
+export function getPositioningData(slug) {
+  const tool = getToolBySlug(slug);
+  if (!tool) return null;
+  const webMsg = (tool.messages || []).find((m) => m.channel === "web");
+  return {
+    oneLiner: tool.positioning?.oneLiner || null,
+    valueProps: tool.positioning?.valueProps || [],
+    webBlurb: webMsg?.text || null,
+  };
+}
+
+/**
  * Get proven claims for a tool, with evidence entries resolved.
  * Returns { proven: [], aspirational: [], antiClaims: [] } or null.
  */

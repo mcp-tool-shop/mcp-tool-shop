@@ -1,27 +1,27 @@
 {
-  "repoCount": 65,
-  "registeredCount": 10,
-  "totalStars": 16,
+  "repoCount": 114,
+  "registeredCount": 12,
+  "totalStars": 64,
   "languages": [
     "Python",
-    "JavaScript",
     "TypeScript",
-    "C#",
-    "HTML",
+    "JavaScript",
     "Rust",
-    "Astro",
-    "GDScript"
+    "HTML",
+    "C#",
+    "GDScript",
+    "PowerShell"
   ],
   "recentReleases": 50,
-  "updatedAt": "2026-05-19T14:01:42.861Z",
+  "updatedAt": "2026-12-14T04:07:59.315Z",
   "registryHealth": {
-    "registryToolCount": 10,
-    "registeredInProjects": 10,
-    "orgOnlyRepos": 55,
+    "registryToolCount": 12,
+    "registeredInProjects": 12,
+    "orgOnlyRepos": 102,
     "registryArchived": 0,
-    "registryMissing": 2,
-    "ignoredRepos": 5,
+    "registryMissing": 0,
+    "ignoredRepos": 7,
     "aliasCount": 2,
-    "warnings": 2
+    "warnings": 0
   }
 }

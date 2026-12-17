@@ -6,9 +6,7 @@ on:
     # Every Monday at 08:00 UTC — personal budget safe
     - cron: '0 8 * * 1'
 
-permissions:
-  contents: write
-  pull-requests: write
+permissions: {}
 
 concurrency:
   group: overrides-weekly
@@ -17,6 +15,9 @@ concurrency:
 jobs:
   draft:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
 
@@ -54,13 +55,15 @@ jobs:
       - name: Build PR body
         if: steps.diff.outputs.changed == 'true'
         id: body
+        env:
+          REPOS_LIST_RAW: ${{ steps.diff.outputs.repos }}
         run: |
           REPO_LIST=""
           while IFS= read -r repo; do
             [ -z "$repo" ] && continue
             REPO_LIST="${REPO_LIST}- \`${repo}\`
           "
-          done <<< "${{ steps.diff.outputs.repos }}"
+          done <<< "$REPOS_LIST_RAW"
 
           {
             echo "pr_body<<ENDOFBODY"
@@ -87,6 +90,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR_BODY: ${{ steps.body.outputs.pr_body }}
+          REPO_FULL: ${{ github.repository }}
         run: |
           BRANCH="auto/overrides-weekly"
 
@@ -112,5 +116,5 @@ jobs:
               --body "$PR_BODY" \
               --base main \
               --head "$BRANCH" \
-            || echo "::warning::Could not create PR automatically. Create one manually: https://github.com/${{ github.repository }}/compare/main...$BRANCH"
+            || echo "::warning::Could not create PR automatically. Create one manually: https://github.com/${REPO_FULL}/compare/main...$BRANCH"
           fi

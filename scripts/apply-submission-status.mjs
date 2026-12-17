@@ -86,7 +86,7 @@ export function validateStatusPatch(slug, fields) {
     errors.push("slug: required non-empty string");
   }
 
-  if (!fields || typeof fields !== "object") {
+  if (!fields || typeof fields !== "object" || Array.isArray(fields)) {
     return { valid: false, errors: ["fields must be a non-null object"] };
   }
 

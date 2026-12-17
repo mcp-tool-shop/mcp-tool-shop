@@ -1,46 +1,18 @@
 {
   "meta": {
-    "generatedAt": "2026-05-20T13:56:10.862Z",
-    "runId": "7740c29b-0f53-4799-b6b3-b3e919e2cd7d",
+    "generatedAt": "2026-12-16T21:31:35.272Z",
+    "runId": "6c8a6f2d-a3c7-45bf-9e58-72222747520b",
     "version": "2.0",
-    "checkedCount": 10,
+    "checkedCount": 12,
     "strategy": {
       "recentDays": 7,
       "sampleSize": 10,
-      "seed": "2026-05-20"
+      "seed": "2026-12-16"
     }
   },
   "results": [
     {
-      "repo": "CreatorLedger",
-      "score": 0,
-      "checkStatus": "missing_readme",
-      "capReason": "no_readme",
-      "missing": [
-        "README file"
-      ],
-      "evidence": {
-        "hasReadme": false
-      },
-      "checkedAt": "2026-05-20T13:56:10.862Z",
-      "lastCheckedAt": "2026-05-20T13:56:10.862Z"
-    },
-    {
-      "repo": "ClaimLedger",
-      "score": 0,
-      "checkStatus": "missing_readme",
-      "capReason": "no_readme",
-      "missing": [
-        "README file"
-      ],
-      "evidence": {
-        "hasReadme": false
-      },
-      "checkedAt": "2026-05-20T13:56:10.862Z",
-      "lastCheckedAt": "2026-05-20T13:56:10.862Z"
-    },
-    {
-      "repo": "backpropagate",
+      "repo": "audiobooker",
       "score": 90,
       "status": "great",
       "capReason": null,
@@ -54,8 +26,44 @@
         "hasScreenshot": true
       },
       "checkStatus": "ok",
-      "checkedAt": "2026-05-20T13:56:10.862Z",
-      "lastCheckedAt": "2026-05-20T13:56:10.862Z"
+      "checkedAt": "2026-12-16T21:31:35.272Z",
+      "lastCheckedAt": "2026-12-16T21:31:35.272Z"
+    },
+    {
+      "repo": "site-theme",
+      "score": 90,
+      "status": "great",
+      "capReason": null,
+      "missing": [],
+      "evidence": {
+        "hasInstall": true,
+        "hasUsage": true,
+        "hasDescription": true,
+        "hasDocsLink": false,
+        "hasLicense": true,
+        "hasScreenshot": true
+      },
+      "checkStatus": "ok",
+      "checkedAt": "2026-12-16T21:31:35.272Z",
+      "lastCheckedAt": "2026-12-16T21:31:35.272Z"
+    },
+    {
+      "repo": "vocal-synth-engine",
+      "score": 90,
+      "status": "great",
+      "capReason": null,
+      "missing": [],
+      "evidence": {
+        "hasInstall": true,
+        "hasUsage": true,
+        "hasDescription": true,
+        "hasDocsLink": false,
+        "hasLicense": true,
+        "hasScreenshot": true
+      },
+      "checkStatus": "ok",
+      "checkedAt": "2026-12-16T21:31:35.272Z",
+      "lastCheckedAt": "2026-12-16T21:31:35.272Z"
     },
     {
       "repo": "mcp-stress-test",
@@ -72,8 +80,8 @@
         "hasScreenshot": true
       },
       "checkStatus": "ok",
-      "checkedAt": "2026-05-20T13:56:10.862Z",
-      "lastCheckedAt": "2026-05-20T13:56:10.862Z"
+      "checkedAt": "2026-12-16T21:31:35.272Z",
+      "lastCheckedAt": "2026-12-16T21:31:35.272Z"
     },
     {
       "repo": "codecomfy-vscode",
@@ -90,8 +98,8 @@
         "hasScreenshot": true
       },
       "checkStatus": "ok",
-      "checkedAt": "2026-05-20T13:56:10.862Z",
-      "lastCheckedAt": "2026-05-20T13:56:10.862Z"
+      "checkedAt": "2026-12-16T21:31:35.272Z",
+      "lastCheckedAt": "2026-12-16T21:31:35.272Z"
     },
     {
       "repo": "comfy-headless",
@@ -108,8 +116,26 @@
         "hasScreenshot": true
       },
       "checkStatus": "ok",
-      "checkedAt": "2026-05-20T13:56:10.862Z",
-      "lastCheckedAt": "2026-05-20T13:56:10.862Z"
+      "checkedAt": "2026-12-16T21:31:35.272Z",
+      "lastCheckedAt": "2026-12-16T21:31:35.272Z"
+    },
+    {
+      "repo": "backpropagate",
+      "score": 100,
+      "status": "great",
+      "capReason": null,
+      "missing": [],
+      "evidence": {
+        "hasInstall": true,
+        "hasUsage": true,
+        "hasDescription": true,
+        "hasDocsLink": true,
+        "hasLicense": true,
+        "hasScreenshot": true
+      },
+      "checkStatus": "ok",
+      "checkedAt": "2026-12-16T21:31:35.272Z",
+      "lastCheckedAt": "2026-12-16T21:31:35.272Z"
     },
     {
       "repo": "tool-compass",
@@ -126,8 +152,44 @@
         "hasScreenshot": true
       },
       "checkStatus": "ok",
-      "checkedAt": "2026-05-20T13:56:10.862Z",
-      "lastCheckedAt": "2026-05-20T13:56:10.862Z"
+      "checkedAt": "2026-12-16T21:31:35.272Z",
+      "lastCheckedAt": "2026-12-16T21:31:35.272Z"
+    },
+    {
+      "repo": "ai-jam-sessions",
+      "score": 100,
+      "status": "great",
+      "capReason": null,
+      "missing": [],
+      "evidence": {
+        "hasInstall": true,
+        "hasUsage": true,
+        "hasDescription": true,
+        "hasDocsLink": true,
+        "hasLicense": true,
+        "hasScreenshot": true
+      },
+      "checkStatus": "ok",
+      "checkedAt": "2026-12-16T21:31:35.272Z",
+      "lastCheckedAt": "2026-12-16T21:31:35.272Z"
+    },
+    {
+      "repo": "xrpl-camp",
+      "score": 100,
+      "status": "great",
+      "capReason": null,
+      "missing": [],
+      "evidence": {
+        "hasInstall": true,
+        "hasUsage": true,
+        "hasDescription": true,
+        "hasDocsLink": true,
+        "hasLicense": true,
+        "hasScreenshot": true
+      },
+      "checkStatus": "ok",
+      "checkedAt": "2026-12-16T21:31:35.272Z",
+      "lastCheckedAt": "2026-12-16T21:31:35.272Z"
     },
     {
       "repo": "accessibility-suite",
@@ -144,26 +206,8 @@
         "hasScreenshot": true
       },
       "checkStatus": "ok",
-      "checkedAt": "2026-05-20T13:56:10.862Z",
-      "lastCheckedAt": "2026-05-20T13:56:10.862Z"
-    },
-    {
-      "repo": "audiobooker",
-      "score": 100,
-      "status": "great",
-      "capReason": null,
-      "missing": [],
-      "evidence": {
-        "hasInstall": true,
-        "hasUsage": true,
-        "hasDescription": true,
-        "hasDocsLink": true,
-        "hasLicense": true,
-        "hasScreenshot": true
-      },
-      "checkStatus": "ok",
-      "checkedAt": "2026-05-20T13:56:10.862Z",
-      "lastCheckedAt": "2026-05-20T13:56:10.862Z"
+      "checkedAt": "2026-12-16T21:31:35.272Z",
+      "lastCheckedAt": "2026-12-16T21:31:35.272Z"
     },
     {
       "repo": "synthesis",
@@ -180,8 +224,8 @@
         "hasScreenshot": true
       },
       "checkStatus": "ok",
-      "checkedAt": "2026-05-20T13:56:10.862Z",
-      "lastCheckedAt": "2026-05-20T13:56:10.862Z"
+      "checkedAt": "2026-12-16T21:31:35.272Z",
+      "lastCheckedAt": "2026-12-16T21:31:35.272Z"
     }
   ]
 }

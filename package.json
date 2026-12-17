@@ -1,17 +1,21 @@
 {
   "private": true,
   "name": "mcp-tool-shop",
+  "version": "1.0.1",
   "type": "module",
   "scripts": {
     "fetch:registry": "node scripts/fetch-registry.mjs",
+    "fetch:ecosystem": "node scripts/fetch-ecosystem.mjs",
     "sync": "node scripts/sync-org-metadata.mjs",
+    "apply:ecosystem": "node scripts/apply-ecosystem.mjs",
+    "validate:overrides": "node scripts/validate-overrides.mjs",
     "enrich": "node scripts/draft-overrides.mjs",
     "placeholders": "node scripts/gen-placeholders.mjs",
     "suggest": "node scripts/suggest-collections.mjs",
-    "test": "node --test tests/unit/*.test.mjs",
-    "test:coverage": "node --test --experimental-test-coverage tests/unit/*.test.mjs",
+    "test": "node --test tests/unit/*.test.mjs tests/unit/*.test.js",
+    "test:coverage": "node --test --experimental-test-coverage tests/unit/*.test.mjs tests/unit/*.test.js",
     "test:invariants": "node --test tests/invariants/*.test.mjs",
-    "test:all": "node --test tests/unit/*.test.mjs tests/invariants/*.test.mjs",
+    "test:all": "node --test tests/unit/*.test.mjs tests/unit/*.test.js tests/invariants/*.test.mjs",
     "kit:init": "node scripts/kit-bootstrap.mjs",
     "kit:selftest": "node scripts/kit-selftest.mjs",
     "kit:migrate": "node scripts/kit-migrate.mjs",
@@ -23,5 +27,8 @@
   },
   "dependencies": {
     "yazl": "^3.3.1"
+  },
+  "devDependencies": {
+    "fast-check": "^4.11.0"
   }
 }

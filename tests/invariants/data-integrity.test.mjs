@@ -10,6 +10,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { execSync } from "node:child_process";
 import { validateUrl } from "../../scripts/lib/sanitize.mjs";
 import { KIT_VERSION_SUPPORTED } from "../../scripts/lib/config.mjs";
 
@@ -25,7 +26,7 @@ function loadJson(relPath) {
 }
 
 // Load all data files once
-let projects, overrides, collections, orgStats, links, releases, promo, promoQueue, worthy, baseline, partners, feedbackSummary, experiments, governance, promoDecisions, experimentDecisions;
+let projects, overrides, collections, orgStats, links, releases, promo, promoQueue, worthy, baseline, partners, feedbackSummary, experiments, governance, promoDecisions, experimentDecisions, ecosystem;
 
 before(() => {
   projects = loadJson("projects.json");
@@ -44,6 +45,7 @@ before(() => {
   governance = loadJson("governance.json");
   promoDecisions = loadJson("promo-decisions.json");
   experimentDecisions = loadJson("experiment-decisions.json");
+  ecosystem = loadJson("ecosystem.json");
 });
 
 describe("projects.json", () => {
@@ -95,6 +97,20 @@ describe("overrides.json", () => {
       `override keys with no project: ${orphans.join(", ")}`
     );
   });
+
+  // Adding a repo to automation.ignore.json drops it from projects.json on the
+  // next sync, which turns its override into an orphan and fails the test above
+  // on the Daily Refresh cron rather than on the PR that made the change.
+  it("no override key is on the automation skip list (except registry)", () => {
+    const ignored = loadJson("automation.ignore.json") ?? [];
+    const ALLOWED = new Set(["mcp-tool-registry"]);
+    const clash = ignored.filter((r) => r in overrides && !ALLOWED.has(r));
+    assert.equal(
+      clash.length,
+      0,
+      `ignored repos that still carry an override: ${clash.join(", ")}`
+    );
+  });
 });
 
 describe("collections.json", () => {
@@ -124,6 +140,60 @@ describe("collections.json", () => {
     const ids = collections.map((c) => c.id);
     const dupes = ids.filter((id, i) => ids.indexOf(id) !== i);
     assert.equal(dupes.length, 0, `duplicate collection IDs: ${dupes.join(", ")}`);
+  });
+
+  it("collection ids match ecosystem catalog areas", () => {
+    const areaIds = new Set((ecosystem?.areas || []).map((a) => a.id));
+    const unknown = collections.map((c) => c.id).filter((id) => !areaIds.has(id));
+    assert.equal(unknown.length, 0, `collection ids not in catalog: ${unknown.join(", ")}`);
+  });
+});
+
+describe("ecosystem.json", () => {
+  it("classifies a non-empty public catalog", () => {
+    assert.ok(ecosystem, "ecosystem.json must exist");
+    assert.ok(Array.isArray(ecosystem.repos) && ecosystem.repos.length > 0);
+    assert.equal(ecosystem.repos.length, ecosystem.counts.catalogued);
+    // The area list is editorial (catalog.yaml in the org .github repo) and grows over time, so check its
+    // shape, not a fixed count: non-empty, and every area id unique.
+    assert.ok(ecosystem.areas.length > 0);
+    const areaIds = ecosystem.areas.map((a) => a.id);
+    assert.equal(new Set(areaIds).size, areaIds.length, `duplicate area ids: ${areaIds.join(", ")}`);
+    assert.equal(ecosystem.paths.length, 5);
+  });
+
+  it("never publishes an install command the catalog does not own", () => {
+    const byName = new Map(ecosystem.repos.map((r) => [r.name, r]));
+    const violations = [];
+    for (const p of projects) {
+      const entry = byName.get(p.repo);
+      if (!entry) continue;
+      if (entry.install) {
+        if (p.install !== entry.install) {
+          violations.push(`${p.repo}: site "${p.install}" != catalog "${entry.install}"`);
+        }
+      } else if (p.install) {
+        violations.push(`${p.repo}: site has "${p.install}" but catalog install is null`);
+      }
+    }
+    assert.equal(violations.length, 0, violations.join("\n"));
+  });
+
+  it("does not name stranger packages as install commands", () => {
+    const forbidden = [
+      /^npm install motif$/,
+      /^npm install roll$/,
+      /^npm install shipcheck$/,
+      /^npm install npm-launcher$/,
+    ];
+    const hits = [];
+    for (const p of projects) {
+      if (!p.install) continue;
+      if (forbidden.some((re) => re.test(p.install.trim()))) {
+        hits.push(`${p.repo}: ${p.install}`);
+      }
+    }
+    assert.equal(hits.length, 0, hits.join(", "));
   });
 });
 
@@ -1090,5 +1160,61 @@ describe("kit.config.json", () => {
       raw.kitVersion >= KIT_VERSION_SUPPORTED[0] && raw.kitVersion <= KIT_VERSION_SUPPORTED[1],
       `kitVersion ${raw.kitVersion} not in [${KIT_VERSION_SUPPORTED.join(", ")}]`
     );
+  });
+});
+
+describe("start.astro curated stacks", () => {
+  // Paths come from ecosystem.json, not a hardcoded list in the page.
+  it("every recommended repo exists in projects.json", () => {
+    const repos = (ecosystem?.paths || []).flatMap((p) => p.starters || []);
+    assert.ok(repos.length > 0, "catalog should name path starters");
+    const known = new Set((projects ?? []).map((p) => p.repo));
+    const dead = [...new Set(repos)].filter((r) => !known.has(r));
+    assert.deepEqual(dead, [], `path starters with no project: ${dead.join(", ")}`);
+  });
+
+  it("no path is left empty once missing repos are filtered", () => {
+    const known = new Set((projects ?? []).map((p) => p.repo));
+    const empties = (ecosystem?.paths || [])
+      .filter((p) => !(p.starters || []).some((r) => known.has(r)))
+      .map((p) => p.id);
+    assert.deepEqual(empties, [], `paths that would render empty: ${empties.join(" | ")}`);
+  });
+});
+
+describe("screenshot assets", () => {
+  // Pages serves from a case-sensitive filesystem; this repo is developed on a
+  // case-insensitive one. A rename (Attestia -> attestia) left overrides
+  // pointing at a path that differed only in case, which resolves locally and
+  // 404s once deployed. Compare against git's index, not the working tree,
+  // because the index is what actually gets served.
+  const listTracked = () =>
+    new Set(
+      execSync("git ls-files site/public/screenshots", {
+        cwd: path.resolve(__dirname, "../.."),
+      })
+        .toString()
+        .trim()
+        .split("\n")
+        .filter(Boolean)
+        .map((p) => p.split("/").pop())
+    );
+
+  it("every referenced screenshot is tracked with matching case", () => {
+    const projects = loadJson("projects.json") ?? [];
+    const tracked = listTracked();
+    const missing = projects
+      .filter((p) => p.screenshot && !tracked.has(p.screenshot.split("/").pop()))
+      .map((p) => `${p.repo} -> ${p.screenshot}`);
+    assert.deepEqual(missing, [], `screenshot references with no tracked file: ${missing.join(", ")}`);
+  });
+
+  it("no tracked screenshot is left unreferenced", () => {
+    const projects = loadJson("projects.json") ?? [];
+    const referenced = new Set(
+      projects.filter((p) => p.screenshot).map((p) => p.screenshot.split("/").pop())
+    );
+    const orphans = [...listTracked()].filter((f) => f !== ".gitkeep" && !referenced.has(f));
+    assert.deepEqual(orphans, [], `screenshot files nothing references: ${orphans.join(", ")}`);
   });
 });

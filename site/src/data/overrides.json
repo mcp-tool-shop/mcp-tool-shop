@@ -1,45 +1,4 @@
 {
-  "Attestia": {
-    "tags": [
-      "blockchain",
-      "governance",
-      "financial"
-    ],
-    "category": "infrastructure",
-    "stability": "beta",
-    "kind": "library",
-    "tagline": "Financial truth infrastructure for decentralized systems.",
-    "screenshot": "/screenshots/Attestia.png",
-    "screenshotType": "placeholder",
-    "lane": "active_lab",
-    "surfaceEligible": true
-  },
-  "ClaimLedger": {
-    "tags": [
-      "provenance",
-      "cryptography",
-      "dotnet"
-    ],
-    "category": "infrastructure",
-    "stability": "stable",
-    "kind": "library",
-    "tagline": "Scientific claim provenance and verification ledger.",
-    "lane": "internal",
-    "surfaceEligible": false
-  },
-  "CreatorLedger": {
-    "tags": [
-      "provenance",
-      "attestation",
-      "dotnet"
-    ],
-    "category": "infrastructure",
-    "stability": "stable",
-    "kind": "library",
-    "tagline": "Creator attestation proofs and authorship verification.",
-    "lane": "internal",
-    "surfaceEligible": false
-  },
   "LeaseGate-Lite": {
     "tags": [
       "ai",
@@ -52,16 +11,27 @@
     "category": "desktop",
     "stability": "stable",
     "kind": "desktop-app",
-    "tagline": "A one-tab MAUI control surface and local daemon for throttling AI workloads on Windows...",
+    "tagline": "A one-tab MAUI control surface and local daemon for throttling AI workloads on Windows \u2026",
     "screenshot": "/screenshots/LeaseGate-Lite.png",
     "screenshotType": "placeholder",
-    "needsHumanReview": true,
     "lane": "active_lab",
     "surfaceEligible": true
   },
   "accessibility-suite": {
+    "tags": [
+      "accessibility",
+      "wcag",
+      "compliance",
+      "monorepo"
+    ],
+    "category": "devtools",
+    "stability": "stable",
+    "kind": "library",
+    "install": "pip install accessibility-suite",
+    "tagline": "Unified monorepo for accessibility testing, evidence generation, and WCAG compliance...",
     "screenshot": "/screenshots/accessibility-suite.png",
     "screenshotType": "placeholder",
+    "needsHumanReview": true,
     "lane": "shipped",
     "surfaceEligible": true
   },
@@ -69,30 +39,31 @@
     "tags": [
       "music"
     ],
-    "category": "devtools",
+    "category": "voice",
     "stability": "stable",
     "kind": "library",
-    "install": "npm install ai-jam-sessions",
-    "tagline": "Music sessions",
+    "install": "npx @mcptoolshop/ai-jam-sessions",
+    "tagline": "Teach your AI to play, sing, and listen. 56 MCP tools over symbolic and acoustic music.",
+    "screenshot": "/screenshots/ai-jam-sessions.png",
+    "screenshotType": "placeholder",
     "lane": "shipped",
     "surfaceEligible": true
   },
-  "ai-loadout": {
+  "ai-playtest": {
     "tags": [
-      "agent",
-      "ai",
-      "context-optimization",
-      "dispatch-table",
-      "frontmatter",
-      "knowledge-routing"
+      "cli",
+      "games",
+      "llm",
+      "openrouter",
+      "playtest",
+      "typescript"
     ],
-    "category": "mcp-core",
-    "stability": "experimental",
-    "kind": "library",
-    "install": "npm install ai-loadout",
-    "tagline": "Context-aware knowledge router for AI agents.",
-    "lane": "shipped",
-    "surfaceEligible": true
+    "category": "ml",
+    "stability": "beta",
+    "kind": "cli",
+    "install": "npx ai-playtest",
+    "tagline": "Family-diverse AI playtesting for turn-based games: model players, an author-off jury,...",
+    "needsHumanReview": true
   },
   "ai-rpg-engine": {
     "tags": [
@@ -106,14 +77,93 @@
     "category": "games",
     "stability": "experimental",
     "kind": "library",
-    "install": "npm install ai-rpg-engine",
-    "tagline": "A simulation-first terminal RPG engine for worlds shaped by perception, cognition, and...",
-    "lane": "internal",
+    "tagline": "Simulation-native toolkit for building, analyzing, and balancing deterministic RPG worlds.",
+    "screenshot": "/screenshots/ai-rpg-engine.png",
+    "screenshotType": "placeholder",
+    "lane": "shipped",
     "surfaceEligible": false
+  },
+  "ai-rpg-stage": {
+    "tags": [
+      "client",
+      "game-client",
+      "game-development",
+      "gdscript",
+      "godot",
+      "godot4"
+    ],
+    "category": "mcp-core",
+    "stability": "stable",
+    "kind": "cli",
+    "tagline": "Godot 4 client for AI RPG Engine. Renders a sim it does not own.",
+    "needsHumanReview": true,
+    "lane": "active_lab"
+  },
+  "armature": {
+    "tags": [
+      "ai-video",
+      "blender",
+      "character-consistency",
+      "comfyui",
+      "controlnet",
+      "cutscenes"
+    ],
+    "category": "ml",
+    "stability": "beta",
+    "kind": "cli",
+    "install": "pip install armature-studio",
+    "tagline": "Image-to-video with a GLB instead of an image.",
+    "screenshot": "/screenshots/armature.png",
+    "screenshotType": "placeholder",
+    "needsHumanReview": true,
+    "lane": "shipped"
+  },
+  "aspire-si": {
+    "tags": [
+      "adversarial-training",
+      "critic",
+      "fine-tuning",
+      "llm",
+      "machine-learning",
+      "python"
+    ],
+    "category": "ml",
+    "stability": "stable",
+    "kind": "library",
+    "install": "pip install aspire-si",
+    "tagline": "Train language models to internalize a teacher's judgment through adversarial dialogue,...",
+    "needsHumanReview": true
+  },
+  "aspire-si-gates": {
+    "tags": [
+      "ml"
+    ],
+    "category": "ml",
+    "stability": "experimental",
+    "kind": "library",
+    "install": "pip install aspire-si-gates",
+    "tagline": "The deterministic gates for aspire-si role-training data: verdict, deciding-line,...",
+    "needsHumanReview": true
   },
   "asset-forge": {
     "lane": "internal",
     "surfaceEligible": false
+  },
+  "attestia": {
+    "tags": [
+      "blockchain",
+      "governance",
+      "financial"
+    ],
+    "category": "infrastructure",
+    "stability": "beta",
+    "kind": "library",
+    "install": "npm install @mcptoolshop/attestia",
+    "tagline": "Financial truth infrastructure for decentralized systems.",
+    "screenshot": "/screenshots/attestia.png",
+    "screenshotType": "placeholder",
+    "lane": "active_lab",
+    "surfaceEligible": true
   },
   "audiobooker": {
     "tags": [
@@ -124,8 +174,10 @@
     "category": "voice",
     "stability": "beta",
     "kind": "library",
-    "install": "pip install audiobooker",
-    "tagline": "Audio book generation and management system.",
+    "install": "npx @mcptoolshop/audiobooker",
+    "tagline": "EPUB, TXT, PDF, or DOCX to multi-voice narrated audiobooks with mastering.",
+    "screenshot": "/screenshots/audiobooker.png",
+    "screenshotType": "placeholder",
     "lane": "shipped",
     "surfaceEligible": true
   },
@@ -141,9 +193,11 @@
     "category": "ml",
     "stability": "experimental",
     "kind": "cli",
-    "install": "npx backprop-trace",
-    "tagline": "Deterministic neural-network training-trace verifier.",
-    "needsHumanReview": true
+    "install": "npx @mcptoolshop/backprop-trace",
+    "tagline": "Deterministic 26-rule verifier for neural-network training steps.",
+    "screenshot": "/screenshots/backprop-trace.png",
+    "screenshotType": "placeholder",
+    "lane": "shipped"
   },
   "backpropagate": {
     "featured": true,
@@ -156,11 +210,19 @@
     "stability": "beta",
     "kind": "library",
     "install": "pip install backpropagate",
-    "tagline": "Headless LLM fine-tuning with smart defaults.",
+    "tagline": "Headless LLM fine-tuning in three lines, with VRAM-aware defaults and GGUF export.",
     "screenshot": "/screenshots/backpropagate.png",
     "screenshotType": "placeholder",
     "lane": "shipped",
-    "surfaceEligible": true
+    "surfaceEligible": true,
+    "publicProof": true
+  },
+  "blindpanel": {
+    "category": "devtools",
+    "stability": "experimental",
+    "kind": "library",
+    "tagline": "Blind, counterbalanced human-rating viewer for generated media: best/worst of three,...",
+    "needsHumanReview": true
   },
   "brand": {
     "tags": [
@@ -173,10 +235,22 @@
     "category": "security",
     "stability": "beta",
     "kind": "cli",
-    "install": "npx brand",
-    "tagline": "Centralized brand asset management â€” migration, audit, and integrity verification for...",
+    "install": "npx @mcptoolshop/brand",
+    "tagline": "Centralized brand asset management \u2014 migration, audit, org reconciliation, and integrity\u2026",
     "lane": "active_lab",
     "surfaceEligible": true
+  },
+  "bytefit": {
+    "kind": "cli",
+    "install": "npx @mcptoolshop/bytefit",
+    "lane": "shipped"
+  },
+  "chips": {
+    "category": "infrastructure",
+    "stability": "experimental",
+    "kind": "meta",
+    "tagline": "Chip registry \u2014 SHA-tracked background-task (spawn_task) discipline for the studio.",
+    "needsHumanReview": true
   },
   "claude-guardian": {
     "tags": [
@@ -190,8 +264,10 @@
     "category": "mcp-core",
     "stability": "experimental",
     "kind": "library",
-    "install": "npm install claude-guardian",
-    "tagline": "Flight computer for Claude Code â€” log rotation, watchdog, crash bundles, and MCP...",
+    "install": "npx @mcptoolshop/claude-guardian",
+    "tagline": "Flight computer for Claude Code \u2014 log rotation, watchdog, crash bundles, and MCP\u2026",
+    "screenshot": "/screenshots/claude-guardian.png",
+    "screenshotType": "placeholder",
     "lane": "shipped",
     "surfaceEligible": true
   },
@@ -199,17 +275,36 @@
     "category": "games",
     "stability": "stable",
     "kind": "cli",
-    "install": "npx claude-rpg play --world fantasy",
-    "tagline": "Simulation-grounded campaign RPG — 10 worlds, streaming narration, runtime-proofed.",
+    "install": "npx @mcptoolshop/claude-rpg",
+    "tagline": "Simulation-grounded campaign RPG \u2014 10 worlds, streaming narration, runtime-proofed.",
     "goodFor": [
       "Players who want AI narration grounded in deterministic simulation truth",
       "Developers building on the AI RPG Engine ecosystem"
     ],
     "notFor": [
-      "Casual chatbot RPGs — this is a full simulation engine, not a prompt wrapper"
+      "Casual chatbot RPGs \u2014 this is a full simulation engine, not a prompt wrapper"
     ],
+    "screenshot": "/screenshots/claude-rpg.png",
+    "screenshotType": "placeholder",
     "lane": "shipped",
     "surfaceEligible": true
+  },
+  "claude-synergy": {
+    "tags": [
+      "agent-sdk",
+      "anthropic",
+      "changelog",
+      "claude",
+      "dataset",
+      "fine-tuning"
+    ],
+    "category": "ml",
+    "stability": "stable",
+    "kind": "mcp-server",
+    "install": "npm install -g @mcptoolshop/claude-synergy",
+    "tagline": "Local mirror of AI-dev-tool changelogs (Anthropic, Cursor, Aider, Continue, MCP SDKs,...",
+    "needsHumanReview": true,
+    "lane": "shipped"
   },
   "codecomfy-vscode": {
     "tags": [
@@ -221,8 +316,58 @@
     "stability": "beta",
     "kind": "vscode-extension",
     "tagline": "VS Code extension for code analysis and coverage display.",
+    "screenshot": "/screenshots/codecomfy-vscode.png",
+    "screenshotType": "placeholder",
     "lane": "shipped",
     "surfaceEligible": true
+  },
+  "cognate": {
+    "tags": [
+      "ai-governance",
+      "attestation",
+      "monorepo",
+      "policy-engine",
+      "structural-governance",
+      "typescript"
+    ],
+    "category": "infrastructure",
+    "stability": "beta",
+    "kind": "library",
+    "install": "npm install cognate",
+    "tagline": "AI governance attestation layer \u2014 structural truth for autonomous systems.",
+    "needsHumanReview": true
+  },
+  "colab-compute": {
+    "tags": [
+      "colab",
+      "compute-units",
+      "google-colab",
+      "mcp",
+      "ollama",
+      "sharding"
+    ],
+    "category": "mcp-core",
+    "stability": "beta",
+    "kind": "cli",
+    "install": "npx colab-compute",
+    "tagline": "Zero-dependency Node.js/TypeScript engine and CLI for Google Colab Compute Units \u2014...",
+    "needsHumanReview": true
+  },
+  "colab-runner": {
+    "tags": [
+      "cli",
+      "cost-control",
+      "google-colab",
+      "gpu",
+      "job-runner",
+      "python"
+    ],
+    "category": "devtools",
+    "stability": "experimental",
+    "kind": "library",
+    "install": "pip install colab-runner",
+    "tagline": "Shared runner for scripted Google Colab GPU windows: detached runs, card checks,...",
+    "needsHumanReview": true
   },
   "comfy-headless": {
     "featured": true,
@@ -234,7 +379,7 @@
     "stability": "beta",
     "kind": "cli",
     "install": "pip install comfy-headless",
-    "tagline": "Headless ComfyUI with prompt intelligence.",
+    "tagline": "Drive ComfyUI from Python: image, video, 3D and audio graphs with no node canvas.",
     "goodFor": [
       "Batch image generation without the UI",
       "Video generation workflows",
@@ -247,7 +392,27 @@
     "screenshot": "/screenshots/comfy-headless.png",
     "screenshotType": "placeholder",
     "lane": "shipped",
-    "surfaceEligible": true
+    "surfaceEligible": true,
+    "publicProof": true
+  },
+  "comfy-preflight": {
+    "tags": [
+      "cli",
+      "comfyui",
+      "guardrails",
+      "mcp",
+      "model-context-protocol",
+      "preflight"
+    ],
+    "category": "ml",
+    "stability": "stable",
+    "kind": "cli",
+    "install": "pip install comfy-preflight",
+    "tagline": "A gate that runs on a ComfyUI workflow graph in the seconds before submission and halts...",
+    "screenshot": "/screenshots/comfy-preflight.png",
+    "screenshotType": "placeholder",
+    "needsHumanReview": true,
+    "lane": "shipped"
   },
   "commandui": {
     "tags": [
@@ -260,26 +425,59 @@
     "category": "devtools",
     "stability": "experimental",
     "kind": "library",
-    "install": "npm install commandui",
     "tagline": "AI-native shell environment with semantic command review.",
     "lane": "active_lab",
     "surfaceEligible": true
   },
-  "creator-studio-os": {
+  "dataset-desk": {
     "tags": [
-      "apple",
-      "applescript",
-      "automation",
-      "compressor",
-      "fcpxml",
-      "final-cut-pro"
+      "cli",
+      "computer-vision",
+      "dataset-curation",
+      "embeddinggemma",
+      "embeddings",
+      "image-captioning"
+    ],
+    "category": "ml",
+    "stability": "beta",
+    "kind": "cli",
+    "install": "pipx install dataset-desk",
+    "tagline": "Make and review visual datasets: duplicates, outliers, search by words or picture, and...",
+    "needsHumanReview": true
+  },
+  "db-cluster": {
+    "tags": [
+      "ai-native",
+      "audit-trail",
+      "claude",
+      "cli",
+      "database",
+      "federated"
+    ],
+    "category": "infrastructure",
+    "stability": "stable",
+    "kind": "mcp-server",
+    "install": "npx @mcptoolshop/db-cluster",
+    "tagline": "AI-native federated database cluster \u2014 specialized truth stores behaving as one...",
+    "needsHumanReview": true,
+    "lane": "shipped"
+  },
+  "engine-room": {
+    "tags": [
+      "cli",
+      "gpu",
+      "llama-cpp",
+      "llm-inference",
+      "local-ai",
+      "provisioner"
     ],
     "category": "ml",
     "stability": "stable",
-    "kind": "library",
-    "install": "npm install creator-studio-os",
-    "tagline": "MCP control plane for Apple Creator Studio apps — drive Final Cut Pro, Compressor,...",
-    "needsHumanReview": true
+    "kind": "cli",
+    "install": "npx @mcptoolshop/engine-room",
+    "tagline": "Recipe-driven provisioner for local AI engines \u2014 the executor over the tensor-engine...",
+    "needsHumanReview": true,
+    "lane": "shipped"
   },
   "escape-the-valley": {
     "category": "infrastructure",
@@ -289,6 +487,23 @@
     "tagline": "Oregon Trail-style survival game powered by Ollama GM with XRPL ledger-backed inventory.",
     "lane": "shipped",
     "surfaceEligible": true
+  },
+  "facet": {
+    "tags": [
+      "3d",
+      "blender",
+      "comfyui",
+      "diffusion",
+      "game-assets",
+      "gltf"
+    ],
+    "category": "mcp-core",
+    "stability": "beta",
+    "kind": "cli",
+    "install": "npx @mcptoolshop/facet",
+    "tagline": "A styled 2D concept becomes a textured 3D asset - style applied on the asset in texture...",
+    "needsHumanReview": true,
+    "lane": "shipped"
   },
   "forkctl": {
     "tags": [
@@ -302,13 +517,28 @@
     "category": "ml",
     "stability": "stable",
     "kind": "mcp-server",
-    "install": "npx forkctl",
+    "install": "npx @mcptoolshop/forkctl",
     "tagline": "Adoption control plane for GitHub repos.",
-    "needsHumanReview": true
+    "screenshot": "/screenshots/forkctl.png",
+    "screenshotType": "placeholder",
+    "lane": "shipped"
   },
-  "game-foundry-os": {
-    "lane": "active_lab",
-    "surfaceEligible": true
+  "fx-dub": {
+    "tags": [
+      "audio",
+      "audiobook",
+      "comfyui",
+      "diarization",
+      "dubbing",
+      "ebu-r128"
+    ],
+    "category": "voice",
+    "stability": "stable",
+    "kind": "cli",
+    "install": "pip install fx-dub",
+    "tagline": "Verify a generated dub before anyone hears it \u2014 container receipts and spoken-content...",
+    "needsHumanReview": true,
+    "lane": "shipped"
   },
   "glyphstudio": {
     "tags": [
@@ -322,14 +552,132 @@
     "category": "devtools",
     "stability": "experimental",
     "kind": "library",
-    "install": "npm install glyphstudio",
-    "tagline": "Craft-first sprite studio for deterministic pixel editing, frame-by-frame animation,...",
+    "tagline": "Craft-first sprite studio for deterministic pixel editing, frame-by-frame animation, and\u2026",
     "lane": "active_lab",
     "surfaceEligible": true
+  },
+  "gpu-container": {
+    "kind": "cli",
+    "install": "pip install gpu-container",
+    "lane": "shipped"
+  },
+  "housekeeping": {
+    "tags": [
+      "audit",
+      "ci",
+      "devops",
+      "github",
+      "github-actions",
+      "mcp-server"
+    ],
+    "category": "security",
+    "stability": "stable",
+    "kind": "mcp-server",
+    "install": "npx housekeeping",
+    "tagline": "Operational-health warehouse for a GitHub organization: CI, pull requests, releases,...",
+    "needsHumanReview": true
+  },
+  "incontrol": {
+    "tags": [
+      "desktop",
+      "dotnet",
+      "gpu-rental",
+      "llm-chat",
+      "local-ai",
+      "microsoft-store"
+    ],
+    "category": "desktop",
+    "stability": "stable",
+    "kind": "desktop-app",
+    "tagline": "Ollama chat for Windows. On this PC by default, or a GPU you rented, over SSH.",
+    "needsHumanReview": true
+  },
+  "interlock": {
+    "tags": [
+      "device-router",
+      "gpu",
+      "local-ai",
+      "npu",
+      "ollama",
+      "openvino"
+    ],
+    "category": "devtools",
+    "stability": "beta",
+    "kind": "library",
+    "install": "pip install interlock",
+    "tagline": "Prototype: local AI device router (RTX 5090 + Intel NPU/iGPU) that measures before it...",
+    "needsHumanReview": true
   },
   "knowledge-core": {
     "lane": "active_lab",
     "surfaceEligible": true
+  },
+  "loadout-os": {
+    "tags": [
+      "ai-agents",
+      "claude-code",
+      "cli",
+      "context-management",
+      "dispatch-table",
+      "knowledge-os"
+    ],
+    "category": "ml",
+    "stability": "stable",
+    "kind": "cli",
+    "install": "npm install -g @mcptoolshop/loadout-os",
+    "tagline": "Knowledge OS for AI coding agents \u2014 one CLI that routes the right context (memories +...",
+    "screenshot": "/screenshots/loadout-os.png",
+    "screenshotType": "placeholder",
+    "needsHumanReview": true,
+    "lane": "shipped"
+  },
+  "lokey-typer": {
+    "tags": [
+      "accessibility",
+      "pwa",
+      "react",
+      "typescript",
+      "typing",
+      "windows"
+    ],
+    "category": "games",
+    "stability": "stable",
+    "kind": "library",
+    "install": "npm install lokey-typer",
+    "tagline": "Calm ambient typing practice. Music first, with mechanical and other keyboard sounds.",
+    "needsHumanReview": true
+  },
+  "mcp-arcade": {
+    "tags": [
+      "adversarial-testing",
+      "gameday",
+      "mcp",
+      "model-context-protocol",
+      "python",
+      "security"
+    ],
+    "category": "security",
+    "stability": "beta",
+    "kind": "mcp-server",
+    "install": "pip install mcp-arcade",
+    "tagline": "GameDay testing for MCP servers. The oracle is the wire, not the scoreboard.",
+    "needsHumanReview": true
+  },
+  "mcp-arcade-cabinets": {
+    "tags": [
+      "arcade",
+      "game",
+      "mcp",
+      "model-context-protocol",
+      "pnpm",
+      "replay"
+    ],
+    "category": "ml",
+    "stability": "beta",
+    "kind": "mcp-server",
+    "install": "npx mcp-arcade-cabinets",
+    "tagline": "Ghost on the Menu: an arcade shooter that replays what your MCP server said on the wire.",
+    "needsHumanReview": true
   },
   "mcp-stress-test": {
     "tags": [
@@ -340,6 +688,7 @@
     "category": "security",
     "stability": "beta",
     "kind": "cli",
+    "install": "pip install mcp-stress-test",
     "tagline": "Red team toolkit for MCP security scanners.",
     "screenshot": "/screenshots/mcp-stress-test.png",
     "screenshotType": "placeholder",
@@ -356,16 +705,59 @@
     "category": "voice",
     "stability": "stable",
     "kind": "mcp-server",
-    "install": "npm install @mcptoolshop/voice-soundboard-mcp",
-    "tagline": "TTS MCP server with 12 voices and SSML-lite.",
+    "install": "pip install voice-soundboard",
+    "tagline": "Text-to-speech MCP server: 48 voices, 9 languages, SSML-lite, multi-speaker dialogue.",
     "screenshot": "/screenshots/mcp-voice-soundboard.png",
     "screenshotType": "placeholder",
     "smithery": "https://smithery.ai/servers/mcp-tool-shop/voice-soundboard",
     "flyio": "https://voice-soundboard-mcp.fly.dev",
     "lane": "shipped",
-    "surfaceEligible": true
+    "surfaceEligible": true,
+    "publicProof": true
+  },
+  "merchant-league": {
+    "tags": [
+      "game",
+      "multi-agent",
+      "rust",
+      "strategy",
+      "terminal",
+      "xrpl"
+    ],
+    "category": "games",
+    "stability": "experimental",
+    "kind": "cli",
+    "tagline": "A slow-turn trading and politics game for people and AI players on the XRP Ledger Testnet",
+    "goodFor": [
+      "A full 24 to 32 turn season at one terminal: four to six seats, people or bots",
+      "Measuring AI players: scripted baselines, talking and silent arms, exact replay from the seed and log",
+      "Tables you can audit: each is generated from a seed and checked for fairness before it is dealt"
+    ],
+    "notFor": [
+      "Anything of real value: it refuses every network except the XRPL Testnet",
+      "A one-command install: it is a source-only prototype, built with cargo",
+      "A finished game: the design is still changing"
+    ],
+    "screenshot": "/screenshots/merchant-league.png",
+    "screenshotType": "placeholder"
   },
   "motif": {
+    "tags": [
+      "adaptive-music",
+      "game-audio",
+      "game-dev",
+      "music-composition",
+      "soundtrack",
+      "typescript"
+    ],
+    "category": "voice",
+    "stability": "stable",
+    "kind": "library",
+    "install": "npm install motif",
+    "tagline": "Adaptive soundtrack studio for composing, arranging, scoring, and exporting interactive...",
+    "screenshot": "/screenshots/motif.png",
+    "screenshotType": "placeholder",
+    "needsHumanReview": true,
     "lane": "active_lab",
     "surfaceEligible": true
   },
@@ -373,7 +765,6 @@
     "category": "devtools",
     "stability": "stable",
     "kind": "cli",
-    "install": "npm install -g @mcptoolshop/multi-claude",
     "tagline": "Lane-based parallel build system for Claude Code.",
     "goodFor": [
       "parallel builds",
@@ -400,12 +791,30 @@
     "category": "devtools",
     "stability": "experimental",
     "kind": "cli",
-    "install": "npx npm-launcher",
+    "install": "npm install -g @mcptoolshop/npm-launcher",
     "tagline": "Generic GitHub-release binary launcher with cache + SHA256 verification.",
+    "screenshot": "/screenshots/npm-launcher.png",
+    "screenshotType": "placeholder",
     "lane": "shipped",
     "surfaceEligible": true
   },
+  "offrig": {
+    "tags": [
+      "ai-agents",
+      "cli",
+      "egui",
+      "gpu",
+      "llm",
+      "mcp"
+    ],
+    "category": "ml",
+    "stability": "stable",
+    "kind": "cli",
+    "tagline": "Run big models and GPU jobs on rented RunPod GPUs, never your own.",
+    "needsHumanReview": true
+  },
   "ollama-intern-mcp": {
+    "featured": true,
     "tags": [
       "anthropic",
       "claude",
@@ -414,12 +823,21 @@
       "local-first",
       "local-llm"
     ],
-    "category": "ml",
+    "category": "mcp-core",
     "stability": "stable",
     "kind": "mcp-server",
     "install": "npx ollama-intern-mcp",
-    "tagline": "The local intern for Claude Code — 28 job-shaped tools, evidence-first briefs, durable...",
-    "needsHumanReview": true
+    "tagline": "Delegate bulk analysis from Claude Code to a local Ollama model. 42 job-shaped tools.",
+    "screenshot": "/screenshots/ollama-intern-mcp.png",
+    "screenshotType": "placeholder",
+    "lane": "shipped",
+    "publicProof": true
+  },
+  "plain-sight": {
+    "kind": "mcp-server",
+    "screenshot": "/screenshots/plain-sight.png",
+    "screenshotType": "placeholder",
+    "lane": "shipped"
   },
   "polyglot-mcp": {
     "tags": [
@@ -433,8 +851,10 @@
     "category": "mcp-core",
     "stability": "experimental",
     "kind": "mcp-server",
-    "install": "npx polyglot-mcp",
-    "tagline": "Local GPU translation MCP server — TranslateGemma via Ollama, 55 languages, zero cloud...",
+    "install": "npx @mcptoolshop/polyglot-mcp",
+    "tagline": "Local GPU translation MCP server. TranslateGemma via Ollama, 55 languages.",
+    "screenshot": "/screenshots/polyglot-mcp.png",
+    "screenshotType": "placeholder",
     "lane": "shipped",
     "surfaceEligible": true
   },
@@ -451,19 +871,121 @@
     "stability": "stable",
     "kind": "cli",
     "install": "pipx install portlight",
-    "tagline": "Trade-first maritime strategy CLI â€” route arbitrage, contracts, infrastructure,...",
+    "tagline": "Trade-first maritime strategy game for the terminal.",
     "lane": "shipped",
     "surfaceEligible": true
   },
-  "prototypes": {
-    "lane": "seed_vault",
-    "surfaceEligible": false
+  "portlight-bounty": {
+    "tags": [
+      "game",
+      "godot",
+      "rust",
+      "simulation",
+      "trading"
+    ],
+    "category": "games",
+    "stability": "beta",
+    "kind": "library",
+    "tagline": "A trade game. The Rust simulation is the rules. The Godot chart is what you play.",
+    "needsHumanReview": true
+  },
+  "portlight-horizons": {
+    "tags": [
+      "age-of-sail",
+      "exploration",
+      "game",
+      "gdscript",
+      "godot",
+      "godot4"
+    ],
+    "category": "games",
+    "stability": "beta",
+    "kind": "library",
+    "tagline": "Age-of-Sail 2.5D maritime trading, exploration, and naval combat RPG in Godot 4.7,...",
+    "needsHumanReview": true
+  },
+  "portlight-ships": {
+    "lane": "active_lab"
+  },
+  "portrait-forge": {
+    "category": "infrastructure",
+    "stability": "experimental",
+    "kind": "meta",
+    "tagline": "Consistent character portraits from text descriptions: one pinned ComfyUI workflow,...",
+    "needsHumanReview": true
+  },
+  "prism-verify": {
+    "tags": [
+      "adjudication",
+      "ai-agents",
+      "ai-safety",
+      "cli",
+      "llm",
+      "llm-as-judge"
+    ],
+    "category": "mcp-core",
+    "stability": "stable",
+    "kind": "cli",
+    "install": "pip install prism-verify",
+    "tagline": "Runtime LLM verifier \u2014 family-different, reasoning-stripped, multi-lens adjudication...",
+    "screenshot": "/screenshots/prism-verify.png",
+    "screenshotType": "placeholder",
+    "needsHumanReview": true,
+    "lane": "shipped"
+  },
+  "prompt-craft": {
+    "tags": [
+      "cli",
+      "comfyui",
+      "contract-driven",
+      "diffusion-models",
+      "dspy",
+      "generative-ai"
+    ],
+    "category": "ml",
+    "stability": "stable",
+    "kind": "cli",
+    "install": "pip install prompt-crafter",
+    "tagline": "Say what the picture must contain, check that it does, and refuse when it does not.",
+    "needsHumanReview": true,
+    "lane": "shipped"
+  },
+  "readouts": {
+    "category": "infrastructure",
+    "stability": "experimental",
+    "kind": "library",
+    "tagline": "Ten verified, ai-loadout-routed SQLite knowledge bases \u2014 1,771 entries with per-wave...",
+    "needsHumanReview": true
+  },
+  "reasoning-dataset-lab": {
+    "tags": [
+      "data-provenance",
+      "dataset",
+      "llm-evaluation",
+      "puzzles",
+      "python",
+      "reasoning"
+    ],
+    "category": "infrastructure",
+    "stability": "experimental",
+    "kind": "library",
+    "install": "pip install reasoning-dataset-lab",
+    "tagline": "Canon-first, proof-first datasets of puzzles, quizzes and tests: map the dataset,...",
+    "needsHumanReview": true
+  },
+  "record-index": {
+    "kind": "cli",
+    "install": "pip install record-index",
+    "lane": "shipped"
   },
   "registry-stats": {
     "category": "infrastructure",
     "stability": "experimental",
     "kind": "meta",
+    "install": "npx @mcptoolshop/registry-stats",
     "tagline": "Multi-registry download stats for npm, PyPI, NuGet, VS Code Marketplace, and Docker Hub.",
+    "screenshot": "/screenshots/registry-stats.png",
+    "screenshotType": "placeholder",
     "lane": "active_lab",
     "surfaceEligible": true
   },
@@ -479,7 +1001,7 @@
     "category": "infrastructure",
     "stability": "experimental",
     "kind": "cli",
-    "install": "npx registry-sync",
+    "install": "npx @mcptoolshop/registry-sync",
     "tagline": "Desired-state sync engine for multi-registry package publishing.",
     "lane": "active_lab",
     "surfaceEligible": true
@@ -496,9 +1018,10 @@
     "category": "ml",
     "stability": "stable",
     "kind": "cli",
-    "install": "npx repo-dataset",
-    "tagline": "Convert any git repository or visual style repo into LLM training datasets — 8 formats,...",
-    "needsHumanReview": true,
+    "install": "npx @mcptoolshop/repo-dataset",
+    "tagline": "Turn code repos and curated visual repos into contamination-checked training datasets\u2026",
+    "screenshot": "/screenshots/repo-dataset.png",
+    "screenshotType": "placeholder",
     "lane": "shipped",
     "surfaceEligible": true
   },
@@ -514,8 +1037,10 @@
     "category": "security",
     "stability": "experimental",
     "kind": "mcp-server",
-    "install": "npx repo-knowledge",
-    "tagline": "Repo knowledge system â€” relational catalog with full-text search, audit evidence, and...",
+    "install": "npm install -g @mcptoolshop/repo-knowledge",
+    "tagline": "Repo knowledge system \u2014 relational catalog with full-text search, audit evidence, and\u2026",
+    "screenshot": "/screenshots/repo-knowledge.png",
+    "screenshotType": "placeholder",
     "lane": "active_lab",
     "surfaceEligible": true
   },
@@ -531,8 +1056,10 @@
     "category": "infrastructure",
     "stability": "experimental",
     "kind": "library",
-    "install": "npm install repomesh",
-    "tagline": "Syntropic repo network â€” append-only ledger, signed events, multi-dimensional trust...",
+    "install": "npx @mcptoolshop/repomesh",
+    "tagline": "Trust infrastructure for repo networks \u2014 verify releases, check anchors, and onboard\u2026",
+    "screenshot": "/screenshots/repomesh.png",
+    "screenshotType": "placeholder",
     "lane": "active_lab",
     "surfaceEligible": true
   },
@@ -548,9 +1075,11 @@
     "category": "mcp-core",
     "stability": "beta",
     "kind": "library",
-    "install": "npm install research-os",
-    "tagline": "Local-first research control plane for gated source packs, claim truth, contradiction...",
-    "needsHumanReview": true
+    "install": "npm install -g @mcptoolshop/research-os",
+    "tagline": "Local-first research control plane for gated source packs, claim truth, contradiction\u2026",
+    "screenshot": "/screenshots/research-os.png",
+    "screenshotType": "placeholder",
+    "lane": "shipped"
   },
   "research-packs": {
     "tags": [
@@ -565,7 +1094,7 @@
     "stability": "experimental",
     "kind": "cli",
     "tagline": "Frozen research packs with source truth, claim traceability, and audit receipts.",
-    "needsHumanReview": true
+    "lane": "active_lab"
   },
   "rig-bridge": {
     "tags": [
@@ -579,13 +1108,74 @@
     "category": "mcp-core",
     "stability": "stable",
     "kind": "cli",
-    "install": "npx rig-bridge",
-    "tagline": "Cross-rig sync tool for paired dev machines.",
+    "install": "npm install -g @mcptoolshop/rig-bridge",
+    "tagline": "Cross-rig sync tool for paired dev machines",
+    "lane": "shipped"
+  },
+  "rnd": {
+    "tags": [
+      "cli",
+      "experiments",
+      "fts5",
+      "knowledge-base",
+      "llm-agents",
+      "mcp-tool-shop"
+    ],
+    "category": "infrastructure",
+    "stability": "stable",
+    "kind": "cli",
+    "install": "pipx install rnd",
+    "tagline": "The studio's research bench: tiered-source Markdown entries, rig experiments, a...",
+    "needsHumanReview": true
+  },
+  "rnd-data": {
+    "tags": [
+      "datasets",
+      "manifests",
+      "mcp-tool-shop",
+      "open-data",
+      "open-research",
+      "provenance"
+    ],
+    "category": "infrastructure",
+    "stability": "experimental",
+    "kind": "library",
+    "install": "pip install rnd-data",
+    "tagline": "The raw data behind the studio's open research: every run's receipts and outputs, each...",
     "needsHumanReview": true
   },
   "role-os": {
+    "tags": [
+      "agents",
+      "ai-workflow",
+      "code-review",
+      "coding-agents",
+      "contracts",
+      "developer-tools"
+    ],
+    "category": "devtools",
+    "stability": "stable",
+    "kind": "library",
+    "install": "npm install -g role-os",
+    "tagline": "Multi-Claude orchestration: 61 roles, team packs, missions, and structured evidence.",
+    "screenshot": "/screenshots/role-os.png",
+    "screenshotType": "placeholder",
+    "needsHumanReview": true,
     "lane": "shipped",
     "surfaceEligible": true
+  },
+  "role-set": {
+    "tags": [
+      "cli",
+      "prototype",
+      "python"
+    ],
+    "category": "ml",
+    "stability": "beta",
+    "kind": "cli",
+    "install": "pipx install role-set",
+    "tagline": "Prototype.",
+    "needsHumanReview": true
   },
   "roll": {
     "tags": [
@@ -599,11 +1189,27 @@
     "category": "games",
     "stability": "stable",
     "kind": "cli",
-    "install": "npx roll",
-    "tagline": "RPG dice engine — expression parser, probability analyzer, loot tables, beautiful...",
-    "needsHumanReview": true,
+    "install": "npx @mcptoolshop/roll",
+    "tagline": "RPG dice engine \u2014 expression parser, probability analyzer, loot tables, beautiful\u2026",
+    "screenshot": "/screenshots/roll.png",
+    "screenshotType": "placeholder",
     "lane": "shipped",
     "surfaceEligible": true
+  },
+  "runforge": {
+    "tags": [
+      "desktop",
+      "e-values",
+      "egui",
+      "fine-tuning",
+      "hypothesis-testing",
+      "local-llm"
+    ],
+    "category": "ml",
+    "stability": "experimental",
+    "kind": "library",
+    "tagline": "Windows instrument for fine-tuning runs: every sample drawn, a report that leads with...",
+    "needsHumanReview": true
   },
   "runforge-vscode": {
     "tags": [
@@ -612,8 +1218,10 @@
     "category": "ml",
     "stability": "beta",
     "kind": "vscode-extension",
-    "tagline": "Push-button ML training with presets, indexed runs, and artifact inspection — all...",
-    "needsHumanReview": true
+    "tagline": "Push-button ML training with presets, indexed runs, and artifact inspection \u2014 all\u2026",
+    "screenshot": "/screenshots/runforge-vscode.png",
+    "screenshotType": "placeholder",
+    "lane": "shipped"
   },
   "saints-mile": {
     "tags": [
@@ -627,14 +1235,65 @@
     "category": "games",
     "stability": "stable",
     "kind": "library",
-    "tagline": "A frontier JRPG for the adults who loved those games first.",
-    "needsHumanReview": true,
+    "install": "npx @mcptoolshop/saints-mile",
+    "tagline": "A frontier JRPG for the adults who loved those games first",
+    "screenshot": "/screenshots/saints-mile.png",
+    "screenshotType": "placeholder",
     "lane": "shipped",
     "surfaceEligible": true
   },
+  "scalarscope": {
+    "tags": [
+      "inference",
+      "machine-learning",
+      "rust",
+      "windows"
+    ],
+    "category": "ml",
+    "stability": "stable",
+    "kind": "desktop-app",
+    "tagline": "Windows review of two machine-learning runs.",
+    "needsHumanReview": true
+  },
+  "sense-si": {
+    "category": "devtools",
+    "stability": "experimental",
+    "kind": "library",
+    "install": "pip install sense-si",
+    "tagline": "Python instruments for seeing and hearing.",
+    "needsHumanReview": true
+  },
   "sensor-humor": {
+    "tags": [
+      "comedy",
+      "humor",
+      "llm",
+      "mcp",
+      "ollama",
+      "piper"
+    ],
+    "category": "voice",
+    "stability": "stable",
+    "kind": "library",
+    "install": "npx @mcptoolshop/sensor-humor",
+    "tagline": "MCP comedy sidekick \u2014 gives LLMs a sense of humor via Ollama-powered comedic personality.",
+    "needsHumanReview": true,
     "lane": "active_lab",
     "surfaceEligible": true
+  },
+  "session-record": {
+    "tags": [
+      "mcp",
+      "python",
+      "session",
+      "sqlite"
+    ],
+    "category": "mcp-core",
+    "stability": "experimental",
+    "kind": "library",
+    "install": "pip install session-record",
+    "tagline": "Store a session as an addressable record a later turn can refer to.",
+    "needsHumanReview": true
   },
   "shipcheck": {
     "featured": true,
@@ -646,23 +1305,64 @@
       "model-context-protocol",
       "quality"
     ],
-    "category": "ml",
+    "category": "devtools",
     "stability": "stable",
-    "kind": "library",
-    "install": "npm install shipcheck",
-    "tagline": "Product standards for MCP Tool Shop â€” Ship Gate checklist, error contract, templates,...",
+    "kind": "cli",
+    "install": "npx @mcptoolshop/shipcheck audit",
+    "tagline": "Release quality gate: Ship Gate checklist, error contract, templates, and audit.",
+    "screenshot": "/screenshots/shipcheck.png",
+    "screenshotType": "placeholder",
     "lane": "shipped",
-    "surfaceEligible": true
+    "surfaceEligible": true,
+    "publicProof": true
+  },
+  "si-jam-sessions": {
+    "tags": [
+      "datasets",
+      "deterministic-simulation",
+      "lilypond",
+      "machine-learning",
+      "mcp",
+      "music"
+    ],
+    "category": "infrastructure",
+    "stability": "beta",
+    "kind": "library",
+    "tagline": "A deterministic, hashed music law: a model proposes, a checker admits, every take is...",
+    "needsHumanReview": true
+  },
+  "si-rpg-engine": {
+    "tags": [
+      "3d",
+      "deterministic",
+      "differential-testing",
+      "game-engine",
+      "nodejs",
+      "physics-engine"
+    ],
+    "category": "ml",
+    "stability": "beta",
+    "kind": "library",
+    "install": "npm install si-rpg-engine",
+    "tagline": "A deterministic, hashed, replayable 3D simulation engine: a fixed-timestep tick with a...",
+    "needsHumanReview": true
   },
   "site-theme": {
     "tags": [
-      "mcp"
+      "astro",
+      "design-system",
+      "front-door",
+      "mcp",
+      "tailwind"
     ],
     "category": "mcp-core",
-    "stability": "experimental",
+    "stability": "stable",
     "kind": "library",
-    "tagline": "Shared Astro theme for MCP Tool Shop org repo landing pages.",
-    "lane": "active_lab",
+    "install": "npx @mcptoolshop/site-theme",
+    "tagline": "Multi-template Astro 7 toolkit plus front-door AI-native README / AGENTS.md verifier.",
+    "screenshot": "/screenshots/site-theme.png",
+    "screenshotType": "placeholder",
+    "lane": "shipped",
     "surfaceEligible": true
   },
   "sovereign": {
@@ -677,8 +1377,9 @@
     "category": "web",
     "stability": "stable",
     "kind": "library",
-    "tagline": "a Hamilton-system economic board game and its solo / digital adaptation.",
-    "needsHumanReview": true
+    "install": "npx @mcptoolshop/sovereign",
+    "tagline": "Sovereign \u2014 a Hamilton-system economic board game and its solo / digital adaptation.",
+    "lane": "shipped"
   },
   "sovereignty": {
     "tags": [
@@ -693,32 +1394,75 @@
     "stability": "stable",
     "kind": "cli",
     "install": "pipx install sovereignty-game",
-    "tagline": "A strategy game about governance, trust, and trade â€” tabletop + XRPL verification.",
+    "tagline": "A strategy game about governance, trust, and trade \u2014 tabletop + XRPL verification.",
     "goodFor": [
       "Teaching governance, negotiation, and trust through gameplay",
       "Board game nights with cryptographic proof of every promise",
-      "Three tiers: Campfire (beginner) â†’ Town Hall â†’ Treaty Table (advanced)",
+      "Three tiers: Campfire (beginner) \u00e2\u2020\u2019 Town Hall \u00e2\u2020\u2019 Treaty Table (advanced)",
       "Offline-first play with optional XRPL Testnet anchoring for online proofs"
     ],
     "notFor": [
       "Production XRPL wallets or real-money transactions",
       "Replacing formal governance or voting systems"
     ],
-    "screenshot": "/screenshots/sovereignty.png",
-    "screenshotType": "placeholder",
     "lane": "shipped",
     "surfaceEligible": true
   },
   "sprite-foundry": {
-    "featured": true,
+    "tagline": "Headless sprite generation pipeline: ComfyUI, SQLite, and a Godot finish lab.",
+    "screenshot": "/screenshots/sprite-foundry.png",
+    "screenshotType": "placeholder",
     "lane": "active_lab",
     "surfaceEligible": true
+  },
+  "sprite-foundry-2p5d": {
+    "tags": [
+      "game-art",
+      "gamedev",
+      "pipeline",
+      "python",
+      "sprites"
+    ],
+    "category": "games",
+    "stability": "experimental",
+    "kind": "library",
+    "install": "pip install sprite-foundry-2p5d",
+    "tagline": "The no-mesh 2.5D sprite pipeline: one front concept becomes an 8-direction, layered,...",
+    "needsHumanReview": true
   },
   "sprite-foundry-packs": {
     "lane": "internal",
     "surfaceEligible": false
   },
+  "sprite-motion": {
+    "tags": [
+      "animation",
+      "blender",
+      "gamedev",
+      "rigging",
+      "sprites"
+    ],
+    "category": "games",
+    "stability": "experimental",
+    "kind": "library",
+    "tagline": "Visual editor for placing skeletons, weapons and props on game-character sprites in the...",
+    "needsHumanReview": true
+  },
+  "sprite-motion-mcp": {
+    "tags": [
+      "mcp"
+    ],
+    "category": "mcp-core",
+    "stability": "experimental",
+    "kind": "mcp-server",
+    "install": "pip install sprite-motion-mcp",
+    "tagline": "MCP server that productizes the sprite-motion rigged-character pipeline: decimate \u2192...",
+    "needsHumanReview": true
+  },
   "star-freight": {
+    "install": "npx @mcptoolshop/star-freight",
+    "screenshot": "/screenshots/star-freight.png",
+    "screenshotType": "placeholder",
     "lane": "shipped",
     "surfaceEligible": true
   },
@@ -737,8 +1481,7 @@
     "category": "voice",
     "stability": "experimental",
     "kind": "library",
-    "install": "npm install stillpoint",
-    "tagline": "Ambient sound mixer for focus and regulation â€” 50 layered sounds, per-layer volume,...",
+    "tagline": "Ambient sound mixer for focus and regulation \u2014 50 layered sounds, per-layer volume\u2026",
     "lane": "active_lab",
     "surfaceEligible": true
   },
@@ -754,8 +1497,15 @@
     "category": "games",
     "stability": "stable",
     "kind": "library",
-    "install": "npm install storyboard-os",
     "tagline": "Visual story-structure platform.",
+    "lane": "shipped"
+  },
+  "studio-harness": {
+    "category": "devtools",
+    "stability": "experimental",
+    "kind": "library",
+    "install": "npm install studio-harness",
+    "tagline": "Integration harness for the studio's tools: shared run and queue harnesses, cross-repo...",
     "needsHumanReview": true
   },
   "style-dataset-lab": {
@@ -770,9 +1520,10 @@
     "category": "ml",
     "stability": "stable",
     "kind": "library",
-    "install": "npm install style-dataset-lab",
-    "tagline": "Visual canon and dataset production pipeline — snapshots, splits, training packages,...",
-    "needsHumanReview": true,
+    "install": "npm install -g @mcptoolshop/style-dataset-lab",
+    "tagline": "Canon-aligned visual dataset production: snapshots, splits, training packs, evals.",
+    "screenshot": "/screenshots/style-dataset-lab.png",
+    "screenshotType": "placeholder",
     "lane": "active_lab",
     "surfaceEligible": true
   },
@@ -785,16 +1536,31 @@
     "category": "devtools",
     "stability": "experimental",
     "kind": "library",
-    "install": "npm install synthesis",
+    "install": "npx @mcptoolshop/synthesis",
     "tagline": "Composable tool framework for building complex AI workflows.",
     "lane": "shipped",
     "surfaceEligible": true
   },
   "taste-engine": {
+    "tags": [
+      "canon",
+      "cli",
+      "code-quality",
+      "drift-detection",
+      "governance",
+      "ollama"
+    ],
+    "category": "infrastructure",
+    "stability": "stable",
+    "kind": "cli",
+    "install": "npx @mcptoolshop/taste-engine",
+    "tagline": "Canon-and-judgment system for creative and product work.",
+    "needsHumanReview": true,
     "lane": "active_lab",
     "surfaceEligible": true
   },
   "tool-compass": {
+    "featured": true,
     "tags": [
       "mcp",
       "discovery"
@@ -802,12 +1568,12 @@
     "category": "mcp-core",
     "stability": "stable",
     "kind": "mcp-server",
-    "install": "pip install tool-compass",
-    "tagline": "Find MCP tools by describing what you need.",
+    "install": "npx @mcptoolshop/tool-compass",
+    "tagline": "Find MCP tools by describing what you need. Hybrid semantic + lexical search.",
     "goodFor": [
       "Discovering tools across large MCP ecosystems",
       "Intent-based tool selection (describe the task, get the tool)",
-      "Progressive disclosure â€” see summaries first, details on demand"
+      "Progressive disclosure \u2014 see summaries first, details on demand"
     ],
     "notFor": [
       "Running tools directly (it finds them, you run them)",
@@ -818,7 +1584,24 @@
     "smithery": "https://smithery.ai/servers/mcp-tool-shop/tool-compass",
     "flyio": "https://tool-compass-gateway.fly.dev",
     "lane": "shipped",
-    "surfaceEligible": true
+    "surfaceEligible": true,
+    "publicProof": true
+  },
+  "understanding-dataset-lab": {
+    "tags": [
+      "cognitive-empathy",
+      "dataset",
+      "llm-evaluation",
+      "mcp-tool-shop",
+      "open-research",
+      "prototype"
+    ],
+    "category": "ml",
+    "stability": "beta",
+    "kind": "library",
+    "install": "pip install understanding-dataset-lab",
+    "tagline": "Prototype: a dataset lab for cognitive empathy.",
+    "needsHumanReview": true
   },
   "vocal-synth-engine": {
     "tags": [
@@ -832,25 +1615,58 @@
     "category": "devtools",
     "stability": "experimental",
     "kind": "library",
-    "install": "npm install vocal-synth-engine",
-    "tagline": "Deterministic vocal instrument engine — additive synthesis with formant control.",
+    "install": "npm install @mcptoolshop/vocal-synth-engine",
+    "tagline": "Deterministic vocal instrument engine \u2014 additive synthesis with formant control\u2026",
+    "lane": "shipped"
+  },
+  "watchdog": {
+    "tags": [
+      "gpu",
+      "nvidia",
+      "powershell",
+      "vram",
+      "watchdog",
+      "windows"
+    ],
+    "category": "devtools",
+    "stability": "experimental",
+    "kind": "library",
+    "tagline": "Windows VRAM/RAM/temp watchdog for NVIDIA GPUs.",
     "needsHumanReview": true
+  },
+  "websketch-ir": {
+    "tags": [
+      "ai-agents",
+      "browser-automation",
+      "dom",
+      "intermediate-representation",
+      "llm",
+      "llm-tools"
+    ],
+    "category": "web",
+    "stability": "stable",
+    "kind": "library",
+    "install": "npm install @mcptoolshop/websketch-ir",
+    "tagline": "Grammar-based intermediate representation that compiles messy DOM into a small, fixed...",
+    "needsHumanReview": true,
+    "lane": "shipped"
   },
   "world-forge": {
     "tags": [
       "game-dev",
-      "pixijs",
-      "react",
+      "godot",
+      "unreal",
       "rpg",
       "typescript",
       "world-building"
     ],
     "category": "games",
-    "stability": "experimental",
+    "stability": "stable",
     "kind": "library",
-    "install": "npm install world-forge",
-    "tagline": "2D world authoring studio for AI RPG Engine.",
-    "lane": "active_lab",
+    "tagline": "2D/2.5D RPG world studio compiling to AI RPG Engine, Godot 4, and Unreal Engine 5.",
+    "screenshot": "/screenshots/world-forge.png",
+    "screenshotType": "placeholder",
+    "lane": "shipped",
     "surfaceEligible": true
   },
   "xrpl-camp": {
@@ -865,17 +1681,18 @@
     "category": "games",
     "stability": "stable",
     "kind": "cli",
-    "install": "pipx install xrpl-camp",
-    "tagline": "Learn the XRP Ledger in one sitting â€” wallet, payment, verification, certificate.",
+    "install": "npx @mcptoolshop/xrpl-camp start",
+    "tagline": "Learn the XRP Ledger in one sitting \u2014 real transactions, portable proof, 10 minutes.",
     "goodFor": [
-      "First contact with the XRP Ledger â€” four lessons, ten minutes",
-      "Classrooms and workshops that need zero-setup blockchain labs",
-      "Earning verifiable round proofs with optional XRPL Testnet anchoring",
-      "Offline-capable learning â€” no API keys, no cloud, no telemetry"
+      "First contact with the XRP Ledger \u2014 six lessons, about ten minutes",
+      "Classrooms and workshops: npx, pipx or a container, no shared setup",
+      "Learning the failure modes for free \u2014 `try` simulates them, costs nothing",
+      "A completion record anyone can check against the ledger, not just a hash"
     ],
     "notFor": [
-      "Production XRPL wallets or mainnet transactions",
-      "Full Testnet node operation or validator setup"
+      "Production XRPL wallets or Mainnet transactions",
+      "Running a Testnet node or validator",
+      "Anything needing funds of real value \u2014 Testnet only, by design"
     ],
     "screenshot": "/screenshots/xrpl-camp.png",
     "screenshotType": "placeholder",
@@ -883,19 +1700,22 @@
     "surfaceEligible": true
   },
   "xrpl-creator-capsule": {
+    "screenshot": "/screenshots/xrpl-creator-capsule.png",
+    "screenshotType": "placeholder",
     "lane": "active_lab",
     "surfaceEligible": true
   },
   "xrpl-lab": {
-    "featured": true,
     "tags": [
       "ml"
     ],
-    "category": "ml",
+    "category": "infrastructure",
     "stability": "experimental",
     "kind": "library",
     "install": "pip install xrpl-lab",
-    "tagline": "XRPL training workbook â€” learn by doing, prove by artifact.",
+    "tagline": "XRPL training workbook. Learn by doing, prove by artifact.",
+    "screenshot": "/screenshots/xrpl-lab.png",
+    "screenshotType": "placeholder",
     "lane": "shipped",
     "surfaceEligible": true
   }

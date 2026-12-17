@@ -6,10 +6,7 @@ on:
     # Every Wednesday at 08:00 UTC — stagger from override drafts (Monday)
     - cron: '0 8 * * 3'
 
-permissions:
-  contents: write
-  pull-requests: write
-  issues: write
+permissions: {}
 
 concurrency:
   group: screenshots-weekly
@@ -18,6 +15,10 @@ concurrency:
 jobs:
   screenshots:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
 
@@ -50,6 +51,7 @@ jobs:
         if: steps.diff.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NEW_PNGS: ${{ steps.diff.outputs.new_pngs }}
         run: |
           BRANCH="auto/screenshots-weekly"
 
@@ -70,7 +72,7 @@ jobs:
 
           Generated placeholder PNGs for flagship tools missing screenshots.
 
-          New placeholders: ${{ steps.diff.outputs.new_pngs }}
+          New placeholders: ${NEW_PNGS}
 
           These are auto-generated dark-themed cards showing tool name, tagline, badges, and install command. Replace them with real screenshots when available."
 

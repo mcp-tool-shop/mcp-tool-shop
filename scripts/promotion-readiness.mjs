@@ -236,7 +236,15 @@ if (existsSync(join(PKG_DIR, "README.md"))) {
   pass("C", "README.md exists");
 
   // Check for badges
-  if (readme.includes("shields.io") || readme.includes("img.shields.io")) {
+  const hasShieldsBadge = (readme.match(/https?:\/\/[^\s)"'>]+/g) || []).some((raw) => {
+    try {
+      const { hostname } = new URL(raw);
+      return hostname === "shields.io" || hostname === "img.shields.io";
+    } catch {
+      return false;
+    }
+  });
+  if (hasShieldsBadge) {
     pass("C", "README has badge images");
   } else {
     warn("C", "README badges", "no shields.io badges found");

@@ -77,7 +77,7 @@ const RISK_NOTES = {
 export function validatePatch(patch) {
   const errors = [];
 
-  if (!patch || typeof patch !== "object") {
+  if (!patch || typeof patch !== "object" || Array.isArray(patch)) {
     return { valid: false, errors: ["Patch must be a JSON object"] };
   }
 
@@ -87,12 +87,16 @@ export function validatePatch(patch) {
       continue;
     }
 
-    if (!fields || typeof fields !== "object") {
+    if (!fields || typeof fields !== "object" || Array.isArray(fields)) {
       errors.push(`Fields for "${file}" must be an object`);
       continue;
     }
 
     for (const [field, value] of Object.entries(fields)) {
+      if (field === "__proto__" || field === "constructor" || field === "prototype") {
+        errors.push(`Field "${field}" in "${file}" is protected and cannot be patched`);
+        continue;
+      }
       if (PROTECTED_FIELDS.has(field)) {
         errors.push(`Field "${field}" in "${file}" is protected and cannot be patched`);
         continue;
