@@ -672,12 +672,10 @@
       "pnpm",
       "replay"
     ],
-    "category": "ml",
+    "category": "games",
     "stability": "beta",
     "kind": "mcp-server",
-    "install": "npx mcp-arcade-cabinets",
-    "tagline": "Ghost on the Menu: an arcade shooter that replays what your MCP server said on the wire.",
-    "needsHumanReview": true
+    "tagline": "Three wire-driven arcade cabinets: Ghost on the Menu, Vibe Typer, and COMPACT!."
   },
   "mcp-stress-test": {
     "tags": [
