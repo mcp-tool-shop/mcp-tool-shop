@@ -11,7 +11,10 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.0",
-    "astro": "^5.17.1"
+    "@astrojs/sitemap": "^3.7.2",
+    "astro": "^7.5.2"
+  },
+  "overrides": {
+    "css-what": "^8.1.0"
   }
 }

@@ -61,6 +61,51 @@ export function loadEcosystem(dataDir) {
 }
 
 /**
+ * Check whether an editorial install override targets a package explicitly
+ * verified as ours in the catalog entry's `package` map (for example, keeping
+ * `pip install backpropagate` on a dual-published Python library when the
+ * catalog also lists an `@mcptoolshop/backpropagate` npm launcher).
+ */
+export function isVerifiedInstall(install, pkg) {
+  if (typeof install !== "string" || !pkg || typeof pkg !== "object") return false;
+  const cmd = install.trim();
+  if (!cmd) return false;
+  const tokens = cmd.split(/\s+/);
+  const bin = tokens[0];
+  const hasPkgToken = (expected) => {
+    if (typeof expected !== "string" || !expected) return false;
+    return tokens.slice(1).some((tok) => {
+      const cleaned = tok.replace(/^['"]|['"]$/g, "");
+      return (
+        cleaned === expected ||
+        cleaned.startsWith(`${expected}[`) ||
+        cleaned.startsWith(`${expected}==`) ||
+        cleaned.startsWith(`${expected}@`)
+      );
+    });
+  };
+  if (pkg.pypi && /^(pip|pip3|pipx|uv|uvx)$/.test(bin) && hasPkgToken(pkg.pypi)) {
+    return true;
+  }
+  if (pkg.npm && /^(npm|npx|pnpm|yarn)$/.test(bin) && hasPkgToken(pkg.npm)) {
+    return true;
+  }
+  if (pkg.cargo && bin === "cargo" && hasPkgToken(pkg.cargo)) {
+    return true;
+  }
+  if (pkg.nuget && bin === "dotnet" && hasPkgToken(pkg.nuget)) {
+    return true;
+  }
+  if (pkg.homebrew && bin === "brew" && hasPkgToken(pkg.homebrew)) {
+    return true;
+  }
+  if ((pkg.container || pkg.ghcr) && /^(docker|podman)$/.test(bin) && hasPkgToken(pkg.container || pkg.ghcr)) {
+    return true;
+  }
+  return false;
+}
+
+/**
  * Mutates `projects` in place. Returns a small report for logs/tests.
  */
 export function applyEcosystem(projects, ecosystem) {
@@ -82,8 +127,10 @@ export function applyEcosystem(projects, ecosystem) {
     p.lane = siteLane(entry.lane);
     p.catalogLane = entry.lane;
     if (entry.install) {
-      if (p.install !== entry.install) installsSet += 1;
-      p.install = entry.install;
+      if (!isVerifiedInstall(p.install, entry.package)) {
+        if (p.install !== entry.install) installsSet += 1;
+        p.install = entry.install;
+      }
     } else if (p.install) {
       delete p.install;
       installsCleared += 1;

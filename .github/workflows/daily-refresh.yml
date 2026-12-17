@@ -93,7 +93,7 @@ jobs:
       # ── Regenerate SBOM ───────────────────────────────────────
       - name: Regenerate SBOM
         run: |
-          cd site && npm sbom --sbom-format cyclonedx --sbom-type library > ../sbom.json
+          cd site && npm sbom --package-lock-only --sbom-format cyclonedx --sbom-type library > ../sbom.json.tmp && mv ../sbom.json.tmp ../sbom.json
         continue-on-error: true
 
       # ── Commit ────────────────────────────────────────────────
