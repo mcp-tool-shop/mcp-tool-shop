@@ -1248,10 +1248,10 @@
     "docs": "https://mcp-tool-shop-org.github.io/storyboard-os/",
     "catalogued": true,
     "latestRelease": {
-      "tag": "v1.7.0",
-      "name": "storyboard-os v1.7.0",
-      "publishedAt": "2026-12-13T20:40:41Z",
-      "url": "https://github.com/mcp-tool-shop-org/storyboard-os/releases/tag/v1.7.0",
+      "tag": "v1.8.0",
+      "name": "storyboard-os v1.8.0",
+      "publishedAt": "2026-12-17T16:40:00Z",
+      "url": "https://github.com/mcp-tool-shop-org/storyboard-os/releases/tag/v1.8.0",
       "prerelease": false
     }
   },
@@ -3639,6 +3639,57 @@
     "lane": "active_lab",
     "catalogLane": "in-development",
     "catalogued": true
+  },
+  {
+    "name": "Sensor Dramaturg",
+    "repo": "sensor-dramaturg",
+    "description": "Narrative voice, pitch-room critique, Best-Worst Scaling, canon verification, and Voice Soundboard table-read MCP sidecar across Storyboard OS's four authoring verticals.",
+    "tags": [
+      "dramaturgy",
+      "game-design",
+      "mcp",
+      "narrative-design",
+      "screenwriting",
+      "storyboard"
+    ],
+    "featured": false,
+    "stars": 0,
+    "language": "TypeScript",
+    "updatedAt": "2026-12-17T17:45:00Z",
+    "registered": true,
+    "unlisted": false,
+    "deprecated": false,
+    "category": "mcp-core",
+    "stability": "stable",
+    "kind": "mcp-server",
+    "install": "npx -y @mcptoolshop/sensor-dramaturg",
+    "package": {
+      "npm": "@mcptoolshop/sensor-dramaturg"
+    },
+    "tagline": "Twelve-persona dramaturgy, BWS pitch ranking, and table-read MCP server.",
+    "goodFor": [
+      "Critiquing RPG quests, marketing campaigns, cinematics, and screenplays with 12 domain-tuned dramaturgical personas",
+      "Generating and BWS-ranking 2-4 contrastive Feature Pass C3 .storyboard-patch.json variants without board auto-mutation",
+      "Checking narrative canon/motifs and planning disjoint Kokoro/Piper Voice Soundboard table reads"
+    ],
+    "notFor": [
+      "Directly mutating or overwriting .storyboard.json Project Packs without human PatchReviewDrawer review",
+      "Replacing a visual storyboard editor (pair with Storyboard OS across its four verticals)"
+    ],
+    "lane": "shipped",
+    "surfaceEligible": true,
+    "publicProof": true,
+    "area": "mcp-servers",
+    "catalogLane": "shipped",
+    "docs": "https://mcp-tool-shop-org.github.io/sensor-dramaturg/",
+    "catalogued": true,
+    "latestRelease": {
+      "tag": "v0.1.1",
+      "name": "sensor-dramaturg v0.1.1",
+      "publishedAt": "2026-12-17T17:38:00Z",
+      "url": "https://github.com/mcp-tool-shop-org/sensor-dramaturg/releases/tag/v0.1.1",
+      "prerelease": false
+    }
   },
   {
     "name": "Sensor Humor",

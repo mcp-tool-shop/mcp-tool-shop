@@ -8,10 +8,10 @@
     "packages": "registry.npmjs.org and pypi.org probed per repository, and again from each repository manifest. Ownership is confirmed against the @mcptoolshop npm scope and maintainer account, and against the PyPI publishing identity of this organization. A package name that exists on a registry but belongs to someone else carries no install command."
   },
   "counts": {
-    "public_total": 121,
-    "public_unarchived": 116,
+    "public_total": 122,
+    "public_unarchived": 117,
     "public_archived": 5,
-    "catalogued": 113,
+    "catalogued": 114,
     "forks_excluded": 2,
     "org_config_excluded": 1
   },
@@ -58,7 +58,7 @@
       "id": "mcp-servers",
       "title": "MCP servers",
       "description": "Servers and gateways that speak the Model Context Protocol, plus the tooling that tests them.",
-      "count": 9
+      "count": 10
     },
     {
       "id": "training-and-datasets",
@@ -1667,6 +1667,23 @@
       "install": null
     },
     {
+      "name": "sensor-dramaturg",
+      "area": "mcp-servers",
+      "lane": "shipped",
+      "visibility": "public",
+      "language": "TypeScript",
+      "license": "MIT",
+      "summary": "Narrative voice, pitch-room critique, Best-Worst Scaling, canon verification, and Voice Soundboard table-read MCP sidecar across Storyboard OS's four authoring verticals.",
+      "url": "https://github.com/mcp-tool-shop-org/sensor-dramaturg",
+      "docs": "https://mcp-tool-shop-org.github.io/sensor-dramaturg/",
+      "releases": 2,
+      "latest_release": "v0.1.1 (2026-12-17)",
+      "package": {
+        "npm": "@mcptoolshop/sensor-dramaturg"
+      },
+      "install": "npx -y @mcptoolshop/sensor-dramaturg"
+    },
+    {
       "name": "sensor-humor",
       "area": "mcp-servers",
       "lane": "shipped",
@@ -1958,8 +1975,8 @@
       "summary": "Visual story-structure platform across four verticals (RPG, marketing, cinematic, screenplay) with an air-gapped CLI sidecar and stdio MCP v2 server.",
       "url": "https://github.com/mcp-tool-shop-org/storyboard-os",
       "docs": "https://mcp-tool-shop-org.github.io/storyboard-os/",
-      "releases": 11,
-      "latest_release": "v1.7.0 (2026-12-13)",
+      "releases": 12,
+      "latest_release": "v1.8.0 (2026-12-17)",
       "package": {
         "npm": "@storyboard-os/mcp"
       },
