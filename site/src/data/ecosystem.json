@@ -1676,8 +1676,8 @@
       "summary": "Narrative voice, pitch-room critique, Best-Worst Scaling, canon verification, and Voice Soundboard table-read MCP sidecar across Storyboard OS's four authoring verticals.",
       "url": "https://github.com/mcp-tool-shop-org/sensor-dramaturg",
       "docs": "https://mcp-tool-shop-org.github.io/sensor-dramaturg/",
-      "releases": 2,
-      "latest_release": "v0.1.1 (2026-12-17)",
+      "releases": 4,
+      "latest_release": "v0.3.0 (2026-12-17)",
       "package": {
         "npm": "@mcptoolshop/sensor-dramaturg"
       },
@@ -1975,8 +1975,8 @@
       "summary": "Visual story-structure platform across four verticals (RPG, marketing, cinematic, screenplay) with an air-gapped CLI sidecar and stdio MCP v2 server.",
       "url": "https://github.com/mcp-tool-shop-org/storyboard-os",
       "docs": "https://mcp-tool-shop-org.github.io/storyboard-os/",
-      "releases": 12,
-      "latest_release": "v1.8.0 (2026-12-17)",
+      "releases": 13,
+      "latest_release": "v1.8.1 (2026-12-17)",
       "package": {
         "npm": "@storyboard-os/mcp"
       },

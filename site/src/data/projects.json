@@ -1248,10 +1248,10 @@
     "docs": "https://mcp-tool-shop-org.github.io/storyboard-os/",
     "catalogued": true,
     "latestRelease": {
-      "tag": "v1.8.0",
-      "name": "storyboard-os v1.8.0",
-      "publishedAt": "2026-12-17T16:40:00Z",
-      "url": "https://github.com/mcp-tool-shop-org/storyboard-os/releases/tag/v1.8.0",
+      "tag": "v1.8.1",
+      "name": "storyboard-os v1.8.1",
+      "publishedAt": "2026-12-17T21:51:15Z",
+      "url": "https://github.com/mcp-tool-shop-org/storyboard-os/releases/tag/v1.8.1",
       "prerelease": false
     }
   },
@@ -3692,10 +3692,10 @@
     "docs": "https://mcp-tool-shop-org.github.io/sensor-dramaturg/",
     "catalogued": true,
     "latestRelease": {
-      "tag": "v0.1.1",
-      "name": "sensor-dramaturg v0.1.1",
-      "publishedAt": "2026-12-17T17:38:00Z",
-      "url": "https://github.com/mcp-tool-shop-org/sensor-dramaturg/releases/tag/v0.1.1",
+      "tag": "v0.3.0",
+      "name": "sensor-dramaturg v0.3.0",
+      "publishedAt": "2026-12-17T21:58:17Z",
+      "url": "https://github.com/mcp-tool-shop-org/sensor-dramaturg/releases/tag/v0.3.0",
       "prerelease": false
     }
   },
