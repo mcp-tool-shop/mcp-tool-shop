@@ -2,9 +2,7 @@ name: Weekly target discovery
 
 on:
   workflow_dispatch: {}
-  schedule:
-    # Every Friday at 08:00 UTC — staggered from Mon overrides, Wed screenshots
-    - cron: '0 8 * * 5'
+  # Manual dispatch only so raw outreach drafts in site/public/targets/ are not auto-queued for public site deployment every Friday.
 
 permissions: {}
 
