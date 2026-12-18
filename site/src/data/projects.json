@@ -1219,7 +1219,7 @@
     "featured": false,
     "stars": 1,
     "language": "TypeScript",
-    "updatedAt": "2026-12-17T16:47:19Z",
+    "updatedAt": "2026-12-18T15:20:55Z",
     "registered": true,
     "unlisted": false,
     "deprecated": false,
@@ -1250,7 +1250,7 @@
     "latestRelease": {
       "tag": "v1.8.1",
       "name": "storyboard-os v1.8.1",
-      "publishedAt": "2026-12-17T21:51:15Z",
+      "publishedAt": "2026-12-17T21:51:19Z",
       "url": "https://github.com/mcp-tool-shop-org/storyboard-os/releases/tag/v1.8.1",
       "prerelease": false
     }
@@ -3651,7 +3651,7 @@
   {
     "name": "Sensor Dramaturg",
     "repo": "sensor-dramaturg",
-    "description": "Narrative voice, pitch-room critique, Best-Worst Scaling, canon verification, and Voice Soundboard table-read MCP sidecar across Storyboard OS's four authoring verticals.",
+    "description": "Narrative voice, pitch-room critique, Best-Worst Scaling, canon verification, and Voice Soundboard table-read MCP sidecar for Storyboard OS",
     "tags": [
       "dramaturgy",
       "game-design",
@@ -3663,7 +3663,7 @@
     "featured": false,
     "stars": 0,
     "language": "TypeScript",
-    "updatedAt": "2026-12-17T17:45:00Z",
+    "updatedAt": "2026-12-18T15:45:23Z",
     "registered": true,
     "unlisted": false,
     "deprecated": false,
@@ -3671,9 +3671,6 @@
     "stability": "stable",
     "kind": "mcp-server",
     "install": "npx -y @mcptoolshop/sensor-dramaturg",
-    "package": {
-      "npm": "@mcptoolshop/sensor-dramaturg"
-    },
     "tagline": "Twelve-persona dramaturgy, BWS pitch ranking, and table-read MCP server.",
     "goodFor": [
       "Critiquing RPG quests, marketing campaigns, cinematics, and screenplays with 12 domain-tuned dramaturgical personas",
@@ -3689,12 +3686,15 @@
     "publicProof": true,
     "area": "mcp-servers",
     "catalogLane": "shipped",
+    "package": {
+      "npm": "@mcptoolshop/sensor-dramaturg"
+    },
     "docs": "https://mcp-tool-shop-org.github.io/sensor-dramaturg/",
     "catalogued": true,
     "latestRelease": {
       "tag": "v0.3.0",
       "name": "sensor-dramaturg v0.3.0",
-      "publishedAt": "2026-12-17T21:58:17Z",
+      "publishedAt": "2026-12-17T21:58:18Z",
       "url": "https://github.com/mcp-tool-shop-org/sensor-dramaturg/releases/tag/v0.3.0",
       "prerelease": false
     }

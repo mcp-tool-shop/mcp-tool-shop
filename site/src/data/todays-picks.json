@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "picks": [
     {
       "slug": "websketch-ir",
@@ -9,17 +9,10 @@
       ]
     },
     {
-      "slug": "ai-jam-sessions",
-      "reason": "Teach your AI to play piano and guitar, sing, and listen — 56 MCP tools, 109 annotated songs, 6 engines, browser cockpit, audio inspector, and two public tool-use datasets",
+      "slug": "tool-compass",
+      "reason": "Discovery, classification, and ranking utilities for MCP-compatible tools",
       "signals": [
-        "popular"
-      ]
-    },
-    {
-      "slug": "vocal-synth-engine",
-      "reason": "Deterministic vocal instrument engine — additive synthesis with formant control, 15 voice presets, real-time WebSocket streaming, MCP server, and cockpit UI",
-      "signals": [
-        "popular"
+        "featured"
       ]
     },
     {
@@ -30,15 +23,22 @@
       ]
     },
     {
-      "slug": "accessibility-suite",
-      "reason": "Unified monorepo for accessibility testing, evidence generation, and WCAG compliance tooling",
+      "slug": "synthesis",
+      "reason": "Composable tool framework for building complex AI workflows",
       "signals": [
         "popular"
       ]
     },
     {
-      "slug": "synthesis",
-      "reason": "Composable tool framework for building complex AI workflows",
+      "slug": "mcp-stress-test",
+      "reason": "Load and stress testing utilities for MCP servers and tool ecosystems",
+      "signals": [
+        "popular"
+      ]
+    },
+    {
+      "slug": "ai-jam-sessions",
+      "reason": "Teach your AI to play piano and guitar, sing, and listen — 56 MCP tools, 109 annotated songs, 6 engines, browser cockpit, audio inspector, and two public tool-use datasets",
       "signals": [
         "popular"
       ]

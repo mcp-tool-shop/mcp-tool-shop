@@ -14,7 +14,12 @@
         "default_ref": "main"
       },
       "ecosystem": "accessibility",
-      "tags": ["accessibility", "wcag", "compliance", "monorepo"],
+      "tags": [
+        "accessibility",
+        "wcag",
+        "compliance",
+        "monorepo"
+      ],
       "defaults": {
         "safe_run": true
       }
@@ -29,7 +34,13 @@
         "url": "https://github.com/mcp-tool-shop-org/ai-jam-sessions.git",
         "default_ref": "main"
       },
-      "tags": ["music", "audio", "midi", "mcp", "dsp"],
+      "tags": [
+        "music",
+        "audio",
+        "midi",
+        "mcp",
+        "dsp"
+      ],
       "defaults": {
         "safe_run": true
       }
@@ -44,7 +55,11 @@
         "url": "https://github.com/mcp-tool-shop-org/audiobooker.git",
         "default_ref": "main"
       },
-      "tags": ["audio", "ebook", "generation"],
+      "tags": [
+        "audio",
+        "ebook",
+        "generation"
+      ],
       "defaults": {
         "safe_run": true
       }
@@ -59,7 +74,11 @@
         "url": "https://github.com/mcp-tool-shop-org/backpropagate.git",
         "default_ref": "main"
       },
-      "tags": ["evaluation", "feedback", "iteration"],
+      "tags": [
+        "evaluation",
+        "feedback",
+        "iteration"
+      ],
       "defaults": {
         "safe_run": true
       }
@@ -75,7 +94,11 @@
         "default_ref": "main"
       },
       "ecosystem": "codeteam",
-      "tags": ["vscode", "extension", "coverage"],
+      "tags": [
+        "vscode",
+        "extension",
+        "coverage"
+      ],
       "defaults": {
         "safe_run": true
       }
@@ -90,7 +113,12 @@
         "url": "https://github.com/mcp-tool-shop-org/comfy-headless.git",
         "default_ref": "main"
       },
-      "tags": ["comfyui", "headless", "automation", "image"],
+      "tags": [
+        "comfyui",
+        "headless",
+        "automation",
+        "image"
+      ],
       "defaults": {
         "safe_run": true
       }
@@ -105,7 +133,11 @@
         "url": "https://github.com/mcp-tool-shop-org/mcp-stress-test.git",
         "default_ref": "main"
       },
-      "tags": ["performance", "load-testing", "concurrency"],
+      "tags": [
+        "performance",
+        "load-testing",
+        "concurrency"
+      ],
       "defaults": {
         "safe_run": true
       }
@@ -186,7 +218,11 @@
         "url": "https://github.com/mcp-tool-shop-org/synthesis.git",
         "default_ref": "main"
       },
-      "tags": ["workflow", "composition", "tools"],
+      "tags": [
+        "workflow",
+        "composition",
+        "tools"
+      ],
       "defaults": {
         "safe_run": true
       }
@@ -201,7 +237,11 @@
         "url": "https://github.com/mcp-tool-shop-org/tool-compass.git",
         "default_ref": "main"
       },
-      "tags": ["discovery", "ranking", "catalog"],
+      "tags": [
+        "discovery",
+        "ranking",
+        "catalog"
+      ],
       "defaults": {
         "safe_run": true
       }
@@ -216,7 +256,13 @@
         "url": "https://github.com/mcp-tool-shop-org/vocal-synth-engine.git",
         "default_ref": "main"
       },
-      "tags": ["audio", "synthesis", "vocal", "mcp", "websocket"],
+      "tags": [
+        "audio",
+        "synthesis",
+        "vocal",
+        "mcp",
+        "websocket"
+      ],
       "defaults": {
         "safe_run": true
       }
@@ -231,7 +277,13 @@
         "url": "https://github.com/mcp-tool-shop-org/xrpl-camp.git",
         "default_ref": "main"
       },
-      "tags": ["xrpl", "education", "blockchain", "workshop", "cli"],
+      "tags": [
+        "xrpl",
+        "education",
+        "blockchain",
+        "workshop",
+        "cli"
+      ],
       "defaults": {
         "safe_run": true
       }
