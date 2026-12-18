@@ -1,0 +1,101 @@
+rank,owner,repo,stars,score,language,ownerType,whyMatched,pushedAt,url
+1,ComposioHQ,composio,31644,70,TypeScript,organization,topic:developer-tools,2026-12-18,https://github.com/ComposioHQ/composio
+2,yamadashy,repomix,30000,70,TypeScript,user,topic:developer-tools,2026-12-17,https://github.com/yamadashy/repomix
+3,DeusData,codebase-memory-mcp,50135,65,C,user,topic:developer-tools; keyword:ship gate; keyword:error contract; keyword:oss standards,2026-12-18,https://github.com/DeusData/codebase-memory-mcp
+4,alirezarezvani,claude-skills,31402,64,Python,user,topic:developer-tools,2026-12-05,https://github.com/alirezarezvani/claude-skills
+5,rtk-ai,rtk,90265,60,Rust,organization,topic:developer-tools; keyword:repo audit,2026-12-18,https://github.com/rtk-ai/rtk
+6,sickn33,agentic-awesome-skills,51715,60,Python,user,topic:developer-tools; keyword:ship gate; keyword:error contract; keyword:oss standards,2026-12-18,https://github.com/sickn33/agentic-awesome-skills
+7,files-community,Files,47335,60,C#,organization,topic:developer-tools,2026-12-17,https://github.com/files-community/Files
+8,CorentinTh,it-tools,41525,60,Vue,user,topic:developer-tools,2026-12-17,https://github.com/CorentinTh/it-tools
+9,appsmithorg,appsmith,41393,60,TypeScript,organization,topic:developer-tools,2026-12-18,https://github.com/appsmithorg/appsmith
+10,JCodesMore,ai-website-cloner-template,41299,60,TypeScript,user,topic:developer-tools,2026-12-18,https://github.com/JCodesMore/ai-website-cloner-template
+11,google,elephant-goldfish-model,27560,60,Python,organization,topic:developer-tools,2026-12-18,https://github.com/google/elephant-goldfish-model
+12,d2lang,d2,26251,60,Go,organization,topic:developer-tools,2026-12-18,https://github.com/d2lang/d2
+13,rust-av,Av1an,2025,59,Rust,organization,topic:quality,2026-12-08,https://github.com/rust-av/Av1an
+14,javierbrea,eslint-plugin-boundaries,1034,59,TypeScript,user,topic:quality,2026-12-01,https://github.com/javierbrea/eslint-plugin-boundaries
+15,spatie,checklist-going-live,1537,57,,organization,topic:checklist,2026-10-22,https://github.com/spatie/checklist-going-live
+16,affaan-m,ECC,324594,55,JavaScript,user,topic:developer-tools; keyword:ship gate; keyword:release checklist; keyword:error contract; keyword:oss standards; keyword:repo audit,2026-12-18,https://github.com/affaan-m/ECC
+17,DietrichGebert,ponytail,215820,55,JavaScript,user,topic:developer-tools; keyword:repo audit,2026-12-14,https://github.com/DietrichGebert/ponytail
+18,Graphify-Labs,graphify,162347,55,Python,organization,topic:developer-tools,2026-12-18,https://github.com/Graphify-Labs/graphify
+19,JuliusBrussee,caveman,127435,55,Go,user,keyword:ship gate,2026-12-16,https://github.com/JuliusBrussee/caveman
+20,tt-a1i,archify,112062,55,JavaScript,user,topic:developer-tools; keyword:release checklist; keyword:error contract,2026-12-18,https://github.com/tt-a1i/archify
+21,OpenMontageInc,OpenMontage,89448,55,Python,organization,keyword:ship gate; keyword:release checklist; keyword:repo audit,2026-12-17,https://github.com/OpenMontageInc/OpenMontage
+22,headroomlabs-ai,headroom,82264,55,Python,organization,keyword:error contract,2026-12-18,https://github.com/headroomlabs-ai/headroom
+23,ComposioHQ,awesome-claude-skills,81851,55,Python,organization,topic:developer-tools; keyword:release checklist; keyword:repo audit,2026-09-18,https://github.com/ComposioHQ/awesome-claude-skills
+24,hoppscotch,hoppscotch,81145,55,TypeScript,organization,topic:developer-tools,2026-12-14,https://github.com/hoppscotch/hoppscotch
+25,ayghri,i-have-adhd,66993,55,Python,user,topic:developer-tools,2026-12-10,https://github.com/ayghri/i-have-adhd
+26,agno-agi,agno,43549,55,Python,organization,topic:developer-tools,2026-12-18,https://github.com/agno-agi/agno
+27,codewhale-hq,Codewhale,41272,55,Rust,organization,topic:developer-tools,2026-12-18,https://github.com/codewhale-hq/Codewhale
+28,koalaman,shellcheck,40484,55,Haskell,user,topic:developer-tools,2026-12-09,https://github.com/koalaman/shellcheck
+29,jackwener,OpenCLI,33605,55,JavaScript,user,topic:developer-tools,2026-12-16,https://github.com/jackwener/OpenCLI
+30,QwenLM,qwen-code,31459,55,TypeScript,organization,topic:developer-tools,2026-12-18,https://github.com/QwenLM/qwen-code
+31,OthmanAdi,planning-with-files,28662,55,Shell,user,keyword:oss standards,2026-12-17,https://github.com/OthmanAdi/planning-with-files
+32,getpaseo,paseo,28389,55,TypeScript,organization,topic:developer-tools,2026-12-18,https://github.com/getpaseo/paseo
+33,responsively-org,responsively-app,25637,55,TypeScript,organization,topic:developer-tools,2026-12-16,https://github.com/responsively-org/responsively-app
+34,KKKKhazix,khazix-skills,24205,55,Python,user,topic:developer-tools,2026-12-09,https://github.com/KKKKhazix/khazix-skills
+35,nunomaduro,phpinsights,5651,55,PHP,user,topic:quality,2026-12-15,https://github.com/nunomaduro/phpinsights
+36,qltysh,qlty,3253,55,C,organization,topic:quality,2026-12-18,https://github.com/qltysh/qlty
+37,usertour,usertour,2348,55,TypeScript,organization,topic:checklist,2026-12-17,https://github.com/usertour/usertour
+38,SonarSource,sonar-java,1222,55,Java,organization,topic:quality,2026-12-18,https://github.com/SonarSource/sonar-java
+39,thedaviddias,Front-End-Checklist,75044,54,MDX,user,topic:checklist; keyword:error contract; keyword:repo audit,2026-12-06,https://github.com/thedaviddias/Front-End-Checklist
+40,herdrdev,herdr,55831,54,Rust,organization,topic:developer-tools,2026-12-05,https://github.com/herdrdev/herdr
+41,ashishpatel26,500-AI-Agents-Projects,41386,54,Python,user,keyword:error contract,2026-11-24,https://github.com/ashishpatel26/500-AI-Agents-Projects
+42,continuedev,continue,36700,54,TypeScript,organization,topic:developer-tools,2026-12-09,https://github.com/continuedev/continue
+43,thedaviddias,Front-End-Performance-Checklist,17401,54,,user,topic:checklist,2026-12-01,https://github.com/thedaviddias/Front-End-Performance-Checklist
+44,abhivaikar,howtheytest,6895,53,TypeScript,user,topic:quality,2026-11-13,https://github.com/abhivaikar/howtheytest
+45,0x6d69636b,windows_hardening,2686,53,PowerShell,user,topic:checklist,2026-11-18,https://github.com/0x6d69636b/windows_hardening
+46,hardisgroupcom,sfdx-hardis,449,53,TypeScript,organization,topic:quality,2026-12-18,https://github.com/hardisgroupcom/sfdx-hardis
+47,vividus-framework,vividus,414,53,Java,organization,topic:quality,2026-12-18,https://github.com/vividus-framework/vividus
+48,yegor256,qulice,329,53,Java,user,topic:quality,2026-12-18,https://github.com/yegor256/qulice
+49,arch-go,arch-go,288,53,Go,organization,topic:quality,2026-12-14,https://github.com/arch-go/arch-go
+50,sdv-dev,SDMetrics,267,53,Python,organization,topic:quality,2026-12-14,https://github.com/sdv-dev/SDMetrics
+51,vargasbhavesh838,eastwest-fab-four,210,53,Rust,user,topic:quality,2026-12-17,https://github.com/vargasbhavesh838/eastwest-fab-four
+52,peakoss,anti-slop,899,52,TypeScript,organization,topic:quality,2026-12-01,https://github.com/peakoss/anti-slop
+53,mgasiorowski,quality_mobile_apps,332,52,,user,topic:quality,2026-12-07,https://github.com/mgasiorowski/quality_mobile_apps
+54,jfmengels,elm-review,287,52,Elm,user,topic:quality,2026-12-03,https://github.com/jfmengels/elm-review
+55,NousResearch,hermes-agent,274141,50,Python,organization,keyword:repo audit,2026-12-18,https://github.com/NousResearch/hermes-agent
+56,Leonxlnx,taste-skill,130813,50,JavaScript,user,keyword:ship gate; keyword:repo audit,2026-12-18,https://github.com/Leonxlnx/taste-skill
+57,Ebony-Vinyl,dsh-our-free-model,99610,50,JavaScript,user,topic:developer-tools,2026-12-18,https://github.com/Ebony-Vinyl/dsh-our-free-model
+58,puppeteer,puppeteer,95964,50,TypeScript,organization,topic:developer-tools,2026-12-18,https://github.com/puppeteer/puppeteer
+59,OpenHands,OpenHands,95824,50,TypeScript,organization,topic:developer-tools,2026-12-18,https://github.com/OpenHands/OpenHands
+60,cheaper-inference,OmniRoute,94798,50,TypeScript,organization,keyword:ship gate; keyword:release checklist; keyword:error contract; keyword:oss standards; keyword:repo audit,2026-12-18,https://github.com/cheaper-inference/OmniRoute
+61,ruvnet,ruflo,84659,50,TypeScript,user,keyword:ship gate; keyword:error contract; keyword:repo audit,2026-12-18,https://github.com/ruvnet/ruflo
+62,mem0ai,mem0,70682,50,Python,organization,keyword:oss standards,2026-12-16,https://github.com/mem0ai/mem0
+63,usebruno,bruno,48914,50,JavaScript,organization,topic:developer-tools,2026-12-18,https://github.com/usebruno/bruno
+64,streamlit,streamlit,46821,50,Python,organization,topic:developer-tools,2026-12-18,https://github.com/streamlit/streamlit
+65,sxyazi,yazi,44169,50,Rust,user,topic:developer-tools,2026-12-16,https://github.com/sxyazi/yazi
+66,freeCodeCamp,devdocs,39732,50,Ruby,organization,topic:developer-tools,2026-12-16,https://github.com/freeCodeCamp/devdocs
+67,lapce,lapce,39240,50,Rust,organization,topic:developer-tools,2026-12-18,https://github.com/lapce/lapce
+68,mukul975,Anthropic-Cybersecurity-Skills,37722,50,Python,user,keyword:release checklist,2026-12-10,https://github.com/mukul975/Anthropic-Cybersecurity-Skills
+69,refinedev,refine,36154,50,TypeScript,organization,topic:developer-tools,2026-09-10,https://github.com/refinedev/refine
+70,GoogleChrome,lighthouse,31391,50,JavaScript,organization,topic:developer-tools,2026-12-18,https://github.com/GoogleChrome/lighthouse
+71,reflex-dev,reflex,29093,50,Python,organization,topic:developer-tools,2026-12-18,https://github.com/reflex-dev/reflex
+72,voideditor,void,28693,50,TypeScript,organization,topic:developer-tools,2026-12-11,https://github.com/voideditor/void
+73,zhw2590582,ArtPlayer,4207,50,JavaScript,user,topic:quality,2026-12-18,https://github.com/zhw2590582/ArtPlayer
+74,troessner,reek,4137,50,Ruby,user,topic:quality,2026-12-12,https://github.com/troessner/reek
+75,vxcontrol,pentagi,36499,49,Go,organization,keyword:error contract; keyword:oss standards,2026-12-08,https://github.com/vxcontrol/pentagi
+76,surrealdb,surrealdb,33446,49,Rust,organization,topic:developer-tools,2026-12-06,https://github.com/surrealdb/surrealdb
+77,lissy93,personal-security-checklist,23061,49,TypeScript,user,topic:checklist,2026-12-01,https://github.com/lissy93/personal-security-checklist
+78,drduh,macOS-Security-and-Privacy-Guide,22633,49,Shell,user,topic:checklist,2026-12-03,https://github.com/drduh/macOS-Security-and-Privacy-Guide
+79,radish-bdd,radish,192,49,Python,organization,topic:quality,2026-09-28,https://github.com/radish-bdd/radish
+80,AIPMAndy,how-to-survive-unemployment,651,48,HTML,user,topic:checklist,2026-12-12,https://github.com/AIPMAndy/how-to-survive-unemployment
+81,rfc-st,humble,386,48,Python,user,topic:checklist,2026-12-17,https://github.com/rfc-st/humble
+82,spech66,hugo-best-practices,295,48,Shell,user,topic:checklist,2026-12-15,https://github.com/spech66/hugo-best-practices
+83,kornelski,pngquant,5794,47,C,user,topic:quality,2026-10-27,https://github.com/kornelski/pngquant
+84,scipag,HardeningKitty,1906,47,PowerShell,organization,topic:checklist,2026-07-21,https://github.com/scipag/HardeningKitty
+85,tonybaloney,wily,1339,47,Python,user,topic:quality,2026-10-28,https://github.com/tonybaloney/wily
+86,rohaquinlop,complexipy,951,47,Rust,user,topic:quality,2026-11-26,https://github.com/rohaquinlop/complexipy
+87,adoyle-h,my-development-tools,485,47,SCSS,user,topic:checklist,2026-12-06,https://github.com/adoyle-h/my-development-tools
+88,ekino,phpstan-banned-code,301,47,PHP,organization,topic:quality,2026-12-08,https://github.com/ekino/phpstan-banned-code
+89,BdR76,CSVLint,254,47,C#,user,topic:quality,2026-11-30,https://github.com/BdR76/CSVLint
+90,DevToys-app,DevToys,32412,46,C#,organization,topic:developer-tools,2026-09-29,https://github.com/DevToys-app/DevToys
+91,OpenGene,fastp,2472,46,C++,organization,topic:quality,2026-10-07,https://github.com/OpenGene/fastp
+92,cnescatlab,sonar-cnes-report,657,46,Java,organization,topic:quality,2026-11-06,https://github.com/cnescatlab/sonar-cnes-report
+93,berelevant-ai,slopless,343,46,TypeScript,organization,topic:quality,2026-11-04,https://github.com/berelevant-ai/slopless
+94,maelchiotti,LocalMaterialNotes,299,46,Dart,user,topic:checklist,2026-11-16,https://github.com/maelchiotti/LocalMaterialNotes
+95,cqfn,jpeek,223,46,Java,organization,topic:quality,2026-11-18,https://github.com/cqfn/jpeek
+96,vinta,awesome-python,340835,45,Python,user,keyword:repo audit,2026-12-10,https://github.com/vinta/awesome-python
+97,microsoft,markitdown,202586,45,Python,organization,keyword:error contract,2026-12-14,https://github.com/microsoft/markitdown
+98,nextlevelbuilder,ui-ux-pro-max-skill,165242,45,Python,organization,keyword:release checklist; keyword:error contract; keyword:repo audit,2026-12-18,https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+99,pbakaus,impeccable,128004,45,Rust,user,keyword:ship gate; keyword:repo audit,2026-12-18,https://github.com/pbakaus/impeccable
+100,nexu-io,open-design,112692,45,TypeScript,organization,keyword:ship gate; keyword:release checklist,2026-12-18,https://github.com/nexu-io/open-design

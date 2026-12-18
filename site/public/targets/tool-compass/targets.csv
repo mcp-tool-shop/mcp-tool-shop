@@ -1,0 +1,101 @@
+rank,owner,repo,stars,score,language,ownerType,whyMatched,pushedAt,url
+1,suhasagg,mcp-tool-discovery-routing-engine,1,119,Python,user,topic:tool-discovery,2026-12-03,https://github.com/suhasagg/mcp-tool-discovery-routing-engine
+2,agentic-community,mcp-gateway-registry,1102,105,Python,organization,topic:mcp-gateway,2026-12-18,https://github.com/agentic-community/mcp-gateway-registry
+3,activeing123,mcptoon,454,98,Python,user,topic:mcp-gateway; topic:tool-discovery,2026-12-17,https://github.com/activeing123/mcptoon
+4,AmoyLab,Unla,2276,92,TypeScript,organization,topic:mcp-gateway,2026-10-20,https://github.com/AmoyLab/Unla
+5,suhasagg,Agent-Tool-Discovery-Semantic-Router,1,89,Python,user,topic:tool-discovery,2026-12-03,https://github.com/suhasagg/Agent-Tool-Discovery-Semantic-Router
+6,1mcp-app,agent,549,88,TypeScript,organization,topic:mcp-gateway,2026-12-16,https://github.com/1mcp-app/agent
+7,deepset-ai,haystack,27269,85,Python,organization,topic:semantic-search,2026-12-18,https://github.com/deepset-ai/haystack
+8,54yyyu,zotero-mcp,6483,85,Python,user,topic:semantic-search,2026-12-12,https://github.com/54yyyu/zotero-mcp
+9,withcoral,coral,5052,85,Rust,organization,topic:mcp-gateway,2026-12-18,https://github.com/withcoral/coral
+10,logicplanes,kaeso,99,85,Rust,organization,topic:mcp-gateway,2026-12-18,https://github.com/logicplanes/kaeso
+11,nirholas,lyra-tool-discovery,34,85,TypeScript,user,topic:tool-discovery,2026-12-14,https://github.com/nirholas/lyra-tool-discovery
+12,labmimors,dsh-mcp-lens,13,85,TypeScript,user,topic:tool-discovery,2026-09-11,https://github.com/labmimors/dsh-mcp-lens
+13,speakeasy-api,gram,288,83,Go,organization,topic:mcp-gateway,2026-12-18,https://github.com/speakeasy-api/gram
+14,casdoor,casdoor,15125,80,Go,organization,topic:mcp-gateway,2026-12-14,https://github.com/casdoor/casdoor
+15,TykTechnologies,tyk,10912,80,Go,organization,topic:mcp-gateway,2026-12-18,https://github.com/TykTechnologies/tyk
+16,open-multi-agent,open-multi-agent,7117,80,TypeScript,organization,topic:ollama,2026-12-16,https://github.com/open-multi-agent/open-multi-agent
+17,ascending-llc,jarvis-registry,4424,80,Python,organization,topic:mcp-gateway,2026-12-18,https://github.com/ascending-llc/jarvis-registry
+18,samanhappy,mcphub,2915,80,TypeScript,user,topic:mcp-gateway,2026-12-18,https://github.com/samanhappy/mcphub
+19,ArcadeAI,arcade-mcp,1122,80,Python,organization,topic:mcp-gateway,2026-12-18,https://github.com/ArcadeAI/arcade-mcp
+20,MikkoParkkola,mcp-gateway,96,80,Rust,user,topic:mcp-gateway,2026-12-18,https://github.com/MikkoParkkola/mcp-gateway
+21,yeeyon,toolscript-mcp,3,80,TypeScript,user,topic:tool-discovery,2026-12-18,https://github.com/yeeyon/toolscript-mcp
+22,syshin0116,clidex,2,80,Rust,user,topic:tool-discovery,2026-12-18,https://github.com/syshin0116/clidex
+23,codedogQBY,ReadAny,3099,79,TypeScript,user,topic:semantic-search,2026-12-02,https://github.com/codedogQBY/ReadAny
+24,standardbeagle,slop-mcp,1,79,Go,organization,topic:tool-discovery,2026-11-24,https://github.com/standardbeagle/slop-mcp
+25,TheLunarCompany,lunar,511,78,TypeScript,organization,topic:mcp-gateway,2026-12-18,https://github.com/TheLunarCompany/lunar
+26,postrv,forgemax,162,78,Rust,user,topic:mcp-gateway,2026-12-10,https://github.com/postrv/forgemax
+27,widefleet,widefleet,106,78,TypeScript,organization,topic:mcp-gateway,2026-12-18,https://github.com/widefleet/widefleet
+28,preloop,preloop,103,78,Python,organization,topic:mcp-gateway,2026-12-18,https://github.com/preloop/preloop
+29,eliasbiondo,antirion,433,77,Rust,user,topic:mcp-gateway,2026-11-21,https://github.com/eliasbiondo/antirion
+30,budtmo,docker-android,16314,75,Python,user,topic:ollama,2026-12-18,https://github.com/budtmo/docker-android
+31,maximhq,bifrost,10528,75,Go,organization,topic:mcp-gateway,2026-12-18,https://github.com/maximhq/bifrost
+32,giancarloerra,SocratiCode,3403,75,TypeScript,user,topic:semantic-search; keyword:hnsw,2026-12-12,https://github.com/giancarloerra/SocratiCode
+33,supercorp-ai,supergateway,3074,75,TypeScript,organization,topic:mcp-gateway,2026-12-18,https://github.com/supercorp-ai/supergateway
+34,agentready-tools,agentready-navigator,7,75,Python,organization,topic:tool-discovery,2026-12-14,https://github.com/agentready-tools/agentready-navigator
+35,Strategiumfinancepartner,AgentNexus,1,75,TypeScript,user,topic:tool-discovery,2026-12-18,https://github.com/Strategiumfinancepartner/AgentNexus
+36,agent-tool-intel,agent-tool-intel,1,75,TypeScript,user,topic:tool-discovery,2026-06-13,https://github.com/agent-tool-intel/agent-tool-intel
+37,harish-gaggar,mcp-server-gateway,538,74,Python,user,topic:mcp-gateway,2026-10-03,https://github.com/harish-gaggar/mcp-server-gateway
+38,isaac-levine,forage,19,74,TypeScript,user,topic:tool-discovery,2026-02-21,https://github.com/isaac-levine/forage
+39,Get-Hands,get-hands-sdk,6,74,JavaScript,user,topic:tool-discovery,2026-09-07,https://github.com/Get-Hands/get-hands-sdk
+40,LpcPaul,tool-scout-skill,1,74,Python,user,topic:tool-discovery,2026-05-30,https://github.com/LpcPaul/tool-scout-skill
+41,suhasagg,Connector-Gateway,1,74,Python,user,topic:tool-discovery,2026-12-03,https://github.com/suhasagg/Connector-Gateway
+42,pizzaAndCupcakes,laudex-skill,1,74,Shell,user,topic:tool-discovery,2026-11-27,https://github.com/pizzaAndCupcakes/laudex-skill
+43,solongate,agent-security,693,73,Go,organization,topic:mcp-gateway,2026-12-18,https://github.com/solongate/agent-security
+44,taichuy,1flowbase,294,73,Rust,organization,topic:mcp-gateway,2026-12-18,https://github.com/taichuy/1flowbase
+45,QVerisAI,qveris-agent-toolkit,263,73,JavaScript,organization,topic:tool-discovery,2026-12-18,https://github.com/QVerisAI/qveris-agent-toolkit
+46,AHMADALIPARR,tool-discovery-engine,1,73,C,user,topic:tool-discovery,2026-11-08,https://github.com/AHMADALIPARR/tool-discovery-engine
+47,ZaheerAbbasOrakzai,skill-seeker,1,73,,user,topic:tool-discovery,2026-11-05,https://github.com/ZaheerAbbasOrakzai/skill-seeker
+48,Continuum-AI-Corp,orcarouter-tools-skills,14,72,JavaScript,organization,topic:tool-discovery,2026-10-27,https://github.com/Continuum-AI-Corp/orcarouter-tools-skills
+49,langgenius,dify,163281,70,Python,organization,topic:mcp,2026-12-18,https://github.com/langgenius/dify
+50,headroomlabs-ai,headroom,82264,70,Python,organization,topic:mcp; keyword:mcp gateway; keyword:semantic search; keyword:hnsw,2026-12-18,https://github.com/headroomlabs-ai/headroom
+51,mksglu,context-mode,42389,70,JavaScript,user,topic:mcp,2026-12-18,https://github.com/mksglu/context-mode
+52,codewhale-hq,Codewhale,41272,70,Rust,organization,topic:ollama,2026-12-18,https://github.com/codewhale-hq/Codewhale
+53,xerj-org,xerj,27700,70,Rust,user,keyword:hnsw,2026-12-18,https://github.com/xerj-org/xerj
+54,MODSetter,SurfSense,17518,70,Python,user,topic:ollama,2026-12-11,https://github.com/MODSetter/SurfSense
+55,agentgateway,agentgateway,6914,70,Rust,organization,topic:mcp-gateway,2026-12-18,https://github.com/agentgateway/agentgateway
+56,asciimoo,nogon,6456,70,Go,user,topic:semantic-search,2026-12-18,https://github.com/asciimoo/nogon
+57,vitali87,code-graph-rag,5488,70,Python,user,topic:semantic-search,2026-12-18,https://github.com/vitali87/code-graph-rag
+58,dagucloud,dagu,4853,70,Go,organization,topic:mcp-gateway,2026-12-18,https://github.com/dagucloud/dagu
+59,archestra-ai,archestra,4493,70,TypeScript,organization,topic:mcp-gateway,2026-12-18,https://github.com/archestra-ai/archestra
+60,zvec-ai,zvec-grep,4429,70,Rust,organization,topic:semantic-search,2026-12-18,https://github.com/zvec-ai/zvec-grep
+61,e2b-dev,awesome-mcp-gateways,206,70,Python,organization,topic:mcp-gateway,2026-10-19,https://github.com/e2b-dev/awesome-mcp-gateways
+62,zalando-incubator,agentic-identity-broker,85,70,Go,organization,topic:mcp-gateway,2026-12-18,https://github.com/zalando-incubator/agentic-identity-broker
+63,tuckerschreiber,need,10,70,TypeScript,user,topic:tool-discovery,2026-03-18,https://github.com/tuckerschreiber/need
+64,drewmattie-code,Progressive-Discovery-Spine,2,70,,user,topic:tool-discovery,2026-09-23,https://github.com/drewmattie-code/Progressive-Discovery-Spine
+65,api-evangelist,smithery,2,70,,organization,topic:tool-discovery,2026-12-12,https://github.com/api-evangelist/smithery
+66,kitscout-dev,kitscout-plugin,2,70,JavaScript,organization,topic:tool-discovery,2026-12-18,https://github.com/kitscout-dev/kitscout-plugin
+67,zilliztech,claude-context,12789,69,TypeScript,organization,topic:semantic-search,2026-11-24,https://github.com/zilliztech/claude-context
+68,adaptive-interfaces,adaptive-tool-discovery,2,69,,organization,topic:tool-discovery,2026-12-01,https://github.com/adaptive-interfaces/adaptive-tool-discovery
+69,Portkey-AI,gateway,13525,68,TypeScript,organization,topic:mcp-gateway,2026-11-20,https://github.com/Portkey-AI/gateway
+70,dzhng,jevgrep,3382,68,TypeScript,user,topic:semantic-search,2026-11-12,https://github.com/dzhng/jevgrep
+71,ThinkWatchProject,ThinkWatch,765,68,Rust,organization,topic:mcp-gateway,2026-12-18,https://github.com/ThinkWatchProject/ThinkWatch
+72,openai,tunnel-client,705,68,Go,organization,topic:mcp-gateway,2026-12-12,https://github.com/openai/tunnel-client
+73,infragate,capa,680,68,TypeScript,organization,topic:mcp-gateway,2026-12-16,https://github.com/infragate/capa
+74,Stravia-AI,StraviaPlatform,126,68,Rust,organization,topic:mcp-gateway,2026-12-18,https://github.com/Stravia-AI/StraviaPlatform
+75,TailSwanCherish,MCP-Local-Filesystem-Server,100,68,,user,topic:mcp-gateway,2026-12-18,https://github.com/TailSwanCherish/MCP-Local-Filesystem-Server
+76,mcp-shark,lazy-tool,41,68,Go,organization,topic:tool-discovery,2026-05-10,https://github.com/mcp-shark/lazy-tool
+77,metaone01,agent-forge,1,67,Python,user,topic:tool-discovery,2026-10-18,https://github.com/metaone01/agent-forge
+78,supertrained,rhumb,5,66,Python,user,topic:tool-discovery,2026-10-13,https://github.com/supertrained/rhumb
+79,neurynae,toolcairn-mcp,3,66,TypeScript,organization,topic:tool-discovery,2026-07-02,https://github.com/neurynae/toolcairn-mcp
+80,open-webui,open-webui,161421,65,Svelte,organization,topic:mcp; topic:ollama,2026-12-18,https://github.com/open-webui/open-webui
+81,cheaper-inference,OmniRoute,94798,65,TypeScript,organization,topic:mcp; keyword:mcp gateway; keyword:tool discovery; keyword:semantic search; keyword:model context protocol,2026-12-18,https://github.com/cheaper-inference/OmniRoute
+82,ruvnet,ruflo,84659,65,TypeScript,user,topic:mcp; keyword:mcp gateway; keyword:tool discovery; keyword:hnsw; keyword:model context protocol,2026-12-18,https://github.com/ruvnet/ruflo
+83,BerriAI,litellm,65274,65,Python,organization,topic:mcp-gateway; keyword:mcp gateway,2026-12-18,https://github.com/BerriAI/litellm
+84,aaif-goose,goose,57839,65,Rust,organization,topic:mcp,2026-12-18,https://github.com/aaif-goose/goose
+85,CherryHQ,cherry-studio,54531,65,TypeScript,organization,topic:mcp; topic:ollama; keyword:mcp gateway,2026-12-18,https://github.com/CherryHQ/cherry-studio
+86,DeusData,codebase-memory-mcp,50135,65,C,user,topic:mcp; keyword:mcp gateway,2026-12-18,https://github.com/DeusData/codebase-memory-mcp
+87,zhayujie,CowAgent,48403,65,Python,user,topic:mcp,2026-12-18,https://github.com/zhayujie/CowAgent
+88,LibreChat-AI,LibreChat,48348,65,TypeScript,organization,topic:mcp; topic:ollama,2026-12-18,https://github.com/LibreChat-AI/LibreChat
+89,Kong,kong,44506,65,Lua,organization,topic:mcp; topic:mcp-gateway,2026-12-15,https://github.com/Kong/kong
+90,Tencent,WeKnora,39679,65,Go,organization,topic:semantic-search; topic:ollama; keyword:hnsw,2026-12-18,https://github.com/Tencent/WeKnora
+91,different-ai,openwork,24820,65,TypeScript,organization,topic:ollama,2026-12-18,https://github.com/different-ai/openwork
+92,browseros-ai,BrowserOS,14731,65,Rust,organization,topic:ollama,2026-12-17,https://github.com/browseros-ai/BrowserOS
+93,neuml,txtai,13855,65,Python,organization,topic:semantic-search,2026-12-18,https://github.com/neuml/txtai
+94,langchain4j,langchain4j,13527,65,Java,organization,topic:ollama,2026-12-18,https://github.com/langchain4j/langchain4j
+95,mcp-use,mcp-use,11079,65,TypeScript,organization,topic:mcp-gateway,2026-12-17,https://github.com/mcp-use/mcp-use
+96,LearningCircuit,local-deep-research,9826,65,Python,user,topic:ollama,2026-12-18,https://github.com/LearningCircuit/local-deep-research
+97,octelium,octelium,4260,65,Go,organization,topic:mcp-gateway,2026-12-18,https://github.com/octelium/octelium
+98,AmintaCCCP,GithubStarsManager,4066,65,TypeScript,user,topic:semantic-search,2026-12-18,https://github.com/AmintaCCCP/GithubStarsManager
+99,docmd-io,docmd,2593,65,TypeScript,organization,topic:semantic-search,2026-12-18,https://github.com/docmd-io/docmd
+100,palemoky,chinese-poetry-api,3844,64,Go,user,topic:semantic-search,2026-12-01,https://github.com/palemoky/chinese-poetry-api

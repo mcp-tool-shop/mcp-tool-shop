@@ -1,0 +1,101 @@
+rank,owner,repo,stars,score,language,ownerType,whyMatched,pushedAt,url
+1,leemysw,yovoice,2595,105,TypeScript,user,topic:voice,2026-12-16,https://github.com/leemysw/yovoice
+2,mbailey,voicemode,1526,100,Python,user,topic:voice,2026-12-14,https://github.com/mbailey/voicemode
+3,heardlabs,heard,2269,95,Python,organization,topic:voice,2026-12-13,https://github.com/heardlabs/heard
+4,HG-ha,MTools,1406,90,Python,user,topic:voice,2026-12-16,https://github.com/HG-ha/MTools
+5,mksglu,context-mode,42389,85,JavaScript,user,topic:mcp; topic:mcp-server,2026-12-18,https://github.com/mksglu/context-mode
+6,xerj-org,xerj,27700,85,Rust,user,topic:mcp-server,2026-12-18,https://github.com/xerj-org/xerj
+7,activepieces,activepieces,26177,85,TypeScript,organization,topic:mcp-server,2026-12-18,https://github.com/activepieces/activepieces
+8,czlonkowski,n8n-mcp,23424,85,TypeScript,user,topic:mcp-server,2026-12-17,https://github.com/czlonkowski/n8n-mcp
+9,rocketride-org,rocketride-server,19844,85,Python,organization,topic:mcp-server,2026-12-18,https://github.com/rocketride-org/rocketride-server
+10,IAHispano,Applio,4194,85,Python,organization,topic:text-to-speech; topic:voice,2026-12-15,https://github.com/IAHispano/Applio
+11,paulilaaso,lue,828,82,Python,user,topic:voice,2026-12-08,https://github.com/paulilaaso/lue
+12,ruvnet,ruflo,84659,80,TypeScript,user,topic:mcp; topic:mcp-server,2026-12-18,https://github.com/ruvnet/ruflo
+13,DeusData,codebase-memory-mcp,50135,80,C,user,topic:mcp; topic:mcp-server,2026-12-18,https://github.com/DeusData/codebase-memory-mcp
+14,kajisho5,ffmpeg-skill,17618,80,Python,user,topic:mcp-server; keyword:tts mcp server,2026-12-18,https://github.com/kajisho5/ffmpeg-skill
+15,triggerdotdev,trigger.dev,16977,80,TypeScript,organization,topic:mcp-server,2026-12-18,https://github.com/triggerdotdev/trigger.dev
+16,0xShug0,audio.cpp,4892,80,C++,user,topic:text-to-speech; topic:tts; keyword:multi-speaker dialogue,2026-12-18,https://github.com/0xShug0/audio.cpp
+17,0x4m4,hexstrike-ai,15170,77,Python,user,topic:mcp-server,2026-08-03,https://github.com/0x4m4/hexstrike-ai
+18,estebanstifli,LocalText2Voice,458,77,Python,user,keyword:ssml,2026-11-28,https://github.com/estebanstifli/LocalText2Voice
+19,n8n-io,n8n,214565,75,TypeScript,organization,topic:mcp; topic:mcp-server,2026-12-18,https://github.com/n8n-io/n8n
+20,DayuanJiang,next-ai-draw-io,37621,75,TypeScript,user,topic:mcp-server,2026-12-18,https://github.com/DayuanJiang/next-ai-draw-io
+21,assafelovic,gpt-researcher,31231,75,Python,user,topic:mcp-server,2026-12-16,https://github.com/assafelovic/gpt-researcher
+22,apify,apify-mcp-server,21430,75,TypeScript,organization,topic:mcp-server,2026-12-18,https://github.com/apify/apify-mcp-server
+23,budtmo,docker-android,16314,75,Python,user,topic:mcp-server,2026-12-18,https://github.com/budtmo/docker-android
+24,abus-aikorea,voice-pro,13560,75,Python,user,topic:text-to-speech; topic:tts; keyword:voice synthesis,2026-12-10,https://github.com/abus-aikorea/voice-pro
+25,isair,jarvis,2503,75,Python,user,topic:voice,2026-12-18,https://github.com/isair/jarvis
+26,diodiogod,TTS-Audio-Suite,1305,75,Python,user,keyword:multi-speaker dialogue,2026-12-17,https://github.com/diodiogod/TTS-Audio-Suite
+27,mrexodia,ida-pro-mcp,13797,74,Python,user,topic:mcp-server,2026-12-02,https://github.com/mrexodia/ida-pro-mcp
+28,remsky,Kokoro-FastAPI,5811,74,Python,user,topic:text-to-speech; topic:tts; keyword:ssml; keyword:multi-speaker dialogue,2026-12-01,https://github.com/remsky/Kokoro-FastAPI
+29,OpenMOSS,MOSS-TTSD,1436,74,Python,organization,keyword:multi-speaker dialogue,2026-12-01,https://github.com/OpenMOSS/MOSS-TTSD
+30,moonshine-ai,moonshine,11735,73,C++,organization,topic:tts; topic:voice,2026-11-10,https://github.com/moonshine-ai/moonshine
+31,timoncool,speech-studio,444,73,Rust,user,keyword:ssml,2026-12-18,https://github.com/timoncool/speech-studio
+32,MoonInTheRiver,DiffSinger,4930,72,Python,user,topic:text-to-speech; topic:tts,2026-07-24,https://github.com/MoonInTheRiver/DiffSinger
+33,langgenius,dify,163281,70,Python,organization,topic:mcp,2026-12-18,https://github.com/langgenius/dify
+34,D4Vinci,Scrapling,109832,70,Python,user,topic:mcp; topic:mcp-server,2026-12-17,https://github.com/D4Vinci/Scrapling
+35,koala73,worldmonitor,95539,70,TypeScript,user,topic:mcp; topic:mcp-server,2026-12-18,https://github.com/koala73/worldmonitor
+36,OpenMontageInc,OpenMontage,89448,70,Python,organization,topic:text-to-speech,2026-12-17,https://github.com/OpenMontageInc/OpenMontage
+37,unslothai,unsloth,84572,70,Python,organization,topic:text-to-speech; topic:tts; keyword:text to speech mcp; keyword:tts mcp server,2026-12-18,https://github.com/unslothai/unsloth
+38,headroomlabs-ai,headroom,82264,70,Python,organization,topic:mcp,2026-12-18,https://github.com/headroomlabs-ai/headroom
+39,upstash,context7,66605,70,TypeScript,organization,topic:mcp; topic:mcp-server,2026-12-18,https://github.com/upstash/context7
+40,sansan0,TrendRadar,64486,70,TypeScript,user,topic:mcp; topic:mcp-server,2026-12-18,https://github.com/sansan0/TrendRadar
+41,ChromeDevTools,chrome-devtools-mcp,63907,70,TypeScript,organization,topic:mcp; topic:mcp-server,2026-12-18,https://github.com/ChromeDevTools/chrome-devtools-mcp
+42,github,github-mcp-server,35360,70,Go,organization,topic:mcp-server,2026-12-18,https://github.com/github/github-mcp-server
+43,modelcontextprotocol,python-sdk,25193,70,Python,organization,topic:mcp-server,2026-12-18,https://github.com/modelcontextprotocol/python-sdk
+44,wanshuiyin,Auto-claude-code-research-in-sleep,21048,70,Python,user,topic:mcp-server,2026-12-15,https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep
+45,nukeop,nuclear,19185,70,TypeScript,user,topic:mcp-server,2026-12-18,https://github.com/nukeop/nuclear
+46,microsoft,mcp-for-beginners,17898,70,Python,organization,topic:mcp-server,2026-12-18,https://github.com/microsoft/mcp-for-beginners
+47,MODSetter,SurfSense,17518,70,Python,user,topic:mcp-server,2026-12-11,https://github.com/MODSetter/SurfSense
+48,open-metadata,OpenMetadata,16106,70,Java,organization,topic:mcp-server,2026-12-18,https://github.com/open-metadata/OpenMetadata
+49,yusufkaraaslan,Skill_Seekers,15527,70,Python,user,topic:mcp-server,2026-12-16,https://github.com/yusufkaraaslan/Skill_Seekers
+50,tonhowtf,omniget,14998,70,Rust,user,topic:mcp-server,2026-12-16,https://github.com/tonhowtf/omniget
+51,modelcontextprotocol,typescript-sdk,13939,70,TypeScript,organization,topic:mcp-server,2026-12-18,https://github.com/modelcontextprotocol/typescript-sdk
+52,denizsafak,abogen,6349,70,Python,user,topic:text-to-speech; topic:tts,2026-12-17,https://github.com/denizsafak/abogen
+53,wildminder,ComfyUI-VibeVoice,615,70,Python,user,keyword:multi-speaker dialogue,2026-10-26,https://github.com/wildminder/ComfyUI-VibeVoice
+54,VoltAgent,voltagent,11177,69,TypeScript,organization,topic:tts,2026-12-07,https://github.com/VoltAgent/voltagent
+55,netease-youdao,EmotiVoice,8545,69,Python,user,topic:text-to-speech; topic:tts,2026-09-03,https://github.com/netease-youdao/EmotiVoice
+56,Saganaki22,ComfyUI-OmniVoice-TTS,573,68,Python,user,keyword:multi-speaker dialogue,2026-06-11,https://github.com/Saganaki22/ComfyUI-OmniVoice-TTS
+57,snakers4,silero-models,6267,66,Jupyter Notebook,user,topic:text-to-speech; topic:tts; keyword:ssml,2026-10-15,https://github.com/snakers4/silero-models
+58,debpalash,VoiceStudio,129716,65,Python,user,topic:text-to-speech; topic:tts; keyword:text to speech mcp,2026-12-18,https://github.com/debpalash/VoiceStudio
+59,cheaper-inference,OmniRoute,94798,65,TypeScript,organization,topic:mcp; keyword:text to speech mcp,2026-12-18,https://github.com/cheaper-inference/OmniRoute
+60,aaif-goose,goose,57839,65,Rust,organization,topic:mcp,2026-12-18,https://github.com/aaif-goose/goose
+61,mudler,LocalAI,50946,65,Go,user,topic:mcp; topic:tts; keyword:text to speech mcp; keyword:tts mcp server,2026-12-18,https://github.com/mudler/LocalAI
+62,zhayujie,CowAgent,48403,65,Python,user,topic:mcp; keyword:text to speech mcp; keyword:tts mcp server,2026-12-18,https://github.com/zhayujie/CowAgent
+63,mastra-ai,mastra,30270,65,TypeScript,organization,topic:tts,2026-12-18,https://github.com/mastra-ai/mastra
+64,yikart,AiToEarn,30209,65,TypeScript,organization,topic:mcp-server,2026-12-18,https://github.com/yikart/AiToEarn
+65,pascalorg,editor,26326,65,TypeScript,organization,topic:mcp-server,2026-12-18,https://github.com/pascalorg/editor
+66,QwenAudio,CosyVoice,24787,65,Python,organization,topic:text-to-speech; topic:tts; keyword:voice synthesis,2026-12-11,https://github.com/QwenAudio/CosyVoice
+67,zhouxiaoka,autoclip,24481,65,Python,user,topic:mcp-server,2026-12-18,https://github.com/zhouxiaoka/autoclip
+68,jianchang512,pyvideotrans,20139,65,Python,user,topic:text-to-speech; topic:tts; keyword:tts mcp server; keyword:voice synthesis,2026-12-18,https://github.com/jianchang512/pyvideotrans
+69,xpzouying,xiaohongshu-mcp,17791,65,Go,user,topic:mcp-server,2026-12-14,https://github.com/xpzouying/xiaohongshu-mcp
+70,OpenByteInc,QuantDinger,14503,65,Python,organization,topic:mcp-server,2026-12-18,https://github.com/OpenByteInc/QuantDinger
+71,rany2,edge-tts,12858,65,Python,user,topic:text-to-speech; topic:tts; keyword:ssml,2026-12-17,https://github.com/rany2/edge-tts
+72,0xJacky,nginx-ui,11972,65,Go,user,topic:mcp-server,2026-12-18,https://github.com/0xJacky/nginx-ui
+73,GetStream,Agents,8250,65,Go,organization,topic:tts,2026-12-18,https://github.com/GetStream/Agents
+74,pollinations,pollinations,5384,65,TypeScript,organization,topic:text-to-speech,2026-12-18,https://github.com/pollinations/pollinations
+75,xixihhhh,clipforge,1711,65,TypeScript,user,keyword:ssml,2026-12-18,https://github.com/xixihhhh/clipforge
+76,soniqo,speech-swift,1310,65,Swift,organization,keyword:multi-speaker dialogue,2026-12-13,https://github.com/soniqo/speech-swift
+77,Ryze-AI-Adgent,open-seo-mcp-claude-skills,12562,64,Shell,organization,topic:mcp-server,2026-12-03,https://github.com/Ryze-AI-Adgent/open-seo-mcp-claude-skills
+78,OpenMOSS,MOSS-TTS-Nano,4815,64,Python,organization,topic:text-to-speech; topic:tts; keyword:multi-speaker dialogue,2026-11-28,https://github.com/OpenMOSS/MOSS-TTS-Nano
+79,OpenMOSS,MOSS-TTS,4465,64,Python,organization,topic:text-to-speech; keyword:multi-speaker dialogue,2026-11-28,https://github.com/OpenMOSS/MOSS-TTS
+80,bilibili,GPT-SoVITS,64667,63,Python,organization,topic:text-to-speech; topic:tts; keyword:voice synthesis,2026-11-11,https://github.com/bilibili/GPT-SoVITS
+81,OpenBMB,VoxCPM,44276,63,Python,organization,topic:text-to-speech; topic:tts; keyword:voice synthesis,2026-11-09,https://github.com/OpenBMB/VoxCPM
+82,Azure-Samples,Cognitive-Speech-TTS,1020,63,Python,organization,keyword:ssml,2026-11-16,https://github.com/Azure-Samples/Cognitive-Speech-TTS
+83,EDDiscovery,EDDiscovery,915,63,C#,organization,topic:voice,2026-12-17,https://github.com/EDDiscovery/EDDiscovery
+84,Agions,sielmi,477,63,TypeScript,user,keyword:ssml,2026-12-18,https://github.com/Agions/sielmi
+85,index-tts,index-tts,25597,61,Python,user,topic:text-to-speech; topic:tts; keyword:voice synthesis,2026-09-29,https://github.com/index-tts/index-tts
+86,AhmadHassan-BTed,B,5128,61,Python,user,topic:text-to-speech,2026-07-07,https://github.com/AhmadHassan-BTed/B
+87,google-gemini,gemini-cli,110056,60,TypeScript,organization,topic:mcp-server,2026-12-18,https://github.com/google-gemini/gemini-cli
+88,career-ops-hq,career-ops,89308,60,JavaScript,organization,topic:mcp,2026-12-18,https://github.com/career-ops-hq/career-ops
+89,unclecode,crawl4ai,89148,60,Python,user,topic:mcp,2026-12-18,https://github.com/unclecode/crawl4ai
+90,sickn33,agentic-awesome-skills,51715,60,Python,user,topic:mcp; keyword:text to speech mcp; keyword:voice synthesis,2026-12-18,https://github.com/sickn33/agentic-awesome-skills
+91,anthropics,claude-plugins-official,50153,60,Python,organization,topic:mcp,2026-12-18,https://github.com/anthropics/claude-plugins-official
+92,AstrBotDevs,AstrBot,48559,60,Python,organization,topic:mcp,2026-12-18,https://github.com/AstrBotDevs/AstrBot
+93,wshobson,agents,43913,60,Python,user,topic:mcp,2026-12-14,https://github.com/wshobson/agents
+94,tinyhumansai,openhuman,43223,60,Rust,organization,topic:mcp,2026-12-15,https://github.com/tinyhumansai/openhuman
+95,can1357,oh-my-pi,41382,60,TypeScript,user,keyword:text to speech mcp; keyword:tts mcp server,2026-12-18,https://github.com/can1357/oh-my-pi
+96,agentscope-ai,agentscope,37725,60,Python,organization,keyword:tts mcp server,2026-12-18,https://github.com/agentscope-ai/agentscope
+97,DrewThomasson,ebook2audiobook,20854,60,Python,user,topic:tts; keyword:voice synthesis,2026-12-16,https://github.com/DrewThomasson/ebook2audiobook
+98,k2-fsa,sherpa-onnx,16701,60,C++,organization,topic:text-to-speech; keyword:tts mcp server; keyword:voice synthesis,2026-12-18,https://github.com/k2-fsa/sherpa-onnx
+99,Osmantic,ODS,8300,60,Python,organization,topic:text-to-speech,2026-12-10,https://github.com/Osmantic/ODS
+100,ikaijua,Awesome-AITools,6450,60,Python,user,keyword:multi-speaker dialogue,2026-12-17,https://github.com/ikaijua/Awesome-AITools

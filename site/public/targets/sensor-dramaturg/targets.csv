@@ -1,0 +1,101 @@
+rank,owner,repo,stars,score,language,ownerType,whyMatched,pushedAt,url
+1,CoplayDev,unity-mcp,16795,85,C#,organization,topic:game-development,2026-12-15,https://github.com/CoplayDev/unity-mcp
+2,Tenney95,AI-Canvas-tauri,495,78,TypeScript,user,topic:screenwriting; topic:storyboard,2026-12-18,https://github.com/Tenney95/AI-Canvas-tauri
+3,JoyWoonGamer,gameanima-mcp,4,75,,user,topic:narrative-design,2026-12-17,https://github.com/JoyWoonGamer/gameanima-mcp
+4,zenstory-ai,novel-to-game,1412,74,Markdown,organization,topic:narrative-design,2026-11-27,https://github.com/zenstory-ai/novel-to-game
+5,Yuuhann1999,agent-storyboard,412,71,JavaScript,user,topic:storyboard,2026-11-20,https://github.com/Yuuhann1999/agent-storyboard
+6,koronto11,ludo-npc-ai,95,71,JavaScript,user,topic:narrative-design,2026-10-11,https://github.com/koronto11/ludo-npc-ai
+7,langgenius,dify,163281,70,Python,organization,topic:mcp,2026-12-18,https://github.com/langgenius/dify
+8,headroomlabs-ai,headroom,82264,70,Python,organization,topic:mcp,2026-12-18,https://github.com/headroomlabs-ai/headroom
+9,mksglu,context-mode,42389,70,JavaScript,user,topic:mcp,2026-12-18,https://github.com/mksglu/context-mode
+10,gamedev-skills,awesome-gamedev-agent-skills,16312,70,Python,organization,topic:game-development,2026-12-18,https://github.com/gamedev-skills/awesome-gamedev-agent-skills
+11,arjun988,blender-skills,8511,70,TypeScript,user,topic:game-development,2026-12-10,https://github.com/arjun988/blender-skills
+12,zenstory-ai,drama-skills,5960,70,Python,organization,topic:screenwriting; topic:storyboard,2026-12-18,https://github.com/zenstory-ai/drama-skills
+13,cporter202,API-mega-list,8556,69,JavaScript,user,keyword:screenplay table read,2026-11-27,https://github.com/cporter202/API-mega-list
+14,aqm857886159,Nomi,710,68,TypeScript,user,topic:storyboard,2026-12-18,https://github.com/aqm857886159/Nomi
+15,xeronsh,KomaSlate,415,68,TypeScript,user,topic:storyboard,2026-12-15,https://github.com/xeronsh/KomaSlate
+16,IdaAkiwumi,narrative-soundstage,7,68,Python,user,topic:narrative-design,2026-11-07,https://github.com/IdaAkiwumi/narrative-soundstage
+17,62656456,ai-film-skills,204,66,Python,user,topic:screenwriting,2026-11-06,https://github.com/62656456/ai-film-skills
+18,cheaper-inference,OmniRoute,94798,65,TypeScript,organization,topic:mcp; keyword:model context protocol,2026-12-18,https://github.com/cheaper-inference/OmniRoute
+19,ruvnet,ruflo,84659,65,TypeScript,user,topic:mcp; keyword:model context protocol,2026-12-18,https://github.com/ruvnet/ruflo
+20,aaif-goose,goose,57839,65,Rust,organization,topic:mcp,2026-12-18,https://github.com/aaif-goose/goose
+21,bevyengine,bevy,50572,65,Rust,organization,topic:game-development,2026-12-18,https://github.com/bevyengine/bevy
+22,DeusData,codebase-memory-mcp,50135,65,C,user,topic:mcp,2026-12-18,https://github.com/DeusData/codebase-memory-mcp
+23,zhayujie,CowAgent,48403,65,Python,user,topic:mcp,2026-12-18,https://github.com/zhayujie/CowAgent
+24,hajimehoshi,ebiten,13725,65,Go,user,topic:game-development,2026-12-16,https://github.com/hajimehoshi/ebiten
+25,o3de,o3de,10013,65,C++,organization,topic:game-development,2026-12-17,https://github.com/o3de/o3de
+26,cocos,cocos-engine,9991,65,C++,organization,topic:game-development,2026-12-17,https://github.com/cocos/cocos-engine
+27,agmmnn,awesome-blender,8070,65,TypeScript,user,topic:game-development,2026-12-17,https://github.com/agmmnn/awesome-blender
+28,ImStocker,ims-creators,91,65,TypeScript,organization,topic:narrative-design,2026-12-10,https://github.com/ImStocker/ims-creators
+29,rhino-ty,game-architect,7,65,Python,user,topic:narrative-design,2026-12-18,https://github.com/rhino-ty/game-architect
+30,htdt,godogen,7750,64,Python,user,topic:game-development,2026-11-21,https://github.com/htdt/godogen
+31,ur-grue,autopunk-media-skills,52,64,Python,user,topic:screenwriting,2026-08-31,https://github.com/ur-grue/autopunk-media-skills
+32,DenisHumen,cinema-skills,27,64,Python,user,topic:screenwriting,2026-12-01,https://github.com/DenisHumen/cinema-skills
+33,staerput-creator,Mitory-desktop,4,63,JavaScript,user,topic:narrative-design,2026-11-08,https://github.com/staerput-creator/Mitory-desktop
+34,ilkaydemiralay,vision_art_creator,22,62,Python,user,topic:screenwriting,2026-10-31,https://github.com/ilkaydemiralay/vision_art_creator
+35,n8n-io,n8n,214565,60,TypeScript,organization,topic:mcp,2026-12-18,https://github.com/n8n-io/n8n
+36,godotengine,godot,122416,60,C++,organization,topic:game-development,2026-12-18,https://github.com/godotengine/godot
+37,career-ops-hq,career-ops,89308,60,JavaScript,organization,topic:mcp,2026-12-18,https://github.com/career-ops-hq/career-ops
+38,unclecode,crawl4ai,89148,60,Python,user,topic:mcp; keyword:model context protocol,2026-12-18,https://github.com/unclecode/crawl4ai
+39,sickn33,agentic-awesome-skills,51715,60,Python,user,topic:mcp; keyword:narrative critique,2026-12-18,https://github.com/sickn33/agentic-awesome-skills
+40,anthropics,claude-plugins-official,50153,60,Python,organization,topic:mcp,2026-12-18,https://github.com/anthropics/claude-plugins-official
+41,AstrBotDevs,AstrBot,48559,60,Python,organization,topic:mcp,2026-12-18,https://github.com/AstrBotDevs/AstrBot
+42,wshobson,agents,43913,60,Python,user,topic:mcp,2026-12-14,https://github.com/wshobson/agents
+43,tinyhumansai,openhuman,43223,60,Rust,organization,topic:mcp,2026-12-15,https://github.com/tinyhumansai/openhuman
+44,phaserjs,phaser,41090,60,JavaScript,organization,topic:game-development,2026-12-10,https://github.com/phaserjs/phaser
+45,4ian,GDevelop,30207,60,JavaScript,user,topic:game-development,2026-12-18,https://github.com/4ian/GDevelop
+46,BabylonJS,Babylon.js,26702,60,TypeScript,organization,topic:game-development,2026-12-18,https://github.com/BabylonJS/Babylon.js
+47,kitao,pyxel,18739,60,Rust,user,topic:game-development,2026-12-16,https://github.com/kitao/pyxel
+48,FyroxEngine,Fyrox,9788,60,Rust,organization,topic:game-development,2026-12-17,https://github.com/FyroxEngine/Fyrox
+49,jynew,jynew,9033,60,TypeScript,organization,topic:game-development,2026-12-18,https://github.com/jynew/jynew
+50,patterkit,patter,25,60,TypeScript,organization,topic:narrative-design,2026-12-17,https://github.com/patterkit/patter
+51,arcweave,arcweave-godot-plugin,17,60,C#,organization,topic:narrative-design,2026-12-11,https://github.com/arcweave/arcweave-godot-plugin
+52,storyflow-editor,storyflow-godot-plugin,15,60,GDScript,organization,topic:narrative-design,2026-12-11,https://github.com/storyflow-editor/storyflow-godot-plugin
+53,ctresb,dialogbench,15,60,JavaScript,user,topic:narrative-design,2026-06-15,https://github.com/ctresb/dialogbench
+54,storyflow-editor,storyflow-ue5-plugin,8,60,C++,organization,topic:narrative-design,2026-12-11,https://github.com/storyflow-editor/storyflow-ue5-plugin
+55,simongonzalezdc,GameStory-Lab,3,60,TypeScript,user,topic:narrative-design,2026-12-11,https://github.com/simongonzalezdc/GameStory-Lab
+56,NirDiamant,GenAI_Agents,25296,59,Jupyter Notebook,user,keyword:narrative critique,2026-11-24,https://github.com/NirDiamant/GenAI_Agents
+57,ToNyA-369,renpy-scene-node-editor,4,59,JavaScript,user,topic:narrative-design,2026-09-03,https://github.com/ToNyA-369/renpy-scene-node-editor
+58,charlfourie,skein,3,59,TypeScript,user,topic:narrative-design,2026-12-06,https://github.com/charlfourie/skein
+59,SAOS-3624,dsh-video-storyboard,656,58,JavaScript,user,topic:storyboard,2026-12-16,https://github.com/SAOS-3624/dsh-video-storyboard
+60,jeffstric,ZJT,359,58,Python,user,topic:storyboard,2026-12-17,https://github.com/jeffstric/ZJT
+61,2009-Nissan-Cube,About-This-Hack,455,57,Swift,organization,topic:storyboard,2026-11-29,https://github.com/2009-Nissan-Cube/About-This-Hack
+62,cth9191,animate,3030,56,JavaScript,user,topic:storyboard,2026-10-05,https://github.com/cth9191/animate
+63,mengxiujie,ManjuForge,41,56,Python,user,topic:screenwriting,2026-10-13,https://github.com/mengxiujie/ManjuForge
+64,Carasibana,NarrativeNode,19,56,JavaScript,user,topic:narrative-design,2026-07-09,https://github.com/Carasibana/NarrativeNode
+65,affaan-m,ECC,324594,55,JavaScript,user,topic:mcp; keyword:model context protocol,2026-12-18,https://github.com/affaan-m/ECC
+66,Significant-Gravitas,AutoGPT,188604,55,Python,organization,topic:mcp,2026-12-18,https://github.com/Significant-Gravitas/AutoGPT
+67,Graphify-Labs,graphify,162348,55,Python,organization,topic:mcp,2026-12-18,https://github.com/Graphify-Labs/graphify
+68,paperclipai,paperclip,122831,55,TypeScript,organization,topic:mcp; keyword:model context protocol,2026-12-18,https://github.com/paperclipai/paperclip
+69,Panniantong,Agent-Reach,121879,55,Python,user,topic:mcp,2026-12-12,https://github.com/Panniantong/Agent-Reach
+70,heygen-com,hyperframes,109939,55,TypeScript,organization,topic:mcp,2026-12-18,https://github.com/heygen-com/hyperframes
+71,D4Vinci,Scrapling,109832,55,Python,user,topic:mcp,2026-12-17,https://github.com/D4Vinci/Scrapling
+72,ruvnet,RuView,107701,55,Rust,user,topic:mcp; keyword:model context protocol,2026-12-18,https://github.com/ruvnet/RuView
+73,koala73,worldmonitor,95539,55,TypeScript,user,topic:mcp,2026-12-18,https://github.com/koala73/worldmonitor
+74,OpenMontageInc,OpenMontage,89448,55,Python,organization,keyword:model context protocol,2026-12-17,https://github.com/OpenMontageInc/OpenMontage
+75,rohitg00,ai-engineering-from-scratch,83567,55,Python,user,topic:mcp; keyword:model context protocol,2026-12-18,https://github.com/rohitg00/ai-engineering-from-scratch
+76,netdata,netdata,81950,55,Go,organization,topic:mcp,2026-12-18,https://github.com/netdata/netdata
+77,ComposioHQ,awesome-claude-skills,81851,55,Python,organization,topic:mcp; keyword:model context protocol,2026-09-18,https://github.com/ComposioHQ/awesome-claude-skills
+78,ocornut,imgui,77527,55,C++,user,topic:game-development,2026-12-16,https://github.com/ocornut/imgui
+79,upstash,context7,66605,55,TypeScript,organization,topic:mcp,2026-12-18,https://github.com/upstash/context7
+80,sansan0,TrendRadar,64486,55,TypeScript,user,topic:mcp,2026-12-18,https://github.com/sansan0/TrendRadar
+81,ChromeDevTools,chrome-devtools-mcp,63907,55,TypeScript,organization,topic:mcp,2026-12-18,https://github.com/ChromeDevTools/chrome-devtools-mcp
+82,HKUDS,nanobot,50853,55,Python,organization,topic:mcp,2026-12-18,https://github.com/HKUDS/nanobot
+83,siyuan-note,siyuan,47743,55,TypeScript,organization,topic:mcp,2026-12-18,https://github.com/siyuan-note/siyuan
+84,gitroomhq,postiz-app,44101,55,TypeScript,organization,topic:mcp,2026-12-18,https://github.com/gitroomhq/postiz-app
+85,raysan5,raylib,36020,55,C,user,topic:game-development,2026-12-17,https://github.com/raysan5/raylib
+86,emilk,egui,32905,55,Rust,user,topic:game-development,2026-12-17,https://github.com/emilk/egui
+87,libgdx,libgdx,25628,55,Java,organization,topic:game-development,2026-12-12,https://github.com/libgdx/libgdx
+88,wanshuiyin,Auto-claude-code-research-in-sleep,21048,55,Python,user,keyword:narrative critique,2026-12-15,https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep
+89,ellisonleao,magictools,18076,55,Markdown,user,topic:game-development,2026-12-11,https://github.com/ellisonleao/magictools
+90,playcanvas,engine,17517,55,JavaScript,organization,topic:game-development,2026-12-18,https://github.com/playcanvas/engine
+91,waooAI,waoowaoo,15106,55,TypeScript,organization,topic:storyboard,2026-09-21,https://github.com/waooAI/waoowaoo
+92,SFTtech,openage,14698,55,Python,organization,topic:game-development,2026-12-17,https://github.com/SFTtech/openage
+93,jrouwe,JoltPhysics,13254,55,C++,user,topic:game-development,2026-12-16,https://github.com/jrouwe/JoltPhysics
+94,Narcooo,inkos,11804,55,TypeScript,user,topic:storyboard,2026-12-13,https://github.com/Narcooo/inkos
+95,Orama-Interactive,Pixelorama,11466,55,GDScript,organization,topic:game-development,2026-12-18,https://github.com/Orama-Interactive/Pixelorama
+96,flame-engine,flame,10850,55,Dart,organization,topic:game-development,2026-12-17,https://github.com/flame-engine/flame
+97,ai-boost,awesome-prompts,9489,55,Python,user,keyword:narrative critique,2026-12-18,https://github.com/ai-boost/awesome-prompts
+98,love2d,love,9083,55,C++,organization,topic:game-development,2026-12-16,https://github.com/love2d/love
+99,stride3d,stride,8008,55,C#,organization,topic:game-development,2026-12-18,https://github.com/stride3d/stride
+100,ArcReel,ArcReel,7652,55,Python,organization,topic:storyboard,2026-12-18,https://github.com/ArcReel/ArcReel

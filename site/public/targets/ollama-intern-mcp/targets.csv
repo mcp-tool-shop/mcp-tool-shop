@@ -1,0 +1,101 @@
+rank,owner,repo,stars,score,language,ownerType,whyMatched,pushedAt,url
+1,xerj-org,xerj,27700,125,Rust,user,topic:local-first; topic:mcp-server; topic:model-context-protocol,2026-12-18,https://github.com/xerj-org/xerj
+2,kajisho5,ffmpeg-skill,17618,105,Python,user,topic:mcp-server; topic:model-context-protocol,2026-12-18,https://github.com/kajisho5/ffmpeg-skill
+3,DeusData,codebase-memory-mcp,50135,95,C,user,topic:claude-code; topic:mcp-server; topic:model-context-protocol; keyword:ollama mcp,2026-12-18,https://github.com/DeusData/codebase-memory-mcp
+4,tonhowtf,omniget,14998,95,Rust,user,topic:mcp-server; topic:model-context-protocol,2026-12-16,https://github.com/tonhowtf/omniget
+5,massCodeIO,massCode,7131,95,TypeScript,organization,topic:local-first,2026-12-17,https://github.com/massCodeIO/massCode
+6,homarr-labs,dashboard-icons,9275,94,TypeScript,organization,topic:model-context-protocol,2026-12-02,https://github.com/homarr-labs/dashboard-icons
+7,zhouxiaoka,autoclip,24481,90,Python,user,topic:local-first; topic:mcp-server,2026-12-18,https://github.com/zhouxiaoka/autoclip
+8,mcp-use,mcp-use,11079,90,TypeScript,organization,topic:model-context-protocol,2026-12-17,https://github.com/mcp-use/mcp-use
+9,firecrawl,firecrawl-mcp-server,8091,90,JavaScript,organization,topic:model-context-protocol,2026-12-18,https://github.com/firecrawl/firecrawl-mcp-server
+10,bethington,ghidra-mcp,6521,90,Java,user,topic:model-context-protocol,2026-12-18,https://github.com/bethington/ghidra-mcp
+11,54yyyu,zotero-mcp,6483,90,Python,user,topic:model-context-protocol,2026-12-12,https://github.com/54yyyu/zotero-mcp
+12,AhmadHassan-BTed,Jantt,6226,90,TypeScript,user,topic:ollama; topic:local-first,2026-12-16,https://github.com/AhmadHassan-BTed/Jantt
+13,IvanMurzak,Unity-MCP,4869,90,C#,user,topic:model-context-protocol,2026-12-15,https://github.com/IvanMurzak/Unity-MCP
+14,goodnight000,api-anything,4528,90,TypeScript,user,topic:model-context-protocol,2026-12-18,https://github.com/goodnight000/api-anything
+15,mksglu,context-mode,42389,85,JavaScript,user,topic:mcp-server,2026-12-18,https://github.com/mksglu/context-mode
+16,DayuanJiang,next-ai-draw-io,37621,85,TypeScript,user,topic:mcp-server,2026-12-18,https://github.com/DayuanJiang/next-ai-draw-io
+17,rocketride-org,rocketride-server,19844,85,Python,organization,topic:mcp-server; topic:model-context-protocol,2026-12-18,https://github.com/rocketride-org/rocketride-server
+18,MODSetter,SurfSense,17518,85,Python,user,topic:ollama; topic:local-first; topic:mcp-server,2026-12-11,https://github.com/MODSetter/SurfSense
+19,budtmo,docker-android,16314,85,Python,user,topic:ollama; topic:mcp-server,2026-12-18,https://github.com/budtmo/docker-android
+20,nexu-io,opengame,7188,85,TypeScript,organization,topic:local-first,2026-12-18,https://github.com/nexu-io/opengame
+21,getsentry,MobileBuildMCP,6668,85,TypeScript,organization,topic:model-context-protocol,2026-12-17,https://github.com/getsentry/MobileBuildMCP
+22,Marker-Inc-Korea,AutoRAG,6358,85,TypeScript,organization,topic:local-first,2026-12-18,https://github.com/Marker-Inc-Korea/AutoRAG
+23,KnockOutEZ,wigolo,5717,85,TypeScript,user,topic:local-first; topic:model-context-protocol,2026-12-18,https://github.com/KnockOutEZ/wigolo
+24,withcoral,coral,5052,85,Rust,organization,topic:model-context-protocol,2026-12-18,https://github.com/withcoral/coral
+25,Evil0ctal,Douyin_TikTok_Download_API,21977,84,Python,user,topic:mcp-server; topic:model-context-protocol,2026-12-06,https://github.com/Evil0ctal/Douyin_TikTok_Download_API
+26,holaboss-ai,holaOS,11252,84,TypeScript,organization,topic:model-context-protocol,2026-11-21,https://github.com/holaboss-ai/holaOS
+27,ruvnet,ruflo,84659,80,TypeScript,user,topic:claude-code; topic:mcp-server; keyword:ollama mcp; keyword:claude code mcp; keyword:local llm tools,2026-12-18,https://github.com/ruvnet/ruflo
+28,headroomlabs-ai,headroom,82264,80,Python,organization,topic:claude-code; keyword:claude code mcp; keyword:local llm tools,2026-12-18,https://github.com/headroomlabs-ai/headroom
+29,activepieces,activepieces,26177,80,TypeScript,organization,topic:mcp-server,2026-12-18,https://github.com/activepieces/activepieces
+30,czlonkowski,n8n-mcp,23424,80,TypeScript,user,topic:mcp-server,2026-12-17,https://github.com/czlonkowski/n8n-mcp
+31,HarnessMD,munder-difflin,10665,80,JavaScript,organization,topic:local-first,2026-12-18,https://github.com/HarnessMD/munder-difflin
+32,maximhq,bifrost,10528,80,Go,organization,topic:model-context-protocol,2026-12-18,https://github.com/maximhq/bifrost
+33,OpenCoworkAI,open-codesign,8358,80,TypeScript,organization,topic:ollama; topic:local-first,2026-12-18,https://github.com/OpenCoworkAI/open-codesign
+34,open-multi-agent,open-multi-agent,7117,80,TypeScript,organization,topic:ollama,2026-12-16,https://github.com/open-multi-agent/open-multi-agent
+35,loopx-project,loopx,6872,80,Python,organization,topic:local-first,2026-12-18,https://github.com/loopx-project/loopx
+36,YaoApp,yao,8396,79,Go,organization,topic:local-first,2026-12-06,https://github.com/YaoApp/yao
+37,atilaahmettaner,tradingmcp,5417,79,Python,user,topic:model-context-protocol,2026-12-06,https://github.com/atilaahmettaner/tradingmcp
+38,irinabuht12-oss,google-ads-meta-ads-mcp,9508,77,,user,topic:model-context-protocol,2026-10-27,https://github.com/irinabuht12-oss/google-ads-meta-ads-mcp
+39,genspark-ai,genoffice,15336,75,TypeScript,organization,topic:local-first,2026-12-18,https://github.com/genspark-ai/genoffice
+40,WenyuChiou,awesome-agentic-ai-zh,9301,75,Python,user,topic:model-context-protocol,2026-12-18,https://github.com/WenyuChiou/awesome-agentic-ai-zh
+41,MinishLab,semble,6575,75,Python,organization,topic:model-context-protocol,2026-12-18,https://github.com/MinishLab/semble
+42,INK-Q,agy-fast,5938,75,TypeScript,user,topic:model-context-protocol,2026-12-18,https://github.com/INK-Q/agy-fast
+43,scenario-labs,skills,5153,75,Python,organization,topic:model-context-protocol,2026-12-18,https://github.com/scenario-labs/skills
+44,Appllama,appllama-skills,6231,73,,organization,topic:model-context-protocol,2026-11-21,https://github.com/Appllama/appllama-skills
+45,0x4m4,hexstrike-ai,15170,72,Python,user,topic:mcp-server,2026-08-03,https://github.com/0x4m4/hexstrike-ai
+46,grab,cursor-talk-to-figma-mcp,7171,72,JavaScript,organization,topic:model-context-protocol,2026-07-26,https://github.com/grab/cursor-talk-to-figma-mcp
+47,JuliusBrussee,caveman,127435,70,Go,user,topic:claude-code; keyword:claude code mcp; keyword:mcp server,2026-12-16,https://github.com/JuliusBrussee/caveman
+48,thedotmack,claude-mem,123307,70,TypeScript,user,topic:claude-code; keyword:claude code mcp; keyword:mcp server,2026-12-18,https://github.com/thedotmack/claude-mem
+49,oraios,serena,32347,70,Python,organization,topic:mcp-server,2026-12-14,https://github.com/oraios/serena
+50,apify,apify-mcp-server,21430,70,TypeScript,organization,topic:mcp-server,2026-12-18,https://github.com/apify/apify-mcp-server
+51,wanshuiyin,Auto-claude-code-research-in-sleep,21048,70,Python,user,topic:mcp-server,2026-12-15,https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep
+52,nexu-io,openmotion,20264,70,TypeScript,organization,topic:local-first,2026-12-18,https://github.com/nexu-io/openmotion
+53,lidge-jun,opencodex,19129,70,TypeScript,user,topic:ollama,2026-12-18,https://github.com/lidge-jun/opencodex
+54,microsoft,mcp-for-beginners,17898,70,Python,organization,topic:mcp-server; topic:model-context-protocol,2026-12-18,https://github.com/microsoft/mcp-for-beginners
+55,CoplayDev,unity-mcp,16795,70,C#,organization,topic:model-context-protocol,2026-12-15,https://github.com/CoplayDev/unity-mcp
+56,omnigent-ai,omnigent,11847,70,Python,organization,keyword:zero egress,2026-12-18,https://github.com/omnigent-ai/omnigent
+57,JerryZLiu,Dayflow,7593,70,Swift,user,topic:ollama; topic:local-first,2026-12-13,https://github.com/JerryZLiu/Dayflow
+58,netease-youdao,LobsterAI,6787,70,TypeScript,user,topic:local-first; topic:model-context-protocol,2026-12-18,https://github.com/netease-youdao/LobsterAI
+59,IBM,mcp-context-forge,5034,70,Python,organization,topic:model-context-protocol,2026-12-18,https://github.com/IBM/mcp-context-forge
+60,NousResearch,hermes-agent,274140,65,Python,organization,topic:claude-code; keyword:claude code mcp; keyword:local llm tools; keyword:mcp server,2026-12-18,https://github.com/NousResearch/hermes-agent
+61,Leonxlnx,taste-skill,130810,65,JavaScript,user,topic:claude-code,2026-12-18,https://github.com/Leonxlnx/taste-skill
+62,koala73,worldmonitor,95539,65,TypeScript,user,topic:mcp-server; keyword:ollama mcp; keyword:local llm tools; keyword:mcp server,2026-12-18,https://github.com/koala73/worldmonitor
+63,cheaper-inference,OmniRoute,94798,65,TypeScript,organization,topic:claude-code; keyword:ollama mcp; keyword:claude code mcp; keyword:local llm tools; keyword:zero egress; keyword:mcp server,2026-12-18,https://github.com/cheaper-inference/OmniRoute
+64,zhayujie,CowAgent,48403,65,Python,user,topic:claude-code,2026-12-18,https://github.com/zhayujie/CowAgent
+65,chatboxai,chatbox,42806,65,TypeScript,organization,topic:ollama,2026-12-18,https://github.com/chatboxai/chatbox
+66,github,github-mcp-server,35360,65,Go,organization,topic:mcp-server,2026-12-18,https://github.com/github/github-mcp-server
+67,TencentCloud,TencentDB-Agent-Memory,31545,65,TypeScript,organization,topic:local-first,2026-12-18,https://github.com/TencentCloud/TencentDB-Agent-Memory
+68,PrefectHQ,fastmcp,29055,65,Python,organization,topic:model-context-protocol,2026-12-18,https://github.com/PrefectHQ/fastmcp
+69,pascalorg,editor,26326,65,TypeScript,organization,topic:local-first; topic:mcp-server,2026-12-18,https://github.com/pascalorg/editor
+70,1Panel-dev,MaxKB,23424,65,Python,organization,topic:ollama; topic:mcp-server,2026-12-18,https://github.com/1Panel-dev/MaxKB
+71,triggerdotdev,trigger.dev,16977,65,TypeScript,organization,topic:mcp-server,2026-12-18,https://github.com/triggerdotdev/trigger.dev
+72,liketrek,TREK,16428,65,TypeScript,organization,topic:mcp-server,2026-12-15,https://github.com/liketrek/TREK
+73,ccfos,nightingale,13591,65,Go,organization,topic:mcp-server,2026-12-18,https://github.com/ccfos/nightingale
+74,LearningCircuit,local-deep-research,9826,65,Python,user,topic:ollama,2026-12-18,https://github.com/LearningCircuit/local-deep-research
+75,n8n-io,nod,7723,65,TypeScript,organization,topic:local-first,2026-12-18,https://github.com/n8n-io/nod
+76,olimorris,codecompanion.nvim,6981,65,Lua,user,topic:ollama,2026-12-14,https://github.com/olimorris/codecompanion.nvim
+77,nanbingxyz,5ire,5383,65,TypeScript,user,topic:model-context-protocol,2026-12-10,https://github.com/nanbingxyz/5ire
+78,exa-labs,exa-mcp-server,5346,65,TypeScript,organization,topic:model-context-protocol,2026-12-13,https://github.com/exa-labs/exa-mcp-server
+79,clidey,whodb,5084,65,Go,organization,topic:model-context-protocol,2026-12-18,https://github.com/clidey/whodb
+80,prest,prest,4643,65,Go,organization,topic:model-context-protocol,2026-12-18,https://github.com/prest/prest
+81,Ryze-AI-Adgent,open-seo-mcp-claude-skills,12562,64,Shell,organization,topic:mcp-server,2026-12-03,https://github.com/Ryze-AI-Adgent/open-seo-mcp-claude-skills
+82,n8n-io,n8n,214565,60,TypeScript,organization,topic:mcp-server,2026-12-18,https://github.com/n8n-io/n8n
+83,nextlevelbuilder,ui-ux-pro-max-skill,165242,60,Python,organization,topic:claude-code,2026-12-18,https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+84,nexu-io,open-design,112692,60,TypeScript,organization,topic:local-first; keyword:ollama mcp; keyword:claude code mcp; keyword:local llm tools; keyword:mcp server,2026-12-18,https://github.com/nexu-io/open-design
+85,google-gemini,gemini-cli,110056,60,TypeScript,organization,topic:mcp-server; keyword:claude code mcp; keyword:mcp server,2026-12-18,https://github.com/google-gemini/gemini-cli
+86,KnowifyLab,Understand-Anything,96921,60,TypeScript,organization,topic:claude-code; keyword:ollama mcp; keyword:claude code mcp; keyword:local llm tools; keyword:mcp server,2026-12-18,https://github.com/KnowifyLab/Understand-Anything
+87,rtk-ai,rtk,90265,60,Rust,organization,topic:claude-code; keyword:claude code mcp; keyword:local llm tools; keyword:mcp server,2026-12-18,https://github.com/rtk-ai/rtk
+88,career-ops-hq,career-ops,89308,60,JavaScript,organization,topic:claude-code,2026-12-18,https://github.com/career-ops-hq/career-ops
+89,blader,humanizer,82055,60,Python,user,topic:claude-code,2026-12-13,https://github.com/blader/humanizer
+90,sickn33,agentic-awesome-skills,51715,60,Python,user,topic:claude-code; keyword:zero egress,2026-12-18,https://github.com/sickn33/agentic-awesome-skills
+91,anthropics,claude-plugins-official,50153,60,Python,organization,topic:claude-code,2026-12-18,https://github.com/anthropics/claude-plugins-official
+92,luongnv89,claude-howto,48054,60,Python,user,topic:claude-code,2026-12-12,https://github.com/luongnv89/claude-howto
+93,wshobson,agents,43913,60,Python,user,topic:claude-code,2026-12-14,https://github.com/wshobson/agents
+94,tinyhumansai,openhuman,43223,60,Rust,organization,topic:local-first,2026-12-15,https://github.com/tinyhumansai/openhuman
+95,ahujasid,mcp-for-blender,39842,60,Python,user,topic:model-context-protocol,2026-12-16,https://github.com/ahujasid/mcp-for-blender
+96,TriliumNext,Trilium,39540,60,TypeScript,organization,topic:local-first,2026-12-18,https://github.com/TriliumNext/Trilium
+97,VoltAgent,claude-code-skills,38206,60,,organization,keyword:zero egress,2026-12-15,https://github.com/VoltAgent/claude-code-skills
+98,1Panel-dev,1Panel,37672,60,Go,organization,topic:ollama,2026-12-18,https://github.com/1Panel-dev/1Panel
+99,assafelovic,gpt-researcher,31231,60,Python,user,topic:mcp-server,2026-12-16,https://github.com/assafelovic/gpt-researcher
+100,langbot-app,LangBot,25761,60,Python,organization,topic:ollama,2026-12-18,https://github.com/langbot-app/LangBot

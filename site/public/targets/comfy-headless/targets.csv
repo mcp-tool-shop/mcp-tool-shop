@@ -1,0 +1,101 @@
+rank,owner,repo,stars,score,language,ownerType,whyMatched,pushedAt,url
+1,apify,crawlee-python,9729,85,Python,organization,topic:headless,2026-12-18,https://github.com/apify/crawlee-python
+2,cft0808,edict,17175,76,Python,user,topic:workflow-automation,2026-09-28,https://github.com/cft0808/edict
+3,Comfy-Org,ComfyUI,151895,75,Python,organization,topic:comfyui; topic:python; keyword:comfyui python; keyword:comfyui api; keyword:diffusion workflows,2026-12-18,https://github.com/Comfy-Org/ComfyUI
+4,Osmantic,ODS,8300,75,Python,organization,topic:comfyui; topic:workflow-automation,2026-12-10,https://github.com/Osmantic/ODS
+5,Significant-Gravitas,AutoGPT,188604,70,Python,organization,topic:python; topic:workflow-automation,2026-12-18,https://github.com/Significant-Gravitas/AutoGPT
+6,langgenius,dify,163281,70,Python,organization,topic:python,2026-12-18,https://github.com/langgenius/dify
+7,harry0703,MoneyPrinterTurbo,149652,70,Python,user,topic:python; topic:workflow-automation; keyword:comfyui python; keyword:headless comfyui; keyword:comfyui api,2026-12-17,https://github.com/harry0703/MoneyPrinterTurbo
+8,OpenMontageInc,OpenMontage,89448,70,Python,organization,topic:python; keyword:comfyui python; keyword:comfyui api; keyword:diffusion workflows,2026-12-17,https://github.com/OpenMontageInc/OpenMontage
+9,headroomlabs-ai,headroom,82264,70,Python,organization,topic:python,2026-12-18,https://github.com/headroomlabs-ai/headroom
+10,ansible,ansible,71811,70,Python,organization,topic:python,2026-12-17,https://github.com/ansible/ansible
+11,HKUDS,nanobot,50853,70,Python,organization,topic:workflow-automation,2026-12-18,https://github.com/HKUDS/nanobot
+12,activepieces,activepieces,26177,70,TypeScript,organization,topic:workflow-automation,2026-12-18,https://github.com/activepieces/activepieces
+13,mcmonkeyprojects,SwarmUI,4905,70,C#,organization,topic:comfyui; keyword:headless comfyui,2026-12-18,https://github.com/mcmonkeyprojects/SwarmUI
+14,foryourhealth111-pixel,Vibe-Skills,3883,68,Python,user,topic:workflow-automation,2026-11-09,https://github.com/foryourhealth111-pixel/Vibe-Skills
+15,pydoit,doit,2103,68,Python,organization,topic:workflow-automation,2026-11-21,https://github.com/pydoit/doit
+16,bytedance,deer-flow,86598,65,Python,organization,topic:python,2026-12-18,https://github.com/bytedance/deer-flow
+17,mem0ai,mem0,70682,65,Python,organization,topic:python,2026-12-16,https://github.com/mem0ai/mem0
+18,nocobase,nocobase,25310,65,TypeScript,organization,topic:workflow-automation,2026-12-18,https://github.com/nocobase/nocobase
+19,HBAI-Ltd,Toonflow-app,24783,65,TypeScript,user,topic:workflow-automation; keyword:comfyui api,2026-12-18,https://github.com/HBAI-Ltd/Toonflow-app
+20,saleor,saleor,23673,65,Python,organization,topic:headless,2026-12-18,https://github.com/saleor/saleor
+21,triggerdotdev,trigger.dev,16977,65,TypeScript,organization,topic:workflow-automation,2026-12-18,https://github.com/triggerdotdev/trigger.dev
+22,dagster-io,dagster,16562,65,Python,organization,topic:workflow-automation,2026-12-18,https://github.com/dagster-io/dagster
+23,keephq,keep,12638,65,Python,organization,topic:workflow-automation,2026-12-16,https://github.com/keephq/keep
+24,ScrapeCreators,social-media-research-skills,9717,65,Python,organization,topic:workflow-automation,2026-12-11,https://github.com/ScrapeCreators/social-media-research-skills
+25,LykosAI,StabilityMatrix,9152,65,C#,organization,topic:comfyui; keyword:comfyui python,2026-12-12,https://github.com/LykosAI/StabilityMatrix
+26,bytedance,flowgram.ai,8654,65,TypeScript,organization,topic:workflow-automation,2026-12-15,https://github.com/bytedance/flowgram.ai
+27,wiltodelta,remove-ai-watermarks,6792,65,Python,user,topic:comfyui,2026-12-18,https://github.com/wiltodelta/remove-ai-watermarks
+28,automatic-ripping-machine,automatic-ripping-machine,5510,65,Python,organization,topic:headless,2026-12-17,https://github.com/automatic-ripping-machine/automatic-ripping-machine
+29,pyload,pyload,3924,65,Python,organization,topic:headless,2026-12-14,https://github.com/pyload/pyload
+30,lowdefy,lowdefy,3029,65,JavaScript,organization,topic:workflow-automation,2026-12-18,https://github.com/lowdefy/lowdefy
+31,shepherd-agents,shepherd,2699,65,Python,organization,topic:workflow-automation,2026-12-16,https://github.com/shepherd-agents/shepherd
+32,learnhouse,learnhouse,2554,65,Python,organization,topic:headless,2026-12-18,https://github.com/learnhouse/learnhouse
+33,OpenAdaptAI,OpenAdapt,1936,65,Python,organization,topic:workflow-automation,2026-12-17,https://github.com/OpenAdaptAI/OpenAdapt
+34,vinta,awesome-python,340835,60,Python,user,topic:python; keyword:diffusion workflows,2026-12-10,https://github.com/vinta/awesome-python
+35,n8n-io,n8n,214565,60,TypeScript,organization,topic:workflow-automation,2026-12-18,https://github.com/n8n-io/n8n
+36,home-assistant,core,93002,60,Python,organization,topic:python,2026-12-18,https://github.com/home-assistant/core
+37,unclecode,crawl4ai,89148,60,Python,user,topic:python,2026-12-18,https://github.com/unclecode/crawl4ai
+38,ToolJet,ToolJet,41398,60,HTML,organization,topic:workflow-automation,2026-12-18,https://github.com/ToolJet/ToolJet
+39,anhao,ai-pose-gallery-zh,10730,60,TypeScript,user,topic:comfyui; keyword:comfyui python; keyword:comfyui api,2026-12-13,https://github.com/anhao/ai-pose-gallery-zh
+40,vercel-labs,ui,9134,60,TypeScript,organization,topic:headless,2026-12-18,https://github.com/vercel-labs/ui
+41,plasmicapp,plasmic,7203,60,TypeScript,organization,topic:headless,2026-12-15,https://github.com/plasmicapp/plasmic
+42,Tencent,LoopForge,6920,60,Go,organization,topic:workflow-automation,2026-12-18,https://github.com/Tencent/LoopForge
+43,chakra-ui,zag,5321,60,TypeScript,organization,topic:headless,2026-12-18,https://github.com/chakra-ui/zag
+44,Agenta-AI,agenta,4999,60,TypeScript,organization,topic:workflow-automation,2026-12-18,https://github.com/Agenta-AI/agenta
+45,shanliuling,dsh-image-gen,2172,60,TypeScript,user,topic:comfyui,2026-12-18,https://github.com/shanliuling/dsh-image-gen
+46,NikoDemon80,ComfyUI-H3-Motion-Context,1526,60,Python,user,topic:comfyui,2026-12-12,https://github.com/NikoDemon80/ComfyUI-H3-Motion-Context
+47,zanllp,infinite-image-browsing,1394,60,Python,user,topic:comfyui,2026-12-13,https://github.com/zanllp/infinite-image-browsing
+48,czlonkowski,n8n-skills,6816,59,Shell,user,topic:workflow-automation,2026-12-08,https://github.com/czlonkowski/n8n-skills
+49,mxschmitt,playwright-go,3556,58,Go,user,topic:headless,2026-11-05,https://github.com/mxschmitt/playwright-go
+50,heshengtao,comfyui_LLM_party,2393,57,Python,user,topic:comfyui,2026-07-29,https://github.com/heshengtao/comfyui_LLM_party
+51,langchain-ai,langchain,150942,55,Python,organization,topic:python,2026-12-18,https://github.com/langchain-ai/langchain
+52,Shubhamsaboo,awesome-llm-apps,148460,55,Python,user,topic:python,2026-12-18,https://github.com/Shubhamsaboo/awesome-llm-apps
+53,sherlock-project,sherlock,123368,55,Python,organization,topic:python,2026-12-18,https://github.com/sherlock-project/sherlock
+54,paperclipai,paperclip,122831,55,TypeScript,organization,topic:workflow-automation,2026-12-18,https://github.com/paperclipai/paperclip
+55,Panniantong,Agent-Reach,121878,55,Python,user,topic:python,2026-12-12,https://github.com/Panniantong/Agent-Reach
+56,D4Vinci,Scrapling,109832,55,Python,user,topic:python,2026-12-17,https://github.com/D4Vinci/Scrapling
+57,pytorch,pytorch,106144,55,Python,organization,topic:python,2026-12-18,https://github.com/pytorch/pytorch
+58,3b1b,manim,97889,55,Python,user,topic:python,2026-09-09,https://github.com/3b1b/manim
+59,django,django,90203,55,Python,organization,topic:python,2026-12-18,https://github.com/django/django
+60,opendatalab,MinerU,85393,55,Python,organization,topic:python; keyword:diffusion workflows,2026-12-18,https://github.com/opendatalab/MinerU
+61,unslothai,unsloth,84572,55,Python,organization,topic:python,2026-12-18,https://github.com/unslothai/unsloth
+62,rohitg00,ai-engineering-from-scratch,83566,55,Python,user,topic:python; keyword:diffusion workflows,2026-12-18,https://github.com/rohitg00/ai-engineering-from-scratch
+63,ComposioHQ,awesome-claude-skills,81851,55,Python,organization,topic:workflow-automation,2026-09-18,https://github.com/ComposioHQ/awesome-claude-skills
+64,openinterpreter,openinterpreter,69092,55,Rust,organization,topic:python,2026-12-14,https://github.com/openinterpreter/openinterpreter
+65,h4ckf0r0day,obscura,41769,55,Rust,user,topic:headless,2026-12-17,https://github.com/h4ckf0r0day/obscura
+66,Lightning-AI,pytorch-lightning,31528,55,Python,organization,keyword:diffusion workflows,2026-12-14,https://github.com/Lightning-AI/pytorch-lightning
+67,simstudioai,sim,30327,55,TypeScript,organization,topic:workflow-automation,2026-12-18,https://github.com/simstudioai/sim
+68,Budibase,budibase,28479,55,TypeScript,organization,topic:workflow-automation,2026-12-18,https://github.com/Budibase/budibase
+69,apify,crawlee,26792,55,TypeScript,organization,topic:headless,2026-12-18,https://github.com/apify/crawlee
+70,nidhinjs,prompt-master,17030,55,,user,keyword:comfyui python; keyword:comfyui api; keyword:diffusion workflows,2026-12-11,https://github.com/nidhinjs/prompt-master
+71,superplanehq,superplane,10594,55,Go,organization,topic:workflow-automation,2026-12-18,https://github.com/superplanehq/superplane
+72,cadence-workflow,cadence,9607,55,Go,organization,topic:workflow-automation,2026-12-17,https://github.com/cadence-workflow/cadence
+73,ai-boost,awesome-prompts,9489,55,Python,user,keyword:comfyui python; keyword:headless comfyui,2026-12-18,https://github.com/ai-boost/awesome-prompts
+74,vendurehq,vendure,8659,55,TypeScript,organization,topic:headless,2026-12-18,https://github.com/vendurehq/vendure
+75,autoscrape-labs,pydoll,7181,55,Python,organization,topic:headless,2026-12-16,https://github.com/autoscrape-labs/pydoll
+76,unovue,reka-ui,7013,55,TypeScript,organization,topic:headless,2026-12-18,https://github.com/unovue/reka-ui
+77,bagisto,nextjs-commerce,6556,55,TypeScript,organization,topic:headless,2026-09-14,https://github.com/bagisto/nextjs-commerce
+78,pixlcore,xyops,6401,55,JavaScript,organization,topic:workflow-automation,2026-12-16,https://github.com/pixlcore/xyops
+79,lunarphp,lunar,3792,55,PHP,organization,topic:headless,2026-12-12,https://github.com/lunarphp/lunar
+80,Arcenox-co,TickerQ,3631,55,C#,organization,topic:workflow-automation,2026-12-17,https://github.com/Arcenox-co/TickerQ
+81,terminusdb,terminusdb,3505,55,Prolog,organization,topic:headless,2026-12-15,https://github.com/terminusdb/terminusdb
+82,Pinvou,pinvou-agent,2984,55,Rust,organization,topic:workflow-automation,2026-12-18,https://github.com/Pinvou/pinvou-agent
+83,aimeos,aimeos-headless,2582,55,JavaScript,user,topic:headless,2026-12-17,https://github.com/aimeos/aimeos-headless
+84,1038lab,ComfyUI-RMBG,2292,55,Python,user,topic:comfyui,2026-12-16,https://github.com/1038lab/ComfyUI-RMBG
+85,neuregex,freefield,2247,55,Python,user,topic:comfyui,2026-12-09,https://github.com/neuregex/freefield
+86,TommyLemon,APIAuto,2222,55,JavaScript,user,topic:headless,2026-12-13,https://github.com/TommyLemon/APIAuto
+87,Tavris1,ComfyUI-Easy-Install,2185,55,PowerShell,user,topic:comfyui,2026-12-17,https://github.com/Tavris1/ComfyUI-Easy-Install
+88,WASasquatch,was-node-suite-comfyui,1924,55,Python,user,topic:comfyui,2026-12-17,https://github.com/WASasquatch/was-node-suite-comfyui
+89,Gourieff,ComfyUI-ReActor,1430,55,Python,user,topic:comfyui,2026-12-17,https://github.com/Gourieff/ComfyUI-ReActor
+90,521xueweihan,HelloGitHub,196167,54,Python,user,topic:python,2026-11-27,https://github.com/521xueweihan/HelloGitHub
+91,uhub,awesome-python,1203,54,,organization,keyword:headless comfyui,2026-12-03,https://github.com/uhub/awesome-python
+92,shareAI-lab,learn-claude-code,81804,53,Python,organization,topic:python,2026-11-15,https://github.com/shareAI-lab/learn-claude-code
+93,KhazP,vibe-coding-prompt-template,3309,53,TypeScript,user,topic:workflow-automation,2026-11-17,https://github.com/KhazP/vibe-coding-prompt-template
+94,yaojingang,yao-meta-skill,2740,53,Python,user,topic:workflow-automation,2026-11-09,https://github.com/yaojingang/yao-meta-skill
+95,pydn,ComfyUI-to-Python-Extension,2397,53,Python,user,topic:comfyui,2026-05-10,https://github.com/pydn/ComfyUI-to-Python-Extension
+96,D3voz,openjutsu,2930,52,TypeScript,user,topic:comfyui,2026-10-30,https://github.com/D3voz/openjutsu
+97,heshengtao,super-agent-party,2879,52,JavaScript,user,topic:comfyui,2026-10-27,https://github.com/heshengtao/super-agent-party
+98,scraed,LanPaint,1513,51,Python,user,topic:comfyui,2026-09-28,https://github.com/scraed/LanPaint
+99,morluto,rea,503627,50,TypeScript,user,topic:python,2026-12-18,https://github.com/morluto/rea
+100,practical-tutorials,project-based-learning,291812,50,Python,organization,topic:python,2026-12-14,https://github.com/practical-tutorials/project-based-learning

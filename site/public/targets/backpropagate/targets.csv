@@ -1,0 +1,101 @@
+rank,owner,repo,stars,score,language,ownerType,whyMatched,pushedAt,url
+1,MakazhanAlpamys,Soup,11271,99,Python,user,topic:fine-tuning; topic:qlora; topic:lora; topic:ollama; keyword:qlora; keyword:gguf export; keyword:ollama fine-tuning,2026-12-05,https://github.com/MakazhanAlpamys/Soup
+2,DaoyuanLi2816,can-i-finetune-this,796,98,Python,user,topic:qlora,2026-12-10,https://github.com/DaoyuanLi2816/can-i-finetune-this
+3,Epistates,pmetal,348,88,Rust,organization,topic:qlora,2026-12-16,https://github.com/Epistates/pmetal
+4,codelion,ellora,236,88,Jupyter Notebook,user,topic:qlora,2026-12-10,https://github.com/codelion/ellora
+5,hiyouga,LlamaFactory,76610,85,Python,user,topic:fine-tuning; topic:qlora; topic:lora; keyword:llm fine-tuning; keyword:qlora; keyword:ollama fine-tuning,2026-12-18,https://github.com/hiyouga/LlamaFactory
+6,ahmetkumass,yolo-gen,42,82,Python,user,topic:qlora,2026-04-21,https://github.com/ahmetkumass/yolo-gen
+7,huggingface,peft,22033,80,Python,organization,topic:fine-tuning; topic:lora; keyword:qlora,2026-12-18,https://github.com/huggingface/peft
+8,Kiln-AI,Kiln,5343,80,Python,organization,topic:fine-tuning,2026-12-18,https://github.com/Kiln-AI/Kiln
+9,whitecircle,halo,2749,80,Python,organization,topic:fine-tuning; topic:qlora; topic:lora,2026-12-15,https://github.com/whitecircle/halo
+10,TYH-labs,unsloth-buddy,285,79,Python,organization,topic:qlora,2026-06-28,https://github.com/TYH-labs/unsloth-buddy
+11,georgian-io,LLM-Finetuning-Toolkit,872,78,Python,organization,topic:qlora,2026-12-11,https://github.com/georgian-io/LLM-Finetuning-Toolkit
+12,JuliusBrussee,cavegemma,127,76,Python,user,topic:qlora,2026-11-17,https://github.com/JuliusBrussee/cavegemma
+13,AhmadHassan-BTed,Jantt,6226,75,TypeScript,user,topic:ollama,2026-12-16,https://github.com/AhmadHassan-BTed/Jantt
+14,kubeflow,trainer,2310,75,Go,organization,topic:fine-tuning,2026-12-18,https://github.com/kubeflow/trainer
+15,NVIDIA-NeMo,Curator,1899,75,Python,organization,topic:fine-tuning,2026-12-18,https://github.com/NVIDIA-NeMo/Curator
+16,jordan-gibbs,prosode,99,75,Python,user,topic:qlora,2026-12-17,https://github.com/jordan-gibbs/prosode
+17,anandapurva55,agentic-claims-adjudication-aws,284,73,Python,user,topic:qlora,2026-12-17,https://github.com/anandapurva55/agentic-claims-adjudication-aws
+18,Saivineeth147,lora-speedrun,153,73,Python,user,topic:qlora,2026-09-12,https://github.com/Saivineeth147/lora-speedrun
+19,langgenius,dify,163281,70,Python,organization,topic:python,2026-12-18,https://github.com/langgenius/dify
+20,OpenMontageInc,OpenMontage,89448,70,Python,organization,topic:python; keyword:single gpu,2026-12-17,https://github.com/OpenMontageInc/OpenMontage
+21,unslothai,unsloth,84572,70,Python,organization,topic:fine-tuning; topic:python; keyword:llm fine-tuning; keyword:qlora; keyword:gguf export; keyword:single gpu,2026-12-18,https://github.com/unslothai/unsloth
+22,headroomlabs-ai,headroom,82264,70,Python,organization,topic:python,2026-12-18,https://github.com/headroomlabs-ai/headroom
+23,ansible,ansible,71811,70,Python,organization,topic:python,2026-12-17,https://github.com/ansible/ansible
+24,lyogavin,airllm,44463,70,Jupyter Notebook,user,topic:qlora; topic:lora; keyword:llm fine-tuning; keyword:qlora,2026-12-18,https://github.com/lyogavin/airllm
+25,StarTrail-org,LEANN,13877,70,Python,organization,topic:ollama,2026-12-17,https://github.com/StarTrail-org/LEANN
+26,stochasticai,xTuring,2681,70,Python,organization,topic:fine-tuning; topic:lora,2026-12-16,https://github.com/stochasticai/xTuring
+27,AviSoori1x,Tuning-the-Finetuning,47,70,Python,user,topic:qlora,2024-05-09,https://github.com/AviSoori1x/Tuning-the-Finetuning
+28,iamarunbrahma,finetuned-qlora-falcon7b-medical,264,68,Jupyter Notebook,user,topic:qlora,2024-01-15,https://github.com/iamarunbrahma/finetuned-qlora-falcon7b-medical
+29,yangjianxin1,LongQLoRA,170,68,Python,user,topic:qlora,2023-11-12,https://github.com/yangjianxin1/LongQLoRA
+30,bespokelabsai,curator,1770,67,Python,organization,topic:fine-tuning,2026-11-02,https://github.com/bespokelabsai/curator
+31,TheR1D,shell_gpt,12344,66,Python,user,topic:ollama,2026-07-02,https://github.com/TheR1D/shell_gpt
+32,itsdecodingai,second-brain-ai-assistant-course,3162,66,Jupyter Notebook,organization,topic:fine-tuning,2026-04-06,https://github.com/itsdecodingai/second-brain-ai-assistant-course
+33,Cre4T3Tiv3,unsloth-llama3-alpaca-lora,38,66,Jupyter Notebook,user,topic:qlora,2026-04-02,https://github.com/Cre4T3Tiv3/unsloth-llama3-alpaca-lora
+34,bytedance,deer-flow,86598,65,Python,organization,topic:python,2026-12-18,https://github.com/bytedance/deer-flow
+35,mem0ai,mem0,70682,65,Python,organization,topic:python,2026-12-16,https://github.com/mem0ai/mem0
+36,QwenAudio,CosyVoice,24787,65,Python,organization,topic:fine-tuning,2026-12-11,https://github.com/QwenAudio/CosyVoice
+37,huggingface,speech-to-speech,13986,65,Python,organization,keyword:gguf export,2026-12-18,https://github.com/huggingface/speech-to-speech
+38,OpenPipe,ART,10952,65,Python,organization,topic:lora,2026-12-18,https://github.com/OpenPipe/ART
+39,ollama,ollama-python,10827,65,Python,organization,topic:ollama,2026-12-18,https://github.com/ollama/ollama-python
+40,LearningCircuit,local-deep-research,9826,65,Python,user,topic:ollama; keyword:gguf export,2026-12-18,https://github.com/LearningCircuit/local-deep-research
+41,oumi-ai,oumi,9444,65,Python,organization,topic:fine-tuning; topic:lora; keyword:qlora,2026-12-17,https://github.com/oumi-ai/oumi
+42,51bodila,all-uncensored-ai,7817,65,Python,user,topic:ollama,2026-12-17,https://github.com/51bodila/all-uncensored-ai
+43,open-multi-agent,open-multi-agent,7117,65,TypeScript,organization,topic:ollama,2026-12-16,https://github.com/open-multi-agent/open-multi-agent
+44,Nerogar,OneTrainer,3293,65,Python,user,topic:fine-tuning; topic:lora,2026-12-15,https://github.com/Nerogar/OneTrainer
+45,dstackai,dstack,2346,65,Python,organization,topic:fine-tuning,2026-12-18,https://github.com/dstackai/dstack
+46,Gradiated,grad,1458,65,Python,organization,topic:lora,2026-12-18,https://github.com/Gradiated/grad
+47,vinta,awesome-python,340835,60,Python,user,topic:python; keyword:llm fine-tuning; keyword:gguf export; keyword:ollama fine-tuning; keyword:single gpu,2026-12-10,https://github.com/vinta/awesome-python
+48,Comfy-Org,ComfyUI,151895,60,Python,organization,topic:python,2026-12-18,https://github.com/Comfy-Org/ComfyUI
+49,home-assistant,core,93002,60,Python,organization,topic:python,2026-12-18,https://github.com/home-assistant/core
+50,unclecode,crawl4ai,89148,60,Python,user,topic:python,2026-12-18,https://github.com/unclecode/crawl4ai
+51,google,langextract,39732,60,Python,organization,keyword:llm fine-tuning; keyword:ollama fine-tuning,2026-12-16,https://github.com/google/langextract
+52,1Panel-dev,1Panel,37672,60,Go,organization,topic:ollama,2026-12-18,https://github.com/1Panel-dev/1Panel
+53,NandhaKishorM,laya,36419,60,Python,user,keyword:llm fine-tuning,2026-12-18,https://github.com/NandhaKishorM/laya
+54,langbot-app,LangBot,25761,60,Python,organization,topic:ollama,2026-12-18,https://github.com/langbot-app/LangBot
+55,budtmo,docker-android,16314,60,Python,user,topic:ollama,2026-12-18,https://github.com/budtmo/docker-android
+56,MervinPraison,PraisonAI,10547,60,Python,user,keyword:ollama fine-tuning,2026-12-18,https://github.com/MervinPraison/PraisonAI
+57,miurla,morphic,9430,60,TypeScript,user,topic:ollama,2026-12-16,https://github.com/miurla/morphic
+58,clusterzx,paperless-ai,6285,60,TypeScript,user,topic:ollama,2026-12-16,https://github.com/clusterzx/paperless-ai
+59,AgentOps-AI,agentops,6017,60,Python,organization,topic:ollama,2026-06-25,https://github.com/AgentOps-AI/agentops
+60,NVIDIA-NeMo,Nemotron,2698,60,Jupyter Notebook,organization,topic:fine-tuning,2026-12-17,https://github.com/NVIDIA-NeMo/Nemotron
+61,peremartra,Rearchitecting-LLMs,85,60,Jupyter Notebook,user,topic:qlora,2026-12-18,https://github.com/peremartra/Rearchitecting-LLMs
+62,nikolamilosevic86,verifAI,80,60,Jupyter Notebook,user,topic:qlora,2026-12-15,https://github.com/nikolamilosevic86/verifAI
+63,Lucas5913,tllm-instruct-forge,53,60,HTML,user,topic:qlora,2026-12-18,https://github.com/Lucas5913/tllm-instruct-forge
+64,aiming-lab,MetaClaw,3468,59,Python,organization,topic:fine-tuning; topic:lora,2026-06-07,https://github.com/aiming-lab/MetaClaw
+65,markqvist,Sideband,1957,59,Python,user,topic:lora,2026-12-02,https://github.com/markqvist/Sideband
+66,vas3k,TaxHacker,6955,58,TypeScript,user,topic:ollama,2026-11-20,https://github.com/vas3k/TaxHacker
+67,ddzipp,AutoAudit,352,58,HTML,user,topic:qlora,2025-02-28,https://github.com/ddzipp/AutoAudit
+68,WangRongsheng,Aurora,261,58,Python,user,topic:qlora,2024-05-09,https://github.com/WangRongsheng/Aurora
+69,NisaarAgharia,Indian-LawyerGPT,100,58,Jupyter Notebook,user,topic:qlora,2024-02-04,https://github.com/NisaarAgharia/Indian-LawyerGPT
+70,ollama,ollama,190608,55,Go,organization,topic:ollama,2026-12-18,https://github.com/ollama/ollama
+71,Significant-Gravitas,AutoGPT,188604,55,Python,organization,topic:python,2026-12-18,https://github.com/Significant-Gravitas/AutoGPT
+72,langchain-ai,langchain,150942,55,Python,organization,topic:python,2026-12-18,https://github.com/langchain-ai/langchain
+73,harry0703,MoneyPrinterTurbo,149652,55,Python,user,topic:python,2026-12-17,https://github.com/harry0703/MoneyPrinterTurbo
+74,Shubhamsaboo,awesome-llm-apps,148460,55,Python,user,topic:python; keyword:llm fine-tuning,2026-12-18,https://github.com/Shubhamsaboo/awesome-llm-apps
+75,sherlock-project,sherlock,123368,55,Python,organization,topic:python,2026-12-18,https://github.com/sherlock-project/sherlock
+76,Panniantong,Agent-Reach,121878,55,Python,user,topic:python,2026-12-12,https://github.com/Panniantong/Agent-Reach
+77,D4Vinci,Scrapling,109832,55,Python,user,topic:python,2026-12-17,https://github.com/D4Vinci/Scrapling
+78,pytorch,pytorch,106144,55,Python,organization,topic:python; keyword:single gpu,2026-12-18,https://github.com/pytorch/pytorch
+79,3b1b,manim,97889,55,Python,user,topic:python,2026-09-09,https://github.com/3b1b/manim
+80,django,django,90203,55,Python,organization,topic:python,2026-12-18,https://github.com/django/django
+81,opendatalab,MinerU,85393,55,Python,organization,topic:python,2026-12-18,https://github.com/opendatalab/MinerU
+82,rohitg00,ai-engineering-from-scratch,83566,55,Python,user,topic:python; keyword:llm fine-tuning; keyword:qlora; keyword:single gpu,2026-12-18,https://github.com/rohitg00/ai-engineering-from-scratch
+83,openinterpreter,openinterpreter,69092,55,Rust,organization,topic:python,2026-12-14,https://github.com/openinterpreter/openinterpreter
+84,codewhale-hq,Codewhale,41272,55,Rust,organization,topic:ollama,2026-12-18,https://github.com/codewhale-hq/Codewhale
+85,lidge-jun,opencodex,19129,55,TypeScript,user,topic:ollama,2026-12-18,https://github.com/lidge-jun/opencodex
+86,Tracer-Cloud,opensre,18429,55,Python,organization,topic:ollama,2026-12-18,https://github.com/Tracer-Cloud/opensre
+87,MODSetter,SurfSense,17518,55,Python,user,topic:ollama,2026-12-11,https://github.com/MODSetter/SurfSense
+88,modelscope,ms-swift,16338,55,Python,organization,topic:lora; keyword:qlora,2026-12-18,https://github.com/modelscope/ms-swift
+89,GaiZhenbiao,ChuanhuChatGPT,15207,55,Python,user,topic:ollama,2026-09-16,https://github.com/GaiZhenbiao/ChuanhuChatGPT
+90,ludwig-ai,ludwig,11795,55,Python,organization,topic:fine-tuning; keyword:qlora,2026-12-17,https://github.com/ludwig-ai/ludwig
+91,ai-boost,awesome-prompts,9489,55,Python,user,keyword:qlora; keyword:gguf export; keyword:ollama fine-tuning,2026-12-18,https://github.com/ai-boost/awesome-prompts
+92,JerryZLiu,Dayflow,7593,55,Swift,user,topic:ollama,2026-12-13,https://github.com/JerryZLiu/Dayflow
+93,enricoros,big-AGI,7184,55,TypeScript,user,topic:ollama,2026-12-17,https://github.com/enricoros/big-AGI
+94,buxuku,SmartSub,6365,55,TypeScript,user,topic:ollama,2026-12-10,https://github.com/buxuku/SmartSub
+95,AienTech,dossier,6032,55,TypeScript,user,topic:ollama,2026-12-13,https://github.com/AienTech/dossier
+96,ExpressLRS,ExpressLRS,5573,55,C,organization,topic:lora,2026-12-17,https://github.com/ExpressLRS/ExpressLRS
+97,1technophile,OpenMQTTGateway,4139,55,C++,user,topic:lora,2026-12-13,https://github.com/1technophile/OpenMQTTGateway
+98,beautifulrem,forge-neo-remi,4029,55,Python,user,topic:lora,2026-12-17,https://github.com/beautifulrem/forge-neo-remi
+99,farbodtavakkoli,OTel,1713,55,Python,user,topic:fine-tuning,2026-12-17,https://github.com/farbodtavakkoli/OTel
+100,Keys-Wasserman,Imagination-Studio-by-keys-Wasserman,1385,55,Python,organization,topic:lora,2026-12-15,https://github.com/Keys-Wasserman/Imagination-Studio-by-keys-Wasserman

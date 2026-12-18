@@ -1,0 +1,4106 @@
+{
+  "tool": "shipcheck",
+  "generatedAt": "2026-12-18T14:39:30.440Z",
+  "scoringVersion": "1.0.0",
+  "scoringWeights": {
+    "topicMatch": {
+      "perMatch": 15,
+      "max": 60
+    },
+    "keywordMatch": {
+      "perMatch": 10,
+      "max": 40
+    },
+    "activityRecency": {
+      "max": 20,
+      "decayDays": 365
+    },
+    "starTier": {
+      "max": 15,
+      "tiers": [
+        {
+          "min": 1000,
+          "score": 15
+        },
+        {
+          "min": 100,
+          "score": 13
+        },
+        {
+          "min": 10,
+          "score": 10
+        },
+        {
+          "min": 0,
+          "score": 5
+        }
+      ]
+    },
+    "fitScore": {
+      "max": 20
+    },
+    "comparableBonus": {
+      "value": 10
+    },
+    "signalBonus": {
+      "value": 10
+    }
+  },
+  "sourcelock": "89d12c57c6aa",
+  "discoveryStats": {
+    "topicSearches": 5,
+    "keywordSearches": 5,
+    "comparableSearches": 0,
+    "signalExpansions": 0,
+    "seedExpansions": 0,
+    "rawCandidates": 404,
+    "afterDedup": 293,
+    "afterExclusion": 281,
+    "afterScoring": 100
+  },
+  "errors": [],
+  "candidateCount": 100,
+  "candidates": [
+    {
+      "owner": "ComposioHQ",
+      "repo": "composio",
+      "fullName": "ComposioHQ/composio",
+      "description": "Composio powers 1000+ toolkits, tool search, context management, authentication, and a sandboxed workbench to help you build AI agents that turn intent into action.",
+      "stars": 31644,
+      "language": "TypeScript",
+      "topics": [
+        "agentic-ai",
+        "agents",
+        "ai",
+        "ai-agents",
+        "aiagents",
+        "developer-tools",
+        "function-calling",
+        "gpt-4",
+        "javascript",
+        "js",
+        "llm",
+        "llmops",
+        "mcp",
+        "python",
+        "remote-mcp-server",
+        "sse",
+        "typescript"
+      ],
+      "pushedAt": "2026-12-18T14:36:36Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:developer-tools"
+      ],
+      "score": 70,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 20,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/ComposioHQ/composio"
+    },
+    {
+      "owner": "yamadashy",
+      "repo": "repomix",
+      "fullName": "yamadashy/repomix",
+      "description": "📦 Repomix is a powerful tool that packs your entire repository into a single, AI-friendly file. Perfect for when you need to feed your codebase to Large Language Models (LLMs) or other AI tools like ",
+      "stars": 30000,
+      "language": "TypeScript",
+      "topics": [
+        "ai",
+        "anthropic",
+        "artificial-intelligence",
+        "chatbot",
+        "chatgpt",
+        "claude",
+        "deepseek",
+        "developer-tools",
+        "gemini",
+        "genai",
+        "generative-ai",
+        "gpt",
+        "javascript",
+        "language-model",
+        "llama",
+        "llm",
+        "mcp",
+        "nodejs",
+        "openai",
+        "typescript"
+      ],
+      "pushedAt": "2026-12-17T15:02:28Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:developer-tools"
+      ],
+      "score": 70,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 20,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/yamadashy/repomix"
+    },
+    {
+      "owner": "DeusData",
+      "repo": "codebase-memory-mcp",
+      "fullName": "DeusData/codebase-memory-mcp",
+      "description": "Local code intelligence for developers and AI agents. Connect code, docs and infrastructure in a persistent graph, with CBM Lens, MCP tools, agent integrations and change-aware test selection.",
+      "stars": 50135,
+      "language": "C",
+      "topics": [
+        "aider",
+        "ast",
+        "claude-code",
+        "code-analysis",
+        "code-intelligence",
+        "codex",
+        "cursor",
+        "cypher",
+        "developer-tools",
+        "gemini-cli",
+        "graph-visualization",
+        "kilocode",
+        "knowledge-graph",
+        "mcp",
+        "mcp-server",
+        "model-context-protocol",
+        "opencode",
+        "sqlite",
+        "tree-sitter",
+        "windsurf"
+      ],
+      "pushedAt": "2026-12-18T04:13:42Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:developer-tools",
+        "keyword:ship gate",
+        "keyword:error contract",
+        "keyword:oss standards"
+      ],
+      "score": 65,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 15,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/DeusData/codebase-memory-mcp"
+    },
+    {
+      "owner": "alirezarezvani",
+      "repo": "claude-skills",
+      "fullName": "alirezarezvani/claude-skills",
+      "description": "410 Claude Code skills & agent skills & plugins (120+ Agents, custom commands, 410+ skills, customizable references, scripts)for Claude Code, Codex, Gemini CLI, Cursor, and 8 more coding agents — engi",
+      "stars": 31402,
+      "language": "Python",
+      "topics": [
+        "agent-plugins",
+        "agent-skills",
+        "agentic-ai",
+        "ai-coding-agent",
+        "anthropic-claude",
+        "claude-ai",
+        "claude-code",
+        "claude-code-plugins",
+        "claude-code-skills",
+        "claude-skills",
+        "codex-skills",
+        "coding-agent-plugins",
+        "cursor-skills",
+        "developer-tools",
+        "gemini-cli-skills",
+        "openai-codex",
+        "openclaw",
+        "openclaw-plugins",
+        "openclaw-skills",
+        "prompt-engineering"
+      ],
+      "pushedAt": "2026-12-05T05:05:04Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:developer-tools"
+      ],
+      "score": 64,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 19,
+        "starTier": 15,
+        "fitScore": 15,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/alirezarezvani/claude-skills"
+    },
+    {
+      "owner": "rtk-ai",
+      "repo": "rtk",
+      "fullName": "rtk-ai/rtk",
+      "description": "CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero dependencies",
+      "stars": 90265,
+      "language": "Rust",
+      "topics": [
+        "agentic-coding",
+        "ai-coding",
+        "anthropic",
+        "claude-code",
+        "cli",
+        "command-line-tool",
+        "cost-reduction",
+        "developer-tools",
+        "llm",
+        "open-source",
+        "productivity",
+        "rust",
+        "token-optimization"
+      ],
+      "pushedAt": "2026-12-18T10:51:40Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:developer-tools",
+        "keyword:repo audit"
+      ],
+      "score": 60,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 10,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/rtk-ai/rtk"
+    },
+    {
+      "owner": "sickn33",
+      "repo": "agentic-awesome-skills",
+      "fullName": "sickn33/agentic-awesome-skills",
+      "description": "3,823+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",
+      "stars": 51715,
+      "language": "Python",
+      "topics": [
+        "agent-skills",
+        "agentic-skills",
+        "ai-agent-skills",
+        "ai-agents",
+        "ai-coding",
+        "ai-workflows",
+        "antigravity",
+        "antigravity-skills",
+        "claude-code",
+        "claude-code-skills",
+        "codex-cli",
+        "codex-skills",
+        "cursor",
+        "cursor-skills",
+        "developer-tools",
+        "gemini-cli",
+        "gemini-skills",
+        "kiro",
+        "mcp",
+        "skill-library"
+      ],
+      "pushedAt": "2026-12-18T13:47:49Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:developer-tools",
+        "keyword:ship gate",
+        "keyword:error contract",
+        "keyword:oss standards"
+      ],
+      "score": 60,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 10,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/sickn33/agentic-awesome-skills"
+    },
+    {
+      "owner": "files-community",
+      "repo": "Files",
+      "fullName": "files-community/Files",
+      "description": "A modern file manager that helps users organize their files and folders.",
+      "stars": 47335,
+      "language": "C#",
+      "topics": [
+        "alternatives",
+        "csharp",
+        "customization",
+        "developer-tools",
+        "dotnet",
+        "file-manager",
+        "files",
+        "fluent",
+        "fluent-design",
+        "git",
+        "good-first-issue",
+        "power-user",
+        "productivity",
+        "utilities",
+        "winappsdk",
+        "windows",
+        "windows-10",
+        "windows-11",
+        "winui",
+        "xaml"
+      ],
+      "pushedAt": "2026-12-17T23:14:06Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:developer-tools"
+      ],
+      "score": 60,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 10,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/files-community/Files"
+    },
+    {
+      "owner": "CorentinTh",
+      "repo": "it-tools",
+      "fullName": "CorentinTh/it-tools",
+      "description": "Collection of handy online tools for developers, with great UX. ",
+      "stars": 41525,
+      "language": "Vue",
+      "topics": [
+        "converter",
+        "developer-productivity",
+        "developer-tools",
+        "frontend",
+        "javascript",
+        "productivity",
+        "tool",
+        "tools",
+        "typescript",
+        "vuejs",
+        "website"
+      ],
+      "pushedAt": "2026-12-17T20:11:25Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:developer-tools"
+      ],
+      "score": 60,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 10,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/CorentinTh/it-tools"
+    },
+    {
+      "owner": "appsmithorg",
+      "repo": "appsmith",
+      "fullName": "appsmithorg/appsmith",
+      "description": "Platform to build admin panels, internal tools, and dashboards. Integrates with 25+ databases and any API.",
+      "stars": 41393,
+      "language": "TypeScript",
+      "topics": [
+        "admin-dashboard",
+        "admin-panels",
+        "app-builder",
+        "automation",
+        "crud",
+        "custom-internal",
+        "developer-tools",
+        "gui",
+        "gui-application",
+        "hacktoberfest",
+        "internal-tools",
+        "java",
+        "javascript",
+        "low-code",
+        "low-code-framework",
+        "react",
+        "self-hosted",
+        "typescript",
+        "webdevelopment",
+        "workflows"
+      ],
+      "pushedAt": "2026-12-18T14:37:11Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:developer-tools"
+      ],
+      "score": 60,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 10,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/appsmithorg/appsmith"
+    },
+    {
+      "owner": "JCodesMore",
+      "repo": "ai-website-cloner-template",
+      "fullName": "JCodesMore/ai-website-cloner-template",
+      "description": "Clone any website with one command using AI coding agents",
+      "stars": 41299,
+      "language": "TypeScript",
+      "topics": [
+        "ai",
+        "ai-agents",
+        "ai-tools",
+        "automation",
+        "boilerplate",
+        "claude",
+        "claude-code",
+        "clone",
+        "developer-tools",
+        "nextjs",
+        "react",
+        "reverse-engineering",
+        "shadcn-ui",
+        "skills",
+        "tailwindcss",
+        "template",
+        "typescript",
+        "web-scraping",
+        "website-clone"
+      ],
+      "pushedAt": "2026-12-18T07:29:16Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:developer-tools"
+      ],
+      "score": 60,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 10,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/JCodesMore/ai-website-cloner-template"
+    },
+    {
+      "owner": "google",
+      "repo": "elephant-goldfish-model",
+      "fullName": "google/elephant-goldfish-model",
+      "description": "Open-source plugin for designing and reviewing software with agents",
+      "stars": 27560,
+      "language": "Python",
+      "topics": [
+        "agent-skills",
+        "ai-agents",
+        "antigravity",
+        "claude-code",
+        "claude-code-plugin",
+        "claude-skills",
+        "codex",
+        "codex-plugin",
+        "coding-agents",
+        "context-engineering",
+        "developer-tools",
+        "gemini",
+        "llm",
+        "multi-agent",
+        "prompt-engineering",
+        "spec-driven-development"
+      ],
+      "pushedAt": "2026-12-18T14:18:20Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:developer-tools"
+      ],
+      "score": 60,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 10,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/google/elephant-goldfish-model"
+    },
+    {
+      "owner": "d2lang",
+      "repo": "d2",
+      "fullName": "d2lang/d2",
+      "description": "D2 is a modern diagram scripting language that turns text to diagrams.",
+      "stars": 26251,
+      "language": "Go",
+      "topics": [
+        "developer-tools",
+        "diagramming",
+        "diagrams",
+        "go",
+        "golang",
+        "software-architecture",
+        "text-to-diagram"
+      ],
+      "pushedAt": "2026-12-18T14:29:44Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:developer-tools"
+      ],
+      "score": 60,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 10,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/d2lang/d2"
+    },
+    {
+      "owner": "rust-av",
+      "repo": "Av1an",
+      "fullName": "rust-av/Av1an",
+      "description": "Cross-platform command-line AV1 / VP9 / HEVC / H264  encoding framework with per scene quality encoding",
+      "stars": 2025,
+      "language": "Rust",
+      "topics": [
+        "aomenc",
+        "av1",
+        "av1-encoders",
+        "docker",
+        "docker-container",
+        "encoder",
+        "ffmpeg",
+        "hevc",
+        "quality",
+        "rav1e",
+        "rust",
+        "scenes",
+        "svt-av1",
+        "target-quality",
+        "video",
+        "vp9",
+        "x265"
+      ],
+      "pushedAt": "2026-12-08T10:03:55Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:quality"
+      ],
+      "score": 59,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 19,
+        "starTier": 15,
+        "fitScore": 10,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/rust-av/Av1an"
+    },
+    {
+      "owner": "javierbrea",
+      "repo": "eslint-plugin-boundaries",
+      "fullName": "javierbrea/eslint-plugin-boundaries",
+      "description": "Enforce architectural boundaries in your JavaScript and TypeScript projects",
+      "stars": 1034,
+      "language": "TypeScript",
+      "topics": [
+        "architectural-patterns",
+        "architecture",
+        "dependencies",
+        "dependency",
+        "eslint",
+        "eslint-plugin",
+        "eslint-rules",
+        "eslintplugin",
+        "import",
+        "quality"
+      ],
+      "pushedAt": "2026-12-01T01:48:06Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:quality"
+      ],
+      "score": 59,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 19,
+        "starTier": 15,
+        "fitScore": 10,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/javierbrea/eslint-plugin-boundaries"
+    },
+    {
+      "owner": "spatie",
+      "repo": "checklist-going-live",
+      "fullName": "spatie/checklist-going-live",
+      "description": "The checklist that is used when a project is going live",
+      "stars": 1537,
+      "language": null,
+      "topics": [
+        "checklist",
+        "live",
+        "production",
+        "project",
+        "webdevelopment"
+      ],
+      "pushedAt": "2026-10-22T14:57:28Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:checklist"
+      ],
+      "score": 57,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 17,
+        "starTier": 15,
+        "fitScore": 10,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/spatie/checklist-going-live"
+    },
+    {
+      "owner": "affaan-m",
+      "repo": "ECC",
+      "fullName": "affaan-m/ECC",
+      "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+      "stars": 324594,
+      "language": "JavaScript",
+      "topics": [
+        "ai-agents",
+        "anthropic",
+        "claude",
+        "claude-code",
+        "developer-tools",
+        "llm",
+        "mcp",
+        "productivity"
+      ],
+      "pushedAt": "2026-12-18T14:21:42Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:developer-tools",
+        "keyword:ship gate",
+        "keyword:release checklist",
+        "keyword:error contract",
+        "keyword:oss standards",
+        "keyword:repo audit"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/affaan-m/ECC"
+    },
+    {
+      "owner": "DietrichGebert",
+      "repo": "ponytail",
+      "fullName": "DietrichGebert/ponytail",
+      "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
+      "stars": 215820,
+      "language": "JavaScript",
+      "topics": [
+        "agent-skills",
+        "ai-agents",
+        "claude",
+        "claude-code",
+        "claude-code-plugin",
+        "cursor-rules",
+        "developer-tools",
+        "llm",
+        "prompt-engineering",
+        "yagni"
+      ],
+      "pushedAt": "2026-12-14T17:44:57Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:developer-tools",
+        "keyword:repo audit"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/DietrichGebert/ponytail"
+    },
+    {
+      "owner": "Graphify-Labs",
+      "repo": "graphify",
+      "fullName": "Graphify-Labs/graphify",
+      "description": "Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Cursor, Codex, and Gemini CLI: local deterministic AST parsing, e",
+      "stars": 162347,
+      "language": "Python",
+      "topics": [
+        "ai-agents",
+        "antigravity",
+        "ast",
+        "claude-code",
+        "code-analysis",
+        "code-search",
+        "codex",
+        "cursor",
+        "developer-tools",
+        "gemini",
+        "graphify",
+        "graphrag",
+        "knowledge-graph",
+        "leiden",
+        "llm",
+        "mcp",
+        "openclaw",
+        "rag",
+        "skills",
+        "tree-sitter"
+      ],
+      "pushedAt": "2026-12-18T09:30:57Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:developer-tools"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/Graphify-Labs/graphify"
+    },
+    {
+      "owner": "JuliusBrussee",
+      "repo": "caveman",
+      "fullName": "JuliusBrussee/caveman",
+      "description": "why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+      "stars": 127435,
+      "language": "Go",
+      "topics": [
+        "ai",
+        "anthropic",
+        "caveman",
+        "claude",
+        "claude-code",
+        "llm",
+        "meme",
+        "prompt-engineering",
+        "skill",
+        "tokens"
+      ],
+      "pushedAt": "2026-12-16T05:14:27Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "keyword:ship gate"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 0,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 20,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/JuliusBrussee/caveman"
+    },
+    {
+      "owner": "tt-a1i",
+      "repo": "archify",
+      "fullName": "tt-a1i/archify",
+      "description": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Curso",
+      "stars": 112062,
+      "language": "JavaScript",
+      "topics": [
+        "agent-skills",
+        "ai-agents",
+        "architecture-diagram",
+        "claude-code",
+        "claude-skills",
+        "code-analysis",
+        "codex",
+        "coding-agents",
+        "deepseek-harness",
+        "developer-tools",
+        "diagrams",
+        "diagrams-as-code",
+        "dsh-plugin",
+        "flowchart",
+        "llm",
+        "mermaid",
+        "opencode",
+        "software-architecture",
+        "system-design",
+        "visualization"
+      ],
+      "pushedAt": "2026-12-18T14:21:13Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:developer-tools",
+        "keyword:release checklist",
+        "keyword:error contract"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/tt-a1i/archify"
+    },
+    {
+      "owner": "OpenMontageInc",
+      "repo": "OpenMontage",
+      "fullName": "OpenMontageInc/OpenMontage",
+      "description": "Create and edit videos with AI agents. OpenMontage is an open-source video production system that turns plain-language prompts into complete videos, from scripting and animation to voiceovers, editing",
+      "stars": 89448,
+      "language": "Python",
+      "topics": [
+        "agent",
+        "agentic-ai",
+        "ai",
+        "claude",
+        "copilot",
+        "cursor",
+        "elevenlabs",
+        "ffmpeg",
+        "flux",
+        "image-generation",
+        "open-source",
+        "openai",
+        "python",
+        "remotion",
+        "stable-diffusion",
+        "text-to-speech",
+        "text-to-video",
+        "video-generation",
+        "video-production"
+      ],
+      "pushedAt": "2026-12-17T17:16:34Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "keyword:ship gate",
+        "keyword:release checklist",
+        "keyword:repo audit"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 0,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 20,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/OpenMontageInc/OpenMontage"
+    },
+    {
+      "owner": "headroomlabs-ai",
+      "repo": "headroom",
+      "fullName": "headroomlabs-ai/headroom",
+      "description": "Compress tool outputs, logs, files, and RAG chunks before they reach the LLM. 20% fewer tokens for coding agents, 60-95% fewer tokens for JSON, same answers. Library, proxy, MCP server.",
+      "stars": 82264,
+      "language": "Python",
+      "topics": [
+        "agent",
+        "ai",
+        "anthropic",
+        "claude-code",
+        "compression",
+        "context-engineering",
+        "context-window",
+        "cursor",
+        "fastapi",
+        "langchain",
+        "llm",
+        "mcp",
+        "openai",
+        "prompt-engineering",
+        "proxy",
+        "python",
+        "rag",
+        "token-optimization",
+        "tokens",
+        "typescript"
+      ],
+      "pushedAt": "2026-12-18T14:13:08Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "keyword:error contract"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 0,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 20,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/headroomlabs-ai/headroom"
+    },
+    {
+      "owner": "ComposioHQ",
+      "repo": "awesome-claude-skills",
+      "fullName": "ComposioHQ/awesome-claude-skills",
+      "description": "A curated list of awesome Claude Skills, resources, and tools for customizing Claude AI workflows",
+      "stars": 81851,
+      "language": "Python",
+      "topics": [
+        "agent-skills",
+        "ai-agents",
+        "antigravity",
+        "automation",
+        "claude",
+        "claude-code",
+        "codex",
+        "composio",
+        "cursor",
+        "developer-tools",
+        "gemini-cli",
+        "mcp",
+        "openai-codex",
+        "rube",
+        "saas",
+        "skill",
+        "workflow-automation"
+      ],
+      "pushedAt": "2026-09-18T07:16:11Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:developer-tools",
+        "keyword:release checklist",
+        "keyword:repo audit"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 15,
+        "starTier": 15,
+        "fitScore": 10,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/ComposioHQ/awesome-claude-skills"
+    },
+    {
+      "owner": "hoppscotch",
+      "repo": "hoppscotch",
+      "fullName": "hoppscotch/hoppscotch",
+      "description": "Open-Source API Development Ecosystem • https://hoppscotch.io • Offline, On-Prem & Cloud • Web, Desktop & CLI • Open-Source Alternative to Postman, Insomnia",
+      "stars": 81145,
+      "language": "TypeScript",
+      "topics": [
+        "api",
+        "api-client",
+        "api-rest",
+        "api-testing",
+        "developer-tools",
+        "graphql",
+        "http",
+        "http-client",
+        "pwa",
+        "rest",
+        "rest-api",
+        "spa",
+        "testing",
+        "testing-tools",
+        "tools",
+        "vue",
+        "vuejs",
+        "websocket"
+      ],
+      "pushedAt": "2026-12-14T13:53:22Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:developer-tools"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/hoppscotch/hoppscotch"
+    },
+    {
+      "owner": "ayghri",
+      "repo": "i-have-adhd",
+      "fullName": "ayghri/i-have-adhd",
+      "description": "A skill to stop your coding agent from burying the answer. ADHD-friendly output.",
+      "stars": 66993,
+      "language": "Python",
+      "topics": [
+        "adhd",
+        "claude-",
+        "claude-code-plugin",
+        "claude-skills",
+        "developer-tools",
+        "productivity"
+      ],
+      "pushedAt": "2026-12-10T06:09:59Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:developer-tools"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/ayghri/i-have-adhd"
+    },
+    {
+      "owner": "agno-agi",
+      "repo": "agno",
+      "fullName": "agno-agi/agno",
+      "description": "The proactive agent platform",
+      "stars": 43549,
+      "language": "Python",
+      "topics": [
+        "agents",
+        "ai",
+        "ai-agents",
+        "developer-tools",
+        "python"
+      ],
+      "pushedAt": "2026-12-18T12:42:03Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:developer-tools"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/agno-agi/agno"
+    },
+    {
+      "owner": "codewhale-hq",
+      "repo": "Codewhale",
+      "fullName": "codewhale-hq/Codewhale",
+      "description": "Open-source Rust coding agent for terminal, web, and desktop. Any model, multi-agent fleets, MCP & plugins, OS sandboxing, and session receipts.",
+      "stars": 41272,
+      "language": "Rust",
+      "topics": [
+        "agent-client-protocol",
+        "agent-orchestration",
+        "ai-agent",
+        "ai-coding",
+        "cli",
+        "coding-agent",
+        "deepseek",
+        "developer-tools",
+        "llm",
+        "local-llm",
+        "mcp",
+        "multi-agent",
+        "ollama",
+        "open-source",
+        "openai-compatible",
+        "rust",
+        "terminal",
+        "tui"
+      ],
+      "pushedAt": "2026-12-18T12:33:53Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:developer-tools"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/codewhale-hq/Codewhale"
+    },
+    {
+      "owner": "koalaman",
+      "repo": "shellcheck",
+      "fullName": "koalaman/shellcheck",
+      "description": "ShellCheck, a static analysis tool for shell scripts",
+      "stars": 40484,
+      "language": "Haskell",
+      "topics": [
+        "bash",
+        "developer-tools",
+        "haskell",
+        "linter",
+        "shell",
+        "static-analysis"
+      ],
+      "pushedAt": "2026-12-09T15:10:54Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:developer-tools"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/koalaman/shellcheck"
+    },
+    {
+      "owner": "jackwener",
+      "repo": "OpenCLI",
+      "fullName": "jackwener/OpenCLI",
+      "description": "Make Any Website your CLI & automate your logged-in Chrome for AI agents (Claude Code, Cursor, MCP). 170+ built-in site adapters + general browser primitives.",
+      "stars": 33605,
+      "language": "JavaScript",
+      "topics": [
+        "agent-browser",
+        "ai-agent",
+        "ai-agents",
+        "ai-tools",
+        "automation",
+        "browser-automation",
+        "browser-use",
+        "chrome-extension",
+        "claude-code",
+        "cli",
+        "cursor",
+        "developer-tools",
+        "mcp",
+        "opencli",
+        "playwright",
+        "web-automation"
+      ],
+      "pushedAt": "2026-12-16T12:21:50Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:developer-tools"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/jackwener/OpenCLI"
+    },
+    {
+      "owner": "QwenLM",
+      "repo": "qwen-code",
+      "fullName": "QwenLM/qwen-code",
+      "description": "Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model (OpenAI/Anthropic/Gemini/Qwen) & SDK.",
+      "stars": 31459,
+      "language": "TypeScript",
+      "topics": [
+        "agentic",
+        "ai",
+        "ai-agent",
+        "ai-coding",
+        "cli",
+        "coding-agent",
+        "developer-tools",
+        "llm",
+        "mcp",
+        "qwen",
+        "terminal",
+        "typescript"
+      ],
+      "pushedAt": "2026-12-18T14:28:20Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:developer-tools"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/QwenLM/qwen-code"
+    },
+    {
+      "owner": "OthmanAdi",
+      "repo": "planning-with-files",
+      "fullName": "OthmanAdi/planning-with-files",
+      "description": "Planning with Files (PWF) is a Markdown planning skill for AI coding agents. Resume work after a context reset, keep parallel tasks separate and record what was tested. Works with Claude Code, Codex, ",
+      "stars": 28662,
+      "language": "Shell",
+      "topics": [
+        "agent-skills",
+        "autonomous-agents",
+        "claude",
+        "claude-code",
+        "claude-code-skills",
+        "claude-skills",
+        "codex",
+        "coding-agent",
+        "context-engineering",
+        "context-rot",
+        "cursor",
+        "github-copilot",
+        "hermes-plugin",
+        "hermes-skill",
+        "llm-agents",
+        "long-running-agents",
+        "manus",
+        "multi-agent-systems",
+        "planning",
+        "session-recovery"
+      ],
+      "pushedAt": "2026-12-17T04:56:50Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "keyword:oss standards"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 0,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 20,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/OthmanAdi/planning-with-files"
+    },
+    {
+      "owner": "getpaseo",
+      "repo": "paseo",
+      "fullName": "getpaseo/paseo",
+      "description": "Orchestrate multiple coding agents from desktop and mobile",
+      "stars": 28389,
+      "language": "TypeScript",
+      "topics": [
+        "ade",
+        "agents",
+        "android",
+        "claude-code",
+        "codex",
+        "copilot",
+        "developer-tools",
+        "hermes",
+        "ios",
+        "linux",
+        "mobile",
+        "opencode",
+        "orchestration",
+        "pi",
+        "windows"
+      ],
+      "pushedAt": "2026-12-18T14:38:11Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:developer-tools"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/getpaseo/paseo"
+    },
+    {
+      "owner": "responsively-org",
+      "repo": "responsively-app",
+      "fullName": "responsively-org/responsively-app",
+      "description": "A modified web browser that helps in responsive web development. A web developer's must have dev-tool.",
+      "stars": 25637,
+      "language": "TypeScript",
+      "topics": [
+        "contributions-welcome",
+        "desktop-app",
+        "developer-tools",
+        "electron",
+        "good-first-issue",
+        "hacktoberfest",
+        "javascript",
+        "opensource-alternative",
+        "react",
+        "redux",
+        "responsive",
+        "responsive-web-design",
+        "web-development"
+      ],
+      "pushedAt": "2026-12-16T10:09:55Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:developer-tools"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/responsively-org/responsively-app"
+    },
+    {
+      "owner": "KKKKhazix",
+      "repo": "khazix-skills",
+      "fullName": "KKKKhazix/khazix-skills",
+      "description": "数字生命卡兹克开源的 AI Skills 合集 | agent-cast（多模型协作）、leader、storage-analyzer、aihot、neat-freak、hv-analysis、khazix-writer — Claude Code, Codex & 40+ agents",
+      "stars": 24205,
+      "language": "Python",
+      "topics": [
+        "agent-skills",
+        "ai-agents",
+        "claude",
+        "claude-code",
+        "codex",
+        "developer-tools",
+        "llm",
+        "skills",
+        "vibe-coding"
+      ],
+      "pushedAt": "2026-12-09T21:52:01Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:developer-tools"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/KKKKhazix/khazix-skills"
+    },
+    {
+      "owner": "nunomaduro",
+      "repo": "phpinsights",
+      "fullName": "nunomaduro/phpinsights",
+      "description": "🔰 Instant PHP quality checks from your console",
+      "stars": 5651,
+      "language": "PHP",
+      "topics": [
+        "analytics",
+        "architecture",
+        "cli",
+        "code",
+        "complexity",
+        "console",
+        "cs",
+        "hacktoberfest",
+        "php",
+        "quality",
+        "static",
+        "style",
+        "tool"
+      ],
+      "pushedAt": "2026-12-15T11:04:04Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:quality"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/nunomaduro/phpinsights"
+    },
+    {
+      "owner": "qltysh",
+      "repo": "qlty",
+      "fullName": "qltysh/qlty",
+      "description": "💎 Code quality CLI for universal linting, auto-formatting, security scanning, and maintainability",
+      "stars": 3253,
+      "language": "C",
+      "topics": [
+        "code-quality",
+        "formatter",
+        "linter",
+        "quality",
+        "static-analysis"
+      ],
+      "pushedAt": "2026-12-18T12:31:14Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:quality"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/qltysh/qlty"
+    },
+    {
+      "owner": "usertour",
+      "repo": "usertour",
+      "fullName": "usertour/usertour",
+      "description": "Usertour is an open-source user onboarding platform. It allows you to create in-app product tours, checklists, and surveys in minutes—effortlessly and with full control.The open-source alternative to ",
+      "stars": 2348,
+      "language": "TypeScript",
+      "topics": [
+        "announcements",
+        "appcues",
+        "chameleon",
+        "checklist",
+        "in-app",
+        "nps",
+        "onboarding",
+        "pendo",
+        "surveys",
+        "tooltips",
+        "tour",
+        "userflow",
+        "userpilot",
+        "walkme"
+      ],
+      "pushedAt": "2026-12-17T06:40:51Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:checklist"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/usertour/usertour"
+    },
+    {
+      "owner": "SonarSource",
+      "repo": "sonar-java",
+      "fullName": "SonarSource/sonar-java",
+      "description": ":coffee: SonarSource Static Analyzer for Java Code Quality and Security",
+      "stars": 1222,
+      "language": "Java",
+      "topics": [
+        "analysis",
+        "analyzer",
+        "java",
+        "language-team",
+        "quality",
+        "sonarcloud",
+        "sonarlint",
+        "sonarqube",
+        "static-analysis",
+        "static-analyzer",
+        "static-code-analysis"
+      ],
+      "pushedAt": "2026-12-18T13:57:32Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:quality"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/SonarSource/sonar-java"
+    },
+    {
+      "owner": "thedaviddias",
+      "repo": "Front-End-Checklist",
+      "fullName": "thedaviddias/Front-End-Checklist",
+      "description": "🗂 The essential checklist for modern web development, for humans and AI agents",
+      "stars": 75044,
+      "language": "MDX",
+      "topics": [
+        "ai-agent",
+        "ai-agents",
+        "checklist",
+        "css",
+        "front-end-developer-tool",
+        "front-end-development",
+        "frontend",
+        "guidelines",
+        "html",
+        "javascript",
+        "lists",
+        "reference",
+        "resources",
+        "rules",
+        "web-development"
+      ],
+      "pushedAt": "2026-12-06T02:09:53Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:checklist",
+        "keyword:error contract",
+        "keyword:repo audit"
+      ],
+      "score": 54,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 19,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/thedaviddias/Front-End-Checklist"
+    },
+    {
+      "owner": "herdrdev",
+      "repo": "herdr",
+      "fullName": "herdrdev/herdr",
+      "description": "the runtime your coding agents live on",
+      "stars": 55831,
+      "language": "Rust",
+      "topics": [
+        "agent",
+        "agent-orchestration",
+        "ai",
+        "ai-agents",
+        "claude-code",
+        "cli",
+        "codex",
+        "coding-agents",
+        "developer-tools",
+        "devtools",
+        "multiplexer",
+        "rust",
+        "terminal",
+        "terminal-multiplexer",
+        "terminal-ui",
+        "tmux",
+        "tui",
+        "workspace-manager"
+      ],
+      "pushedAt": "2026-12-05T21:06:12Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:developer-tools"
+      ],
+      "score": 54,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 19,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/herdrdev/herdr"
+    },
+    {
+      "owner": "ashishpatel26",
+      "repo": "500-AI-Agents-Projects",
+      "fullName": "ashishpatel26/500-AI-Agents-Projects",
+      "description": "The 500 AI Agents Projects is a curated collection of AI agent use cases across various industries. It showcases practical applications and provides links to open-source projects for implementation, i",
+      "stars": 41386,
+      "language": "Python",
+      "topics": [
+        "ai-agents",
+        "genai"
+      ],
+      "pushedAt": "2026-11-24T10:35:47Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "keyword:error contract"
+      ],
+      "score": 54,
+      "scoreBreakdown": {
+        "topicMatch": 0,
+        "keywordMatch": 0,
+        "activityRecency": 19,
+        "starTier": 15,
+        "fitScore": 20,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/ashishpatel26/500-AI-Agents-Projects"
+    },
+    {
+      "owner": "continuedev",
+      "repo": "continue",
+      "fullName": "continuedev/continue",
+      "description": "open-source coding agent",
+      "stars": 36700,
+      "language": "TypeScript",
+      "topics": [
+        "agent",
+        "ai",
+        "cli",
+        "developer-tools",
+        "open-source"
+      ],
+      "pushedAt": "2026-12-09T10:05:43Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:developer-tools"
+      ],
+      "score": 54,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 19,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/continuedev/continue"
+    },
+    {
+      "owner": "thedaviddias",
+      "repo": "Front-End-Performance-Checklist",
+      "fullName": "thedaviddias/Front-End-Performance-Checklist",
+      "description": "🎮 The only Front-End Performance Checklist that runs faster than the others",
+      "stars": 17401,
+      "language": null,
+      "topics": [
+        "checklist",
+        "css",
+        "front-end-developer-tool",
+        "front-end-development",
+        "frontend",
+        "guidelines",
+        "html",
+        "javascript",
+        "lists",
+        "performance",
+        "performance-metrics",
+        "reference",
+        "resources",
+        "web-development"
+      ],
+      "pushedAt": "2026-12-01T04:19:37Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:checklist"
+      ],
+      "score": 54,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 19,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/thedaviddias/Front-End-Performance-Checklist"
+    },
+    {
+      "owner": "abhivaikar",
+      "repo": "howtheytest",
+      "fullName": "abhivaikar/howtheytest",
+      "description": "A collection of public resources about how software companies test their software",
+      "stars": 6895,
+      "language": "TypeScript",
+      "topics": [
+        "companies",
+        "culture",
+        "knowledge",
+        "knowledge-sharing",
+        "quality",
+        "quality-engineering",
+        "software-quality",
+        "software-testing",
+        "test-engineering",
+        "testing",
+        "testing-practices"
+      ],
+      "pushedAt": "2026-11-13T08:33:00Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:quality"
+      ],
+      "score": 53,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 18,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/abhivaikar/howtheytest"
+    },
+    {
+      "owner": "0x6d69636b",
+      "repo": "windows_hardening",
+      "fullName": "0x6d69636b/windows_hardening",
+      "description": "HardeningKitty and Windows Hardening Settings",
+      "stars": 2686,
+      "language": "PowerShell",
+      "topics": [
+        "audit",
+        "blueteam",
+        "bsi",
+        "checklist",
+        "cis",
+        "compliance",
+        "defense",
+        "hardening",
+        "powershell",
+        "registry",
+        "security",
+        "security-baseline",
+        "sisyphus",
+        "stig",
+        "windows",
+        "windows-10",
+        "windows-11",
+        "windows-hardening",
+        "windows-server"
+      ],
+      "pushedAt": "2026-11-18T17:29:35Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:checklist"
+      ],
+      "score": 53,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 18,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/0x6d69636b/windows_hardening"
+    },
+    {
+      "owner": "hardisgroupcom",
+      "repo": "sfdx-hardis",
+      "fullName": "hardisgroupcom/sfdx-hardis",
+      "description": "French-army-knife Toolbox for Salesforce. Orchestrates base commands and assist users with interactive wizards to make much more than native Salesforce CLI + Allows you to define a complete CI/CD Pipe",
+      "stars": 449,
+      "language": "TypeScript",
+      "topics": [
+        "agentforce",
+        "ai",
+        "apex",
+        "automation",
+        "cicd",
+        "code-quality",
+        "data-loader",
+        "deployment",
+        "devops",
+        "documentation",
+        "grafana",
+        "monitoring",
+        "plugin",
+        "quality",
+        "salesforce",
+        "salesforce-api",
+        "salesforce-developers",
+        "salesforce-lightning",
+        "salesforce-metadata",
+        "sfdx"
+      ],
+      "pushedAt": "2026-12-18T13:17:58Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:quality"
+      ],
+      "score": 53,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 13,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/hardisgroupcom/sfdx-hardis"
+    },
+    {
+      "owner": "vividus-framework",
+      "repo": "vividus",
+      "fullName": "vividus-framework/vividus",
+      "description": "VIVIDUS is all in one test automation tool",
+      "stars": 414,
+      "language": "Java",
+      "topics": [
+        "bdd-style-testing-framework",
+        "hacktoberfest",
+        "infrastructure",
+        "quality",
+        "quality-assurance",
+        "test-automation",
+        "testing-framework",
+        "testing-tools",
+        "vividus"
+      ],
+      "pushedAt": "2026-12-18T08:55:29Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:quality"
+      ],
+      "score": 53,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 13,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/vividus-framework/vividus"
+    },
+    {
+      "owner": "yegor256",
+      "repo": "qulice",
+      "fullName": "yegor256/qulice",
+      "description": "Quality Police for Java projects: aggregator of Checkstyle and PMD",
+      "stars": 329,
+      "language": "Java",
+      "topics": [
+        "checkstyle",
+        "checkstyle-plugin",
+        "java",
+        "maven",
+        "pmd",
+        "pmd-plugin",
+        "quality",
+        "static-analysis"
+      ],
+      "pushedAt": "2026-12-18T08:48:51Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:quality"
+      ],
+      "score": 53,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 13,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/yegor256/qulice"
+    },
+    {
+      "owner": "arch-go",
+      "repo": "arch-go",
+      "fullName": "arch-go/arch-go",
+      "description": "Architecture checks for Go projects",
+      "stars": 288,
+      "language": "Go",
+      "topics": [
+        "architecture",
+        "go",
+        "golang",
+        "quality",
+        "testing",
+        "testing-automation",
+        "testing-tools",
+        "tools"
+      ],
+      "pushedAt": "2026-12-14T21:34:33Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:quality"
+      ],
+      "score": 53,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 13,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/arch-go/arch-go"
+    },
+    {
+      "owner": "sdv-dev",
+      "repo": "SDMetrics",
+      "fullName": "sdv-dev/SDMetrics",
+      "description": "Metrics to evaluate quality and efficacy of synthetic datasets.",
+      "stars": 267,
+      "language": "Python",
+      "topics": [
+        "metrics",
+        "quality",
+        "synthetic-data"
+      ],
+      "pushedAt": "2026-12-14T00:37:44Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:quality"
+      ],
+      "score": 53,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 13,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/sdv-dev/SDMetrics"
+    },
+    {
+      "owner": "vargasbhavesh838",
+      "repo": "eastwest-fab-four",
+      "fullName": "vargasbhavesh838/eastwest-fab-four",
+      "description": "Eastwest Fab Four; Beatles-style virtual instrument for Windows desktop; four-piece drum kit emulation, vintage guitar and bass tones, and period-accurate microphone and amp models. Songwriters and pr",
+      "stars": 210,
+      "language": "Rust",
+      "topics": [
+        "audio",
+        "audio-plugin",
+        "beginner-eastwest-fab-four",
+        "eastwest",
+        "eastwest-fab",
+        "eastwest-fab-four",
+        "eastwest-fab-four-2026",
+        "eastwest-fab-four-basics",
+        "eastwest-fab-four-for-pc",
+        "eastwest-fab-four-tutorial",
+        "eastwest-hollywood-strings-cloud-features",
+        "eastwest-hollywood-strings-cloud-service",
+        "eastwest-pianos-platinum-2026",
+        "eastwest-play",
+        "eval",
+        "fab-four",
+        "hermes-agent",
+        "music-production",
+        "quality",
+        "vst"
+      ],
+      "pushedAt": "2026-12-17T16:51:10Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:quality"
+      ],
+      "score": 53,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 13,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/vargasbhavesh838/eastwest-fab-four"
+    },
+    {
+      "owner": "peakoss",
+      "repo": "anti-slop",
+      "fullName": "peakoss/anti-slop",
+      "description": "A GitHub action that detects and automatically closes low-quality and AI slop PRs.",
+      "stars": 899,
+      "language": "TypeScript",
+      "topics": [
+        "ai",
+        "ai-slop",
+        "ai-slop-detection",
+        "anti-slop",
+        "anti-spam",
+        "contributor-metrics",
+        "github",
+        "github-action",
+        "pull-request",
+        "pull-requests",
+        "quality",
+        "quality-check",
+        "quality-checker",
+        "quality-checks",
+        "quality-control",
+        "slop-detector",
+        "spam-detection",
+        "spam-filtering",
+        "spam-prevention"
+      ],
+      "pushedAt": "2026-12-01T19:55:59Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:quality"
+      ],
+      "score": 52,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 19,
+        "starTier": 13,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/peakoss/anti-slop"
+    },
+    {
+      "owner": "mgasiorowski",
+      "repo": "quality_mobile_apps",
+      "fullName": "mgasiorowski/quality_mobile_apps",
+      "description": "Tools, articles, etc. related to quality in mobile applications.",
+      "stars": 332,
+      "language": null,
+      "topics": [
+        "android",
+        "android-apps",
+        "android-testing",
+        "automation",
+        "ios",
+        "mobile",
+        "quality",
+        "software-testing",
+        "testing",
+        "testowanie",
+        "testowanie-mobilne",
+        "testowanie-oprogramowania",
+        "tools"
+      ],
+      "pushedAt": "2026-12-07T13:34:36Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:quality"
+      ],
+      "score": 52,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 19,
+        "starTier": 13,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/mgasiorowski/quality_mobile_apps"
+    },
+    {
+      "owner": "jfmengels",
+      "repo": "elm-review",
+      "fullName": "jfmengels/elm-review",
+      "description": "Analyzes Elm projects, to help find mistakes before your users find them.",
+      "stars": 287,
+      "language": "Elm",
+      "topics": [
+        "code-quality",
+        "elm",
+        "elm-lang",
+        "elm-review",
+        "linter",
+        "quality",
+        "static-code-analysis"
+      ],
+      "pushedAt": "2026-12-03T20:55:02Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:quality"
+      ],
+      "score": 52,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 19,
+        "starTier": 13,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/jfmengels/elm-review"
+    },
+    {
+      "owner": "NousResearch",
+      "repo": "hermes-agent",
+      "fullName": "NousResearch/hermes-agent",
+      "description": "The agent that grows with you",
+      "stars": 274141,
+      "language": "Python",
+      "topics": [
+        "ai",
+        "ai-agent",
+        "ai-agents",
+        "anthropic",
+        "chatgpt",
+        "claude",
+        "claude-code",
+        "codex",
+        "hermes",
+        "hermes-agent",
+        "llm",
+        "nous-research",
+        "openai"
+      ],
+      "pushedAt": "2026-12-18T14:38:05Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "keyword:repo audit"
+      ],
+      "score": 50,
+      "scoreBreakdown": {
+        "topicMatch": 0,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 15,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/NousResearch/hermes-agent"
+    },
+    {
+      "owner": "Leonxlnx",
+      "repo": "taste-skill",
+      "fullName": "Leonxlnx/taste-skill",
+      "description": "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages",
+      "stars": 130813,
+      "language": "JavaScript",
+      "topics": [
+        "agent-skills",
+        "ai-agents",
+        "anti-slop",
+        "claude-code",
+        "codex",
+        "cursor",
+        "design-system",
+        "frontend",
+        "landing-page",
+        "ui-design",
+        "web-design"
+      ],
+      "pushedAt": "2026-12-18T14:23:14Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "keyword:ship gate",
+        "keyword:repo audit"
+      ],
+      "score": 50,
+      "scoreBreakdown": {
+        "topicMatch": 0,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 15,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/Leonxlnx/taste-skill"
+    },
+    {
+      "owner": "Ebony-Vinyl",
+      "repo": "dsh-our-free-model",
+      "fullName": "Ebony-Vinyl/dsh-our-free-model",
+      "description": "在 dsh 里装上这个插件即可，无需登录、注册或填 API Key，就能使用包括 DeepSeek V4.1 Flash、Kimi K3 在内的前沿模型——完全免费，不限量。 All you do is install this plugin in dsh: no login, no sign-up, no API key — the frontier models are just there,",
+      "stars": 99610,
+      "language": "JavaScript",
+      "topics": [
+        "ai-agents",
+        "deepseek",
+        "deepseek-harness",
+        "developer-tools",
+        "dsh",
+        "dsh-plugin",
+        "free-model",
+        "llm",
+        "model-provider",
+        "openai-compatible"
+      ],
+      "pushedAt": "2026-12-18T09:48:59Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:developer-tools"
+      ],
+      "score": 50,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 0,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/Ebony-Vinyl/dsh-our-free-model"
+    },
+    {
+      "owner": "puppeteer",
+      "repo": "puppeteer",
+      "fullName": "puppeteer/puppeteer",
+      "description": "JavaScript API for Chrome and Firefox",
+      "stars": 95964,
+      "language": "TypeScript",
+      "topics": [
+        "automation",
+        "chrome",
+        "chromium",
+        "developer-tools",
+        "firefox",
+        "headless-chrome",
+        "node-module",
+        "testing",
+        "web"
+      ],
+      "pushedAt": "2026-12-18T13:44:33Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:developer-tools"
+      ],
+      "score": 50,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 0,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/puppeteer/puppeteer"
+    },
+    {
+      "owner": "OpenHands",
+      "repo": "OpenHands",
+      "fullName": "OpenHands/OpenHands",
+      "description": "🙌 OpenHands: AI-Driven Development",
+      "stars": 95824,
+      "language": "TypeScript",
+      "topics": [
+        "agent",
+        "artificial-intelligence",
+        "chatgpt",
+        "claude-ai",
+        "cli",
+        "developer-tools",
+        "gpt",
+        "llm",
+        "openai"
+      ],
+      "pushedAt": "2026-12-18T14:36:09Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:developer-tools"
+      ],
+      "score": 50,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 0,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/OpenHands/OpenHands"
+    },
+    {
+      "owner": "cheaper-inference",
+      "repo": "OmniRoute",
+      "fullName": "cheaper-inference/OmniRoute",
+      "description": "~11.8B free tokens a month. 516 providers, 78 with free access. 304 free models. One OpenAI-compatible endpoint. Smart routing, quota-aware fallback, caching, token compression, encrypted keys. Free a",
+      "stars": 94798,
+      "language": "TypeScript",
+      "topics": [
+        "a2a",
+        "ai-agents",
+        "ai-gateway",
+        "anthropic",
+        "claude",
+        "claude-code",
+        "cline",
+        "codex",
+        "copilot",
+        "cursor",
+        "deepseek",
+        "free-ai",
+        "gemini",
+        "kimi",
+        "llm-gateway",
+        "mcp",
+        "openai",
+        "openai-proxy",
+        "qwen",
+        "token-saver"
+      ],
+      "pushedAt": "2026-12-18T14:26:17Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "keyword:ship gate",
+        "keyword:release checklist",
+        "keyword:error contract",
+        "keyword:oss standards",
+        "keyword:repo audit"
+      ],
+      "score": 50,
+      "scoreBreakdown": {
+        "topicMatch": 0,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 15,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/cheaper-inference/OmniRoute"
+    },
+    {
+      "owner": "ruvnet",
+      "repo": "ruflo",
+      "fullName": "ruvnet/ruflo",
+      "description": "🌊 The original agent harness. Deploy intelligent multi-player swarms, coordinate autonomous workflows, and build conversational AI systems. Features adaptive memory, self-learning intelligence, feder",
+      "stars": 84659,
+      "language": "TypeScript",
+      "topics": [
+        "agent-memory",
+        "agent-orchestration",
+        "agentic-ai",
+        "agentic-workflow",
+        "ai-agents",
+        "autonomous-agents",
+        "claude",
+        "claude-code",
+        "codex",
+        "hnsw",
+        "mcp",
+        "mcp-server",
+        "multi-agent",
+        "multi-agent-systems",
+        "plugins",
+        "rvf",
+        "swarm",
+        "swarm-intelligence",
+        "typescript",
+        "vector-search"
+      ],
+      "pushedAt": "2026-12-18T07:30:19Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "keyword:ship gate",
+        "keyword:error contract",
+        "keyword:repo audit"
+      ],
+      "score": 50,
+      "scoreBreakdown": {
+        "topicMatch": 0,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 15,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/ruvnet/ruflo"
+    },
+    {
+      "owner": "mem0ai",
+      "repo": "mem0",
+      "fullName": "mem0ai/mem0",
+      "description": "The Memory Layer for AI Agents - Drop-in memory infrastructure for AI agents and apps. Context that persists. Built for production.",
+      "stars": 70682,
+      "language": "Python",
+      "topics": [
+        "agentic-memory",
+        "agentic-memory-system",
+        "agents",
+        "ai",
+        "ai-agents",
+        "chatgpt",
+        "genai",
+        "llm",
+        "long-term-memory",
+        "memory",
+        "memory-management",
+        "python",
+        "rag",
+        "state-management"
+      ],
+      "pushedAt": "2026-12-16T11:30:24Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "keyword:oss standards"
+      ],
+      "score": 50,
+      "scoreBreakdown": {
+        "topicMatch": 0,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 15,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/mem0ai/mem0"
+    },
+    {
+      "owner": "usebruno",
+      "repo": "bruno",
+      "fullName": "usebruno/bruno",
+      "description": "Opensource IDE For Exploring and Testing API's (lightweight alternative to Postman/Insomnia)",
+      "stars": 48914,
+      "language": "JavaScript",
+      "topics": [
+        "api-client",
+        "api-testing",
+        "automation",
+        "developer-tools",
+        "git",
+        "graphql-client",
+        "http-client",
+        "javascript",
+        "openapi",
+        "openapi3",
+        "opensource",
+        "rest-api",
+        "testing",
+        "testing-tools"
+      ],
+      "pushedAt": "2026-12-18T13:26:50Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:developer-tools"
+      ],
+      "score": 50,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 0,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/usebruno/bruno"
+    },
+    {
+      "owner": "streamlit",
+      "repo": "streamlit",
+      "fullName": "streamlit/streamlit",
+      "description": "Streamlit — The agent-native framework for data apps and dashboards.",
+      "stars": 46821,
+      "language": "Python",
+      "topics": [
+        "agents",
+        "business-intelligence",
+        "dashboards",
+        "data-analysis",
+        "data-apps",
+        "data-science",
+        "data-visualization",
+        "developer-tools",
+        "internal-tools",
+        "machine-learning",
+        "python",
+        "streamlit",
+        "web-apps"
+      ],
+      "pushedAt": "2026-12-18T14:28:27Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:developer-tools"
+      ],
+      "score": 50,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 0,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/streamlit/streamlit"
+    },
+    {
+      "owner": "sxyazi",
+      "repo": "yazi",
+      "fullName": "sxyazi/yazi",
+      "description": "💥 Blazing fast terminal file manager written in Rust, based on async I/O.",
+      "stars": 44169,
+      "language": "Rust",
+      "topics": [
+        "android",
+        "asyncio",
+        "cli",
+        "command-line",
+        "concurrency",
+        "cross-platform",
+        "developer-tools",
+        "file-explorer",
+        "file-manager",
+        "filesystem",
+        "linux",
+        "macos",
+        "neovim",
+        "productivity",
+        "rust",
+        "terminal",
+        "tui",
+        "vim",
+        "windows"
+      ],
+      "pushedAt": "2026-12-16T14:17:08Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:developer-tools"
+      ],
+      "score": 50,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 0,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/sxyazi/yazi"
+    },
+    {
+      "owner": "freeCodeCamp",
+      "repo": "devdocs",
+      "fullName": "freeCodeCamp/devdocs",
+      "description": "API Documentation Browser",
+      "stars": 39732,
+      "language": "Ruby",
+      "topics": [
+        "api-documentation",
+        "app",
+        "devdocs",
+        "developer-tools",
+        "docs",
+        "documentation",
+        "documentation-tool",
+        "offline",
+        "pwa"
+      ],
+      "pushedAt": "2026-12-16T05:53:40Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:developer-tools"
+      ],
+      "score": 50,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 0,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/freeCodeCamp/devdocs"
+    },
+    {
+      "owner": "lapce",
+      "repo": "lapce",
+      "fullName": "lapce/lapce",
+      "description": "Lightning-fast and Powerful Code Editor written in Rust",
+      "stars": 39240,
+      "language": "Rust",
+      "topics": [
+        "code-editor",
+        "developer-tools",
+        "rust",
+        "text-editor",
+        "vim"
+      ],
+      "pushedAt": "2026-12-18T11:53:38Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:developer-tools"
+      ],
+      "score": 50,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 0,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/lapce/lapce"
+    },
+    {
+      "owner": "mukul975",
+      "repo": "Anthropic-Cybersecurity-Skills",
+      "fullName": "mukul975/Anthropic-Cybersecurity-Skills",
+      "description": "817 structured cybersecurity skills for AI agents · Mapped to 6 frameworks: MITRE ATT&CK, NIST CSF 2.0, MITRE ATLAS, D3FEND, NIST AI RMF & MITRE F3 (Fight Fraud) · agentskills.io standard · Works with",
+      "stars": 37722,
+      "language": "Python",
+      "topics": [
+        "ai-agents",
+        "claude-code",
+        "cloud-security",
+        "cybersecurity",
+        "devsecops",
+        "ethical-hacking",
+        "incident-response",
+        "infosec",
+        "llm",
+        "malware-analysis",
+        "mcp",
+        "mitre-attack",
+        "nist-csf",
+        "osint",
+        "penetration-testing",
+        "red-team",
+        "security",
+        "security-automation",
+        "threat-hunting",
+        "threat-intelligence"
+      ],
+      "pushedAt": "2026-12-10T04:50:04Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "keyword:release checklist"
+      ],
+      "score": 50,
+      "scoreBreakdown": {
+        "topicMatch": 0,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 15,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills"
+    },
+    {
+      "owner": "refinedev",
+      "repo": "refine",
+      "fullName": "refinedev/refine",
+      "description": "A React Framework for building  internal tools, admin panels, dashboards & B2B apps with unmatched flexibility.",
+      "stars": 36154,
+      "language": "TypeScript",
+      "topics": [
+        "admin",
+        "admin-ui",
+        "ant-design",
+        "crud",
+        "developer-tools",
+        "frontend-framework",
+        "good-first-issue",
+        "graphql",
+        "hacktoberfest",
+        "headless",
+        "internal-tools",
+        "javascript",
+        "low-code",
+        "nestjs",
+        "nextjs",
+        "open-source-project",
+        "react",
+        "react-framework",
+        "react-hooks",
+        "typescript"
+      ],
+      "pushedAt": "2026-09-10T12:56:35Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:developer-tools"
+      ],
+      "score": 50,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 15,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/refinedev/refine"
+    },
+    {
+      "owner": "GoogleChrome",
+      "repo": "lighthouse",
+      "fullName": "GoogleChrome/lighthouse",
+      "description": "Automated auditing, performance metrics, and best practices for the web.",
+      "stars": 31391,
+      "language": "JavaScript",
+      "topics": [
+        "audit",
+        "best-practices",
+        "chrome-devtools",
+        "developer-tools",
+        "performance-analysis",
+        "performance-metrics",
+        "pwa",
+        "web"
+      ],
+      "pushedAt": "2026-12-18T01:07:08Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:developer-tools"
+      ],
+      "score": 50,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 0,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/GoogleChrome/lighthouse"
+    },
+    {
+      "owner": "reflex-dev",
+      "repo": "reflex",
+      "fullName": "reflex-dev/reflex",
+      "description": "🕸️ Web apps in pure Python 🐍",
+      "stars": 29093,
+      "language": "Python",
+      "topics": [
+        "dashboard",
+        "data-analysis",
+        "data-science",
+        "data-visualization",
+        "developer-tools",
+        "framework",
+        "fullstack",
+        "gui",
+        "open-source",
+        "python",
+        "webapp"
+      ],
+      "pushedAt": "2026-12-18T14:13:55Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:developer-tools"
+      ],
+      "score": 50,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 0,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/reflex-dev/reflex"
+    },
+    {
+      "owner": "voideditor",
+      "repo": "void",
+      "fullName": "voideditor/void",
+      "description": "",
+      "stars": 28693,
+      "language": "TypeScript",
+      "topics": [
+        "chatgpt",
+        "claude",
+        "copilot",
+        "cursor",
+        "developer-tools",
+        "editor",
+        "llm",
+        "open-source",
+        "openai",
+        "visual-studio-code",
+        "vscode",
+        "vscode-extension"
+      ],
+      "pushedAt": "2026-12-11T22:59:35Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:developer-tools"
+      ],
+      "score": 50,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 0,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/voideditor/void"
+    },
+    {
+      "owner": "zhw2590582",
+      "repo": "ArtPlayer",
+      "fullName": "zhw2590582/ArtPlayer",
+      "description": ":art: ArtPlayer.js is a modern and full featured HTML5 video player",
+      "stars": 4207,
+      "language": "JavaScript",
+      "topics": [
+        "contextmenu",
+        "danmu",
+        "highlight",
+        "html5",
+        "layers",
+        "player",
+        "quality",
+        "screenshot",
+        "subtitle",
+        "thumbnails",
+        "video"
+      ],
+      "pushedAt": "2026-12-18T02:37:47Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:quality"
+      ],
+      "score": 50,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 0,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/zhw2590582/ArtPlayer"
+    },
+    {
+      "owner": "troessner",
+      "repo": "reek",
+      "fullName": "troessner/reek",
+      "description": "Code smell detector for Ruby",
+      "stars": 4137,
+      "language": "Ruby",
+      "topics": [
+        "linters",
+        "parsing",
+        "quality",
+        "ruby",
+        "smell",
+        "smell-detector",
+        "smell-warnings",
+        "static-analysis"
+      ],
+      "pushedAt": "2026-12-12T13:21:40Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:quality"
+      ],
+      "score": 50,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 0,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/troessner/reek"
+    },
+    {
+      "owner": "vxcontrol",
+      "repo": "pentagi",
+      "fullName": "vxcontrol/pentagi",
+      "description": "Fully autonomous AI Agents system capable of performing complex penetration testing tasks",
+      "stars": 36499,
+      "language": "Go",
+      "topics": [
+        "ai-agents",
+        "ai-security-tool",
+        "anthropic",
+        "autonomous-agents",
+        "golang",
+        "gpt",
+        "graphql",
+        "multi-agent-system",
+        "offensive-security",
+        "open-source",
+        "openai",
+        "penetration-testing",
+        "penetration-testing-tools",
+        "react",
+        "security-automation",
+        "security-testing",
+        "security-tools",
+        "self-hosted"
+      ],
+      "pushedAt": "2026-12-08T04:02:16Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "keyword:error contract",
+        "keyword:oss standards"
+      ],
+      "score": 49,
+      "scoreBreakdown": {
+        "topicMatch": 0,
+        "keywordMatch": 0,
+        "activityRecency": 19,
+        "starTier": 15,
+        "fitScore": 15,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/vxcontrol/pentagi"
+    },
+    {
+      "owner": "surrealdb",
+      "repo": "surrealdb",
+      "fullName": "surrealdb/surrealdb",
+      "description": "A scalable, distributed, collaborative, document-graph database, for the realtime web",
+      "stars": 33446,
+      "language": "Rust",
+      "topics": [
+        "backend-as-a-service",
+        "cloud-database",
+        "database",
+        "database-as-a-service",
+        "developer-tools",
+        "devtools",
+        "distributed",
+        "distributed-database",
+        "document-database",
+        "graph-database",
+        "iot-database",
+        "nosql",
+        "realtime-database",
+        "serverless",
+        "sql",
+        "surreal",
+        "surrealdb",
+        "web"
+      ],
+      "pushedAt": "2026-12-06T00:34:26Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:developer-tools"
+      ],
+      "score": 49,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 19,
+        "starTier": 15,
+        "fitScore": 0,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/surrealdb/surrealdb"
+    },
+    {
+      "owner": "lissy93",
+      "repo": "personal-security-checklist",
+      "fullName": "lissy93/personal-security-checklist",
+      "description": "🔒 A compiled checklist of 300+ tips for protecting digital security and privacy in 2026",
+      "stars": 23061,
+      "language": "TypeScript",
+      "topics": [
+        "awesome",
+        "awesome-list",
+        "censorship",
+        "checklist",
+        "cybersecurity",
+        "defense",
+        "hacktoberfest",
+        "open-source",
+        "privacy",
+        "protection",
+        "security",
+        "security-tools",
+        "surveillance"
+      ],
+      "pushedAt": "2026-12-01T14:56:50Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:checklist"
+      ],
+      "score": 49,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 19,
+        "starTier": 15,
+        "fitScore": 0,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/lissy93/personal-security-checklist"
+    },
+    {
+      "owner": "drduh",
+      "repo": "macOS-Security-and-Privacy-Guide",
+      "fullName": "drduh/macOS-Security-and-Privacy-Guide",
+      "description": "Community guide to securing and improving privacy on macOS.",
+      "stars": 22633,
+      "language": "Shell",
+      "topics": [
+        "apple",
+        "checklist",
+        "disk-encryption",
+        "guide",
+        "guides",
+        "hardening",
+        "information-security",
+        "infosec",
+        "macbook-configuration",
+        "macos",
+        "macos-security",
+        "macos-setup",
+        "opsec",
+        "osx",
+        "privacy",
+        "security",
+        "sysadmin"
+      ],
+      "pushedAt": "2026-12-03T06:00:18Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:checklist"
+      ],
+      "score": 49,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 19,
+        "starTier": 15,
+        "fitScore": 0,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/drduh/macOS-Security-and-Privacy-Guide"
+    },
+    {
+      "owner": "radish-bdd",
+      "repo": "radish",
+      "fullName": "radish-bdd/radish",
+      "description": "Behavior Driven Development tooling for Python. The root from red to green.",
+      "stars": 192,
+      "language": "Python",
+      "topics": [
+        "bdd",
+        "cucumber",
+        "feature-file",
+        "gherkin",
+        "hacktoberfest",
+        "python",
+        "quality",
+        "radish",
+        "tdd",
+        "testing"
+      ],
+      "pushedAt": "2026-09-28T14:36:32Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:quality"
+      ],
+      "score": 49,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 16,
+        "starTier": 13,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/radish-bdd/radish"
+    },
+    {
+      "owner": "AIPMAndy",
+      "repo": "how-to-survive-unemployment",
+      "fullName": "AIPMAndy/how-to-survive-unemployment",
+      "description": "被裁员/失业后怎么办：中国打工人失业自救手册｜N+1/2N、失业金、医保社保、公积金、求职与现金流，附政策原文并标注核验日期｜China layoff survival handbook ｜ 微信 AIPMAndy · 官网 https://metaver.vip/",
+      "stars": 651,
+      "language": "HTML",
+      "topics": [
+        "career",
+        "career-guide",
+        "checklist",
+        "china",
+        "china-policy",
+        "chinese-guide",
+        "handbook",
+        "hr",
+        "job-search",
+        "labor-law",
+        "laid-off",
+        "layoff",
+        "layoff-guide",
+        "open-source",
+        "personal-finance",
+        "severance",
+        "social-insurance",
+        "unemployment"
+      ],
+      "pushedAt": "2026-12-12T16:23:27Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:checklist"
+      ],
+      "score": 48,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 13,
+        "fitScore": 0,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/AIPMAndy/how-to-survive-unemployment"
+    },
+    {
+      "owner": "rfc-st",
+      "repo": "humble",
+      "fullName": "rfc-st/humble",
+      "description": "A humble and fast security-oriented HTTP headers analyzer.",
+      "stars": 386,
+      "language": "Python",
+      "topics": [
+        "analysis",
+        "checklist",
+        "cybersecurity",
+        "header-parser",
+        "headers",
+        "http",
+        "infosec",
+        "kali-linux",
+        "owasp",
+        "python3",
+        "security",
+        "security-audit",
+        "security-scanner",
+        "security-tools"
+      ],
+      "pushedAt": "2026-12-17T19:00:45Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:checklist"
+      ],
+      "score": 48,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 13,
+        "fitScore": 0,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/rfc-st/humble"
+    },
+    {
+      "owner": "spech66",
+      "repo": "hugo-best-practices",
+      "fullName": "spech66/hugo-best-practices",
+      "description": "Best practices and ideas for Hugo the open-source static site generator.",
+      "stars": 295,
+      "language": "Shell",
+      "topics": [
+        "best-practices",
+        "checklist",
+        "hugo",
+        "hugo-documentation",
+        "hugo-site",
+        "hugo-theme"
+      ],
+      "pushedAt": "2026-12-15T21:30:49Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:checklist"
+      ],
+      "score": 48,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 13,
+        "fitScore": 0,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/spech66/hugo-best-practices"
+    },
+    {
+      "owner": "kornelski",
+      "repo": "pngquant",
+      "fullName": "kornelski/pngquant",
+      "description": "Lossy PNG compressor — pngquant command based on libimagequant library",
+      "stars": 5794,
+      "language": "C",
+      "topics": [
+        "c",
+        "conversion",
+        "image-optimization",
+        "palette",
+        "png",
+        "png-compression",
+        "pngquant",
+        "quality",
+        "quantization",
+        "smaller",
+        "stdin"
+      ],
+      "pushedAt": "2026-10-27T17:23:56Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:quality"
+      ],
+      "score": 47,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 17,
+        "starTier": 15,
+        "fitScore": 0,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/kornelski/pngquant"
+    },
+    {
+      "owner": "scipag",
+      "repo": "HardeningKitty",
+      "fullName": "scipag/HardeningKitty",
+      "description": "HardeningKitty - Checks and hardens your Windows configuration",
+      "stars": 1906,
+      "language": "PowerShell",
+      "topics": [
+        "audit",
+        "blueteam",
+        "checklist",
+        "defense",
+        "hardening",
+        "powershell",
+        "registry",
+        "security",
+        "windows",
+        "windows-10",
+        "windows-server"
+      ],
+      "pushedAt": "2026-07-21T05:09:20Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:checklist"
+      ],
+      "score": 47,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 12,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/scipag/HardeningKitty"
+    },
+    {
+      "owner": "tonybaloney",
+      "repo": "wily",
+      "fullName": "tonybaloney/wily",
+      "description": "A Python application for tracking, reporting on timing and complexity in Python code",
+      "stars": 1339,
+      "language": "Python",
+      "topics": [
+        "complexity",
+        "hacktoberfest",
+        "hacktoberfest-accepted",
+        "python",
+        "quality"
+      ],
+      "pushedAt": "2026-10-28T08:01:55Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:quality"
+      ],
+      "score": 47,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 17,
+        "starTier": 15,
+        "fitScore": 0,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/tonybaloney/wily"
+    },
+    {
+      "owner": "rohaquinlop",
+      "repo": "complexipy",
+      "fullName": "rohaquinlop/complexipy",
+      "description": "Blazingly fast cognitive complexity analysis for Python, written in Rust.",
+      "stars": 951,
+      "language": "Rust",
+      "topics": [
+        "clean-code",
+        "code-quality",
+        "cognitive-complexity",
+        "cognitive-load",
+        "maintainability",
+        "quality",
+        "quality-control",
+        "understandability"
+      ],
+      "pushedAt": "2026-11-26T17:55:49Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:quality"
+      ],
+      "score": 47,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 19,
+        "starTier": 13,
+        "fitScore": 0,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/rohaquinlop/complexipy"
+    },
+    {
+      "owner": "adoyle-h",
+      "repo": "my-development-tools",
+      "fullName": "adoyle-h/my-development-tools",
+      "description": "ADoyle 的开发工具箱",
+      "stars": 485,
+      "language": "SCSS",
+      "topics": [
+        "applications",
+        "awesome",
+        "awesome-list",
+        "checklist",
+        "development-tools",
+        "productivity",
+        "software",
+        "toolbox",
+        "toolkits",
+        "tools"
+      ],
+      "pushedAt": "2026-12-06T20:13:55Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:checklist"
+      ],
+      "score": 47,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 19,
+        "starTier": 13,
+        "fitScore": 0,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/adoyle-h/my-development-tools"
+    },
+    {
+      "owner": "ekino",
+      "repo": "phpstan-banned-code",
+      "fullName": "ekino/phpstan-banned-code",
+      "description": "Detect banned code through PHPStan",
+      "stars": 301,
+      "language": "PHP",
+      "topics": [
+        "php",
+        "phpstan-extension",
+        "quality"
+      ],
+      "pushedAt": "2026-12-08T04:02:05Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:quality"
+      ],
+      "score": 47,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 19,
+        "starTier": 13,
+        "fitScore": 0,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/ekino/phpstan-banned-code"
+    },
+    {
+      "owner": "BdR76",
+      "repo": "CSVLint",
+      "fullName": "BdR76/CSVLint",
+      "description": "CSV Lint plug-in for Notepad++ for syntax highlighting, csv validation, automatic column and datatype detecting, fixed width datasets, change datetime format, decimal separator, sort data, count uniqu",
+      "stars": 254,
+      "language": "C#",
+      "topics": [
+        "csv",
+        "csv-to-sql",
+        "data-cleaning",
+        "data-quality",
+        "data-wrangling",
+        "datasets",
+        "fixed-width",
+        "metadata",
+        "mysql",
+        "notepad-plus-plus",
+        "plugin",
+        "postgresql",
+        "quality",
+        "sorting",
+        "sql",
+        "syntax-highlighting",
+        "tabular-data",
+        "validate",
+        "validation",
+        "validator"
+      ],
+      "pushedAt": "2026-11-30T22:15:47Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:quality"
+      ],
+      "score": 47,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 19,
+        "starTier": 13,
+        "fitScore": 0,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/BdR76/CSVLint"
+    },
+    {
+      "owner": "DevToys-app",
+      "repo": "DevToys",
+      "fullName": "DevToys-app/DevToys",
+      "description": "A Swiss Army knife for developers.",
+      "stars": 32412,
+      "language": "C#",
+      "topics": [
+        "blazor",
+        "cross-platform",
+        "csharp",
+        "desktop",
+        "desktop-app",
+        "desktop-application",
+        "developer-tools",
+        "extensible",
+        "fluent",
+        "fluent-design",
+        "linux",
+        "macos",
+        "mica",
+        "syntax-highlighting",
+        "typescript",
+        "windows",
+        "windows-10",
+        "windows-11",
+        "winui"
+      ],
+      "pushedAt": "2026-09-29T00:45:51Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:developer-tools"
+      ],
+      "score": 46,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 16,
+        "starTier": 15,
+        "fitScore": 0,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/DevToys-app/DevToys"
+    },
+    {
+      "owner": "OpenGene",
+      "repo": "fastp",
+      "fullName": "OpenGene/fastp",
+      "description": "An ultra-fast all-in-one FASTQ preprocessor (QC/adapters/trimming/filtering/splitting/merging...)",
+      "stars": 2472,
+      "language": "C++",
+      "topics": [
+        "adapter",
+        "bioinformatics",
+        "duplication",
+        "fastq",
+        "filter",
+        "filtering",
+        "illumina",
+        "merging",
+        "ngs",
+        "overlap",
+        "polyg",
+        "preprocessing",
+        "qc",
+        "quality",
+        "quality-control",
+        "sequencing",
+        "splitting",
+        "trimming",
+        "umi"
+      ],
+      "pushedAt": "2026-10-07T00:51:28Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:quality"
+      ],
+      "score": 46,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 16,
+        "starTier": 15,
+        "fitScore": 0,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/OpenGene/fastp"
+    },
+    {
+      "owner": "cnescatlab",
+      "repo": "sonar-cnes-report",
+      "fullName": "cnescatlab/sonar-cnes-report",
+      "description": "Generates analysis reports from SonarQube web API.",
+      "stars": 657,
+      "language": "Java",
+      "topics": [
+        "cnes",
+        "csv",
+        "docx",
+        "export",
+        "markdown",
+        "plugin",
+        "quality",
+        "report",
+        "reporting",
+        "sonarqube",
+        "sonarqube-reports",
+        "xlsx"
+      ],
+      "pushedAt": "2026-11-06T11:32:49Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:quality"
+      ],
+      "score": 46,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 18,
+        "starTier": 13,
+        "fitScore": 0,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/cnescatlab/sonar-cnes-report"
+    },
+    {
+      "owner": "berelevant-ai",
+      "repo": "slopless",
+      "fullName": "berelevant-ai/slopless",
+      "description": "Deterministic textlint rules and CLI for catching prose slop in English Markdown.",
+      "stars": 343,
+      "language": "TypeScript",
+      "topics": [
+        "ai",
+        "cli",
+        "lint",
+        "linter",
+        "llm",
+        "markdown",
+        "nodejs",
+        "prose",
+        "quality",
+        "slop",
+        "static-analysis",
+        "style-guide",
+        "textlint",
+        "typescript",
+        "writing"
+      ],
+      "pushedAt": "2026-11-04T18:09:20Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:quality"
+      ],
+      "score": 46,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 18,
+        "starTier": 13,
+        "fitScore": 0,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/berelevant-ai/slopless"
+    },
+    {
+      "owner": "maelchiotti",
+      "repo": "LocalMaterialNotes",
+      "fullName": "maelchiotti/LocalMaterialNotes",
+      "description": "Simple, local, material design notes",
+      "stars": 299,
+      "language": "Dart",
+      "topics": [
+        "checklist",
+        "formatting",
+        "free",
+        "labels",
+        "local",
+        "material",
+        "notes",
+        "offline",
+        "secure",
+        "simple",
+        "text"
+      ],
+      "pushedAt": "2026-11-16T22:18:37Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:checklist"
+      ],
+      "score": 46,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 18,
+        "starTier": 13,
+        "fitScore": 0,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/maelchiotti/LocalMaterialNotes"
+    },
+    {
+      "owner": "cqfn",
+      "repo": "jpeek",
+      "fullName": "cqfn/jpeek",
+      "description": "Hosted and command-line calculator of cohesion metrics for Java code",
+      "stars": 223,
+      "language": "Java",
+      "topics": [
+        "cohesion",
+        "java",
+        "metrics",
+        "oop",
+        "quality",
+        "static-analysis"
+      ],
+      "pushedAt": "2026-11-18T14:30:13Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:quality"
+      ],
+      "score": 46,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 18,
+        "starTier": 13,
+        "fitScore": 0,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/cqfn/jpeek"
+    },
+    {
+      "owner": "vinta",
+      "repo": "awesome-python",
+      "fullName": "vinta/awesome-python",
+      "description": "The definitive list that answers \"I want to do X in Python, which tool should I use?\"",
+      "stars": 340835,
+      "language": "Python",
+      "topics": [
+        "awesome",
+        "awesome-list",
+        "python",
+        "python-frameworks",
+        "python-libraries",
+        "python-tools"
+      ],
+      "pushedAt": "2026-12-10T19:51:30Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "keyword:repo audit"
+      ],
+      "score": 45,
+      "scoreBreakdown": {
+        "topicMatch": 0,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 10,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/vinta/awesome-python"
+    },
+    {
+      "owner": "microsoft",
+      "repo": "markitdown",
+      "fullName": "microsoft/markitdown",
+      "description": "Python tool for converting files and office documents to Markdown.",
+      "stars": 202586,
+      "language": "Python",
+      "topics": [
+        "autogen",
+        "autogen-extension",
+        "langchain",
+        "markdown",
+        "microsoft-office",
+        "openai",
+        "pdf"
+      ],
+      "pushedAt": "2026-12-14T08:12:46Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "keyword:error contract"
+      ],
+      "score": 45,
+      "scoreBreakdown": {
+        "topicMatch": 0,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 10,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/microsoft/markitdown"
+    },
+    {
+      "owner": "nextlevelbuilder",
+      "repo": "ui-ux-pro-max-skill",
+      "fullName": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+      "stars": 165242,
+      "language": "Python",
+      "topics": [
+        "ai-skills",
+        "antigravity",
+        "claude",
+        "claude-code",
+        "codex",
+        "command-line",
+        "copilot",
+        "cursor-ai",
+        "html5",
+        "kiro",
+        "landing-page",
+        "mobile-ui",
+        "qoder",
+        "react",
+        "tailwindcss",
+        "trae",
+        "ui-design",
+        "uikit",
+        "windsurf-ai"
+      ],
+      "pushedAt": "2026-12-18T13:05:04Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "keyword:release checklist",
+        "keyword:error contract",
+        "keyword:repo audit"
+      ],
+      "score": 45,
+      "scoreBreakdown": {
+        "topicMatch": 0,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 10,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
+    },
+    {
+      "owner": "pbakaus",
+      "repo": "impeccable",
+      "fullName": "pbakaus/impeccable",
+      "description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
+      "stars": 128004,
+      "language": "Rust",
+      "topics": [
+        "agent-skills",
+        "ai",
+        "anti-slop",
+        "design",
+        "slop"
+      ],
+      "pushedAt": "2026-12-18T04:50:43Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "keyword:ship gate",
+        "keyword:repo audit"
+      ],
+      "score": 45,
+      "scoreBreakdown": {
+        "topicMatch": 0,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 10,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/pbakaus/impeccable"
+    },
+    {
+      "owner": "nexu-io",
+      "repo": "open-design",
+      "fullName": "nexu-io/open-design",
+      "description": "The 1st Collaborative AI Design Agent Workspace. Local-first and open source. Create motion, prototypes, websites, apps, dashboards, presentations, images, and videos with your team and AI agents. Sha",
+      "stars": 112692,
+      "language": "TypeScript",
+      "topics": [
+        "agent-skills",
+        "ai-design",
+        "byok",
+        "claude-code-for-design",
+        "claude-design",
+        "codex-design",
+        "cursor-design",
+        "deepseek",
+        "deepseek-harness",
+        "design-systems",
+        "desktop-app",
+        "desktop-apps",
+        "dsh",
+        "dsh-plugin",
+        "figma-alternative",
+        "hermes-agent",
+        "local-first",
+        "prototyping",
+        "ui-generator",
+        "vibe-coding"
+      ],
+      "pushedAt": "2026-12-18T14:26:51Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "keyword:ship gate",
+        "keyword:release checklist"
+      ],
+      "score": 45,
+      "scoreBreakdown": {
+        "topicMatch": 0,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 10,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/nexu-io/open-design"
+    }
+  ]
+}

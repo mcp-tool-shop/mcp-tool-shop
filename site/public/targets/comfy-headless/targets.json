@@ -1,0 +1,4132 @@
+{
+  "tool": "comfy-headless",
+  "generatedAt": "2026-12-18T14:37:19.827Z",
+  "scoringVersion": "1.0.0",
+  "scoringWeights": {
+    "topicMatch": {
+      "perMatch": 15,
+      "max": 60
+    },
+    "keywordMatch": {
+      "perMatch": 10,
+      "max": 40
+    },
+    "activityRecency": {
+      "max": 20,
+      "decayDays": 365
+    },
+    "starTier": {
+      "max": 15,
+      "tiers": [
+        {
+          "min": 1000,
+          "score": 15
+        },
+        {
+          "min": 100,
+          "score": 13
+        },
+        {
+          "min": 10,
+          "score": 10
+        },
+        {
+          "min": 0,
+          "score": 5
+        }
+      ]
+    },
+    "fitScore": {
+      "max": 20
+    },
+    "comparableBonus": {
+      "value": 10
+    },
+    "signalBonus": {
+      "value": 10
+    }
+  },
+  "sourcelock": "89d12c57c6aa",
+  "discoveryStats": {
+    "topicSearches": 5,
+    "keywordSearches": 4,
+    "comparableSearches": 0,
+    "signalExpansions": 0,
+    "seedExpansions": 0,
+    "rawCandidates": 402,
+    "afterDedup": 320,
+    "afterExclusion": 312,
+    "afterScoring": 100
+  },
+  "errors": [],
+  "candidateCount": 100,
+  "candidates": [
+    {
+      "owner": "apify",
+      "repo": "crawlee-python",
+      "fullName": "apify/crawlee-python",
+      "description": "Crawlee—A web scraping and browser automation library for Python to build reliable crawlers. Extract structured data with LLMs via Pydantic AI, or control the browser in natural language with Stagehan",
+      "stars": 9729,
+      "language": "Python",
+      "topics": [
+        "apify",
+        "automation",
+        "beautifulsoup",
+        "crawler",
+        "crawling",
+        "headless",
+        "headless-chrome",
+        "parsel",
+        "pip",
+        "playwright",
+        "python",
+        "scraper",
+        "scraping",
+        "selenium",
+        "web-crawler",
+        "web-crawling",
+        "web-scraping"
+      ],
+      "pushedAt": "2026-12-18T13:49:53Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:headless"
+      ],
+      "score": 85,
+      "scoreBreakdown": {
+        "topicMatch": 30,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 20,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/apify/crawlee-python"
+    },
+    {
+      "owner": "cft0808",
+      "repo": "edict",
+      "fullName": "cft0808/edict",
+      "description": "🏛️ 三省六部制 · OpenClaw Multi-Agent Orchestration System — 9 specialized AI agents with real-time dashboard, model config, and full audit trails",
+      "stars": 17175,
+      "language": "Python",
+      "topics": [
+        "ai-agents",
+        "ai-orchestration",
+        "autonomous-agents",
+        "claude",
+        "dashboard",
+        "kanban",
+        "llm",
+        "multi-agent",
+        "openai",
+        "openclaw",
+        "orchestration",
+        "python",
+        "workflow-automation"
+      ],
+      "pushedAt": "2026-09-28T02:33:22Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:workflow-automation"
+      ],
+      "score": 76,
+      "scoreBreakdown": {
+        "topicMatch": 30,
+        "keywordMatch": 0,
+        "activityRecency": 16,
+        "starTier": 15,
+        "fitScore": 15,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/cft0808/edict"
+    },
+    {
+      "owner": "Comfy-Org",
+      "repo": "ComfyUI",
+      "fullName": "Comfy-Org/ComfyUI",
+      "description": "The most powerful and modular diffusion model GUI, api and backend with a graph/nodes interface. The fastest local inference engine in the world.",
+      "stars": 151895,
+      "language": "Python",
+      "topics": [
+        "ai",
+        "comfy",
+        "comfyui",
+        "python",
+        "pytorch",
+        "stable-diffusion"
+      ],
+      "pushedAt": "2026-12-18T14:25:16Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:comfyui",
+        "topic:python",
+        "keyword:comfyui python",
+        "keyword:comfyui api",
+        "keyword:diffusion workflows"
+      ],
+      "score": 75,
+      "scoreBreakdown": {
+        "topicMatch": 30,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 10,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/Comfy-Org/ComfyUI"
+    },
+    {
+      "owner": "Osmantic",
+      "repo": "ODS",
+      "fullName": "Osmantic/ODS",
+      "description": "Local AI on your own hardware: models, chat, agents, and workflows for Linux, Apple Silicon macOS, and Windows",
+      "stars": 8300,
+      "language": "Python",
+      "topics": [
+        "ai-agents",
+        "amd",
+        "comfyui",
+        "docker",
+        "llama-cpp",
+        "llm",
+        "local-ai",
+        "n8n",
+        "nvidia",
+        "ods",
+        "open-webui",
+        "osmantic",
+        "rag",
+        "self-hosted",
+        "speech-to-text",
+        "strix-halo",
+        "text-to-speech",
+        "workflow-automation"
+      ],
+      "pushedAt": "2026-12-10T08:35:12Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:comfyui",
+        "topic:workflow-automation"
+      ],
+      "score": 75,
+      "scoreBreakdown": {
+        "topicMatch": 30,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 10,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/Osmantic/ODS"
+    },
+    {
+      "owner": "Significant-Gravitas",
+      "repo": "AutoGPT",
+      "fullName": "Significant-Gravitas/AutoGPT",
+      "description": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
+      "stars": 188604,
+      "language": "Python",
+      "topics": [
+        "agentic-ai",
+        "agentic-workflow",
+        "agents",
+        "ai",
+        "ai-agent-builder",
+        "ai-agents",
+        "artificial-intelligence",
+        "automation",
+        "autonomous-agents",
+        "claude",
+        "gpt",
+        "llm",
+        "mcp",
+        "mcp-client",
+        "n8n-alternative",
+        "no-code",
+        "openai",
+        "python",
+        "self-hosted",
+        "workflow-automation"
+      ],
+      "pushedAt": "2026-12-18T14:30:16Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:python",
+        "topic:workflow-automation"
+      ],
+      "score": 70,
+      "scoreBreakdown": {
+        "topicMatch": 30,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/Significant-Gravitas/AutoGPT"
+    },
+    {
+      "owner": "langgenius",
+      "repo": "dify",
+      "fullName": "langgenius/dify",
+      "description": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without reb",
+      "stars": 163281,
+      "language": "Python",
+      "topics": [
+        "agent",
+        "agentic-ai",
+        "agentic-framework",
+        "agentic-workflow",
+        "ai",
+        "automation",
+        "claude",
+        "deepseek",
+        "genai",
+        "gpt",
+        "llm",
+        "low-code",
+        "mcp",
+        "nextjs",
+        "no-code",
+        "openai",
+        "python",
+        "skills",
+        "workflow"
+      ],
+      "pushedAt": "2026-12-18T14:01:23Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:python"
+      ],
+      "score": 70,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 20,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/langgenius/dify"
+    },
+    {
+      "owner": "harry0703",
+      "repo": "MoneyPrinterTurbo",
+      "fullName": "harry0703/MoneyPrinterTurbo",
+      "description": "利用 AI 大模型和自动化工作流，根据主题或关键词一键生成高清短视频。Generate HD short videos from a topic or keyword with an automated AI workflow.",
+      "stars": 149652,
+      "language": "Python",
+      "topics": [
+        "ai-video-generator",
+        "content-creation",
+        "ffmpeg",
+        "instagram-reels",
+        "llm",
+        "python",
+        "short-video",
+        "subtitles",
+        "text-to-speech",
+        "tiktok",
+        "video-automation",
+        "video-workflow",
+        "workflow-automation",
+        "youtube-shorts"
+      ],
+      "pushedAt": "2026-12-17T06:01:30Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:python",
+        "topic:workflow-automation",
+        "keyword:comfyui python",
+        "keyword:headless comfyui",
+        "keyword:comfyui api"
+      ],
+      "score": 70,
+      "scoreBreakdown": {
+        "topicMatch": 30,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/harry0703/MoneyPrinterTurbo"
+    },
+    {
+      "owner": "OpenMontageInc",
+      "repo": "OpenMontage",
+      "fullName": "OpenMontageInc/OpenMontage",
+      "description": "Create and edit videos with AI agents. OpenMontage is an open-source video production system that turns plain-language prompts into complete videos, from scripting and animation to voiceovers, editing",
+      "stars": 89448,
+      "language": "Python",
+      "topics": [
+        "agent",
+        "agentic-ai",
+        "ai",
+        "claude",
+        "copilot",
+        "cursor",
+        "elevenlabs",
+        "ffmpeg",
+        "flux",
+        "image-generation",
+        "open-source",
+        "openai",
+        "python",
+        "remotion",
+        "stable-diffusion",
+        "text-to-speech",
+        "text-to-video",
+        "video-generation",
+        "video-production"
+      ],
+      "pushedAt": "2026-12-17T17:16:34Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:python",
+        "keyword:comfyui python",
+        "keyword:comfyui api",
+        "keyword:diffusion workflows"
+      ],
+      "score": 70,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 20,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/OpenMontageInc/OpenMontage"
+    },
+    {
+      "owner": "headroomlabs-ai",
+      "repo": "headroom",
+      "fullName": "headroomlabs-ai/headroom",
+      "description": "Compress tool outputs, logs, files, and RAG chunks before they reach the LLM. 20% fewer tokens for coding agents, 60-95% fewer tokens for JSON, same answers. Library, proxy, MCP server.",
+      "stars": 82264,
+      "language": "Python",
+      "topics": [
+        "agent",
+        "ai",
+        "anthropic",
+        "claude-code",
+        "compression",
+        "context-engineering",
+        "context-window",
+        "cursor",
+        "fastapi",
+        "langchain",
+        "llm",
+        "mcp",
+        "openai",
+        "prompt-engineering",
+        "proxy",
+        "python",
+        "rag",
+        "token-optimization",
+        "tokens",
+        "typescript"
+      ],
+      "pushedAt": "2026-12-18T14:13:08Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:python"
+      ],
+      "score": 70,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 20,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/headroomlabs-ai/headroom"
+    },
+    {
+      "owner": "ansible",
+      "repo": "ansible",
+      "fullName": "ansible/ansible",
+      "description": "Ansible is a radically simple IT automation platform that makes your applications and systems easier to deploy and maintain. Automate everything from code deployment to network configuration to cloud ",
+      "stars": 71811,
+      "language": "Python",
+      "topics": [
+        "ansible",
+        "python"
+      ],
+      "pushedAt": "2026-12-17T15:55:01Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:python"
+      ],
+      "score": 70,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 20,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/ansible/ansible"
+    },
+    {
+      "owner": "HKUDS",
+      "repo": "nanobot",
+      "fullName": "HKUDS/nanobot",
+      "description": "Your lightweight open-source personal agent.",
+      "stars": 50853,
+      "language": "Python",
+      "topics": [
+        "agent-framework",
+        "ai-agent",
+        "ai-agents",
+        "chatbot",
+        "chatops",
+        "discord-bot",
+        "llm-agents",
+        "llms",
+        "local-llm",
+        "mcp",
+        "model-context-protocol",
+        "multi-agent",
+        "openai-compatible",
+        "openclaw",
+        "personal-ai-assistant",
+        "python",
+        "self-hosted",
+        "telegram-bot-ai-assistant",
+        "webui",
+        "workflow-automation"
+      ],
+      "pushedAt": "2026-12-18T12:43:49Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:workflow-automation"
+      ],
+      "score": 70,
+      "scoreBreakdown": {
+        "topicMatch": 30,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/HKUDS/nanobot"
+    },
+    {
+      "owner": "activepieces",
+      "repo": "activepieces",
+      "fullName": "activepieces/activepieces",
+      "description": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
+      "stars": 26177,
+      "language": "TypeScript",
+      "topics": [
+        "ai-agent",
+        "ai-agent-tools",
+        "ai-agents",
+        "ai-agents-framework",
+        "mcp",
+        "mcp-server",
+        "mcp-tools",
+        "mcps",
+        "n8n-alternative",
+        "no-code-automation",
+        "workflow",
+        "workflow-automation",
+        "workflows"
+      ],
+      "pushedAt": "2026-12-18T14:35:49Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:workflow-automation"
+      ],
+      "score": 70,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 20,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/activepieces/activepieces"
+    },
+    {
+      "owner": "mcmonkeyprojects",
+      "repo": "SwarmUI",
+      "fullName": "mcmonkeyprojects/SwarmUI",
+      "description": "SwarmUI (formerly StableSwarmUI), A Modular Stable Diffusion Web-User-Interface, with an emphasis on making powertools easily accessible, high performance, and extensibility.",
+      "stars": 4905,
+      "language": "C#",
+      "topics": [
+        "ai",
+        "comfyui",
+        "csharp",
+        "image-generation",
+        "javascript",
+        "machine-learning",
+        "ml",
+        "python",
+        "stable-diffusion"
+      ],
+      "pushedAt": "2026-12-18T06:02:17Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:comfyui",
+        "keyword:headless comfyui"
+      ],
+      "score": 70,
+      "scoreBreakdown": {
+        "topicMatch": 30,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/mcmonkeyprojects/SwarmUI"
+    },
+    {
+      "owner": "foryourhealth111-pixel",
+      "repo": "Vibe-Skills",
+      "fullName": "foryourhealth111-pixel/Vibe-Skills",
+      "description": "Intelligent Skill routing and workflow orchestration for AI agents — +21.12 pp reward, −29.6% tokens on SkillsBench with DeepSeekV4Flash-VE.",
+      "stars": 3883,
+      "language": "Python",
+      "topics": [
+        "agent-framework",
+        "agent-skills",
+        "agentic-coding",
+        "ai-agents",
+        "ai-scientist",
+        "ai-skills",
+        "ai-workflow",
+        "automation",
+        "claude-code",
+        "codex",
+        "context-engineering",
+        "developer-tools",
+        "dsh-plugin",
+        "llm",
+        "multi-agent",
+        "prompt-engineering",
+        "skills",
+        "vibe-coding",
+        "vibecoding",
+        "workflow-automation"
+      ],
+      "pushedAt": "2026-11-09T07:33:42Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:workflow-automation"
+      ],
+      "score": 68,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 18,
+        "starTier": 15,
+        "fitScore": 20,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/foryourhealth111-pixel/Vibe-Skills"
+    },
+    {
+      "owner": "pydoit",
+      "repo": "doit",
+      "fullName": "pydoit/doit",
+      "description": "CLI task management & automation tool",
+      "stars": 2103,
+      "language": "Python",
+      "topics": [
+        "build-automation",
+        "build-system",
+        "build-tool",
+        "cli",
+        "data-pipeline",
+        "data-science",
+        "hacktoberfest",
+        "python",
+        "task-runner",
+        "workflow",
+        "workflow-automation",
+        "workflow-management"
+      ],
+      "pushedAt": "2026-11-21T00:30:38Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:workflow-automation"
+      ],
+      "score": 68,
+      "scoreBreakdown": {
+        "topicMatch": 30,
+        "keywordMatch": 0,
+        "activityRecency": 18,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/pydoit/doit"
+    },
+    {
+      "owner": "bytedance",
+      "repo": "deer-flow",
+      "fullName": "bytedance/deer-flow",
+      "description": "An open-source long-horizon SuperAgent harness that researches, codes, and creates. With the help of sandboxes, memories, tools, skill, subagents and message gateway, it handles different levels of ta",
+      "stars": 86598,
+      "language": "Python",
+      "topics": [
+        "agent",
+        "agentic",
+        "agentic-framework",
+        "agentic-workflow",
+        "ai",
+        "ai-agents",
+        "deep-research",
+        "harness",
+        "langchain",
+        "langgraph",
+        "langmanus",
+        "llm",
+        "multi-agent",
+        "nodejs",
+        "podcast",
+        "python",
+        "superagent",
+        "typescript"
+      ],
+      "pushedAt": "2026-12-18T14:25:19Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:python"
+      ],
+      "score": 65,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 15,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/bytedance/deer-flow"
+    },
+    {
+      "owner": "mem0ai",
+      "repo": "mem0",
+      "fullName": "mem0ai/mem0",
+      "description": "The Memory Layer for AI Agents - Drop-in memory infrastructure for AI agents and apps. Context that persists. Built for production.",
+      "stars": 70682,
+      "language": "Python",
+      "topics": [
+        "agentic-memory",
+        "agentic-memory-system",
+        "agents",
+        "ai",
+        "ai-agents",
+        "chatgpt",
+        "genai",
+        "llm",
+        "long-term-memory",
+        "memory",
+        "memory-management",
+        "python",
+        "rag",
+        "state-management"
+      ],
+      "pushedAt": "2026-12-16T11:30:24Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:python"
+      ],
+      "score": 65,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 15,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/mem0ai/mem0"
+    },
+    {
+      "owner": "nocobase",
+      "repo": "nocobase",
+      "fullName": "nocobase/nocobase",
+      "description": "NocoBase is the open-source platform for building, running, and evolving business systems with AI. Agents write the code and do the work, NocoBase provides the foundation and governance, and people ma",
+      "stars": 25310,
+      "language": "TypeScript",
+      "topics": [
+        "admin-dashboard",
+        "agent-harness",
+        "agent-orchestration",
+        "ai-governance",
+        "ai-tools",
+        "coding-agent",
+        "crm",
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "internal-tools",
+        "low-code",
+        "multi-agent",
+        "no-code",
+        "opencode",
+        "project-management",
+        "vibe-coding",
+        "workflow-automation",
+        "workflow-engine",
+        "workflows"
+      ],
+      "pushedAt": "2026-12-18T14:20:05Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:workflow-automation"
+      ],
+      "score": 65,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 15,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/nocobase/nocobase"
+    },
+    {
+      "owner": "HBAI-Ltd",
+      "repo": "Toonflow-app",
+      "fullName": "HBAI-Ltd/Toonflow-app",
+      "description": "短剧、漫剧制作工具 Toonflow：开源 AI 视频创作平台，集成剧本创作、智能分镜、角色与场景资产管理、图像生成和视频生成。融合无限画布、AI Agent 与可视化工作流，支持本地部署、自选模型、跨平台客户端、MCP 与插件扩展。Open-source AI short drama and motion comic creation tool with an infinite canvas, ",
+      "stars": 24783,
+      "language": "TypeScript",
+      "topics": [
+        "ai-agents",
+        "ai-comic",
+        "ai-content-creation",
+        "ai-filmmaking",
+        "ai-short-drama",
+        "generative-ai",
+        "image-generation",
+        "image-to-video",
+        "infinite-canvas",
+        "libtv",
+        "motion-comics",
+        "node-based-editor",
+        "open-source",
+        "short-drama",
+        "storyboarding",
+        "tapnow",
+        "text-to-image",
+        "text-to-video",
+        "video-generation",
+        "workflow-automation"
+      ],
+      "pushedAt": "2026-12-18T11:01:18Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:workflow-automation",
+        "keyword:comfyui api"
+      ],
+      "score": 65,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 15,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/HBAI-Ltd/Toonflow-app"
+    },
+    {
+      "owner": "saleor",
+      "repo": "saleor",
+      "fullName": "saleor/saleor",
+      "description": "Saleor Core: the high performance, composable, headless commerce API.",
+      "stars": 23673,
+      "language": "Python",
+      "topics": [
+        "cart",
+        "checkout",
+        "commerce",
+        "composable",
+        "e-commerce",
+        "ecommerce",
+        "graphql",
+        "headless",
+        "headless-commerce",
+        "multichannel",
+        "oms",
+        "order-management",
+        "payments",
+        "pim",
+        "python",
+        "shop",
+        "shopping-cart",
+        "store"
+      ],
+      "pushedAt": "2026-12-18T13:42:04Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:headless"
+      ],
+      "score": 65,
+      "scoreBreakdown": {
+        "topicMatch": 30,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 0,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/saleor/saleor"
+    },
+    {
+      "owner": "triggerdotdev",
+      "repo": "trigger.dev",
+      "fullName": "triggerdotdev/trigger.dev",
+      "description": "Trigger.dev – build and deploy durable AI agents and workflows",
+      "stars": 16977,
+      "language": "TypeScript",
+      "topics": [
+        "ai",
+        "ai-agent-framework",
+        "ai-agents",
+        "automation",
+        "background-jobs",
+        "mcp",
+        "mcp-server",
+        "nextjs",
+        "orchestration",
+        "scheduler",
+        "serverless",
+        "workflow-automation",
+        "workflows"
+      ],
+      "pushedAt": "2026-12-18T11:03:12Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:workflow-automation"
+      ],
+      "score": 65,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 15,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/triggerdotdev/trigger.dev"
+    },
+    {
+      "owner": "dagster-io",
+      "repo": "dagster",
+      "fullName": "dagster-io/dagster",
+      "description": "An orchestration platform for the development, production, and observation of data assets.",
+      "stars": 16562,
+      "language": "Python",
+      "topics": [
+        "analytics",
+        "dagster",
+        "data-engineering",
+        "data-integration",
+        "data-orchestrator",
+        "data-pipelines",
+        "data-science",
+        "etl",
+        "metadata",
+        "mlops",
+        "orchestration",
+        "python",
+        "scheduler",
+        "workflow",
+        "workflow-automation"
+      ],
+      "pushedAt": "2026-12-18T13:55:46Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:workflow-automation"
+      ],
+      "score": 65,
+      "scoreBreakdown": {
+        "topicMatch": 30,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 0,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/dagster-io/dagster"
+    },
+    {
+      "owner": "keephq",
+      "repo": "keep",
+      "fullName": "keephq/keep",
+      "description": "The open-source AIOps and alert management platform",
+      "stars": 12638,
+      "language": "Python",
+      "topics": [
+        "aiops",
+        "alarm",
+        "alarms",
+        "alerting",
+        "alerts",
+        "monitoring",
+        "monitoring-tool",
+        "python",
+        "python3",
+        "workflow-automation"
+      ],
+      "pushedAt": "2026-12-16T11:35:22Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:workflow-automation"
+      ],
+      "score": 65,
+      "scoreBreakdown": {
+        "topicMatch": 30,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 0,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/keephq/keep"
+    },
+    {
+      "owner": "ScrapeCreators",
+      "repo": "social-media-research-skills",
+      "fullName": "ScrapeCreators/social-media-research-skills",
+      "description": "AI agent skills for social media research. Outlier posts, comment mining, competitor teardowns, ad libraries & trends across TikTok, Instagram, YouTube, Reddit, X, LinkedIn & more. Powered by ScrapeCr",
+      "stars": 9717,
+      "language": "Python",
+      "topics": [
+        "agent-skills",
+        "ai-agents",
+        "claude-code",
+        "claude-skills",
+        "competitor-analysis",
+        "content-marketing",
+        "cursor",
+        "influencer-marketing",
+        "market-research",
+        "social-media",
+        "social-media-research",
+        "workflow-automation"
+      ],
+      "pushedAt": "2026-12-11T22:12:35Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:workflow-automation"
+      ],
+      "score": 65,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 15,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/ScrapeCreators/social-media-research-skills"
+    },
+    {
+      "owner": "LykosAI",
+      "repo": "StabilityMatrix",
+      "fullName": "LykosAI/StabilityMatrix",
+      "description": "Multi-Platform Package Manager for Stable Diffusion",
+      "stars": 9152,
+      "language": "C#",
+      "topics": [
+        "ai",
+        "automatic1111",
+        "avalonia",
+        "comfyui",
+        "dotnet",
+        "python",
+        "sd-webui",
+        "stable-diffusion",
+        "text2image"
+      ],
+      "pushedAt": "2026-12-12T02:58:29Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:comfyui",
+        "keyword:comfyui python"
+      ],
+      "score": 65,
+      "scoreBreakdown": {
+        "topicMatch": 30,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 0,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/LykosAI/StabilityMatrix"
+    },
+    {
+      "owner": "bytedance",
+      "repo": "flowgram.ai",
+      "fullName": "bytedance/flowgram.ai",
+      "description": "FlowGram is an extensible workflow development framework with built-in canvas, form, variable, and materials that helps developers build AI workflow platforms faster and simpler.",
+      "stars": 8654,
+      "language": "TypeScript",
+      "topics": [
+        "ai",
+        "automation",
+        "coze",
+        "data-flow",
+        "diagram",
+        "flow",
+        "flowchart",
+        "graph",
+        "integration-framework",
+        "javascript",
+        "no-code",
+        "node-based-ui",
+        "react",
+        "typescript",
+        "typescript-library",
+        "visualization",
+        "workflow",
+        "workflow-automation"
+      ],
+      "pushedAt": "2026-12-15T04:20:24Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:workflow-automation"
+      ],
+      "score": 65,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 15,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/bytedance/flowgram.ai"
+    },
+    {
+      "owner": "wiltodelta",
+      "repo": "remove-ai-watermarks",
+      "fullName": "wiltodelta/remove-ai-watermarks",
+      "description": "Remove visible and invisible AI watermarks from images and video, clean supported audio watermarks, and strip AI provenance metadata. Python library, CLI, and agent skill for SynthID, C2PA, and other ",
+      "stars": 6792,
+      "language": "Python",
+      "topics": [
+        "agent-skill",
+        "ai-watermark",
+        "audio-watermarking",
+        "c2pa",
+        "cli",
+        "comfyui",
+        "content-credentials",
+        "exif",
+        "gemini",
+        "gemini-watermark-remover",
+        "generative-ai",
+        "image-processing",
+        "metadata",
+        "nano-banana",
+        "provenance",
+        "stable-diffusion",
+        "synthid",
+        "veo",
+        "video-processing",
+        "watermark-removal"
+      ],
+      "pushedAt": "2026-12-18T06:50:44Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:comfyui"
+      ],
+      "score": 65,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 15,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/wiltodelta/remove-ai-watermarks"
+    },
+    {
+      "owner": "automatic-ripping-machine",
+      "repo": "automatic-ripping-machine",
+      "fullName": "automatic-ripping-machine/automatic-ripping-machine",
+      "description": "Automatic Ripping Machine (ARM) Scripts",
+      "stars": 5510,
+      "language": "Python",
+      "topics": [
+        "automatic",
+        "blu-ray",
+        "cd",
+        "disc",
+        "dvd",
+        "emby",
+        "hacktoberfest",
+        "handbrake",
+        "handbrakecli",
+        "headless",
+        "makemkv",
+        "movie",
+        "python",
+        "rip",
+        "ripper",
+        "transcode"
+      ],
+      "pushedAt": "2026-12-17T21:31:59Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:headless"
+      ],
+      "score": 65,
+      "scoreBreakdown": {
+        "topicMatch": 30,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 0,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/automatic-ripping-machine/automatic-ripping-machine"
+    },
+    {
+      "owner": "pyload",
+      "repo": "pyload",
+      "fullName": "pyload/pyload",
+      "description": "The free and open-source Download Manager written in pure Python",
+      "stars": 3924,
+      "language": "Python",
+      "topics": [
+        "cyberlocker",
+        "ddl",
+        "debrid",
+        "download",
+        "downloader",
+        "downloadmanager",
+        "flashgot",
+        "headless",
+        "jdownloader",
+        "linkdecrypter",
+        "pyload",
+        "pypi",
+        "python",
+        "qnap",
+        "raspberry-pi",
+        "synology",
+        "webui"
+      ],
+      "pushedAt": "2026-12-14T23:38:04Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:headless"
+      ],
+      "score": 65,
+      "scoreBreakdown": {
+        "topicMatch": 30,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 0,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/pyload/pyload"
+    },
+    {
+      "owner": "lowdefy",
+      "repo": "lowdefy",
+      "fullName": "lowdefy/lowdefy",
+      "description": "Build apps that AI can generate, humans can review, and teams can maintain. Config that works between code and natural language.",
+      "stars": 3029,
+      "language": "JavaScript",
+      "topics": [
+        "admin-panels",
+        "crud-apps",
+        "dashboards",
+        "internal-tool",
+        "internal-tools",
+        "low-code-plattform",
+        "lowdefy",
+        "nextjs",
+        "selfhosted",
+        "web-app",
+        "web-app-generator",
+        "webdev",
+        "workflow-automation",
+        "yaml"
+      ],
+      "pushedAt": "2026-12-18T10:33:01Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:workflow-automation"
+      ],
+      "score": 65,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 15,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/lowdefy/lowdefy"
+    },
+    {
+      "owner": "shepherd-agents",
+      "repo": "shepherd",
+      "fullName": "shepherd-agents/shepherd",
+      "description": "A runtime substrate that turns an agent's execution into a reversible, Git-like trace, so meta-agents can observe, fork, replay, and revert any run. Couples agent and environments in a copy-on-write f",
+      "stars": 2699,
+      "language": "Python",
+      "topics": [
+        "mcts-rl",
+        "meta-agents",
+        "meta-optimization",
+        "runtime-supervision",
+        "tree-rl",
+        "workflow-automation"
+      ],
+      "pushedAt": "2026-12-16T02:11:30Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:workflow-automation"
+      ],
+      "score": 65,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 15,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/shepherd-agents/shepherd"
+    },
+    {
+      "owner": "learnhouse",
+      "repo": "learnhouse",
+      "fullName": "learnhouse/learnhouse",
+      "description": "The Next-gen Open Source learning platform for everyone ✨",
+      "stars": 2554,
+      "language": "Python",
+      "topics": [
+        "ai",
+        "ai-powered",
+        "api",
+        "cms",
+        "education",
+        "educational",
+        "headless",
+        "learning",
+        "lms",
+        "platforms",
+        "python",
+        "react"
+      ],
+      "pushedAt": "2026-12-18T11:39:35Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:headless"
+      ],
+      "score": 65,
+      "scoreBreakdown": {
+        "topicMatch": 30,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 0,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/learnhouse/learnhouse"
+    },
+    {
+      "owner": "OpenAdaptAI",
+      "repo": "OpenAdapt",
+      "fullName": "OpenAdaptAI/OpenAdapt",
+      "description": "The open-source computer-use harness for regulated industries. Turns human or agent demos into reliable local workflows with zero AI cost on repeat runs, verifies consequential actions, and signs proo",
+      "stars": 1936,
+      "language": "Python",
+      "topics": [
+        "agent-harness",
+        "ai-agents",
+        "browser-automation",
+        "computer-use",
+        "desktop-automation",
+        "gui-agents",
+        "healthcare-automation",
+        "human-in-the-loop",
+        "local-first",
+        "mcp",
+        "playwright",
+        "rpa",
+        "self-healing-automation",
+        "verification",
+        "workflow-automation",
+        "workflow-compiler"
+      ],
+      "pushedAt": "2026-12-17T14:34:24Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:workflow-automation"
+      ],
+      "score": 65,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 15,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/OpenAdaptAI/OpenAdapt"
+    },
+    {
+      "owner": "vinta",
+      "repo": "awesome-python",
+      "fullName": "vinta/awesome-python",
+      "description": "The definitive list that answers \"I want to do X in Python, which tool should I use?\"",
+      "stars": 340835,
+      "language": "Python",
+      "topics": [
+        "awesome",
+        "awesome-list",
+        "python",
+        "python-frameworks",
+        "python-libraries",
+        "python-tools"
+      ],
+      "pushedAt": "2026-12-10T19:51:30Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:python",
+        "keyword:diffusion workflows"
+      ],
+      "score": 60,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 10,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/vinta/awesome-python"
+    },
+    {
+      "owner": "n8n-io",
+      "repo": "n8n",
+      "fullName": "n8n-io/n8n",
+      "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
+      "stars": 214565,
+      "language": "TypeScript",
+      "topics": [
+        "ai",
+        "apis",
+        "automation",
+        "cli",
+        "data-flow",
+        "development",
+        "integration-framework",
+        "integrations",
+        "ipaas",
+        "low-code",
+        "low-code-platform",
+        "mcp",
+        "mcp-client",
+        "mcp-server",
+        "n8n",
+        "no-code",
+        "self-hosted",
+        "typescript",
+        "workflow",
+        "workflow-automation"
+      ],
+      "pushedAt": "2026-12-18T14:36:13Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:workflow-automation"
+      ],
+      "score": 60,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 10,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/n8n-io/n8n"
+    },
+    {
+      "owner": "home-assistant",
+      "repo": "core",
+      "fullName": "home-assistant/core",
+      "description": ":house_with_garden: Open source home automation that puts local control and privacy first.",
+      "stars": 93002,
+      "language": "Python",
+      "topics": [
+        "asyncio",
+        "hacktoberfest",
+        "home-automation",
+        "internet-of-things",
+        "iot",
+        "mqtt",
+        "python",
+        "raspberry-pi"
+      ],
+      "pushedAt": "2026-12-18T14:33:17Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:python"
+      ],
+      "score": 60,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 10,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/home-assistant/core"
+    },
+    {
+      "owner": "unclecode",
+      "repo": "crawl4ai",
+      "fullName": "unclecode/crawl4ai",
+      "description": "Official Crawl4AI Cloud: a hosted web scraping, extraction, and search API for AI agents. Free API key, 1,000 credits a month, no card. Fully open source: this repo is the Apache-2.0 crawler that powe",
+      "stars": 89148,
+      "language": "Python",
+      "topics": [
+        "ai",
+        "ai-agents",
+        "crawl4ai-cloud",
+        "crawler",
+        "data-extraction",
+        "llm",
+        "markdown",
+        "mcp",
+        "open-source",
+        "playwright",
+        "python",
+        "rag",
+        "scraper",
+        "web-crawler",
+        "web-crawling",
+        "web-scraping"
+      ],
+      "pushedAt": "2026-12-18T13:26:07Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:python"
+      ],
+      "score": 60,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 10,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/unclecode/crawl4ai"
+    },
+    {
+      "owner": "ToolJet",
+      "repo": "ToolJet",
+      "fullName": "ToolJet/ToolJet",
+      "description": "Open-source foundation of ToolJet AI - the enterprise app generation platform for internal tools, dashboards, business applications, workflows and AI agents. Build visually, from a prompt, or from Cla",
+      "stars": 41398,
+      "language": "HTML",
+      "topics": [
+        "ai-app-builder",
+        "docker",
+        "internal-applications",
+        "internal-project",
+        "internal-tool",
+        "internal-tools",
+        "javascript",
+        "kubernetes",
+        "low-code",
+        "low-code-development-platform",
+        "low-code-framework",
+        "no-code",
+        "nodejs",
+        "reactjs",
+        "self-hosted",
+        "typescript",
+        "web-development-tools",
+        "workflow-automation"
+      ],
+      "pushedAt": "2026-12-18T13:43:09Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:workflow-automation"
+      ],
+      "score": 60,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 10,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/ToolJet/ToolJet"
+    },
+    {
+      "owner": "anhao",
+      "repo": "ai-pose-gallery-zh",
+      "fullName": "anhao/ai-pose-gallery-zh",
+      "description": "Open-source AI Character Reference Workbench (React/TS/Cloudflare Workers) & ComfyUI Custom Node Plugin — Pose, Costume & Portrait 3-in-1 studio with OpenAI GPT Image, Gemini, PixAI & ComfyUI support ",
+      "stars": 10730,
+      "language": "TypeScript",
+      "topics": [
+        "ai-art",
+        "chinese",
+        "cloudflare-pages",
+        "cloudflare-workers",
+        "comfyui",
+        "gallery",
+        "i18n",
+        "openai",
+        "pose",
+        "react",
+        "reference-images",
+        "static-site",
+        "typescript"
+      ],
+      "pushedAt": "2026-12-13T16:23:52Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:comfyui",
+        "keyword:comfyui python",
+        "keyword:comfyui api"
+      ],
+      "score": 60,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 10,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/anhao/ai-pose-gallery-zh"
+    },
+    {
+      "owner": "vercel-labs",
+      "repo": "ui",
+      "fullName": "vercel-labs/ui",
+      "description": "A library of behaviors for agents to build and drive the next generation of user interfaces.",
+      "stars": 9134,
+      "language": "TypeScript",
+      "topics": [
+        "accessibility",
+        "agent",
+        "agents",
+        "ai",
+        "angular",
+        "aria",
+        "behaviors",
+        "component",
+        "component-library",
+        "headless",
+        "mcp",
+        "react",
+        "solid",
+        "svelte",
+        "vue",
+        "web-components",
+        "webmcp"
+      ],
+      "pushedAt": "2026-12-18T13:28:56Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:headless"
+      ],
+      "score": 60,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 10,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/vercel-labs/ui"
+    },
+    {
+      "owner": "plasmicapp",
+      "repo": "plasmic",
+      "fullName": "plasmicapp/plasmic",
+      "description": "Visual builder for React. Build apps, websites, and content. Integrate with your codebase.",
+      "stars": 7203,
+      "language": "TypeScript",
+      "topics": [
+        "builder",
+        "cms",
+        "design",
+        "design-systems",
+        "design-tools",
+        "drag-drop",
+        "frontend",
+        "gatsby",
+        "headless",
+        "headless-cms",
+        "jamstack",
+        "lowcode",
+        "nextjs",
+        "nocode",
+        "page-builder",
+        "react",
+        "ui-builder",
+        "wysiwyg"
+      ],
+      "pushedAt": "2026-12-15T03:29:55Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:headless"
+      ],
+      "score": 60,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 10,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/plasmicapp/plasmic"
+    },
+    {
+      "owner": "Tencent",
+      "repo": "LoopForge",
+      "fullName": "Tencent/LoopForge",
+      "description": "Self-hosted workflows for coding-agent delivery. Orchestrate CodeBuddy, Codex and Claude Code with scripts and human approval gates. Includes Local workflows for coding assistants.",
+      "stars": 6920,
+      "language": "Go",
+      "topics": [
+        "agent-orchestration",
+        "agentic-workflow",
+        "ai-agents",
+        "ai-coding",
+        "claude-code",
+        "code-review",
+        "codebuddy",
+        "codex",
+        "coding-agents",
+        "cursor",
+        "developer-tools",
+        "human-on-the-loop",
+        "llm",
+        "mcp",
+        "multi-agent",
+        "sdlc",
+        "self-hosted",
+        "sop",
+        "workflow-automation",
+        "workflow-engine"
+      ],
+      "pushedAt": "2026-12-18T12:07:43Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:workflow-automation"
+      ],
+      "score": 60,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 10,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/Tencent/LoopForge"
+    },
+    {
+      "owner": "chakra-ui",
+      "repo": "zag",
+      "fullName": "chakra-ui/zag",
+      "description": "Build your design system in React, Solid, Vue, Svelte or Vanilla. Powered by finite state machines",
+      "stars": 5321,
+      "language": "TypeScript",
+      "topics": [
+        "a11y",
+        "accessibility",
+        "agnostic",
+        "component",
+        "design-systems",
+        "headless",
+        "headlessui",
+        "library",
+        "primitives",
+        "react",
+        "solid",
+        "state-machines",
+        "svelte",
+        "sveltejs",
+        "ui",
+        "ui-components",
+        "ui-kit",
+        "universal",
+        "vue",
+        "xstate"
+      ],
+      "pushedAt": "2026-12-18T14:26:52Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:headless"
+      ],
+      "score": 60,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 10,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/chakra-ui/zag"
+    },
+    {
+      "owner": "Agenta-AI",
+      "repo": "agenta",
+      "fullName": "Agenta-AI/agenta",
+      "description": "Agenta is a workspace where you and your team build agents and automations.",
+      "stars": 4999,
+      "language": "TypeScript",
+      "topics": [
+        "agent-builder",
+        "agent-observability",
+        "agent-orchestration",
+        "agent-workspace",
+        "agentic-ai",
+        "ai-agent",
+        "ai-agents",
+        "ai-automation",
+        "ai-company-os",
+        "ai-coworker",
+        "ai-skills-manager",
+        "ai-workflow-automation",
+        "ai-workflow-automation-agent",
+        "ai-workflow-builder",
+        "company-brain",
+        "company-os",
+        "harness",
+        "open-source",
+        "self-hosted",
+        "workflow-automation"
+      ],
+      "pushedAt": "2026-12-18T13:43:23Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:workflow-automation"
+      ],
+      "score": 60,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 10,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/Agenta-AI/agenta"
+    },
+    {
+      "owner": "shanliuling",
+      "repo": "dsh-image-gen",
+      "fullName": "shanliuling/dsh-image-gen",
+      "description": " 可在对话内生成、编辑、对比图像；内置 500 + 提示词、图库、多模型工作流，支持 ComfyUI。AI image studio for DeepSeek Harness — generate, edit & compare images in chat, with 500+ prompts, gallery, multi-model workflows and ComfyUI.",
+      "stars": 2172,
+      "language": "TypeScript",
+      "topics": [
+        "ai-agent",
+        "ai-image-generation-api",
+        "comfyui",
+        "deepseek",
+        "deepseek-harness",
+        "dsh-plugin",
+        "gemini",
+        "image-generation",
+        "openai",
+        "prompt-library",
+        "seedream"
+      ],
+      "pushedAt": "2026-12-18T12:39:21Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:comfyui"
+      ],
+      "score": 60,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 10,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/shanliuling/dsh-image-gen"
+    },
+    {
+      "owner": "NikoDemon80",
+      "repo": "ComfyUI-H3-Motion-Context",
+      "fullName": "NikoDemon80/ComfyUI-H3-Motion-Context",
+      "description": "Clip chaining for MiniMax H3 in ComfyUI - motion and audio genuinely continue across joins",
+      "stars": 1526,
+      "language": "Python",
+      "topics": [
+        "comfyui",
+        "comfyui-nodes",
+        "minimax",
+        "video-generation"
+      ],
+      "pushedAt": "2026-12-12T20:43:49Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:comfyui"
+      ],
+      "score": 60,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 10,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/NikoDemon80/ComfyUI-H3-Motion-Context"
+    },
+    {
+      "owner": "zanllp",
+      "repo": "infinite-image-browsing",
+      "fullName": "zanllp/infinite-image-browsing",
+      "description": "A full-featured image/video management app with AI-powered organization and semantic search. Supports metadata from  SD-webui, ComfyUI, Fooocus, NovelAI, StableSwarmUI, and more. Available as standalo",
+      "stars": 1394,
+      "language": "Python",
+      "topics": [
+        "audio",
+        "comfyui",
+        "extension",
+        "file-explorer",
+        "file-server",
+        "fooocus",
+        "gallery",
+        "image-previewer",
+        "novelai",
+        "previewer",
+        "remote-explorer",
+        "skills",
+        "stable-diffusion-webui",
+        "stable-diffusion-webui-plugin",
+        "stable-swarm-ui",
+        "stableswarmui",
+        "video",
+        "video-player"
+      ],
+      "pushedAt": "2026-12-13T19:48:00Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:comfyui"
+      ],
+      "score": 60,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 10,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/zanllp/infinite-image-browsing"
+    },
+    {
+      "owner": "czlonkowski",
+      "repo": "n8n-skills",
+      "fullName": "czlonkowski/n8n-skills",
+      "description": "n8n skillset for Claude Code to build flawless n8n workflows",
+      "stars": 6816,
+      "language": "Shell",
+      "topics": [
+        "ai-agents",
+        "n8n",
+        "workflow-automation"
+      ],
+      "pushedAt": "2026-12-08T23:02:32Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:workflow-automation"
+      ],
+      "score": 59,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 19,
+        "starTier": 15,
+        "fitScore": 10,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/czlonkowski/n8n-skills"
+    },
+    {
+      "owner": "mxschmitt",
+      "repo": "playwright-go",
+      "fullName": "mxschmitt/playwright-go",
+      "description": "Playwright for Go a browser automation library to control Chromium, Firefox and WebKit with a single API.",
+      "stars": 3556,
+      "language": "Go",
+      "topics": [
+        "automation",
+        "browser-automation",
+        "chromium",
+        "firefox",
+        "go",
+        "golang",
+        "hacktoberfest",
+        "headless",
+        "headless-chrome",
+        "playwright",
+        "selenium",
+        "webkit"
+      ],
+      "pushedAt": "2026-11-05T21:59:51Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:headless"
+      ],
+      "score": 58,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 18,
+        "starTier": 15,
+        "fitScore": 10,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/mxschmitt/playwright-go"
+    },
+    {
+      "owner": "heshengtao",
+      "repo": "comfyui_LLM_party",
+      "fullName": "heshengtao/comfyui_LLM_party",
+      "description": "LLM Agent Framework in ComfyUI includes MCP sever, Omost,GPT-sovits, ChatTTS,GOT-OCR2.0, and FLUX prompt nodes,access to Feishu,discord,and adapts to all llms with similar openai / aisuite interfaces,",
+      "stars": 2393,
+      "language": "Python",
+      "topics": [
+        "agent",
+        "comfyui",
+        "dify",
+        "flux",
+        "gemini",
+        "gguf",
+        "gpt-sovits",
+        "graphrag",
+        "janus-pro",
+        "linux",
+        "llama",
+        "mcp",
+        "o1",
+        "ocr",
+        "ollama",
+        "omost",
+        "openai",
+        "vlm",
+        "workflow"
+      ],
+      "pushedAt": "2026-07-29T18:05:53Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:comfyui"
+      ],
+      "score": 57,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 12,
+        "starTier": 15,
+        "fitScore": 15,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/heshengtao/comfyui_LLM_party"
+    },
+    {
+      "owner": "langchain-ai",
+      "repo": "langchain",
+      "fullName": "langchain-ai/langchain",
+      "description": "The agent engineering platform.",
+      "stars": 150942,
+      "language": "Python",
+      "topics": [
+        "agents",
+        "ai",
+        "ai-agents",
+        "anthropic",
+        "chatgpt",
+        "deepagents",
+        "enterprise",
+        "framework",
+        "gemini",
+        "generative-ai",
+        "langchain",
+        "langgraph",
+        "llm",
+        "multiagent",
+        "open-source",
+        "openai",
+        "pydantic",
+        "python",
+        "rag",
+        "typescript"
+      ],
+      "pushedAt": "2026-12-18T14:19:04Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:python"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/langchain-ai/langchain"
+    },
+    {
+      "owner": "Shubhamsaboo",
+      "repo": "awesome-llm-apps",
+      "fullName": "Shubhamsaboo/awesome-llm-apps",
+      "description": "100+ AI Agents, Agent Skills and RAG Apps - Free and Open Source.",
+      "stars": 148460,
+      "language": "Python",
+      "topics": [
+        "agents",
+        "llms",
+        "python",
+        "rag"
+      ],
+      "pushedAt": "2026-12-18T08:07:18Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:python"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/Shubhamsaboo/awesome-llm-apps"
+    },
+    {
+      "owner": "sherlock-project",
+      "repo": "sherlock",
+      "fullName": "sherlock-project/sherlock",
+      "description": "Hunt down social media accounts by username across social networks",
+      "stars": 123368,
+      "language": "Python",
+      "topics": [
+        "cli",
+        "cti",
+        "cybersecurity",
+        "forensics",
+        "hacktoberfest",
+        "information-gathering",
+        "infosec",
+        "linux",
+        "osint",
+        "pentesting",
+        "python",
+        "python3",
+        "reconnaissance",
+        "redteam",
+        "sherlock",
+        "tools"
+      ],
+      "pushedAt": "2026-12-18T04:13:15Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:python"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/sherlock-project/sherlock"
+    },
+    {
+      "owner": "paperclipai",
+      "repo": "paperclip",
+      "fullName": "paperclipai/paperclip",
+      "description": "The open-source app everyone uses to manage agents at work",
+      "stars": 122831,
+      "language": "TypeScript",
+      "topics": [
+        "acpx",
+        "agent-orchestration",
+        "agent-skills",
+        "agentic-ai",
+        "ai-agents",
+        "ai-engineering",
+        "ai-governance",
+        "ai-tools",
+        "autonomous-agents",
+        "claude",
+        "claude-code",
+        "claude-skills",
+        "codex",
+        "hermes",
+        "llm",
+        "mcp",
+        "multi-agent",
+        "openclaw",
+        "project-management",
+        "workflow-automation"
+      ],
+      "pushedAt": "2026-12-18T14:36:51Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:workflow-automation"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/paperclipai/paperclip"
+    },
+    {
+      "owner": "Panniantong",
+      "repo": "Agent-Reach",
+      "fullName": "Panniantong/Agent-Reach",
+      "description": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.",
+      "stars": 121878,
+      "language": "Python",
+      "topics": [
+        "agent-infrastructure",
+        "ai-agent",
+        "ai-search",
+        "automation",
+        "bilibili",
+        "claude-code",
+        "cli",
+        "cursor",
+        "free-api",
+        "llm-tools",
+        "mcp",
+        "python",
+        "reddit-scraper",
+        "twitter-scraper",
+        "web-scraper",
+        "xiaohongshu",
+        "youtube-transcript"
+      ],
+      "pushedAt": "2026-12-12T07:17:28Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:python"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/Panniantong/Agent-Reach"
+    },
+    {
+      "owner": "D4Vinci",
+      "repo": "Scrapling",
+      "fullName": "D4Vinci/Scrapling",
+      "description": "🕷️ The BEST Web Scraping framework that handles everything from a single request to a full-scale crawl! Don't be shy, join here: https://discord.gg/EMgGbDceNQ and follow here for daily tips and trick",
+      "stars": 109832,
+      "language": "Python",
+      "topics": [
+        "ai",
+        "ai-scraping",
+        "automation",
+        "crawler",
+        "crawling",
+        "crawling-python",
+        "data",
+        "data-extraction",
+        "mcp",
+        "mcp-server",
+        "playwright",
+        "python",
+        "scraping",
+        "selectors",
+        "stealth",
+        "web-scraper",
+        "web-scraping",
+        "web-scraping-python",
+        "webscraping",
+        "xpath"
+      ],
+      "pushedAt": "2026-12-17T17:13:52Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:python"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/D4Vinci/Scrapling"
+    },
+    {
+      "owner": "pytorch",
+      "repo": "pytorch",
+      "fullName": "pytorch/pytorch",
+      "description": "Tensors and Dynamic neural networks in Python with strong GPU acceleration",
+      "stars": 106144,
+      "language": "Python",
+      "topics": [
+        "autograd",
+        "deep-learning",
+        "gpu",
+        "machine-learning",
+        "neural-network",
+        "numpy",
+        "python",
+        "tensor"
+      ],
+      "pushedAt": "2026-12-18T14:25:37Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:python"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/pytorch/pytorch"
+    },
+    {
+      "owner": "3b1b",
+      "repo": "manim",
+      "fullName": "3b1b/manim",
+      "description": "Animation engine for explanatory math videos",
+      "stars": 97889,
+      "language": "Python",
+      "topics": [
+        "3b1b-videos",
+        "animation",
+        "explanatory-math-videos",
+        "python"
+      ],
+      "pushedAt": "2026-09-09T16:23:48Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:python"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 15,
+        "starTier": 15,
+        "fitScore": 10,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/3b1b/manim"
+    },
+    {
+      "owner": "django",
+      "repo": "django",
+      "fullName": "django/django",
+      "description": "The Web framework for perfectionists with deadlines.",
+      "stars": 90203,
+      "language": "Python",
+      "topics": [
+        "apps",
+        "django",
+        "framework",
+        "models",
+        "orm",
+        "python",
+        "templates",
+        "views",
+        "web"
+      ],
+      "pushedAt": "2026-12-18T08:44:50Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:python"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/django/django"
+    },
+    {
+      "owner": "opendatalab",
+      "repo": "MinerU",
+      "fullName": "opendatalab/MinerU",
+      "description": "Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows.",
+      "stars": 85393,
+      "language": "Python",
+      "topics": [
+        "ai4science",
+        "document-analysis",
+        "docx",
+        "extract-data",
+        "layout-analysis",
+        "ocr",
+        "parser",
+        "pdf",
+        "pdf-converter",
+        "pdf-extractor-llm",
+        "pdf-extractor-pretrain",
+        "pdf-extractor-rag",
+        "pdf-parser",
+        "pptx",
+        "python",
+        "xlsx"
+      ],
+      "pushedAt": "2026-12-18T13:16:13Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:python",
+        "keyword:diffusion workflows"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/opendatalab/MinerU"
+    },
+    {
+      "owner": "unslothai",
+      "repo": "unsloth",
+      "fullName": "unslothai/unsloth",
+      "description": "Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX and more.",
+      "stars": 84572,
+      "language": "Python",
+      "topics": [
+        "agent",
+        "ai",
+        "chatgpt",
+        "deepseek",
+        "fine-tuning",
+        "gemma",
+        "image-generation",
+        "llama",
+        "llm",
+        "llms",
+        "openai",
+        "python",
+        "qwen",
+        "reinforcement-learning",
+        "self-hosted",
+        "stable-diffusion",
+        "text-to-speech",
+        "tts",
+        "ui",
+        "unsloth"
+      ],
+      "pushedAt": "2026-12-18T14:34:12Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:python"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/unslothai/unsloth"
+    },
+    {
+      "owner": "rohitg00",
+      "repo": "ai-engineering-from-scratch",
+      "fullName": "rohitg00/ai-engineering-from-scratch",
+      "description": "Learn AI Engineering! Learn it. Build it. Ship it for others.",
+      "stars": 83566,
+      "language": "Python",
+      "topics": [
+        "agents",
+        "ai",
+        "ai-agents",
+        "ai-engineering",
+        "computer-vision",
+        "course",
+        "deep-learning",
+        "dsh",
+        "from-scratch",
+        "generative-ai",
+        "llm",
+        "machine-learning",
+        "mcp",
+        "python",
+        "rea",
+        "reinforcement-learning",
+        "rust",
+        "transformers",
+        "tutorial",
+        "typescript"
+      ],
+      "pushedAt": "2026-12-18T10:04:32Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:python",
+        "keyword:diffusion workflows"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/rohitg00/ai-engineering-from-scratch"
+    },
+    {
+      "owner": "ComposioHQ",
+      "repo": "awesome-claude-skills",
+      "fullName": "ComposioHQ/awesome-claude-skills",
+      "description": "A curated list of awesome Claude Skills, resources, and tools for customizing Claude AI workflows",
+      "stars": 81851,
+      "language": "Python",
+      "topics": [
+        "agent-skills",
+        "ai-agents",
+        "antigravity",
+        "automation",
+        "claude",
+        "claude-code",
+        "codex",
+        "composio",
+        "cursor",
+        "developer-tools",
+        "gemini-cli",
+        "mcp",
+        "openai-codex",
+        "rube",
+        "saas",
+        "skill",
+        "workflow-automation"
+      ],
+      "pushedAt": "2026-09-18T07:16:11Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:workflow-automation"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 15,
+        "starTier": 15,
+        "fitScore": 10,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/ComposioHQ/awesome-claude-skills"
+    },
+    {
+      "owner": "openinterpreter",
+      "repo": "openinterpreter",
+      "fullName": "openinterpreter/openinterpreter",
+      "description": "A coding agent for open models like Kimi K3.1 and GLM 5.3",
+      "stars": 69092,
+      "language": "Rust",
+      "topics": [
+        "acp",
+        "coding-agent",
+        "deepseek",
+        "kimi",
+        "python",
+        "qwen",
+        "rust"
+      ],
+      "pushedAt": "2026-12-14T07:46:15Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:python"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/openinterpreter/openinterpreter"
+    },
+    {
+      "owner": "h4ckf0r0day",
+      "repo": "obscura",
+      "fullName": "h4ckf0r0day/obscura",
+      "description": "The headless browser for AI agents and web scraping",
+      "stars": 41769,
+      "language": "Rust",
+      "topics": [
+        "antidetect",
+        "antidetect-browser",
+        "browser",
+        "browser-automation",
+        "cdp",
+        "headless",
+        "playwright",
+        "puppeteer",
+        "rust"
+      ],
+      "pushedAt": "2026-12-17T01:46:59Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:headless"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/h4ckf0r0day/obscura"
+    },
+    {
+      "owner": "Lightning-AI",
+      "repo": "pytorch-lightning",
+      "fullName": "Lightning-AI/pytorch-lightning",
+      "description": "Pretrain, finetune ANY AI model of ANY size on 1 or 10,000+ GPUs with zero code changes.",
+      "stars": 31528,
+      "language": "Python",
+      "topics": [
+        "ai",
+        "artificial-intelligence",
+        "data-science",
+        "deep-learning",
+        "machine-learning",
+        "python",
+        "pytorch"
+      ],
+      "pushedAt": "2026-12-14T14:00:04Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "keyword:diffusion workflows"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/Lightning-AI/pytorch-lightning"
+    },
+    {
+      "owner": "simstudioai",
+      "repo": "sim",
+      "fullName": "simstudioai/sim",
+      "description": "Translate company workflows into background agents. 280+ integrations, durable execution, and observability.",
+      "stars": 30327,
+      "language": "TypeScript",
+      "topics": [
+        "agent-workflow",
+        "agentic-workflow",
+        "agents",
+        "ai",
+        "aiagents",
+        "anthropic",
+        "artificial-intelligence",
+        "automation",
+        "background-agents",
+        "deepseek",
+        "gemini",
+        "mcp",
+        "nextjs",
+        "observability",
+        "openai",
+        "rag",
+        "react",
+        "typescript",
+        "workflow-automation"
+      ],
+      "pushedAt": "2026-12-18T11:02:15Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:workflow-automation"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/simstudioai/sim"
+    },
+    {
+      "owner": "Budibase",
+      "repo": "budibase",
+      "fullName": "Budibase/budibase",
+      "description": "AI agents, automations and apps that run your operations. Model agnostic.",
+      "stars": 28479,
+      "language": "TypeScript",
+      "topics": [
+        "ai-agents",
+        "ai-agents-automation",
+        "ai-app-builder-free",
+        "ai-applications",
+        "case-management",
+        "crud-app",
+        "data-apps",
+        "enterprise-solutions",
+        "internal-tools",
+        "it-workflows",
+        "low-code",
+        "no-code-platform",
+        "open-source",
+        "process-automation",
+        "requests",
+        "service-management",
+        "sql-gui",
+        "workflow-apps",
+        "workflow-automation",
+        "workflow-engine"
+      ],
+      "pushedAt": "2026-12-18T14:32:04Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:workflow-automation"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/Budibase/budibase"
+    },
+    {
+      "owner": "apify",
+      "repo": "crawlee",
+      "fullName": "apify/crawlee",
+      "description": "Crawlee—A web scraping and browser automation library for Node.js to build reliable crawlers. In JavaScript and TypeScript. Extract data for AI, LLMs, RAG, or GPTs. Download HTML, PDF, JPG, PNG, and o",
+      "stars": 26792,
+      "language": "TypeScript",
+      "topics": [
+        "apify",
+        "automation",
+        "crawler",
+        "crawling",
+        "headless",
+        "headless-chrome",
+        "javascript",
+        "nodejs",
+        "npm",
+        "playwright",
+        "puppeteer",
+        "scraper",
+        "scraping",
+        "typescript",
+        "web-crawler",
+        "web-crawling",
+        "web-scraping"
+      ],
+      "pushedAt": "2026-12-18T14:30:41Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:headless"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/apify/crawlee"
+    },
+    {
+      "owner": "nidhinjs",
+      "repo": "prompt-master",
+      "fullName": "nidhinjs/prompt-master",
+      "description": "A Claude skill that writes the accurate prompts for any AI tool. Zero tokens or credits wasted. Full context and memory retention",
+      "stars": 17030,
+      "language": null,
+      "topics": [
+        "claude-ai",
+        "claude-skills",
+        "llm",
+        "prompt-engineering"
+      ],
+      "pushedAt": "2026-12-11T06:36:37Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "keyword:comfyui python",
+        "keyword:comfyui api",
+        "keyword:diffusion workflows"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 0,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 20,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/nidhinjs/prompt-master"
+    },
+    {
+      "owner": "superplanehq",
+      "repo": "superplane",
+      "fullName": "superplanehq/superplane",
+      "description": "Open Source workflow engine for building your own software factory.",
+      "stars": 10594,
+      "language": "Go",
+      "topics": [
+        "agent-orchestration",
+        "agentic-workflows",
+        "ai-agents",
+        "ai-coding",
+        "ai-software-engineering",
+        "developer-tools",
+        "go",
+        "react",
+        "self-hosted",
+        "software-factory",
+        "workflow-automation"
+      ],
+      "pushedAt": "2026-12-18T14:27:17Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:workflow-automation"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/superplanehq/superplane"
+    },
+    {
+      "owner": "cadence-workflow",
+      "repo": "cadence",
+      "fullName": "cadence-workflow/cadence",
+      "description": "Cadence is a distributed, scalable, durable, and highly available orchestration engine to execute asynchronous long-running business logic in a scalable and resilient way.",
+      "stars": 9607,
+      "language": "Go",
+      "topics": [
+        "cadence",
+        "distributed-systems",
+        "golang",
+        "java",
+        "orchestration-engine",
+        "service-bus",
+        "service-fabric",
+        "services-platform",
+        "uber",
+        "workflow-automation",
+        "workflows"
+      ],
+      "pushedAt": "2026-12-17T23:17:19Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:workflow-automation"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/cadence-workflow/cadence"
+    },
+    {
+      "owner": "ai-boost",
+      "repo": "awesome-prompts",
+      "fullName": "ai-boost/awesome-prompts",
+      "description": "Curated prompts, frameworks and papers for LLMs and agents, with an engineering bias. Prompt engineering, context engineering, agent harnesses, red teaming.",
+      "stars": 9489,
+      "language": "Python",
+      "topics": [
+        "agents",
+        "awesome",
+        "awesome-list",
+        "chatgpt",
+        "context-engineering",
+        "llm",
+        "papers",
+        "prompt",
+        "prompt-engineering"
+      ],
+      "pushedAt": "2026-12-18T08:34:03Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "keyword:comfyui python",
+        "keyword:headless comfyui"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 0,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 20,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/ai-boost/awesome-prompts"
+    },
+    {
+      "owner": "vendurehq",
+      "repo": "vendure",
+      "fullName": "vendurehq/vendure",
+      "description": "Open-source headless commerce platform built with TypeScript, NestJS, React, and GraphQL",
+      "stars": 8659,
+      "language": "TypeScript",
+      "topics": [
+        "ecommerce",
+        "ecommerce-api",
+        "ecommerce-framework",
+        "ecommerce-platform",
+        "graphql",
+        "graphql-commerce",
+        "headless",
+        "headless-commerce",
+        "nestjs",
+        "nodejs",
+        "nodejs-ecommerce",
+        "react",
+        "shopping-cart"
+      ],
+      "pushedAt": "2026-12-18T14:36:10Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:headless"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/vendurehq/vendure"
+    },
+    {
+      "owner": "autoscrape-labs",
+      "repo": "pydoll",
+      "fullName": "autoscrape-labs/pydoll",
+      "description": "Pydoll is a library for automating chromium-based browsers without a WebDriver, offering realistic interactions. ",
+      "stars": 7181,
+      "language": "Python",
+      "topics": [
+        "anti-detection",
+        "automation",
+        "cdp",
+        "chromium",
+        "clouflare",
+        "fingerprinting",
+        "headless",
+        "playwright",
+        "puppeteer",
+        "recaptcha-v3",
+        "scraping",
+        "stealth",
+        "stealth-automation",
+        "stealth-browser",
+        "stealth-injector",
+        "testing-tools",
+        "turnstile",
+        "turnstile-solver",
+        "web-scraping"
+      ],
+      "pushedAt": "2026-12-16T04:55:26Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:headless"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/autoscrape-labs/pydoll"
+    },
+    {
+      "owner": "unovue",
+      "repo": "reka-ui",
+      "fullName": "unovue/reka-ui",
+      "description": "An open-source UI component library for building high-quality, accessible design systems and web apps for Vue. Previously Radix Vue",
+      "stars": 7013,
+      "language": "TypeScript",
+      "topics": [
+        "accessibility",
+        "accessible",
+        "component-library",
+        "design-system",
+        "headless",
+        "nuxt",
+        "primitives",
+        "radix-ui",
+        "reka-ui",
+        "ui",
+        "ui-components",
+        "ui-kit",
+        "vue",
+        "vue-component-library",
+        "vue-components",
+        "vue-radix"
+      ],
+      "pushedAt": "2026-12-18T08:45:50Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:headless"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/unovue/reka-ui"
+    },
+    {
+      "owner": "bagisto",
+      "repo": "nextjs-commerce",
+      "fullName": "bagisto/nextjs-commerce",
+      "description": "Open source headless commerce that’s fast, flexible, and built to scale,launch stunning storefronts that convert and grow your business without limits.",
+      "stars": 6556,
+      "language": "TypeScript",
+      "topics": [
+        "headless",
+        "headless-commerce",
+        "nextjs",
+        "nextjs-commerce",
+        "open-source-headless-ecommerce"
+      ],
+      "pushedAt": "2026-09-14T05:38:04Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:headless"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 15,
+        "starTier": 15,
+        "fitScore": 10,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/bagisto/nextjs-commerce"
+    },
+    {
+      "owner": "pixlcore",
+      "repo": "xyops",
+      "fullName": "pixlcore/xyops",
+      "description": "The next generation of Cronicle: open-source job scheduling, visual workflows, server monitoring, alerting, and incident response.",
+      "stars": 6401,
+      "language": "JavaScript",
+      "topics": [
+        "alerting",
+        "cronicle",
+        "cronicle-alternative",
+        "monitoring",
+        "workflow-automation"
+      ],
+      "pushedAt": "2026-12-16T19:51:10Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:workflow-automation"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/pixlcore/xyops"
+    },
+    {
+      "owner": "lunarphp",
+      "repo": "lunar",
+      "fullName": "lunarphp/lunar",
+      "description": "An open-source package that brings the power of modern headless e-commerce functionality to Laravel.",
+      "stars": 3792,
+      "language": "PHP",
+      "topics": [
+        "e-commerce",
+        "ecommerce",
+        "filamentphp",
+        "headless",
+        "laravel",
+        "php"
+      ],
+      "pushedAt": "2026-12-12T12:12:13Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:headless"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/lunarphp/lunar"
+    },
+    {
+      "owner": "Arcenox-co",
+      "repo": "TickerQ",
+      "fullName": "Arcenox-co/TickerQ",
+      "description": "Background jobs and workflows for .NET",
+      "stars": 3631,
+      "language": "C#",
+      "topics": [
+        "background-processing",
+        "calendar-events",
+        "dotnet",
+        "job-scheduler",
+        "multi-node-cluster",
+        "open-code",
+        "real-time-dashboard",
+        "workflow-automation"
+      ],
+      "pushedAt": "2026-12-17T11:39:23Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:workflow-automation"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/Arcenox-co/TickerQ"
+    },
+    {
+      "owner": "terminusdb",
+      "repo": "terminusdb",
+      "fullName": "terminusdb/terminusdb",
+      "description": "TerminusDB is a Knowledge Graph Database with Version Control. Time-travel, reason, collaborate, branch, merge, diff, and query your data with Datalog.",
+      "stars": 3505,
+      "language": "Prolog",
+      "topics": [
+        "acid",
+        "collaboration",
+        "database",
+        "datalog",
+        "document-database",
+        "git-for-data",
+        "git-for-databases",
+        "graph-database",
+        "headless",
+        "headless-cms",
+        "immutable",
+        "json-ld",
+        "knowledge-graph-database",
+        "knowledge-graphs",
+        "linked-data",
+        "nosql",
+        "open-source",
+        "revision-control",
+        "terminusdb",
+        "version-control"
+      ],
+      "pushedAt": "2026-12-15T21:26:22Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:headless"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/terminusdb/terminusdb"
+    },
+    {
+      "owner": "Pinvou",
+      "repo": "pinvou-agent",
+      "fullName": "Pinvou/pinvou-agent",
+      "description": "Open-source desktop AI agent for tools, files, knowledge, workflows, and real deliverables.",
+      "stars": 2984,
+      "language": "Rust",
+      "topics": [
+        "agent-client-protocol",
+        "agent-skills",
+        "agentic-ai",
+        "ai",
+        "ai-agent",
+        "ai-agents",
+        "ai-assistant",
+        "coding-agent",
+        "desktop-app",
+        "knowledge-base",
+        "llm",
+        "local-first",
+        "local-llm",
+        "mcp",
+        "mcp-client",
+        "ollama",
+        "rag",
+        "rust",
+        "tauri",
+        "workflow-automation"
+      ],
+      "pushedAt": "2026-12-18T11:35:44Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:workflow-automation"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/Pinvou/pinvou-agent"
+    },
+    {
+      "owner": "aimeos",
+      "repo": "aimeos-headless",
+      "fullName": "aimeos/aimeos-headless",
+      "description": "Aimeos cloud-native, API-first ecommerce headless distribution based on Laravel for ultra fast online shops, scalable marketplaces, complex B2B applications and #gigacommerce",
+      "stars": 2582,
+      "language": "JavaScript",
+      "topics": [
+        "api",
+        "cloud",
+        "ecommerce",
+        "ecommerce-api",
+        "ecommerce-framework",
+        "ecommerce-platform",
+        "headless",
+        "laravel",
+        "microservice",
+        "php",
+        "shop",
+        "vue"
+      ],
+      "pushedAt": "2026-12-17T08:12:33Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:headless"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/aimeos/aimeos-headless"
+    },
+    {
+      "owner": "1038lab",
+      "repo": "ComfyUI-RMBG",
+      "fullName": "1038lab/ComfyUI-RMBG",
+      "description": "A ComfyUI custom node for image & video background removal, alpha matting, and segmentation, supporting BiRefNet V2, AlphaAnything, RMBG-3.0/2.0, VRMBG-3.0, MultiMatte, FeyNoBg, Finegrain, INSPYRENET,",
+      "stars": 2292,
+      "language": "Python",
+      "topics": [
+        "comfyui",
+        "comfyui-nodes",
+        "image",
+        "mask",
+        "remove-background",
+        "segmentation",
+        "stable-diffusion"
+      ],
+      "pushedAt": "2026-12-16T23:16:12Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:comfyui"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/1038lab/ComfyUI-RMBG"
+    },
+    {
+      "owner": "neuregex",
+      "repo": "freefield",
+      "fullName": "neuregex/freefield",
+      "description": "Open-source Higgsfield on ComfyUI: 120 image, video, VFX and audio apps, every model open weights; runs on Modal or your own GPU",
+      "stars": 2247,
+      "language": "Python",
+      "topics": [
+        "comfyui",
+        "higgsfield",
+        "image-generation",
+        "ltx-video",
+        "modal",
+        "open-weights",
+        "vfx",
+        "video-generation",
+        "wan2"
+      ],
+      "pushedAt": "2026-12-09T22:57:29Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:comfyui"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/neuregex/freefield"
+    },
+    {
+      "owner": "TommyLemon",
+      "repo": "APIAuto",
+      "fullName": "TommyLemon/APIAuto",
+      "description": "☔ 敏捷开发最强大易用的接口工具，机器学习零代码测试与 AI 问答、生成代码与静态检查、生成文档与光标悬浮注释，腾讯、华为、SHEIN、传音、工行等使用 ☔ The most advanced tool for HTTP API. Machine learning no-code testing and AI assistant, generating codes and static analy",
+      "stars": 2222,
+      "language": "JavaScript",
+      "topics": [
+        "aitesting",
+        "api",
+        "api-testing",
+        "apijson",
+        "apitesting",
+        "artificial-intelligence",
+        "autotesting",
+        "documentation-tool",
+        "grpc",
+        "headless",
+        "http",
+        "http-api",
+        "http-client",
+        "http-request",
+        "http-tool",
+        "test-automation",
+        "testing",
+        "testing-tools",
+        "vuejs2"
+      ],
+      "pushedAt": "2026-12-13T07:13:10Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:headless"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/TommyLemon/APIAuto"
+    },
+    {
+      "owner": "Tavris1",
+      "repo": "ComfyUI-Easy-Install",
+      "fullName": "Tavris1/ComfyUI-Easy-Install",
+      "description": "One-click Portable ComfyUI with EZi Desktop - install, manage and customize ComfyUI in one place. 🔹 Nvidia GPU support 🔹 Pixaroma Community Edition",
+      "stars": 2185,
+      "language": "PowerShell",
+      "topics": [
+        "comfyui",
+        "comfyui-easy-install",
+        "comfyui-installer",
+        "comfyui-portable-installer",
+        "desktop-app",
+        "desktop-application",
+        "pixaroma",
+        "portable-installer"
+      ],
+      "pushedAt": "2026-12-17T05:35:33Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:comfyui"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/Tavris1/ComfyUI-Easy-Install"
+    },
+    {
+      "owner": "WASasquatch",
+      "repo": "was-node-suite-comfyui",
+      "fullName": "WASasquatch/was-node-suite-comfyui",
+      "description": "WAS-NS v3 Reborn; Tools for image processing, filters, masking, text, logic, numbers, latents, files, 3D scenes, and animation.",
+      "stars": 1924,
+      "language": "Python",
+      "topics": [
+        "animation",
+        "comfyui",
+        "document-processing",
+        "filter",
+        "hdr-image",
+        "image-manipulation",
+        "image-processing",
+        "layers",
+        "masking",
+        "perlin-noise",
+        "pixel-art",
+        "three-js",
+        "threejs",
+        "torch",
+        "voronoi-noise"
+      ],
+      "pushedAt": "2026-12-17T23:28:41Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:comfyui"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/WASasquatch/was-node-suite-comfyui"
+    },
+    {
+      "owner": "Gourieff",
+      "repo": "ComfyUI-ReActor",
+      "fullName": "Gourieff/ComfyUI-ReActor",
+      "description": "Fast and Simple Face Swap Extension Node for ComfyUI (SFW)",
+      "stars": 1430,
+      "language": "Python",
+      "topics": [
+        "comfyui",
+        "comfyui-nodes",
+        "face-swapping"
+      ],
+      "pushedAt": "2026-12-17T13:21:16Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:comfyui"
+      ],
+      "score": 55,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/Gourieff/ComfyUI-ReActor"
+    },
+    {
+      "owner": "521xueweihan",
+      "repo": "HelloGitHub",
+      "fullName": "521xueweihan/HelloGitHub",
+      "description": ":octocat: 分享 GitHub 上有趣、入门级的开源项目。Share interesting, entry-level open source projects on GitHub.",
+      "stars": 196167,
+      "language": "Python",
+      "topics": [
+        "awesome",
+        "github",
+        "hellogithub",
+        "python"
+      ],
+      "pushedAt": "2026-11-27T12:50:49Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:python"
+      ],
+      "score": 54,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 19,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/521xueweihan/HelloGitHub"
+    },
+    {
+      "owner": "uhub",
+      "repo": "awesome-python",
+      "fullName": "uhub/awesome-python",
+      "description": "A curated list of awesome Python frameworks, libraries and software.",
+      "stars": 1203,
+      "language": null,
+      "topics": [
+        "awesome",
+        "awesome-list",
+        "curated-list",
+        "list",
+        "python",
+        "python3",
+        "resources"
+      ],
+      "pushedAt": "2026-12-03T09:26:08Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "keyword:headless comfyui"
+      ],
+      "score": 54,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 19,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/uhub/awesome-python"
+    },
+    {
+      "owner": "shareAI-lab",
+      "repo": "learn-claude-code",
+      "fullName": "shareAI-lab/learn-claude-code",
+      "description": "Bash is all you need -  A nano claude code–like 「agent harness」, built from 0 to 1",
+      "stars": 81804,
+      "language": "Python",
+      "topics": [
+        "agent",
+        "agent-development",
+        "ai-agent",
+        "claude",
+        "claude-code",
+        "educational",
+        "llm",
+        "python",
+        "teaching",
+        "tutorial"
+      ],
+      "pushedAt": "2026-11-15T13:41:46Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:python"
+      ],
+      "score": 53,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 18,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/shareAI-lab/learn-claude-code"
+    },
+    {
+      "owner": "KhazP",
+      "repo": "vibe-coding-prompt-template",
+      "fullName": "KhazP/vibe-coding-prompt-template",
+      "description": "Templates and workflow for generating PRDs, Tech Designs, and MVP and more using LLMs for AI IDEs",
+      "stars": 3309,
+      "language": "TypeScript",
+      "topics": [
+        "ai-agents",
+        "ai-workflow",
+        "beginner-friendly",
+        "chatgpt",
+        "claude-code",
+        "code-quality",
+        "cursor",
+        "developer-tools",
+        "gemini",
+        "llm",
+        "llm-tools",
+        "mvp-development",
+        "nodejs",
+        "npm",
+        "project-management",
+        "prompt-engineering",
+        "technical-design",
+        "typescript",
+        "vibe-coding",
+        "workflow-automation"
+      ],
+      "pushedAt": "2026-11-17T15:52:43Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:workflow-automation"
+      ],
+      "score": 53,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 18,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/KhazP/vibe-coding-prompt-template"
+    },
+    {
+      "owner": "yaojingang",
+      "repo": "yao-meta-skill",
+      "fullName": "yaojingang/yao-meta-skill",
+      "description": "YAO = Yielding AI Outcomes. A rigorous engineering, evaluation, governance, and portability system for reusable agent skills.",
+      "stars": 2740,
+      "language": "Python",
+      "topics": [
+        "agent-skills",
+        "ai-agents",
+        "evaluation",
+        "governance",
+        "meta-skill",
+        "portability",
+        "skill-engineering",
+        "workflow-automation"
+      ],
+      "pushedAt": "2026-11-09T13:15:28Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:workflow-automation"
+      ],
+      "score": 53,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 18,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/yaojingang/yao-meta-skill"
+    },
+    {
+      "owner": "pydn",
+      "repo": "ComfyUI-to-Python-Extension",
+      "fullName": "pydn/ComfyUI-to-Python-Extension",
+      "description": "A powerful tool that translates ComfyUI workflows into executable Python code.",
+      "stars": 2397,
+      "language": "Python",
+      "topics": [
+        "ai-art",
+        "comfyui",
+        "generative-art",
+        "image-generation",
+        "pytorch",
+        "stable-diffusion"
+      ],
+      "pushedAt": "2026-05-10T21:24:03Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:comfyui"
+      ],
+      "score": 53,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 8,
+        "starTier": 15,
+        "fitScore": 15,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/pydn/ComfyUI-to-Python-Extension"
+    },
+    {
+      "owner": "D3voz",
+      "repo": "openjutsu",
+      "fullName": "D3voz/openjutsu",
+      "description": "One-click character swap for videos: an open-source, local Higgsfield Genjutsu alternative built on ComfyUI and MiniMax H3, with FLUX.3 Klein relighting.",
+      "stars": 2930,
+      "language": "TypeScript",
+      "topics": [
+        "character-swap",
+        "comfyui",
+        "minimax-h3",
+        "nextjs",
+        "open-weights",
+        "opensourcehiggsfield",
+        "video-generation"
+      ],
+      "pushedAt": "2026-10-30T07:49:51Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:comfyui"
+      ],
+      "score": 52,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 17,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/D3voz/openjutsu"
+    },
+    {
+      "owner": "heshengtao",
+      "repo": "super-agent-party",
+      "fullName": "heshengtao/super-agent-party",
+      "description": "⭐ All-in-one AI companion! Super Agent Party = Self hosted neuro sama + openclaw! ⭐ 全能AI伴侣！超级智能体派对 = 自托管neuro sama + openclaw!",
+      "stars": 2879,
+      "language": "JavaScript",
+      "topics": [
+        "agent-skills",
+        "ai-companion",
+        "ai-vtuber",
+        "claude-code",
+        "comfyui",
+        "cowork",
+        "discord-bot",
+        "home-assistant",
+        "im-bot",
+        "livestream",
+        "mcp",
+        "neuro-sama",
+        "openclaw",
+        "sap",
+        "sillytavern",
+        "super-agent-party",
+        "vrm"
+      ],
+      "pushedAt": "2026-10-27T02:11:54Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:comfyui"
+      ],
+      "score": 52,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 17,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/heshengtao/super-agent-party"
+    },
+    {
+      "owner": "scraed",
+      "repo": "LanPaint",
+      "fullName": "scraed/LanPaint",
+      "description": "High quality training free inpaint for every stable diffusion model. Supports ComfyUI",
+      "stars": 1513,
+      "language": "Python",
+      "topics": [
+        "audio-processing",
+        "comfyui",
+        "comfyui-custom-node",
+        "comfyui-custom-nodes",
+        "comfyui-nodes",
+        "diffusion-inpainting",
+        "diffusion-models",
+        "generative-ai",
+        "generative-model",
+        "image-editing",
+        "inpainting",
+        "inpainting-algorithm",
+        "video-editing"
+      ],
+      "pushedAt": "2026-09-28T12:35:24Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:comfyui"
+      ],
+      "score": 51,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 16,
+        "starTier": 15,
+        "fitScore": 5,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/scraed/LanPaint"
+    },
+    {
+      "owner": "morluto",
+      "repo": "rea",
+      "fullName": "morluto/rea",
+      "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools",
+      "stars": 503627,
+      "language": "TypeScript",
+      "topics": [
+        "agent-skills",
+        "ai",
+        "android",
+        "claude-code",
+        "cli",
+        "cpp",
+        "dsh-plugin",
+        "html",
+        "java",
+        "javascript",
+        "linux",
+        "mcp",
+        "nodejs",
+        "python",
+        "rea",
+        "react",
+        "rust",
+        "security",
+        "touhou",
+        "typescript"
+      ],
+      "pushedAt": "2026-12-18T14:36:05Z",
+      "ownerType": "user",
+      "whyMatched": [
+        "topic:python"
+      ],
+      "score": 50,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 0,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/morluto/rea"
+    },
+    {
+      "owner": "practical-tutorials",
+      "repo": "project-based-learning",
+      "fullName": "practical-tutorials/project-based-learning",
+      "description": "Curated list of project-based tutorials",
+      "stars": 291812,
+      "language": "Python",
+      "topics": [
+        "beginner-project",
+        "cpp",
+        "golang",
+        "javascript",
+        "project",
+        "python",
+        "tutorial",
+        "webdevelopment"
+      ],
+      "pushedAt": "2026-12-14T06:48:21Z",
+      "ownerType": "organization",
+      "whyMatched": [
+        "topic:python"
+      ],
+      "score": 50,
+      "scoreBreakdown": {
+        "topicMatch": 15,
+        "keywordMatch": 0,
+        "activityRecency": 20,
+        "starTier": 15,
+        "fitScore": 0,
+        "comparableBonus": 0,
+        "signalBonus": 0
+      },
+      "scoringVersion": "1.0.0",
+      "htmlUrl": "https://github.com/practical-tutorials/project-based-learning"
+    }
+  ]
+}
