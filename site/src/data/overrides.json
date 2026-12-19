@@ -494,18 +494,28 @@
     "tags": [
       "3d",
       "blender",
+      "cli",
       "comfyui",
-      "diffusion",
-      "game-assets",
-      "gltf"
+      "gltf",
+      "mcp"
     ],
     "category": "mcp-core",
     "stability": "beta",
-    "kind": "cli",
-    "install": "npx @mcptoolshop/facet",
+    "kind": "mcp-server",
+    "install": "pip install \"facet-mcp[measure-full]\"",
     "tagline": "A styled 2D concept becomes a textured 3D asset - style applied on the asset in texture...",
-    "needsHumanReview": true,
-    "lane": "shipped"
+    "goodFor": [
+      "Querying empirical pipeline decision records via the SQLite+FTS5 facet-mcp server",
+      "Running 8-tool 3D mesh and UV measurement checks via the facet-measure MCP server",
+      "Launching the zero-Python @mcptoolshop/facet CLI with SHA-256 verified binaries"
+    ],
+    "notFor": [
+      "Bundling GPU diffusion checkpoints or ComfyUI model weights in the PyPI or npm packages",
+      "Permitting non-commercial, CC-BY-NC, or nvdiffrast components in the asset pipeline"
+    ],
+    "lane": "shipped",
+    "surfaceEligible": true,
+    "publicProof": true
   },
   "forkctl": {
     "tags": [

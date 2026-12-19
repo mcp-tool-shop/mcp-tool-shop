@@ -709,9 +709,10 @@
       "name": "facet",
       "area": "image-and-media-pipelines",
       "also": [
-        "games-and-game-tooling"
+        "games-and-game-tooling",
+        "mcp-servers"
       ],
-      "lane": "in-development",
+      "lane": "shipped",
       "visibility": "public",
       "language": "Python",
       "license": "MIT",
@@ -719,12 +720,12 @@
       "url": "https://github.com/mcp-tool-shop-org/facet",
       "docs": "https://mcp-tool-shop-org.github.io/facet/",
       "releases": 11,
-      "latest_release": "v0.8.1 (2026-09-22)",
+      "latest_release": "v0.8.3 (2026-12-09)",
       "package": {
         "npm": "@mcptoolshop/facet",
         "pypi": "facet-mcp"
       },
-      "install": "npx @mcptoolshop/facet"
+      "install": "pip install \"facet-mcp[measure-full]\""
     },
     {
       "name": "forkctl",
