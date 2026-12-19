@@ -2050,34 +2050,45 @@
     "tags": [
       "3d",
       "blender",
+      "cli",
       "comfyui",
-      "diffusion",
-      "game-assets",
-      "gltf"
+      "gltf",
+      "mcp"
     ],
     "featured": false,
     "stars": 0,
     "language": "Python",
     "updatedAt": "2026-12-09T03:58:21Z",
-    "registered": false,
-    "unlisted": true,
+    "registered": true,
+    "unlisted": false,
     "deprecated": false,
     "category": "mcp-core",
     "stability": "beta",
-    "kind": "cli",
-    "install": "npx @mcptoolshop/facet",
-    "tagline": "A styled 2D concept becomes a textured 3D asset - style applied on the asset in texture...",
-    "needsHumanReview": true,
-    "lane": "active_lab",
-    "area": "image-and-media-pipelines",
-    "also": [
-      "games-and-game-tooling"
-    ],
-    "catalogLane": "in-development",
+    "kind": "mcp-server",
+    "install": "pip install \"facet-mcp[measure-full]\"",
     "package": {
       "npm": "@mcptoolshop/facet",
       "pypi": "facet-mcp"
     },
+    "tagline": "A styled 2D concept becomes a textured 3D asset - style applied on the asset in texture...",
+    "goodFor": [
+      "Querying empirical pipeline decision records via the SQLite+FTS5 facet-mcp server",
+      "Running 8-tool 3D mesh and UV measurement checks via the facet-measure MCP server",
+      "Launching the zero-Python @mcptoolshop/facet CLI with SHA-256 verified binaries"
+    ],
+    "notFor": [
+      "Bundling GPU diffusion checkpoints or ComfyUI model weights in the PyPI or npm packages",
+      "Permitting non-commercial, CC-BY-NC, or nvdiffrast components in the asset pipeline"
+    ],
+    "lane": "shipped",
+    "surfaceEligible": true,
+    "publicProof": true,
+    "area": "image-and-media-pipelines",
+    "also": [
+      "games-and-game-tooling",
+      "mcp-servers"
+    ],
+    "catalogLane": "shipped",
     "docs": "https://mcp-tool-shop-org.github.io/facet/",
     "catalogued": true,
     "latestRelease": {
