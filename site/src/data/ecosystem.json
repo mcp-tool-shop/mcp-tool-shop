@@ -709,23 +709,22 @@
       "name": "facet",
       "area": "image-and-media-pipelines",
       "also": [
-        "games-and-game-tooling",
-        "mcp-servers"
+        "games-and-game-tooling"
       ],
-      "lane": "shipped",
+      "lane": "in-development",
       "visibility": "public",
       "language": "Python",
       "license": "MIT",
       "summary": "A styled 2D concept becomes a textured 3D asset - style applied on the asset in texture space. Four accepted subject classes, local and licence-clean.",
       "url": "https://github.com/mcp-tool-shop-org/facet",
       "docs": "https://mcp-tool-shop-org.github.io/facet/",
-      "releases": 14,
-      "latest_release": "v0.9.0 (2026-12-19)",
+      "releases": 11,
+      "latest_release": "v0.8.1 (2026-09-22)",
       "package": {
         "npm": "@mcptoolshop/facet",
         "pypi": "facet-mcp"
       },
-      "install": "pip install \"facet-mcp[measure-full]\""
+      "install": "npx @mcptoolshop/facet"
     },
     {
       "name": "forkctl",

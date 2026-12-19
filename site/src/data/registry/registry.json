@@ -124,28 +124,6 @@
       }
     },
     {
-      "id": "facet",
-      "name": "Facet",
-      "description": "A styled 2D concept becomes a textured 3D asset - style applied on the asset in texture space. Four accepted subject classes, local and licence-clean.",
-      "repo": "https://github.com/mcp-tool-shop-org/facet",
-      "install": {
-        "type": "git",
-        "url": "https://github.com/mcp-tool-shop-org/facet.git",
-        "default_ref": "main"
-      },
-      "tags": [
-        "3d",
-        "blender",
-        "cli",
-        "comfyui",
-        "gltf",
-        "mcp"
-      ],
-      "defaults": {
-        "safe_run": true
-      }
-    },
-    {
       "id": "mcp-stress-test",
       "name": "MCP Stress Test",
       "description": "Load and stress testing utilities for MCP servers and tool ecosystems",

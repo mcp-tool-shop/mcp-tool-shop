@@ -409,7 +409,7 @@
     "featured": false,
     "stars": 3,
     "language": "Python",
-    "updatedAt": "2026-12-16T22:31:53Z",
+    "updatedAt": "2026-12-19T17:00:09Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
@@ -2058,18 +2058,14 @@
     "featured": false,
     "stars": 0,
     "language": "Python",
-    "updatedAt": "2026-12-19T16:32:37Z",
-    "registered": true,
-    "unlisted": false,
+    "updatedAt": "2026-12-19T16:42:30Z",
+    "registered": false,
+    "unlisted": true,
     "deprecated": false,
     "category": "mcp-core",
     "stability": "beta",
     "kind": "mcp-server",
     "install": "pip install \"facet-mcp[measure-full]\"",
-    "package": {
-      "npm": "@mcptoolshop/facet",
-      "pypi": "facet-mcp"
-    },
     "tagline": "A styled 2D concept becomes a textured 3D asset - style applied on the asset in texture...",
     "goodFor": [
       "Querying empirical pipeline decision records via the SQLite+FTS5 facet-mcp server",
@@ -2080,15 +2076,18 @@
       "Bundling GPU diffusion checkpoints or ComfyUI model weights in the PyPI or npm packages",
       "Permitting non-commercial, CC-BY-NC, or nvdiffrast components in the asset pipeline"
     ],
-    "lane": "shipped",
+    "lane": "active_lab",
     "surfaceEligible": true,
     "publicProof": true,
     "area": "image-and-media-pipelines",
     "also": [
-      "games-and-game-tooling",
-      "mcp-servers"
+      "games-and-game-tooling"
     ],
-    "catalogLane": "shipped",
+    "catalogLane": "in-development",
+    "package": {
+      "npm": "@mcptoolshop/facet",
+      "pypi": "facet-mcp"
+    },
     "docs": "https://mcp-tool-shop-org.github.io/facet/",
     "catalogued": true,
     "latestRelease": {
@@ -3370,7 +3369,7 @@
     "featured": false,
     "stars": 0,
     "language": "Python",
-    "updatedAt": "2026-12-17T07:22:10Z",
+    "updatedAt": "2026-12-19T13:59:27Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,

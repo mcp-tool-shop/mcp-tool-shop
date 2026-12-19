@@ -1,5 +1,21 @@
 [
   {
+    "repo": "facet",
+    "toolName": "Facet",
+    "tag": "v0.9.0",
+    "name": "facet v0.9.0",
+    "body": [
+      "Full 8/8 facet-measure support on Python 3.11-3.14 (open3d>=0.20.0) + facet-measure CLI entrypoint: Upgraded measure-full to open3d>=0.20.0; python_version < '3.15' now that upstream Open3D publishes official…",
+      "100% Per-Field MCP JSON Schema Descriptions & Reference Tables (AUD-03, E19 Want 9): Populated pure-ASCII Field(description=...) annotations across every parameter of all 6 facet-mcp tools and all 8 facet-measure…",
+      "3D Pipeline State Safety, Island-Bounded UV Dilation, & Per-Island Stroke Seam Levelling (DEF-07, DEF-01, DEF-02):",
+      "tools/texpass_iter.py selftest now executes inside an isolated temporary directory, leaving live --state trees 100% byte-identical (T104).",
+      "tools/texpass_finalize.py --island-bounded confines Phase 1 hole flood strictly within valid 4-connected UV islands without wrap-around before 16-step mip-gutter dilation, eliminating cross-island gutter bleed (T105)."
+    ],
+    "publishedAt": "2026-12-19T16:32:37Z",
+    "url": "https://github.com/mcp-tool-shop-org/facet/releases/tag/v0.9.0",
+    "prerelease": false
+  },
+  {
     "repo": "sensor-dramaturg",
     "toolName": "Sensor Dramaturg",
     "tag": "v0.3.0",
@@ -511,16 +527,6 @@
     "body": [],
     "publishedAt": "2026-12-10T19:32:25Z",
     "url": "https://github.com/mcp-tool-shop-org/attestia/releases/tag/v2.1.7",
-    "prerelease": false
-  },
-  {
-    "repo": "repomesh",
-    "toolName": "Repomesh",
-    "tag": "v2.5.4",
-    "name": "v2.5.4",
-    "body": [],
-    "publishedAt": "2026-12-10T19:30:30Z",
-    "url": "https://github.com/mcp-tool-shop-org/repomesh/releases/tag/v2.5.4",
     "prerelease": false
   }
 ]
