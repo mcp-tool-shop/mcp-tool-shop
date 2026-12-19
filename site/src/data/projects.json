@@ -409,7 +409,7 @@
     "featured": false,
     "stars": 3,
     "language": "Python",
-    "updatedAt": "2026-12-19T17:00:09Z",
+    "updatedAt": "2026-12-19T18:23:11Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
@@ -430,10 +430,10 @@
     "docs": "https://mcp-tool-shop-org.github.io/armature/",
     "catalogued": true,
     "latestRelease": {
-      "tag": "v0.6.1",
-      "name": "v0.6.1",
-      "publishedAt": "2026-12-09T02:14:03Z",
-      "url": "https://github.com/mcp-tool-shop-org/armature/releases/tag/v0.6.1",
+      "tag": "v0.6.2",
+      "name": "armature v0.6.2",
+      "publishedAt": "2026-12-19T18:23:11Z",
+      "url": "https://github.com/mcp-tool-shop-org/armature/releases/tag/v0.6.2",
       "prerelease": false
     }
   },
