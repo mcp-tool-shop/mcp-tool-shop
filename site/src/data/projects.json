@@ -409,7 +409,7 @@
     "featured": false,
     "stars": 3,
     "language": "Python",
-    "updatedAt": "2026-12-19T18:23:11Z",
+    "updatedAt": "2026-12-20T04:10:16Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
@@ -430,10 +430,10 @@
     "docs": "https://mcp-tool-shop-org.github.io/armature/",
     "catalogued": true,
     "latestRelease": {
-      "tag": "v0.6.2",
-      "name": "armature v0.6.2",
-      "publishedAt": "2026-12-19T18:23:11Z",
-      "url": "https://github.com/mcp-tool-shop-org/armature/releases/tag/v0.6.2",
+      "tag": "v0.8.0",
+      "name": "armature-studio v0.8.0",
+      "publishedAt": "2026-12-20T03:34:32Z",
+      "url": "https://github.com/mcp-tool-shop-org/armature/releases/tag/v0.8.0",
       "prerelease": false
     }
   },
@@ -2058,7 +2058,7 @@
     "featured": false,
     "stars": 0,
     "language": "Python",
-    "updatedAt": "2026-12-19T16:42:30Z",
+    "updatedAt": "2026-12-20T10:13:42Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
@@ -2091,10 +2091,10 @@
     "docs": "https://mcp-tool-shop-org.github.io/facet/",
     "catalogued": true,
     "latestRelease": {
-      "tag": "v0.9.0",
-      "name": "facet v0.9.0",
-      "publishedAt": "2026-12-19T16:32:37Z",
-      "url": "https://github.com/mcp-tool-shop-org/facet/releases/tag/v0.9.0",
+      "tag": "v0.11.0",
+      "name": "facet v0.11.0",
+      "publishedAt": "2026-12-20T03:09:11Z",
+      "url": "https://github.com/mcp-tool-shop-org/facet/releases/tag/v0.11.0",
       "prerelease": false
     }
   },
@@ -3369,7 +3369,7 @@
     "featured": false,
     "stars": 0,
     "language": "Python",
-    "updatedAt": "2026-12-19T13:59:27Z",
+    "updatedAt": "2026-12-20T04:29:21Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,

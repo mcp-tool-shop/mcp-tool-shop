@@ -253,8 +253,8 @@
       "summary": "Image-to-video with a GLB instead of an image. Block the shot in headless Blender - character, pose, camera - render per-frame control sequences, and the video model paints life over it: film, cutscenes, character performance, any footage, with one persistent main character.",
       "url": "https://github.com/mcp-tool-shop-org/armature",
       "docs": "https://mcp-tool-shop-org.github.io/armature/",
-      "releases": 9,
-      "latest_release": "v0.6.2 (2026-12-19)",
+      "releases": 6,
+      "latest_release": "v0.5.0 (2026-09-07)",
       "package": {
         "pypi": "armature-studio"
       },
