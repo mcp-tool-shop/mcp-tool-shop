@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-20",
+  "asOf": "2026-12-21",
   "windowDays": 7,
   "items": [
     {
@@ -15,17 +15,17 @@
     {
       "slug": "audiobooker",
       "reason": "Top 10 starred repo",
-      "deltaStars": 4
+      "deltaStars": 2
     },
     {
       "slug": "codecomfy-vscode",
       "reason": "Top 10 starred repo",
-      "deltaStars": 0
+      "deltaStars": 4
     },
     {
       "slug": "site-theme",
       "reason": "Top 10 starred repo",
-      "deltaStars": 4
+      "deltaStars": 3
     }
   ]
 }

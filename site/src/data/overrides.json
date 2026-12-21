@@ -1658,6 +1658,19 @@
     "tagline": "Prototype: a dataset lab for cognitive empathy.",
     "needsHumanReview": true
   },
+  "visual-design-bible": {
+    "tags": [
+      "ai-art",
+      "art-direction",
+      "design-system",
+      "gamedev"
+    ],
+    "category": "games",
+    "stability": "experimental",
+    "kind": "library",
+    "tagline": "Visual Design Bible system — reusable template + per-game bibles for AI-assisted game...",
+    "needsHumanReview": true
+  },
   "vocal-synth-engine": {
     "tags": [
       "additive-synthesis",

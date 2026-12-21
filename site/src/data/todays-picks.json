@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "picks": [
     {
       "slug": "websketch-ir",
@@ -9,36 +9,36 @@
       ]
     },
     {
-      "slug": "site-theme",
-      "reason": "Multi-template Astro 7 toolkit for landing pages, docs, portfolios, and SaaS dashboards — plus front-door, the zero-dependency AI-native README / AGENTS.md verifier and MCP server",
-      "signals": [
-        "popular"
-      ]
-    },
-    {
-      "slug": "tool-compass",
-      "reason": "Discovery, classification, and ranking utilities for MCP-compatible tools",
+      "slug": "comfy-headless",
+      "reason": "Run ComfyUI workflows without the UI — headless execution for automation",
       "signals": [
         "featured"
       ]
     },
     {
+      "slug": "accessibility-suite",
+      "reason": "Unified monorepo for accessibility testing, evidence generation, and WCAG compliance tooling",
+      "signals": [
+        "popular"
+      ]
+    },
+    {
+      "slug": "backpropagate",
+      "reason": "Structured feedback loops for improving AI behavior through iteration",
+      "signals": [
+        "featured"
+      ]
+    },
+    {
+      "slug": "vocal-synth-engine",
+      "reason": "Deterministic vocal instrument engine — additive synthesis with formant control, 15 voice presets, real-time WebSocket streaming, MCP server, and cockpit UI",
+      "signals": [
+        "popular"
+      ]
+    },
+    {
       "slug": "storyboard-os",
       "reason": "Visual story-structure authoring platform across four verticals (RPG, marketing, cinematic, screenplay) with an air-gapped CLI sidecar and stdio MCP v2 server",
-      "signals": [
-        "popular"
-      ]
-    },
-    {
-      "slug": "synthesis",
-      "reason": "Composable tool framework for building complex AI workflows",
-      "signals": [
-        "popular"
-      ]
-    },
-    {
-      "slug": "mcp-stress-test",
-      "reason": "Load and stress testing utilities for MCP servers and tool ecosystems",
       "signals": [
         "popular"
       ]
