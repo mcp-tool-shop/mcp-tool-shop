@@ -2,6 +2,34 @@
   {
     "repo": "armature",
     "toolName": "Armature",
+    "tag": "v0.9.0",
+    "name": "armature v0.9.0",
+    "body": [
+      "Full-treatment release unifying rig quality auditing, LBS deformation stress checks, closed-form 10-finger 2H grasp solving, C2 SO(3) procedural .pmbank locomotion distillation, and closed-loop Omni-to-3D SOMA77…"
+    ],
+    "publishedAt": "2026-12-23T07:59:47Z",
+    "url": "https://github.com/mcp-tool-shop-org/armature/releases/tag/v0.9.0",
+    "prerelease": false
+  },
+  {
+    "repo": "facet",
+    "toolName": "Facet",
+    "tag": "v0.12.0",
+    "name": "facet v0.12.0",
+    "body": [
+      "License-Clean Character Backend Registry (tools/character_backends.py, T121): Declarative, fail-closed commercial license registry across local character reconstruction backends (Pixal3D 1-view, TRELLIS.2-4B, MPFB2,…",
+      "Dielectric PBR Roughness Calibration (tools/pbr_calibrate.py, T122): Calibrates neural metallicRoughnessTexture green-channel dielectric roughness distributions into physical leather/cloth/skin ranges while…",
+      "Albedo Specular & Shadow Delighting (tools/albedo_delight.py, T123): Pure-Python frequency-separated albedo delighter attenuating baked directional shading and harsh specular glare from single-view neural textures…",
+      "Rigid Armor Skin-Weight Compiler (tools/rigid_armor_weights.py, T124): Pure-Python glTF 2.0 JOINTS_0/WEIGHTS_0 stabilizer for pauldrons, cuirasses, and rigid metallic plates preventing soft-tissue stretching under…",
+      "Blackwell sm_120 CuMesh Static Preflight Auditor (tools/cumesh_preflight.py, T125): Audits local CuMesh CUDA/Python source trees and installed cumesh/remeshing.py modules for all five verified Blackwell sm_120 /…"
+    ],
+    "publishedAt": "2026-12-23T05:46:27Z",
+    "url": "https://github.com/mcp-tool-shop-org/facet/releases/tag/v0.12.0",
+    "prerelease": false
+  },
+  {
+    "repo": "armature",
+    "toolName": "Armature",
     "tag": "v0.8.0",
     "name": "armature-studio v0.8.0",
     "body": [],
@@ -507,26 +535,6 @@
     ],
     "publishedAt": "2026-12-11T13:44:29Z",
     "url": "https://github.com/mcp-tool-shop-org/polyglot-mcp/releases/tag/v1.13.0",
-    "prerelease": false
-  },
-  {
-    "repo": "ollama-intern-mcp",
-    "toolName": "Ollama Intern MCP",
-    "tag": "v2.11.0",
-    "name": "v2.11.0",
-    "body": [],
-    "publishedAt": "2026-12-11T13:44:25Z",
-    "url": "https://github.com/mcp-tool-shop-org/ollama-intern-mcp/releases/tag/v2.11.0",
-    "prerelease": false
-  },
-  {
-    "repo": "sensor-humor",
-    "toolName": "Sensor Humor",
-    "tag": "v1.4.1",
-    "name": "sensor-humor v1.4.1",
-    "body": [],
-    "publishedAt": "2026-12-11T13:11:20Z",
-    "url": "https://github.com/mcp-tool-shop-org/sensor-humor/releases/tag/v1.4.1",
     "prerelease": false
   }
 ]
