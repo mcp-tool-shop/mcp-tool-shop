@@ -2,6 +2,18 @@
   {
     "repo": "armature",
     "toolName": "Armature",
+    "tag": "v0.10.0",
+    "name": "armature v0.10.0",
+    "body": [
+      "Humanoid 3-rocker reverse-foot solver & vestibulo-ocular head stabilization, Gate MOCAP_QUALITY + multi-cycle ensemble .pmbank distillation, pure-stdlib Split-Expert local Wan 2.2 A14B driver, 8-leg arachnid mocap +…"
+    ],
+    "publishedAt": "2026-12-23T22:56:05Z",
+    "url": "https://github.com/mcp-tool-shop-org/armature/releases/tag/v0.10.0",
+    "prerelease": false
+  },
+  {
+    "repo": "armature",
+    "toolName": "Armature",
     "tag": "v0.9.0",
     "name": "armature v0.9.0",
     "body": [
@@ -523,18 +535,6 @@
     "body": [],
     "publishedAt": "2026-12-11T13:55:55Z",
     "url": "https://github.com/mcp-tool-shop-org/sensor-humor/releases/tag/v1.5.0",
-    "prerelease": false
-  },
-  {
-    "repo": "polyglot-mcp",
-    "toolName": "Polyglot MCP",
-    "tag": "v1.13.0",
-    "name": "v1.13.0 — Google Colab T4 + 2x T4 Language Sharding",
-    "body": [
-      "Adds first-class Google Colab Compute Units backend (\\POLYGLOT_PROVIDER=colab\\, \\T4\\ + \\ ranslategemma:12b\\) and \\2x T4\\ horizontal 7-language sharding in \\ ranslateAll()\\ via \\@mcptoolshop/colab-compute@^0.1.0\\ (#111)."
-    ],
-    "publishedAt": "2026-12-11T13:44:29Z",
-    "url": "https://github.com/mcp-tool-shop-org/polyglot-mcp/releases/tag/v1.13.0",
     "prerelease": false
   }
 ]

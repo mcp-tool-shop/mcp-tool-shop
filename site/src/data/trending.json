@@ -1,21 +1,21 @@
 {
-  "asOf": "2026-12-23",
+  "asOf": "2026-12-24",
   "windowDays": 7,
   "items": [
     {
       "slug": "ai-jam-sessions",
       "reason": "Top 9 starred repo",
-      "deltaStars": 4
+      "deltaStars": 0
     },
     {
       "slug": "comfy-headless",
       "reason": "Top 1 starred repo",
-      "deltaStars": 4
+      "deltaStars": 3
     },
     {
       "slug": "audiobooker",
       "reason": "Top 10 starred repo",
-      "deltaStars": 3
+      "deltaStars": 2
     },
     {
       "slug": "codecomfy-vscode",
@@ -25,7 +25,7 @@
     {
       "slug": "site-theme",
       "reason": "Top 10 starred repo",
-      "deltaStars": 4
+      "deltaStars": 2
     }
   ]
 }
