@@ -1,23 +1,9 @@
 {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "picks": [
     {
       "slug": "websketch-ir",
       "reason": "Grammar-based intermediate representation that compiles messy DOM into a small, fixed vocabulary of semantic UI primitives — built for LLMs. Zero runtime deps.",
-      "signals": [
-        "popular"
-      ]
-    },
-    {
-      "slug": "ai-jam-sessions",
-      "reason": "Teach your AI to play piano and guitar, sing, and listen — 56 MCP tools, 109 annotated songs, 6 engines, browser cockpit, audio inspector, and two public tool-use datasets",
-      "signals": [
-        "popular"
-      ]
-    },
-    {
-      "slug": "codecomfy-vscode",
-      "reason": "VS Code extension for code analysis and coverage display",
       "signals": [
         "popular"
       ]
@@ -30,15 +16,29 @@
       ]
     },
     {
-      "slug": "audiobooker",
-      "reason": "Audio book generation and management system",
+      "slug": "vocal-synth-engine",
+      "reason": "Deterministic vocal instrument engine — additive synthesis with formant control, 15 voice presets, real-time WebSocket streaming, MCP server, and cockpit UI",
       "signals": [
         "popular"
       ]
     },
     {
-      "slug": "backpropagate",
-      "reason": "Structured feedback loops for improving AI behavior through iteration",
+      "slug": "synthesis",
+      "reason": "Composable tool framework for building complex AI workflows",
+      "signals": [
+        "popular"
+      ]
+    },
+    {
+      "slug": "storyboard-os",
+      "reason": "Visual story-structure authoring platform across four verticals (RPG, marketing, cinematic, screenplay) with an air-gapped CLI sidecar and stdio MCP v2 server",
+      "signals": [
+        "popular"
+      ]
+    },
+    {
+      "slug": "tool-compass",
+      "reason": "Discovery, classification, and ranking utilities for MCP-compatible tools",
       "signals": [
         "featured"
       ]

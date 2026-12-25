@@ -407,7 +407,7 @@
       "cutscenes"
     ],
     "featured": false,
-    "stars": 3,
+    "stars": 4,
     "language": "Python",
     "updatedAt": "2026-12-24T04:19:31Z",
     "registered": false,
@@ -1065,7 +1065,7 @@
     "featured": false,
     "stars": 1,
     "language": "HTML",
-    "updatedAt": "2026-12-23T15:07:28Z",
+    "updatedAt": "2026-12-25T00:56:38Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
@@ -2058,7 +2058,7 @@
     "featured": false,
     "stars": 0,
     "language": "Python",
-    "updatedAt": "2026-12-24T03:13:36Z",
+    "updatedAt": "2026-12-25T18:36:03Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
@@ -2091,10 +2091,10 @@
     "docs": "https://mcp-tool-shop-org.github.io/facet/",
     "catalogued": true,
     "latestRelease": {
-      "tag": "v0.12.0",
-      "name": "facet v0.12.0",
-      "publishedAt": "2026-12-23T05:46:27Z",
-      "url": "https://github.com/mcp-tool-shop-org/facet/releases/tag/v0.12.0",
+      "tag": "v0.12.4",
+      "name": "facet v0.12.4",
+      "publishedAt": "2026-12-25T18:40:31Z",
+      "url": "https://github.com/mcp-tool-shop-org/facet/releases/tag/v0.12.4",
       "prerelease": false
     }
   },
@@ -3369,7 +3369,7 @@
     "featured": false,
     "stars": 0,
     "language": "Python",
-    "updatedAt": "2026-12-24T03:05:48Z",
+    "updatedAt": "2026-12-25T18:19:09Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
@@ -3390,10 +3390,10 @@
     "docs": "https://mcp-tool-shop-org.github.io/rnd/",
     "catalogued": true,
     "latestRelease": {
-      "tag": "v1.4.0.0.2",
-      "name": "mcptoolshop-rnd v1.4.0.0.2",
-      "publishedAt": "2026-12-17T07:23:49Z",
-      "url": "https://github.com/mcp-tool-shop-org/rnd/releases/tag/v1.4.0.0.2",
+      "tag": "v1.5.0.0.0",
+      "name": "mcptoolshop-rnd v1.5.0.0.0",
+      "publishedAt": "2026-12-25T12:20:28Z",
+      "url": "https://github.com/mcp-tool-shop-org/rnd/releases/tag/v1.5.0.0.0",
       "prerelease": false
     }
   },
@@ -3412,7 +3412,7 @@
     "featured": false,
     "stars": 0,
     "language": "Python",
-    "updatedAt": "2026-12-23T13:50:44Z",
+    "updatedAt": "2026-12-25T07:54:56Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
@@ -3436,10 +3436,10 @@
     "docs": "https://mcp-tool-shop-org.github.io/rnd-data/",
     "catalogued": true,
     "latestRelease": {
-      "tag": "v0.1.1",
-      "name": "rnd-data v0.1.1",
-      "publishedAt": "2026-12-09T04:37:45Z",
-      "url": "https://github.com/mcp-tool-shop-org/rnd-data/releases/tag/v0.1.1",
+      "tag": "v0.1.2",
+      "name": "rnd-data v0.1.2",
+      "publishedAt": "2026-12-25T00:53:07Z",
+      "url": "https://github.com/mcp-tool-shop-org/rnd-data/releases/tag/v0.1.2",
       "prerelease": false
     }
   },

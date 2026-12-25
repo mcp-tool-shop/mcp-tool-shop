@@ -1,5 +1,67 @@
 [
   {
+    "repo": "facet",
+    "toolName": "Facet",
+    "tag": "v0.12.4",
+    "name": "facet v0.12.4",
+    "body": [
+      "semantic_binding_v1, 478-Point LiteRT FaceMesh V2, Multi-Asset Adapters, Tier 1–3 FACS/Oral Rig & JALI FACE_PMBANK_v1 (E74, T128–T131):",
+      "Stage 1 (tools/semantic_binding.py, tools/face_landmarks_478.py, [face] extra): Mesh-anchored semantic_binding_v1 (points, curves, regions, frames, axes, controls), glTF 2.0 accessor.sparse + implicit-zero bufferView…",
+      "Stage 2 & Stage 4 (tools/face_muscle_rig.py, tools/charter_preflight.py --check-face-rig): Geodesic/harmonic anatomical facial muscle compiler (tier1_charter 6 morphs, tier2_anatomical_32 32 morphs + 4 quadratic…",
+      "Stage 3 (tools/semantic_asset_adapters.py): Non-human semantic_binding_v1 adapters and kinematic/mount proofs across monster (8-eye arachnid + chelicerae hinges), robot_mechanism (revolute yaw/pitch + prismatic…",
+      "Stage 5 (tools/face_mocap_bake.py): Monocular performance capture CLI (--capture-video, --capture-frames-dir, --capture-json, --phonemes-json, actor neutral subtraction, asset-measured craniofacial iod_m / rho_*…"
+    ],
+    "publishedAt": "2026-12-25T18:40:31Z",
+    "url": "https://github.com/mcp-tool-shop-org/facet/releases/tag/v0.12.4",
+    "prerelease": false
+  },
+  {
+    "repo": "rnd",
+    "toolName": "Rnd",
+    "tag": "v1.5.0.0.0",
+    "name": "mcptoolshop-rnd v1.5.0.0.0",
+    "body": [],
+    "publishedAt": "2026-12-25T12:20:28Z",
+    "url": "https://github.com/mcp-tool-shop-org/rnd/releases/tag/v1.5.0.0.0",
+    "prerelease": false
+  },
+  {
+    "repo": "facet",
+    "toolName": "Facet",
+    "tag": "v0.12.3",
+    "name": "facet v0.12.3",
+    "body": [
+      "Immutable GitHub Release & npx Binary Alignment (@mcptoolshop/facet@0.12.3, facet-mcp==0.12.3): Cuts a clean tag-driven immutable release so the Cosign-signed facet-0.12.3-win-x64.exe and facet-0.12.3-linux-x64…",
+      "Includes All v0.12.2 Dogfood Swarm & Full-Treatment Additions (121 findings fixed across 15 waves):",
+      "Portable PIPELINE_STACK.json + tools/pipeline_stack_audit.py (toolchains[], --check-env / --strict-env, structured exit-4 JSON refusal, Atheris selector 5).",
+      "Upstream zero-clip rig deformation preflight (tools/charter_preflight.py --check-rig-deformation) and \"rigid_armor_weights\" facet_stages provenance.",
+      "--version and --self-check [--json] diagnostics on both facet-measure and facet-mcp."
+    ],
+    "publishedAt": "2026-12-25T07:44:10Z",
+    "url": "https://github.com/mcp-tool-shop-org/facet/releases/tag/v0.12.3",
+    "prerelease": false
+  },
+  {
+    "repo": "rnd",
+    "toolName": "Rnd",
+    "tag": "v1.4.0.0.3",
+    "name": "mcptoolshop-rnd v1.4.0.0.3",
+    "body": [],
+    "publishedAt": "2026-12-25T00:53:52Z",
+    "url": "https://github.com/mcp-tool-shop-org/rnd/releases/tag/v1.4.0.0.3",
+    "prerelease": false
+  },
+  {
+    "repo": "rnd-data",
+    "toolName": "Rnd Data",
+    "tag": "v0.1.2",
+    "name": "rnd-data v0.1.2",
+    "body": [],
+    "publishedAt": "2026-12-25T00:53:07Z",
+    "url": "https://github.com/mcp-tool-shop-org/rnd-data/releases/tag/v0.1.2",
+    "prerelease": false
+  },
+  {
     "repo": "armature",
     "toolName": "Armature",
     "tag": "v0.10.0",
@@ -84,22 +146,6 @@
     "prerelease": false
   },
   {
-    "repo": "facet",
-    "toolName": "Facet",
-    "tag": "v0.10.0",
-    "name": "facet v0.10.0",
-    "body": [
-      "Local MIT UniRig driver (tools/unirig_local.py, T109): Windows-safe local wrapper around MIT VAST-AI/UniRig with bpy-first DLL guard, flash_attention_2 to sdpa fallback, scoped checkpoint allowlist, static bootstrap…",
-      "Rig anatomy classifier, renamer, and dorsal-wing grafter (tools/rig_anatomy.py, tools/wing_rig_append.py, T106, T110): Classifies generic bone_0..bone_N glTF 2.0 skeletons (biped, quadruped, winged_beast, multi_limb)…",
-      "Base-pose clearance check and pre-handoff GLB gate (tools/base_pose_check.py, tools/charter_preflight.py, T108, T111): Measures hip/wrist and axilla/pauldron X-slice gaps to flag bridge risk before rigging, and gates…",
-      "Shoulder deformation and prop mounting (tools/pose_rig.py, tools/prop_mount.py, T106, T108): Adds --rotate, --dqs (use_deform_preserve_volume), --clavicle-split, --knn-smooth (with scipy.spatial.cKDTree and…",
-      "Opt-in 3D face seam levelling and active-frontier BFS dilation (tools/project_twins.py, tools/texpass_finalize.py, T107): Adds --harmonize-views (--harmonize-anchor), --seam-level surface3d (--seam-sigma-3d),…"
-    ],
-    "publishedAt": "2026-12-19T23:16:27Z",
-    "url": "https://github.com/mcp-tool-shop-org/facet/releases/tag/v0.10.0",
-    "prerelease": false
-  },
-  {
     "repo": "armature",
     "toolName": "Armature",
     "tag": "v0.6.2",
@@ -109,22 +155,6 @@
     ],
     "publishedAt": "2026-12-19T18:23:11Z",
     "url": "https://github.com/mcp-tool-shop-org/armature/releases/tag/v0.6.2",
-    "prerelease": false
-  },
-  {
-    "repo": "facet",
-    "toolName": "Facet",
-    "tag": "v0.9.0",
-    "name": "facet v0.9.0",
-    "body": [
-      "Full 8/8 facet-measure support on Python 3.11-3.14 (open3d>=0.20.0) + facet-measure CLI entrypoint: Upgraded measure-full to open3d>=0.20.0; python_version < '3.15' now that upstream Open3D publishes official…",
-      "100% Per-Field MCP JSON Schema Descriptions & Reference Tables (AUD-03, E19 Want 9): Populated pure-ASCII Field(description=...) annotations across every parameter of all 6 facet-mcp tools and all 8 facet-measure…",
-      "3D Pipeline State Safety, Island-Bounded UV Dilation, & Per-Island Stroke Seam Levelling (DEF-07, DEF-01, DEF-02):",
-      "tools/texpass_iter.py selftest now executes inside an isolated temporary directory, leaving live --state trees 100% byte-identical (T104).",
-      "tools/texpass_finalize.py --island-bounded confines Phase 1 hole flood strictly within valid 4-connected UV islands without wrap-around before 16-step mip-gutter dilation, eliminating cross-island gutter bleed (T105)."
-    ],
-    "publishedAt": "2026-12-19T16:32:37Z",
-    "url": "https://github.com/mcp-tool-shop-org/facet/releases/tag/v0.9.0",
     "prerelease": false
   },
   {
@@ -505,36 +535,6 @@
     "body": [],
     "publishedAt": "2026-12-11T23:08:56Z",
     "url": "https://github.com/mcp-tool-shop-org/vocal-synth-engine/releases/tag/v1.1.6",
-    "prerelease": false
-  },
-  {
-    "repo": "vocal-synth-engine",
-    "toolName": "Vocal Synth Engine",
-    "tag": "v1.1.5",
-    "name": "v1.1.5",
-    "body": [],
-    "publishedAt": "2026-12-11T20:22:39Z",
-    "url": "https://github.com/mcp-tool-shop-org/vocal-synth-engine/releases/tag/v1.1.5",
-    "prerelease": false
-  },
-  {
-    "repo": "backpropagate",
-    "toolName": "Backpropagate",
-    "tag": "v1.10.0",
-    "name": "Backpropagate v1.10.0",
-    "body": [],
-    "publishedAt": "2026-12-11T19:34:41Z",
-    "url": "https://github.com/mcp-tool-shop-org/backpropagate/releases/tag/v1.10.0",
-    "prerelease": false
-  },
-  {
-    "repo": "sensor-humor",
-    "toolName": "Sensor Humor",
-    "tag": "v1.5.0",
-    "name": "sensor-humor v1.5.0",
-    "body": [],
-    "publishedAt": "2026-12-11T13:55:55Z",
-    "url": "https://github.com/mcp-tool-shop-org/sensor-humor/releases/tag/v1.5.0",
     "prerelease": false
   }
 ]
