@@ -2,6 +2,78 @@
   {
     "repo": "facet",
     "toolName": "Facet",
+    "tag": "v0.14.0",
+    "name": "facet v0.14.0",
+    "body": [],
+    "publishedAt": "2026-12-26T16:31:55Z",
+    "url": "https://github.com/mcp-tool-shop-org/facet/releases/tag/v0.14.0",
+    "prerelease": false
+  },
+  {
+    "repo": "ai-rpg-engine",
+    "toolName": "AI RPG Engine",
+    "tag": "v4.2.0",
+    "name": "v4.2.0",
+    "body": [
+      "One-Call JSON ContentPack Host (@ai-rpg-engine/modules/host, @ai-rpg-engine/content-schema, @ai-rpg-engine/cli): Added bootContentPack(pack, options) providing pre-hydration manifest.contentHash verification,…",
+      "Directed Per-Door Movement Gates & Dynamic World Spawns (@ai-rpg-engine/modules/movement-gate, @ai-rpg-engine/modules/world-spawns, @ai-rpg-engine/core, @ai-rpg-engine/content-schema): Hydrated directed…",
+      "Fixed-Point v2 District Dynamics (@ai-rpg-engine/modules/district-core): Added opt-in districtDynamicsVersion: 2 storing q1e6 fixed-point pressureQ, wearQ, and Schmitt-trigger dwellRounds inside…",
+      "Tree-Shakable Subpath Exports, Scoped RNG & Browser Snapshot Retention (@ai-rpg-engine/modules, @ai-rpg-engine/core, @ai-rpg-engine/pack-registry): Eliminated all packages/modules value-import strongly connected…",
+      "Headless Simulation, Sweep & Balance Engine (@ai-rpg-engine/modules/simulation, @ai-rpg-engine/cli, @ai-rpg-engine/ollama): Added pure zero-I/O deterministic batch simulation, parameter sweeps, balance diagnostics,…"
+    ],
+    "publishedAt": "2026-12-26T06:07:44Z",
+    "url": "https://github.com/mcp-tool-shop-org/ai-rpg-engine/releases/tag/v4.2.0",
+    "prerelease": false
+  },
+  {
+    "repo": "world-forge",
+    "toolName": "World Forge",
+    "tag": "v5.4.0",
+    "name": "v5.4.0",
+    "body": [
+      "Minor release adding zero-dependency wire envelopes, synchronous pure-TypeScript SHA-256 world revisions & transactional patch/slice primitives (@world-forge/schema), a scoped 4-tier AI RPG semantic mapping policy &…",
+      "Zero-dependency wire envelopes, synchronous SHA-256 revisions, and transactional world patch/slice operations (@world-forge/schema):",
+      "Added canonical ProjectBundle v1 (serializeProjectBundle, parseProjectBundle, validateProjectBundle, buildBundleDependencies), KitBundleCore (parseKitBundleCore, validateKitBundleCore), and unified wire-envelope…",
+      "Added browser-safe synchronous pure-TypeScript UTF-8 SHA-256 computeWorldRevision(project) ('sha256:<64-hex>', byte-for-byte parity with node:crypto and zero node:* imports) and semantic diffWorldProjects(before,…",
+      "Added transactional applyWorldOperations(project, ops, options) (upsert/remove across zones, districts, connections, entities, spawns, landmarks, encounters, dialogues, hazards, strata, plus set-project-meta,…"
+    ],
+    "publishedAt": "2026-12-26T03:03:04Z",
+    "url": "https://github.com/mcp-tool-shop-org/world-forge/releases/tag/v5.4.0",
+    "prerelease": false
+  },
+  {
+    "repo": "armature",
+    "toolName": "Armature",
+    "tag": "v0.12.0",
+    "name": "v0.12.0",
+    "body": [],
+    "publishedAt": "2026-12-26T02:36:46Z",
+    "url": "https://github.com/mcp-tool-shop-org/armature/releases/tag/v0.12.0",
+    "prerelease": false
+  },
+  {
+    "repo": "armature",
+    "toolName": "Armature",
+    "tag": "v0.11.0",
+    "name": "v0.11.0",
+    "body": [],
+    "publishedAt": "2026-12-25T23:11:28Z",
+    "url": "https://github.com/mcp-tool-shop-org/armature/releases/tag/v0.11.0",
+    "prerelease": false
+  },
+  {
+    "repo": "facet",
+    "toolName": "Facet",
+    "tag": "v0.13.0",
+    "name": "facet v0.13.0",
+    "body": [],
+    "publishedAt": "2026-12-25T22:31:30Z",
+    "url": "https://github.com/mcp-tool-shop-org/facet/releases/tag/v0.13.0",
+    "prerelease": false
+  },
+  {
+    "repo": "facet",
+    "toolName": "Facet",
     "tag": "v0.12.4",
     "name": "facet v0.12.4",
     "body": [
@@ -109,52 +181,6 @@
     "body": [],
     "publishedAt": "2026-12-20T03:34:32Z",
     "url": "https://github.com/mcp-tool-shop-org/armature/releases/tag/v0.8.0",
-    "prerelease": false
-  },
-  {
-    "repo": "facet",
-    "toolName": "Facet",
-    "tag": "v0.11.0",
-    "name": "facet v0.11.0",
-    "body": [
-      "Charter Worlds 7-lane asset toolkit, orthogonal two-axis preflight matrix, and Gate B7 real-asset fixes (zero cloud GPU spend, zero nvdiffrast)."
-    ],
-    "publishedAt": "2026-12-20T03:09:11Z",
-    "url": "https://github.com/mcp-tool-shop-org/facet/releases/tag/v0.11.0",
-    "prerelease": false
-  },
-  {
-    "repo": "facet",
-    "toolName": "Facet",
-    "tag": "v0.10.1",
-    "name": "facet v0.10.1",
-    "body": [
-      "Patch release resolving five defects uncovered during the local six-lane Charter Worlds RTX 5090 pilot (nvdiffrast_used: false)."
-    ],
-    "publishedAt": "2026-12-20T00:53:42Z",
-    "url": "https://github.com/mcp-tool-shop-org/facet/releases/tag/v0.10.1",
-    "prerelease": false
-  },
-  {
-    "repo": "armature",
-    "toolName": "Armature",
-    "tag": "v0.7.0",
-    "name": "armature-studio v0.7.0",
-    "body": [],
-    "publishedAt": "2026-12-19T23:35:34Z",
-    "url": "https://github.com/mcp-tool-shop-org/armature/releases/tag/v0.7.0",
-    "prerelease": false
-  },
-  {
-    "repo": "armature",
-    "toolName": "Armature",
-    "tag": "v0.6.2",
-    "name": "armature v0.6.2",
-    "body": [
-      "Cross-platform portability, OpenSSF governance evidence, coverage ratchet, and front-door parity. Not 1.0.0: filled and shotdiag.py visual calibration remain open (SHIP_GATE.md keeps the v0.x target). Suite on the…"
-    ],
-    "publishedAt": "2026-12-19T18:23:11Z",
-    "url": "https://github.com/mcp-tool-shop-org/armature/releases/tag/v0.6.2",
     "prerelease": false
   },
   {
@@ -515,26 +541,6 @@
     "body": [],
     "publishedAt": "2026-12-12T23:27:55Z",
     "url": "https://github.com/mcp-tool-shop-org/sensor-humor/releases/tag/v1.6.0",
-    "prerelease": false
-  },
-  {
-    "repo": "mcp-voice-soundboard",
-    "toolName": "MCP Voice Soundboard",
-    "tag": "v2.5.9",
-    "name": "v2.5.9 (npm @mcptoolshop/voice-soundboard-core & -mcp v1.2.0)",
-    "body": [],
-    "publishedAt": "2026-12-12T23:02:12Z",
-    "url": "https://github.com/mcp-tool-shop-org/mcp-voice-soundboard/releases/tag/v2.5.9",
-    "prerelease": false
-  },
-  {
-    "repo": "vocal-synth-engine",
-    "toolName": "Vocal Synth Engine",
-    "tag": "v1.1.6",
-    "name": "v1.1.6",
-    "body": [],
-    "publishedAt": "2026-12-11T23:08:56Z",
-    "url": "https://github.com/mcp-tool-shop-org/vocal-synth-engine/releases/tag/v1.1.6",
     "prerelease": false
   }
 ]

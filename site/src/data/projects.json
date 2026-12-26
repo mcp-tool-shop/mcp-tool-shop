@@ -290,7 +290,7 @@
     "featured": false,
     "stars": 11,
     "language": "TypeScript",
-    "updatedAt": "2026-12-17T02:28:48Z",
+    "updatedAt": "2026-12-26T06:07:43Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
@@ -307,10 +307,10 @@
     "docs": "https://mcp-tool-shop-org.github.io/ai-rpg-engine/",
     "catalogued": true,
     "latestRelease": {
-      "tag": "v4.1.1",
-      "name": "v4.1.1",
-      "publishedAt": "2026-12-17T02:28:48Z",
-      "url": "https://github.com/mcp-tool-shop-org/ai-rpg-engine/releases/tag/v4.1.1",
+      "tag": "v4.2.0",
+      "name": "v4.2.0",
+      "publishedAt": "2026-12-26T06:07:44Z",
+      "url": "https://github.com/mcp-tool-shop-org/ai-rpg-engine/releases/tag/v4.2.0",
       "prerelease": false
     }
   },
@@ -329,7 +329,7 @@
     "featured": false,
     "stars": 7,
     "language": "TypeScript",
-    "updatedAt": "2026-12-13T20:50:49Z",
+    "updatedAt": "2026-12-26T02:42:04Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
@@ -346,10 +346,10 @@
     "docs": "https://mcp-tool-shop-org.github.io/world-forge/",
     "catalogued": true,
     "latestRelease": {
-      "tag": "v5.3.0",
-      "name": "v5.3.0",
-      "publishedAt": "2026-12-13T21:12:40Z",
-      "url": "https://github.com/mcp-tool-shop-org/world-forge/releases/tag/v5.3.0",
+      "tag": "v5.4.0",
+      "name": "v5.4.0",
+      "publishedAt": "2026-12-26T03:03:04Z",
+      "url": "https://github.com/mcp-tool-shop-org/world-forge/releases/tag/v5.4.0",
       "prerelease": false
     }
   },
@@ -409,7 +409,7 @@
     "featured": false,
     "stars": 4,
     "language": "Python",
-    "updatedAt": "2026-12-24T04:19:31Z",
+    "updatedAt": "2026-12-26T01:53:44Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
@@ -430,10 +430,10 @@
     "docs": "https://mcp-tool-shop-org.github.io/armature/",
     "catalogued": true,
     "latestRelease": {
-      "tag": "v0.10.0",
-      "name": "armature v0.10.0",
-      "publishedAt": "2026-12-23T22:56:05Z",
-      "url": "https://github.com/mcp-tool-shop-org/armature/releases/tag/v0.10.0",
+      "tag": "v0.12.0",
+      "name": "v0.12.0",
+      "publishedAt": "2026-12-26T02:36:46Z",
+      "url": "https://github.com/mcp-tool-shop-org/armature/releases/tag/v0.12.0",
       "prerelease": false
     }
   },
@@ -2058,7 +2058,7 @@
     "featured": false,
     "stars": 0,
     "language": "Python",
-    "updatedAt": "2026-12-25T18:36:03Z",
+    "updatedAt": "2026-12-26T16:24:11Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
@@ -2091,10 +2091,10 @@
     "docs": "https://mcp-tool-shop-org.github.io/facet/",
     "catalogued": true,
     "latestRelease": {
-      "tag": "v0.12.4",
-      "name": "facet v0.12.4",
-      "publishedAt": "2026-12-25T18:40:31Z",
-      "url": "https://github.com/mcp-tool-shop-org/facet/releases/tag/v0.12.4",
+      "tag": "v0.14.0",
+      "name": "facet v0.14.0",
+      "publishedAt": "2026-12-26T16:31:55Z",
+      "url": "https://github.com/mcp-tool-shop-org/facet/releases/tag/v0.14.0",
       "prerelease": false
     }
   },
@@ -3369,7 +3369,7 @@
     "featured": false,
     "stars": 0,
     "language": "Python",
-    "updatedAt": "2026-12-25T18:19:09Z",
+    "updatedAt": "2026-12-26T16:44:19Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
@@ -3412,7 +3412,7 @@
     "featured": false,
     "stars": 0,
     "language": "Python",
-    "updatedAt": "2026-12-25T07:54:56Z",
+    "updatedAt": "2026-12-26T16:41:36Z",
     "registered": false,
     "unlisted": true,
     "deprecated": false,
