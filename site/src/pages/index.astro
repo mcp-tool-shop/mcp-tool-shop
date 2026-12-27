@@ -150,7 +150,19 @@ const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/EC
             )}
           </div>
           <p>{cardDesc}</p>
-          {project.install && <code class="install-line">{project.install}</code>}
+          {project.install && (
+            <div class="install-bar">
+              <code class="install-line">{project.install}</code>
+              <button
+                type="button"
+                class="install-copy-btn"
+                data-copy={project.install}
+                aria-label={`Copy install command for ${project.name}`}
+              >
+                Copy
+              </button>
+            </div>
+          )}
           <div class="card-meta">
             {kindLabel(project.kind) && <span class="meta-item">{kindLabel(project.kind)}</span>}
             {project.language && <span class="meta-item">{project.language}</span>}
@@ -193,7 +205,7 @@ const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/EC
       </div>
       <div class="path-grid">
         {paths.map((path: any) => (
-          <a href="/start/" class="path-card">
+          <a href={`/start/#${path.id}`} class="path-card">
             <h3>{path.question}</h3>
             <p class="path-starters">{path.starters.map((s: any) => s.name).join(' · ')}</p>
           </a>
@@ -249,7 +261,19 @@ const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/EC
             <span class="badge badge-version">{repo.version}</span>
           </div>
           <p>{repo.tagline}</p>
-          {repo.install && <code class="install-line">{repo.install}</code>}
+          {repo.install && (
+            <div class="install-bar">
+              <code class="install-line">{repo.install}</code>
+              <button
+                type="button"
+                class="install-copy-btn"
+                data-copy={repo.install}
+                aria-label={`Copy install command for ${repo.name}`}
+              >
+                Copy
+              </button>
+            </div>
+          )}
           <div class="card-meta">
             {repo.language && <span class="meta-item">{repo.language}</span>}
             {repo.handbook && <a class="meta-item" href={repo.handbook} rel="noopener">Handbook</a>}
@@ -377,18 +401,6 @@ const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/EC
     }
   }
 
-  .install-line {
-    display: block;
-    margin: 0.5rem 0 1rem;
-    padding: 0.375rem 0.625rem;
-    font-size: 0.75rem;
-    background: var(--color-bg);
-    border: 1px solid var(--color-border);
-    border-radius: 3px;
-    overflow-x: auto;
-    white-space: nowrap;
-  }
-
   .release-strip {
     display: flex;
     gap: 0.75rem;
@@ -476,9 +488,21 @@ const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/EC
 
   .path-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 0.75rem;
-    margin-top: 0.5rem;
+    margin-top: 0.75rem;
+  }
+
+  @media (max-width: 1024px) {
+    .path-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .path-grid {
+      grid-template-columns: 1fr;
+    }
   }
 
   .path-card {

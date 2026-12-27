@@ -5,11 +5,12 @@ interface Props {
 }
 
 const { term, definition } = Astro.props;
+const tipId = `glossary-${term.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
 ---
 
-<span class="glossary-term" data-definition={definition}>
+<span class="glossary-term" tabindex="0" aria-describedby={tipId} data-definition={definition}>
   {term}
-  <span class="glossary-tooltip">{definition}</span>
+  <span class="glossary-tooltip" id={tipId} role="tooltip">{definition}</span>
 </span>
 
 <style>
@@ -17,6 +18,7 @@ const { term, definition } = Astro.props;
     position: relative;
     border-bottom: 1px dotted var(--color-text-muted, #8b949e);
     cursor: help;
+    border-radius: 2px;
   }
 
   .glossary-tooltip {
@@ -39,7 +41,9 @@ const { term, definition } = Astro.props;
     pointer-events: none;
   }
 
-  .glossary-term:hover .glossary-tooltip {
+  .glossary-term:hover .glossary-tooltip,
+  .glossary-term:focus .glossary-tooltip,
+  .glossary-term:focus-visible .glossary-tooltip {
     display: block;
   }
 </style>
