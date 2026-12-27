@@ -1,5 +1,15 @@
 [
   {
+    "repo": "site-theme",
+    "toolName": "Site Theme",
+    "tag": "v2.4.0",
+    "name": "site-theme v2.4.0",
+    "body": [],
+    "publishedAt": "2026-12-27T16:06:11Z",
+    "url": "https://github.com/mcp-tool-shop-org/site-theme/releases/tag/v2.4.0",
+    "prerelease": false
+  },
+  {
     "repo": "facet",
     "toolName": "Facet",
     "tag": "v0.14.0",
@@ -531,16 +541,6 @@
     "body": [],
     "publishedAt": "2026-12-12T23:58:43Z",
     "url": "https://github.com/mcp-tool-shop-org/colab-compute/releases/tag/v0.2.0",
-    "prerelease": false
-  },
-  {
-    "repo": "sensor-humor",
-    "toolName": "Sensor Humor",
-    "tag": "v1.6.0",
-    "name": "sensor-humor v1.6.0",
-    "body": [],
-    "publishedAt": "2026-12-12T23:27:55Z",
-    "url": "https://github.com/mcp-tool-shop-org/sensor-humor/releases/tag/v1.6.0",
     "prerelease": false
   }
 ]
