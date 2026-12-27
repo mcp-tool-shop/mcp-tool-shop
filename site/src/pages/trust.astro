@@ -205,14 +205,14 @@ try {
       </p>
       <div class="freeze-grid">
         <div class={`freeze-item ${decisionsFrozen ? 'frozen' : 'active'}`}>
-          <span class="freeze-indicator"></span>
+          <span class="freeze-indicator" aria-hidden="true"></span>
           <div>
             <span class="freeze-label">Decisions</span>
             <span class="freeze-state">{decisionsFrozen ? "Frozen" : "Active"}</span>
           </div>
         </div>
         <div class={`freeze-item ${experimentsFrozen ? 'frozen' : 'active'}`}>
-          <span class="freeze-indicator"></span>
+          <span class="freeze-indicator" aria-hidden="true"></span>
           <div>
             <span class="freeze-label">Experiments</span>
             <span class="freeze-state">{experimentsFrozen ? "Frozen" : "Active"}</span>
@@ -314,7 +314,7 @@ try {
   }
 
   .trust-path a {
-    color: #388bfd;
+    color: var(--color-accent-fg, #58a6ff);
     text-decoration: none;
   }
 
@@ -355,7 +355,7 @@ try {
   }
 
   .trust-section a {
-    color: #388bfd;
+    color: var(--color-accent-fg, #58a6ff);
     text-decoration: none;
   }
 
@@ -402,7 +402,7 @@ try {
   }
 
   .freshness-value a {
-    color: #388bfd;
+    color: var(--color-accent-fg, #58a6ff);
     text-decoration: none;
   }
 

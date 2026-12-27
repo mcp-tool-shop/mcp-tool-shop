@@ -31,6 +31,7 @@ const navLinks = [
   { href: '/tools/', label: 'Tools' },
   { href: '/releases/', label: 'Releases' },
   { href: '/newsletter/', label: 'Newsletter' },
+  { href: '/trust/', label: 'Trust' },
   { href: '/about/', label: 'About' },
   { href: '/support/', label: 'Support' },
 ];
@@ -130,6 +131,37 @@ const syncDate = meta.lastSyncAt
                 const el = document.getElementById("admin-nav-item");
                 if (el) el.style.display = "block";
             }
+
+            document.addEventListener("click", (e) => {
+                const btn = e.target && e.target.closest ? e.target.closest("button[data-copy]") : null;
+                if (!btn) return;
+                const text = btn.getAttribute("data-copy") || "";
+                if (!text) return;
+                const original = btn.dataset.originalLabel || btn.textContent || "Copy";
+                btn.dataset.originalLabel = original;
+                const showCopied = () => {
+                    btn.textContent = "Copied";
+                    btn.setAttribute("data-copied", "true");
+                    clearTimeout(btn._copyTimer);
+                    btn._copyTimer = setTimeout(() => {
+                        btn.textContent = original;
+                        btn.removeAttribute("data-copied");
+                    }, 1600);
+                };
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(showCopied, showCopied);
+                } else {
+                    const ta = document.createElement("textarea");
+                    ta.value = text;
+                    ta.style.position = "fixed";
+                    ta.style.opacity = "0";
+                    document.body.appendChild(ta);
+                    ta.select();
+                    try { document.execCommand("copy"); } catch (_) {}
+                    document.body.removeChild(ta);
+                    showCopied();
+                }
+            });
         }
       })();
     </script>

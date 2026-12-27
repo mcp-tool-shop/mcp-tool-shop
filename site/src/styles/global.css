@@ -97,6 +97,18 @@ a:hover {
   text-decoration: underline;
 }
 
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--color-accent-fg);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
 code {
   font-family: var(--font-mono);
   font-size: 0.875em;
@@ -141,7 +153,9 @@ code {
 
 .nav-links {
   display: flex;
-  gap: 1.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 1.5rem;
   list-style: none;
 }
 
@@ -196,7 +210,7 @@ code {
 
 .footer-subtle {
   font-size: 0.75em;
-  opacity: 0.6;
+  color: var(--color-text-muted);
 }
 
 .footer-meta {
@@ -204,9 +218,8 @@ code {
   gap: 1.25rem;
   flex-wrap: wrap;
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   color: var(--color-text-muted);
-  opacity: 0.6;
 }
 
 .footer-meta a {
@@ -672,3 +685,53 @@ main {
 
 .badge-version { background: var(--color-success); color: var(--color-canvas-default); text-decoration: none; cursor: pointer; }
 .badge-version:hover { opacity: 0.8; }
+
+/* Copyable install snippet strip shared across Home & Tools */
+.install-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0.5rem 0 1rem;
+  padding: 0.25rem 0.375rem 0.25rem 0.625rem;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+}
+
+.install-bar .install-line {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0.125rem 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  font-size: 0.75rem;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.install-copy-btn {
+  flex-shrink: 0;
+  padding: 0.2rem 0.5rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  color: var(--color-text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+}
+
+.install-copy-btn:hover {
+  border-color: var(--color-accent-fg);
+  color: var(--color-text);
+  background: var(--color-surface-hover);
+}
+
+.install-copy-btn[data-copied="true"] {
+  border-color: var(--color-success-fg);
+  color: var(--color-success-fg);
+}

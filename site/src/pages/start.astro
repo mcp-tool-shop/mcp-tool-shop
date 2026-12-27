@@ -10,6 +10,7 @@ const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/EC
 
 const stacks = ((ecosystem as any).paths || [])
   .map((p: any) => ({
+    id: p.id,
     question: PATH_QUESTIONS[p.id] || p.title,
     tools: (p.starters || [])
       .map((repo: string) => {
@@ -35,14 +36,14 @@ const stacks = ((ecosystem as any).paths || [])
   <div class="start-page">
     <h1>Get started</h1>
     <p class="start-intro">
-      Pick what you are trying to do. Each path is three or four repositories from the
+      Pick what you are trying to do. Each path is three or four repositories from the{' '}
       <a href={SPEC_URL} rel="noopener">ecosystem specification</a>.
       The catalog has {toolCount} tools; you do not need all of them.
     </p>
 
     <div class="stack-list">
       {stacks.map((stack) => (
-        <details class="stack-card">
+        <details class="stack-card" id={stack.id}>
           <summary class="stack-question">{stack.question}</summary>
           <div class="stack-tools">
             {stack.tools.map((tool: any) => (
@@ -62,6 +63,20 @@ const stacks = ((ecosystem as any).paths || [])
     </div>
   </div>
 </Base>
+
+<script>
+  function openHashStack() {
+    const id = window.location.hash ? window.location.hash.slice(1) : '';
+    if (!id) return;
+    const el = document.getElementById(id);
+    if (el && el.tagName === 'DETAILS') {
+      (el as HTMLDetailsElement).open = true;
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+  openHashStack();
+  window.addEventListener('hashchange', openHashStack);
+</script>
 
 <style>
   .start-page {
