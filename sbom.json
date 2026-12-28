@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:82865177-a320-48a8-abe3-7f45a19a266b",
+  "serialNumber": "urn:uuid:83ce65f1-6cfb-4788-9c52-16ebe2046c53",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-27T18:21:02.422Z",
+    "timestamp": "2026-12-28T23:12:20.959Z",
     "lifecycles": [
       {
         "phase": "pre-build"
@@ -5352,12 +5352,12 @@
       ]
     },
     {
-      "bom-ref": "dom-serializer@2.0.0",
+      "bom-ref": "dom-serializer@3.2.0",
       "type": "library",
       "name": "dom-serializer",
-      "version": "2.0.0",
+      "version": "3.2.0",
       "scope": "required",
-      "purl": "pkg:npm/dom-serializer@2.0.0",
+      "purl": "pkg:npm/dom-serializer@3.2.0",
       "properties": [
         {
           "name": "cdx:npm:package:path",
@@ -5367,19 +5367,85 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/dom-serializer/-/dom-serializer-2.0.0.tgz"
+          "url": "https://registry.npmjs.org/dom-serializer/-/dom-serializer-3.2.0.tgz"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "c08900af28aab7f9d5e4440aa90a68dd24e848e57d2740e76c9ab02bb5affd3adcf76cc801867816532ef893c55b50df185b7cd594c21a00c469b7df5de2f226"
+          "content": "a92c32db00480c011c12502b748be8d9321aadf589bb22abb663453d0e3797700378476f5f14dc9a314a6fe5f0fb5af2a250133102c2b1e7159f2a539c57872a"
         }
       ],
       "licenses": [
         {
           "license": {
             "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "domelementtype@3.0.0",
+      "type": "library",
+      "name": "domelementtype",
+      "version": "3.0.0",
+      "scope": "required",
+      "purl": "pkg:npm/domelementtype@3.0.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/dom-serializer/node_modules/domelementtype"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/domelementtype/-/domelementtype-3.0.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "ba609089dde329b0e6563c7c8c6696eee532926e031147b2576d613f134ca369d5f79e438544e1c2ac8e203b6b79ea4fdf5865f385fb1b953d65fb16bc80773e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "domhandler@6.0.1",
+      "type": "library",
+      "name": "domhandler",
+      "version": "6.0.1",
+      "scope": "required",
+      "purl": "pkg:npm/domhandler@6.0.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/dom-serializer/node_modules/domhandler"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/domhandler/-/domhandler-6.0.1.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "818cefb4cef666dc503b44f4e3c91de875926db18234e5307277d0d3572a209e17d8860a1451d9e662afad01137055f1b1139b66e94368a9b2fff47b4cfb6c06"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause"
           }
         }
       ]
@@ -5451,12 +5517,12 @@
       ]
     },
     {
-      "bom-ref": "domutils@3.2.2",
+      "bom-ref": "domutils@4.1.2",
       "type": "library",
       "name": "domutils",
-      "version": "3.2.2",
+      "version": "4.1.2",
       "scope": "required",
-      "purl": "pkg:npm/domutils@3.2.2",
+      "purl": "pkg:npm/domutils@4.1.2",
       "properties": [
         {
           "name": "cdx:npm:package:path",
@@ -5466,13 +5532,79 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/domutils/-/domutils-3.2.2.tgz"
+          "url": "https://registry.npmjs.org/domutils/-/domutils-4.1.2.tgz"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "ea464ac946a3943baa9472955f5c3b832b258fd30f217cc8162cffac6bb7e6e0b5c0c8be90c850c06865e25b7dba70bd55bf4836763d677fd9037f8584048b6b"
+          "content": "a1282b2a1f4a686cb102c2524e1424b268001310b51fea67b3a8e247adca62c8663883bde8be66b7bed1c1c8ec553f52c911ff0328cb395a8e44ae3d1d0f9702"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "domelementtype@3.0.0",
+      "type": "library",
+      "name": "domelementtype",
+      "version": "3.0.0",
+      "scope": "required",
+      "purl": "pkg:npm/domelementtype@3.0.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/domutils/node_modules/domelementtype"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/domelementtype/-/domelementtype-3.0.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "ba609089dde329b0e6563c7c8c6696eee532926e031147b2576d613f134ca369d5f79e438544e1c2ac8e203b6b79ea4fdf5865f385fb1b953d65fb16bc80773e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "domhandler@6.0.1",
+      "type": "library",
+      "name": "domhandler",
+      "version": "6.0.1",
+      "scope": "required",
+      "purl": "pkg:npm/domhandler@6.0.1",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/domutils/node_modules/domhandler"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/domhandler/-/domhandler-6.0.1.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "818cefb4cef666dc503b44f4e3c91de875926db18234e5307277d0d3572a209e17d8860a1451d9e662afad01137055f1b1139b66e94368a9b2fff47b4cfb6c06"
         }
       ],
       "licenses": [
@@ -5517,12 +5649,12 @@
       ]
     },
     {
-      "bom-ref": "entities@4.5.0",
+      "bom-ref": "entities@9.0.0",
       "type": "library",
       "name": "entities",
-      "version": "4.5.0",
+      "version": "9.0.0",
       "scope": "required",
-      "purl": "pkg:npm/entities@4.5.0",
+      "purl": "pkg:npm/entities@9.0.0",
       "properties": [
         {
           "name": "cdx:npm:package:path",
@@ -5532,13 +5664,13 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/entities/-/entities-4.5.0.tgz"
+          "url": "https://registry.npmjs.org/entities/-/entities-9.0.0.tgz"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "5748631f87463e1f40a39a74328458e8156ab700a3873eaf2392d3f00279e47fb883dff8bdb1f1d48e787d2d17b9c94b8431c0acf40288c8c3c6368bf1f3f187"
+          "content": "a0914d0c98379133f0003d5c367dbe5a652ae30168a34f67a5cdd875fd43ec40f8b264625abb0a9da2f1ca4ad35a0c8611cbac73cecfe5dc650257a897d92992"
         }
       ],
       "licenses": [
@@ -10428,7 +10560,7 @@
         "boolbase@1.0.0",
         "css-what@8.1.0",
         "domhandler@5.0.3",
-        "domutils@3.2.2",
+        "domutils@4.1.2",
         "nth-check@2.1.1"
       ]
     },
@@ -10491,11 +10623,21 @@
       "dependsOn": []
     },
     {
-      "ref": "dom-serializer@2.0.0",
+      "ref": "dom-serializer@3.2.0",
       "dependsOn": [
-        "domelementtype@2.3.0",
-        "domhandler@5.0.3",
-        "entities@4.5.0"
+        "domelementtype@3.0.0",
+        "domhandler@6.0.1",
+        "entities@9.0.0"
+      ]
+    },
+    {
+      "ref": "domelementtype@3.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "domhandler@6.0.1",
+      "dependsOn": [
+        "domelementtype@3.0.0"
       ]
     },
     {
@@ -10509,11 +10651,21 @@
       ]
     },
     {
-      "ref": "domutils@3.2.2",
+      "ref": "domutils@4.1.2",
       "dependsOn": [
-        "dom-serializer@2.0.0",
-        "domelementtype@2.3.0",
-        "domhandler@5.0.3"
+        "dom-serializer@3.2.0",
+        "domelementtype@3.0.0",
+        "domhandler@6.0.1"
+      ]
+    },
+    {
+      "ref": "domelementtype@3.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "domhandler@6.0.1",
+      "dependsOn": [
+        "domelementtype@3.0.0"
       ]
     },
     {
@@ -10521,7 +10673,7 @@
       "dependsOn": []
     },
     {
-      "ref": "entities@4.5.0",
+      "ref": "entities@9.0.0",
       "dependsOn": []
     },
     {

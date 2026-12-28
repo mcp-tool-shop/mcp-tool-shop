@@ -1,5 +1,25 @@
 [
   {
+    "repo": "rnd",
+    "toolName": "Rnd",
+    "tag": "v1.6.0.0.0",
+    "name": "mcptoolshop-rnd v1.6.0.0.0",
+    "body": [],
+    "publishedAt": "2026-12-28T19:37:05Z",
+    "url": "https://github.com/mcp-tool-shop-org/rnd/releases/tag/v1.6.0.0.0",
+    "prerelease": false
+  },
+  {
+    "repo": "ai-jam-sessions",
+    "toolName": "AI Jam Sessions",
+    "tag": "v2.15.0",
+    "name": "v2.15.0",
+    "body": [],
+    "publishedAt": "2026-12-28T00:46:29Z",
+    "url": "https://github.com/mcp-tool-shop-org/ai-jam-sessions/releases/tag/v2.15.0",
+    "prerelease": false
+  },
+  {
     "repo": "site-theme",
     "toolName": "Site Theme",
     "tag": "v2.4.0",
@@ -494,16 +514,6 @@
     "prerelease": false
   },
   {
-    "repo": "ai-jam-sessions",
-    "toolName": "AI Jam Sessions",
-    "tag": "v2.11.0",
-    "name": "v2.11.0",
-    "body": [],
-    "publishedAt": "2026-12-13T20:16:03Z",
-    "url": "https://github.com/mcp-tool-shop-org/ai-jam-sessions/releases/tag/v2.11.0",
-    "prerelease": false
-  },
-  {
     "repo": "tool-compass",
     "toolName": "Tool Compass",
     "tag": "v2.6.0",
@@ -531,16 +541,6 @@
     "body": [],
     "publishedAt": "2026-12-13T01:03:29Z",
     "url": "https://github.com/mcp-tool-shop-org/roll/releases/tag/v2.1.7",
-    "prerelease": false
-  },
-  {
-    "repo": "colab-compute",
-    "toolName": "Colab Compute",
-    "tag": "v0.2.0",
-    "name": "colab-compute v0.2.0",
-    "body": [],
-    "publishedAt": "2026-12-12T23:58:43Z",
-    "url": "https://github.com/mcp-tool-shop-org/colab-compute/releases/tag/v0.2.0",
     "prerelease": false
   }
 ]
