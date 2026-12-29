@@ -35,7 +35,7 @@ const fetchedDate = snapshot?.fetchedAt
       <ul class="claim-list">
         {proven.map((claim) => (
           <li class="claim-item">
-            <span class="claim-status status-proven" aria-label="Proven">&#x2713;</span>
+            <span class="claim-status status-proven" role="img" aria-label="Proven">&#x2713;</span>
             <div class="claim-body">
               <p class="claim-statement">{claim.statement}</p>
               {claim.evidence.length > 0 && (
@@ -82,7 +82,7 @@ const fetchedDate = snapshot?.fetchedAt
       <ul class="claim-list">
         {aspirational.map((claim) => (
           <li class="claim-item">
-            <span class="claim-status status-aspirational" aria-label="Aspirational">&#x25CB;</span>
+            <span class="claim-status status-aspirational" role="img" aria-label="Aspirational">&#x25CB;</span>
             <div class="claim-body">
               <p class="claim-statement">{claim.statement}</p>
               {claim.notes && <p class="claim-notes">{claim.notes}</p>}
@@ -186,6 +186,9 @@ const fetchedDate = snapshot?.fetchedAt
   }
 
   .evidence-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
     font-family: var(--font-mono);
     font-size: 0.6875rem;
     color: var(--color-accent);
@@ -294,7 +297,6 @@ const fetchedDate = snapshot?.fetchedAt
     font-family: var(--font-mono);
     font-size: 0.625rem;
     color: var(--color-text-muted);
-    opacity: 0.6;
     margin-top: 0.5rem;
   }
 </style>

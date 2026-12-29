@@ -243,7 +243,7 @@ const detailJson = JSON.stringify(detailPayload).replace(/</g, '\\u003c');
 
     const breakdown = document.createElement('div');
     breakdown.className = 'breakdown';
-    const heading = document.createElement('h4');
+    const heading = document.createElement('h3');
     heading.textContent = 'Score Breakdown';
     breakdown.appendChild(heading);
 
@@ -543,7 +543,7 @@ const detailJson = JSON.stringify(detailPayload).replace(/</g, '\\u003c');
     gap: 2rem;
     flex-wrap: wrap;
   }
-  .targets-page .breakdown h4 {
+  .targets-page .breakdown h3 {
     margin: 0 0 0.5rem;
     font-size: 0.85rem;
   }

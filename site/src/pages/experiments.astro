@@ -93,11 +93,12 @@ function dimensionColor(dim: string): string {
             <h2>Active Experiments</h2>
             <div class="table-wrap">
               <table>
+                <caption class="visually-hidden">Active copy experiments</caption>
                 <thead>
                   <tr>
-                    <th>Name</th>
-                    <th>Dimension</th>
-                    <th>What's Being Tested</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Dimension</th>
+                    <th scope="col">What's Being Tested</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -126,12 +127,13 @@ function dimensionColor(dim: string): string {
             <h2>Concluded</h2>
             <div class="table-wrap">
               <table>
+                <caption class="visually-hidden">Concluded copy experiments</caption>
                 <thead>
                   <tr>
-                    <th>Name</th>
-                    <th>Dimension</th>
-                    <th>Winner</th>
-                    <th>Recommendation</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Dimension</th>
+                    <th scope="col">Winner</th>
+                    <th scope="col">Recommendation</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -293,7 +295,7 @@ function dimensionColor(dim: string): string {
     margin-left: 0.5rem;
   }
 
-  .dim-blue { background: rgba(56, 139, 253, 0.15); color: #388bfd; }
+  .dim-blue { background: rgba(56, 139, 253, 0.15); color: #79c0ff; }
   .dim-green { background: rgba(63, 185, 80, 0.15); color: #3fb950; }
   .dim-amber { background: rgba(210, 153, 34, 0.15); color: #d29922; }
   .dim-default { background: rgba(110, 118, 129, 0.15); color: #8b949e; }

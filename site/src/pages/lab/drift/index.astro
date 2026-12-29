@@ -106,12 +106,13 @@ const meaningfulDeltas = scoreDeltas.filter((d: any) => d.delta !== 0);
             <h2>Score Changes</h2>
             <div class="table-wrap">
               <table>
+                <caption class="visually-hidden">Score changes since previous run</caption>
                 <thead>
                   <tr>
-                    <th>Slug</th>
-                    <th class="num-header">Previous</th>
-                    <th class="num-header">Current</th>
-                    <th class="num-header">Delta</th>
+                    <th scope="col">Slug</th>
+                    <th scope="col" class="num-header">Previous</th>
+                    <th scope="col" class="num-header">Current</th>
+                    <th scope="col" class="num-header">Delta</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -137,11 +138,12 @@ const meaningfulDeltas = scoreDeltas.filter((d: any) => d.delta !== 0);
             <h2>Action Changes</h2>
             <div class="table-wrap">
               <table>
+                <caption class="visually-hidden">Promotion action changes since previous run</caption>
                 <thead>
                   <tr>
-                    <th>Slug</th>
-                    <th>Previous Action</th>
-                    <th>Current Action</th>
+                    <th scope="col">Slug</th>
+                    <th scope="col">Previous Action</th>
+                    <th scope="col">Current Action</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -165,7 +167,7 @@ const meaningfulDeltas = scoreDeltas.filter((d: any) => d.delta !== 0);
     )}
 
     <div class="provenance">
-      <h3>Data Sources</h3>
+      <h2>Data Sources</h2>
       <ul>
         <li>Drift: <code>site/src/data/decision-drift.json</code></li>
         <li>Snapshot: <code>site/src/data/decision-drift-snapshot.json</code></li>
@@ -215,7 +217,8 @@ const meaningfulDeltas = scoreDeltas.filter((d: any) => d.delta !== 0);
 
   .summary-banner {
     display: flex;
-    gap: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem 1.5rem;
     margin-bottom: 2rem;
     padding: 1rem;
     background: var(--color-surface, #161b22);
@@ -349,7 +352,7 @@ const meaningfulDeltas = scoreDeltas.filter((d: any) => d.delta !== 0);
     font-size: 0.8rem;
   }
 
-  .provenance h3 {
+  .provenance h2 {
     font-size: 0.85rem;
     margin: 0 0 0.5rem;
     color: var(--color-text-muted, #8b949e);

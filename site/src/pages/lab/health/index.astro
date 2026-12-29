@@ -66,7 +66,7 @@ const lastRun = new Date(meta.generatedAt).toLocaleString('en-US', {
 ---
 
 <Layout title="Health Dashboard">
-  <main class="dashboard">
+  <div class="dashboard">
     <header class="dashboard-header">
       <div class="title-block">
         <h1>Repo Health Lab</h1>
@@ -95,13 +95,14 @@ const lastRun = new Date(meta.generatedAt).toLocaleString('en-US', {
     </header>
 
     <div class="controls">
+      <label for="search" class="visually-hidden">Search repositories</label>
       <input type="text" id="search" placeholder="Search repos..." class="search-input">
-      <div class="filter-chips">
-        <button class="chip active" data-filter="all">All</button>
-        <button class="chip critical" data-filter="broken">Broken</button>
-        <button class="chip warning" data-filter="needs-work">Needs Work</button>
-        <button class="chip success" data-filter="healthy">Healthy</button>
-        <button class="chip neutral" data-filter="unreachable">Unreachable</button>
+      <div class="filter-chips" role="group" aria-label="Filter repositories by status">
+        <button type="button" class="chip active" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="chip critical" data-filter="broken" aria-pressed="false">Broken</button>
+        <button type="button" class="chip warning" data-filter="needs-work" aria-pressed="false">Needs Work</button>
+        <button type="button" class="chip success" data-filter="healthy" aria-pressed="false">Healthy</button>
+        <button type="button" class="chip neutral" data-filter="unreachable" aria-pressed="false">Unreachable</button>
       </div>
     </div>
 
@@ -137,10 +138,10 @@ const lastRun = new Date(meta.generatedAt).toLocaleString('en-US', {
 
             <div class="col-stats">
                  <div class="micro-checks">
-                    <span title="Install" class={row.evidence?.hasInstall ? 'chk yes' : 'chk no'}>I</span>
-                    <span title="Usage" class={row.evidence?.hasUsage ? 'chk yes' : 'chk no'}>U</span>
-                    <span title="Docs" class={row.evidence?.hasDocsLink ? 'chk yes' : 'chk no'}>D</span>
-                    <span title="License" class={row.evidence?.hasLicense ? 'chk yes' : 'chk no'}>L</span>
+                    <span role="img" title={`Install: ${row.evidence?.hasInstall ? 'present' : 'missing'}`} aria-label={`Install: ${row.evidence?.hasInstall ? 'present' : 'missing'}`} class={row.evidence?.hasInstall ? 'chk yes' : 'chk no'}>I</span>
+                    <span role="img" title={`Usage: ${row.evidence?.hasUsage ? 'present' : 'missing'}`} aria-label={`Usage: ${row.evidence?.hasUsage ? 'present' : 'missing'}`} class={row.evidence?.hasUsage ? 'chk yes' : 'chk no'}>U</span>
+                    <span role="img" title={`Docs: ${row.evidence?.hasDocsLink ? 'present' : 'missing'}`} aria-label={`Docs: ${row.evidence?.hasDocsLink ? 'present' : 'missing'}`} class={row.evidence?.hasDocsLink ? 'chk yes' : 'chk no'}>D</span>
+                    <span role="img" title={`License: ${row.evidence?.hasLicense ? 'present' : 'missing'}`} aria-label={`License: ${row.evidence?.hasLicense ? 'present' : 'missing'}`} class={row.evidence?.hasLicense ? 'chk yes' : 'chk no'}>L</span>
                  </div>
             </div>
             
@@ -156,7 +157,7 @@ const lastRun = new Date(meta.generatedAt).toLocaleString('en-US', {
         <p>No repos match your filters.</p>
       </div>
     </div>
-  </main>
+  </div>
 </Layout>
 
 <script>
@@ -192,9 +193,14 @@ const lastRun = new Date(meta.generatedAt).toLocaleString('en-US', {
 
   filters.forEach(btn => {
     btn.addEventListener('click', (e) => {
-      filters.forEach(b => b.classList.remove('active'));
-      (e.target as HTMLElement).classList.add('active');
-      currentFilter = (e.target as HTMLElement).dataset.filter || 'all';
+      const target = e.currentTarget as HTMLButtonElement;
+      filters.forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      target.classList.add('active');
+      target.setAttribute('aria-pressed', 'true');
+      currentFilter = target.dataset.filter || 'all';
       render();
     });
   });
@@ -206,25 +212,23 @@ const lastRun = new Date(meta.generatedAt).toLocaleString('en-US', {
 </script>
 
 <style>
-  :root {
+  .dashboard {
     /* Keeping semantic colors but adjusting UI surfaces for dark mode compatibility */
-    --c-success: #10b981;
+    --c-success: #34d399;
     --c-warning: #f59e0b;
-    --c-critical: #ef4444;
+    --c-critical: #f87171;
     --c-neutral: #94a3b8;
-    
+
     /* Dark mode overrides for "Health Lab" specifically */
     --c-bg: #0f172a;      /* Matches global dark bg */
     --c-card: #1e293b;    /* Slate 800 - distinct dark card */
     --c-text: #f8fafc;    /* Slate 50 text */
     --c-text-muted: #94a3b8;
     --c-border: #334155;  /* Slate 700 border */
-    
+
     /* Input backgrounds */
     --c-input-bg: #0f172a;
-  }
 
-  .dashboard {
     max-width: 1200px;
     margin: 0 auto;
     padding: 2rem;
@@ -246,11 +250,11 @@ const lastRun = new Date(meta.generatedAt).toLocaleString('en-US', {
   h1 { font-size: 1.8rem; font-weight: 700; margin: 0 0 0.5rem 0; letter-spacing: -0.02em; }
   .meta { color: var(--c-text-muted); font-size: 0.9rem; margin: 0; }
 
-  .stats-strip { display: flex; gap: 1rem; }
+  .stats-strip { display: flex; flex-wrap: wrap; gap: 0.75rem; max-width: 100%; }
   .stat-pill {
-    display: flex; flex-direction: column; 
+    display: flex; flex-direction: column;
     background: var(--c-card); border: 1px solid var(--c-border);
-    padding: 0.5rem 1rem; border-radius: 8px; min-width: 100px;
+    padding: 0.5rem 1rem; border-radius: 8px; min-width: 96px; flex: 1 1 96px;
   }
   .stat-pill .label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; color: var(--c-text-muted); }
   .stat-pill .value { font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
@@ -268,30 +272,34 @@ const lastRun = new Date(meta.generatedAt).toLocaleString('en-US', {
     color: var(--c-text);
     border-radius: 6px;
     font-size: 0.95rem;
-    min-width: 250px;
+    min-width: 0;
+    width: 100%;
+    max-width: 300px;
+    min-height: 36px;
   }
-  
-  .filter-chips { display: flex; gap: 0.5rem; }
+
+  .filter-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .chip {
     background: transparent; border: 1px solid var(--c-border);
-    padding: 0.4rem 0.8rem; border-radius: 20px;
+    padding: 0.4rem 0.8rem; border-radius: 20px; min-height: 28px;
     font-size: 0.85rem; font-weight: 500; cursor: pointer;
     color: var(--c-text-muted); transition: all 0.2s;
   }
   .chip:hover { background: var(--c-border); color: var(--c-text); }
   .chip.active { background: var(--c-text); color: var(--c-bg); border-color: var(--c-text); }
-  
+
   /* Status specific active states if we wanted colorful filters */
-  .chip.active[data-filter="broken"] { background: var(--c-critical); border-color: var(--c-critical); color: white; }
-  .chip.active[data-filter="needs-work"] { background: var(--c-warning); border-color: var(--c-warning); color: black; }
-  .chip.active[data-filter="healthy"] { background: var(--c-success); border-color: var(--c-success); color: black; }
+  .chip.active[data-filter="broken"] { background: #b91c1c; border-color: #b91c1c; color: #ffffff; }
+  .chip.active[data-filter="needs-work"] { background: var(--c-warning); border-color: var(--c-warning); color: #0f172a; }
+  .chip.active[data-filter="healthy"] { background: var(--c-success); border-color: var(--c-success); color: #0f172a; }
 
   /* Fix Queue */
   .fix-queue {
     background: var(--c-card);
     border: 1px solid var(--c-border);
     border-radius: 8px;
-    overflow: hidden;
+    overflow-x: auto;
+    max-width: 100%;
     box-shadow: 0 1px 3px rgba(0,0,0,0.2);
   }
 
@@ -320,8 +328,9 @@ const lastRun = new Date(meta.generatedAt).toLocaleString('en-US', {
   .queue-row:hover { background: rgba(255,255,255,0.03); }
 
   /* Columns */
+  .queue-row > * { min-width: 0; overflow-wrap: anywhere; }
   .col-repo { display: flex; flex-direction: column; }
-  .repo-link { font-weight: 600; color: var(--c-text); text-decoration: none; font-size: 1rem; }
+  .repo-link { font-weight: 600; color: var(--c-text); text-decoration: none; font-size: 1rem; display: inline-block; min-height: 24px; }
   .repo-link:hover { text-decoration: underline; color: #60a5fa; }
   .score-mini { font-size: 0.75rem; color: var(--c-text-muted); margin-top: 2px; }
 
@@ -361,10 +370,11 @@ const lastRun = new Date(meta.generatedAt).toLocaleString('en-US', {
 
   /* Responsive */
   @media (max-width: 768px) {
+    .dashboard { padding: 1rem 0; }
     .queue-header { display: none; }
-    .queue-row { grid-template-columns: 1fr; gap: 0.5rem; padding: 1.5rem; }
-    .col-action { margin-top: 1rem; }
+    .queue-row { grid-template-columns: 1fr; gap: 0.5rem; padding: 1rem; }
+    .col-action { margin-top: 0.5rem; }
     .controls { flex-direction: column; }
-    .search-input { width: 100%; }
+    .search-input { width: 100%; max-width: 100%; }
   }
 </style>

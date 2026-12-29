@@ -160,12 +160,13 @@ function catBadge(category: string) {
                     <span class="field-label">Top targets</span>
                     <div class="table-wrap">
                       <table class="targets-table">
+                        <caption class="visually-hidden">Top outreach targets for {item.id}</caption>
                         <thead>
                           <tr>
-                            <th>Repo</th>
-                            <th>Score</th>
-                            <th>Type</th>
-                            <th>Why</th>
+                            <th scope="col">Repo</th>
+                            <th scope="col">Score</th>
+                            <th scope="col">Type</th>
+                            <th scope="col">Why</th>
                           </tr>
                         </thead>
                         <tbody>
@@ -223,11 +224,12 @@ function catBadge(category: string) {
         <h2>Suppressed ({suppressed.length})</h2>
         <div class="table-wrap">
           <table>
+            <caption class="visually-hidden">Suppressed outreach queue items</caption>
             <thead>
               <tr>
-                <th>ID</th>
-                <th>Reason</th>
-                <th>Trigger</th>
+                <th scope="col">ID</th>
+                <th scope="col">Reason</th>
+                <th scope="col">Trigger</th>
               </tr>
             </thead>
             <tbody>
@@ -247,7 +249,7 @@ function catBadge(category: string) {
     )}
 
     <div class="provenance">
-      <h3>Data Sources</h3>
+      <h2>Data Sources</h2>
       <ul>
         <li>Queue: <code>public/queue/outreach-queue.json</code></li>
         <li>Generator: <a href="https://github.com/mcp-tool-shop/mcpt-link-fresh" target="_blank" rel="noopener">mcpt-link-fresh</a></li>
@@ -400,7 +402,7 @@ function catBadge(category: string) {
     text-transform: uppercase;
   }
 
-  .prio-high { background: #f8514933; color: #f85149; }
+  .prio-high { background: #f8514933; color: #ff7b72; }
   .prio-normal { background: rgba(110, 118, 129, 0.2); color: var(--color-text-muted, #8b949e); }
 
   .item-id {
@@ -571,6 +573,9 @@ function catBadge(category: string) {
   }
 
   .resource-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
     font-size: 0.8rem;
     color: var(--color-link, #58a6ff);
     text-decoration: none;
@@ -585,7 +590,7 @@ function catBadge(category: string) {
 
   /* Suppressed section */
   .suppressed-section {
-    opacity: 0.7;
+    color: var(--color-text-muted, #8b949e);
   }
 
   .suppress-reason {
@@ -597,7 +602,7 @@ function catBadge(category: string) {
   }
 
   .reason-dedup { background: #d2992233; color: #d29922; }
-  .reason-rate-limit { background: #f8514933; color: #f85149; }
+  .reason-rate-limit { background: #f8514933; color: #ff7b72; }
   .reason-quiet-hours { background: #bc8cff33; color: #bc8cff; }
 
   /* Provenance */
@@ -609,7 +614,7 @@ function catBadge(category: string) {
     font-size: 0.8rem;
   }
 
-  .provenance h3 {
+  .provenance h2 {
     font-size: 0.85rem;
     margin: 0 0 0.5rem;
     color: var(--color-text-muted, #8b949e);

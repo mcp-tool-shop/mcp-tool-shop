@@ -129,13 +129,14 @@ const channelColors: Record<string, string> = {
       <h2>Go-Links</h2>
       <div class="table-wrap">
         <table>
+          <caption class="visually-hidden">Go-link distribution signals</caption>
           <thead>
             <tr>
-              <th>ID</th>
-              <th>Channel</th>
-              <th>Target</th>
-              <th>Hits</th>
-              <th>External</th>
+              <th scope="col">ID</th>
+              <th scope="col">Channel</th>
+              <th scope="col">Target</th>
+              <th scope="col">Hits</th>
+              <th scope="col">External</th>
             </tr>
           </thead>
           <tbody>
@@ -503,7 +504,8 @@ const channelColors: Record<string, string> = {
   }
   .mention-item {
     display: flex;
-    gap: 1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
     font-size: 0.8rem;
     padding: 0.35rem 0.75rem;
     background: var(--color-surface);
@@ -512,7 +514,8 @@ const channelColors: Record<string, string> = {
   }
   .mention-repo {
     font-weight: 500;
-    min-width: 200px;
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
   .mention-file {
     color: var(--color-text-muted);

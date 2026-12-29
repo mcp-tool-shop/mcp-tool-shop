@@ -193,9 +193,13 @@ weeks.sort((a, b) => b.week.localeCompare(a.week));
   }
 
   .week-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
     font-size: 0.8rem;
-    color: #388bfd;
-    text-decoration: none;
+    color: var(--color-accent-fg, #58a6ff);
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 
   .week-links a:hover { text-decoration: underline; }
@@ -212,8 +216,9 @@ weeks.sort((a, b) => b.week.localeCompare(a.week));
   }
 
   .provenance a {
-    color: #388bfd;
-    text-decoration: none;
+    color: var(--color-accent-fg, #58a6ff);
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 
   .provenance a:hover { text-decoration: underline; }

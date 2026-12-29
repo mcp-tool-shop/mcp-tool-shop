@@ -86,7 +86,7 @@ const proofTools = toolsWithPress
 
   .tools-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
     gap: 1rem;
   }
   .tool-card {
@@ -126,7 +126,7 @@ const proofTools = toolsWithPress
   }
   .badge-stable { background: #23863622; color: #3fb950; }
   .badge-beta { background: #d2992222; color: #d29922; }
-  .badge-experimental { background: #f8514922; color: #f85149; }
+  .badge-experimental { background: #f8514922; color: #ff7b72; }
   .badge-kind { background: #58a6ff22; color: #58a6ff; }
 
   .one-liner {

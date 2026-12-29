@@ -114,7 +114,7 @@ const exampleJson = JSON.stringify({
         Each submission is a single JSON file. Required fields are marked.
       </p>
       <div class="schema-block">
-        <pre><code>{exampleJson}</code></pre>
+        <pre tabindex="0"><code>{exampleJson}</code></pre>
       </div>
       <div class="field-notes">
         <p>
@@ -206,8 +206,9 @@ const exampleJson = JSON.stringify({
   }
 
   .submit-section a {
-    color: #388bfd;
-    text-decoration: none;
+    color: var(--color-accent-fg, #58a6ff);
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 
   .submit-section a:hover {
@@ -286,7 +287,8 @@ const exampleJson = JSON.stringify({
 
   .steps-box a {
     color: var(--color-accent-fg);
-    text-decoration: none;
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 
   .steps-box a:hover {
@@ -339,7 +341,7 @@ const exampleJson = JSON.stringify({
 
   .lane-card {
     flex: 1;
-    min-width: 250px;
+    min-width: min(100%, 250px);
     padding: 1rem;
     background: var(--color-surface, #161b22);
     border: 1px solid var(--color-border, #30363d);
@@ -374,8 +376,12 @@ const exampleJson = JSON.stringify({
   }
 
   .submit-footer a {
-    color: #388bfd;
-    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    color: var(--color-accent-fg, #58a6ff);
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 
   .submit-footer a:hover {

@@ -77,21 +77,22 @@ function formatDuration(ms: number) {
         <h2>Performance</h2>
         <div class="table-wrap">
           <table>
+            <caption class="visually-hidden">Pipeline performance summary</caption>
             <tbody>
               <tr>
-                <td>Average runtime</td>
+                <th scope="row">Average runtime</th>
                 <td class="mono num">{formatDuration(baseline.avgRuntimeMs)}</td>
               </tr>
               <tr>
-                <td>P95 runtime</td>
+                <th scope="row">P95 runtime</th>
                 <td class="mono num">{formatDuration(baseline.p95RuntimeMs)}</td>
               </tr>
               <tr>
-                <td>Stddev runtime</td>
+                <th scope="row">Stddev runtime</th>
                 <td class="mono num">{formatDuration(baseline.stddevRuntimeMs || 0)}</td>
               </tr>
               <tr>
-                <td>Confidence</td>
+                <th scope="row">Confidence</th>
                 <td>
                   <span class={`confidence-badge confidence-${(baseline.confidenceLabel || "Low").toLowerCase()}`}>
                     {baseline.confidenceLabel || "Low"}
@@ -99,15 +100,15 @@ function formatDuration(ms: number) {
                 </td>
               </tr>
               <tr>
-                <td>Average cache hit rate</td>
+                <th scope="row">Average cache hit rate</th>
                 <td class="mono num">{Math.round((baseline.avgCacheHitRate || 0) * 100)}%</td>
               </tr>
               <tr>
-                <td>Average minutes per run</td>
+                <th scope="row">Average minutes per run</th>
                 <td class="mono num">{baseline.avgMinutesPerRun}</td>
               </tr>
               <tr>
-                <td>Failure rate</td>
+                <th scope="row">Failure rate</th>
                 <td class={`mono num ${(baseline.failureRate || 0) > 0.1 ? "error-rate" : ""}`}>
                   {Math.round((baseline.failureRate || 0) * 100)}%
                 </td>
@@ -122,12 +123,13 @@ function formatDuration(ms: number) {
             <h2>Adapter Performance</h2>
             <div class="table-wrap">
               <table>
+                <caption class="visually-hidden">Adapter performance statistics</caption>
                 <thead>
                   <tr>
-                    <th>Adapter</th>
-                    <th class="num-header">Avg Calls</th>
-                    <th class="num-header">Avg Cached</th>
-                    <th class="num-header">Hit Rate</th>
+                    <th scope="col">Adapter</th>
+                    <th scope="col" class="num-header">Avg Calls</th>
+                    <th scope="col" class="num-header">Avg Cached</th>
+                    <th scope="col" class="num-header">Hit Rate</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -166,21 +168,22 @@ function formatDuration(ms: number) {
         <h2>Cost Projection</h2>
         <div class="table-wrap">
           <table>
+            <caption class="visually-hidden">Monthly cost projection</caption>
             <tbody>
               <tr>
-                <td>Monthly run count</td>
+                <th scope="row">Monthly run count</th>
                 <td class="mono num">{baseline.projection?.monthlyRunCount || 4}</td>
               </tr>
               <tr>
-                <td>Estimated minutes</td>
+                <th scope="row">Estimated minutes</th>
                 <td class="mono num">{baseline.projection?.estimatedMinutes || 0}</td>
               </tr>
               <tr>
-                <td>Estimated cost</td>
+                <th scope="row">Estimated cost</th>
                 <td class="mono num">${baseline.projection?.estimatedCost?.toFixed(3) || "0.000"}</td>
               </tr>
               <tr>
-                <td>Runner rate</td>
+                <th scope="row">Runner rate</th>
                 <td class="mono num">$0.006/min (ubuntu-latest)</td>
               </tr>
             </tbody>
@@ -193,13 +196,14 @@ function formatDuration(ms: number) {
             <h2>Schedule Presets</h2>
             <div class="table-wrap">
               <table>
+                <caption class="visually-hidden">Schedule presets and estimated monthly costs</caption>
                 <thead>
                   <tr>
-                    <th>Preset</th>
-                    <th class="num-header">Cadence</th>
-                    <th class="num-header">Monthly Runs</th>
-                    <th class="num-header">Est. Minutes</th>
-                    <th class="num-header">Est. Cost</th>
+                    <th scope="col">Preset</th>
+                    <th scope="col" class="num-header">Cadence</th>
+                    <th scope="col" class="num-header">Monthly Runs</th>
+                    <th scope="col" class="num-header">Est. Minutes</th>
+                    <th scope="col" class="num-header">Est. Cost</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -235,12 +239,13 @@ function formatDuration(ms: number) {
             <p class="section-note">How far can each monthly minutes budget stretch?</p>
             <div class="table-wrap">
               <table>
+                <caption class="visually-hidden">Monthly minutes budget comparison</caption>
                 <thead>
                   <tr>
-                    <th>Budget (min/mo)</th>
-                    <th class="num-header">Max Runs</th>
-                    <th class="num-header">Recommended</th>
-                    <th class="num-header">Headroom</th>
+                    <th scope="col">Budget (min/mo)</th>
+                    <th scope="col" class="num-header">Max Runs</th>
+                    <th scope="col" class="num-header">Recommended</th>
+                    <th scope="col" class="num-header">Headroom</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -292,7 +297,7 @@ function formatDuration(ms: number) {
     )}
 
     <div class="provenance">
-      <h3>Data Sources</h3>
+      <h2>Data Sources</h2>
       <ul>
         <li>Baseline: <code>site/src/data/baseline.json</code></li>
         <li>History: <code>site/src/data/ops-history.json</code></li>
@@ -453,9 +458,20 @@ function formatDuration(ms: number) {
     letter-spacing: 0.03em;
   }
 
+  tbody th[scope="row"] {
+    text-align: left;
+    padding: 0.5rem;
+    border-bottom: 1px solid var(--color-border, #30363d);
+    color: var(--color-text, #e6edf3);
+    font-size: 0.85rem;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: normal;
+  }
+
   .confidence-low {
     background: rgba(248, 81, 73, 0.15);
-    color: #f85149;
+    color: #ff7b72;
   }
 
   .confidence-medium {
@@ -537,7 +553,7 @@ function formatDuration(ms: number) {
     font-size: 0.8rem;
   }
 
-  .provenance h3 {
+  .provenance h2 {
     font-size: 0.85rem;
     margin: 0 0 0.5rem;
     color: var(--color-text-muted, #8b949e);
