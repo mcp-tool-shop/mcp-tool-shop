@@ -209,4 +209,34 @@ describe("ingestClearance", () => {
     assert.ok(existsSync(join(destDir, "exists", "report.html")));
     assert.ok(!existsSync(join(destDir, "missing")));
   });
+
+  it("rejects traversal slugs without writing outside destDir", () => {
+    const evilSlugs = [
+      "../escape",
+      "..\\escape",
+      "sub/dir",
+      "C:\\Windows\\System32",
+      "a\0b",
+      "",
+      "__proto__",
+    ];
+    for (const slug of evilSlugs) {
+      writeFileSync(
+        join(sourceDir, "runs.json"),
+        JSON.stringify([{ name: "x", slug, tier: "GREEN", score: 10, date: "2026-02-16" }])
+      );
+      assert.throws(() => ingestClearance(sourceDir, destDir), /Invalid clearance manifest slug/);
+      assert.ok(!existsSync(join(destDir, "..", "escape")));
+      assert.ok(!existsSync(join(destDir, "runs.json")));
+    }
+  });
+
+  it("rejects traversal in entry.name when slug is omitted", () => {
+    writeFileSync(
+      join(sourceDir, "runs.json"),
+      JSON.stringify([{ name: "../escape", tier: "GREEN", score: 10, date: "2026-02-16" }])
+    );
+    assert.throws(() => ingestClearance(sourceDir, destDir), /Invalid clearance manifest name/);
+    assert.ok(!existsSync(join(destDir, "..", "escape")));
+  });
 });

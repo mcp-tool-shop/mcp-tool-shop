@@ -17,6 +17,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { assertContainedPath, assertSafeSlug } from "./lib/sanitize.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -76,8 +77,8 @@ const snapshot = readJson(path.join(DATA_DIR, "marketir.snapshot.json"));
 const index = readJson(path.join(DATA_DIR, "data", "marketing.index.json"));
 
 const enabledSlugs = Object.entries(overrides)
-  .filter(([, v]) => v.publicProof === true)
-  .map(([k]) => k);
+  .filter(([, v]) => v?.publicProof === true)
+  .map(([k]) => assertSafeSlug(k, { label: "overrides.json key" }));
 
 if (enabledSlugs.length === 0) {
   console.log("No tools with publicProof enabled. Nothing to generate.");
@@ -121,8 +122,12 @@ const generatedAt = snapshot?.fetchedAt || new Date().toISOString();
 
 console.log(`Generating link registry for: ${enabledSlugs.join(", ")}\n`);
 
+const toolsDir = path.join(DATA_DIR, "data", "tools");
 for (const slug of enabledSlugs) {
-  const tool = readJson(path.join(DATA_DIR, "data", "tools", `${slug}.json`));
+  const toolPath = assertContainedPath(toolsDir, path.join(toolsDir, `${slug}.json`), {
+    label: `MarketIR tool path for "${slug}"`,
+  });
+  const tool = readJson(toolPath);
   if (!tool) {
     console.warn(`  ⚠ No MarketIR data for ${slug}, skipping.`);
     continue;

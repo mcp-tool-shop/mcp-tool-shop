@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { loadRegistry } from './lib/front-door.mjs';
+import { assertContainedPath, isSafeSlug } from './lib/sanitize.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -13,6 +14,11 @@ const [inputPath, slug] = process.argv.slice(2);
 if (!inputPath || !slug) {
   console.error('Usage: node scripts/stage-screenshot.mjs <image-path> <slug>');
   console.error('Example: node scripts/stage-screenshot.mjs ./myshot.png brain-dev');
+  process.exit(1);
+}
+
+if (!isSafeSlug(slug)) {
+  console.error(`❌ Invalid slug: ${JSON.stringify(slug)}`);
   process.exit(1);
 }
 
@@ -96,7 +102,11 @@ if (!fs.existsSync(SCREENSHOTS_DIR)) {
 }
 
 // 3. Move/Copy File
-const destPath = path.join(SCREENSHOTS_DIR, `${slug}.png`);
+const destPath = assertContainedPath(
+  SCREENSHOTS_DIR,
+  path.join(SCREENSHOTS_DIR, `${slug}.png`),
+  { label: `staged screenshot for "${slug}"` }
+);
 try {
   fs.copyFileSync(absInputPath, destPath);
   console.log(`✅ Screenshot staged at: site/public/screenshots/${slug}.png`);

@@ -22,8 +22,9 @@
  *   site/public/lab/clearance/<slug>/       — Copied per-slug files
  */
 
-import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, copyFileSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, mkdirSync, copyFileSync } from "node:fs";
 import { resolve, join } from "node:path";
+import { assertSafeSlug, assertContainedPath } from "./lib/sanitize.mjs";
 
 // ── Helpers ─────────────────────────────────────────────────
 
@@ -63,22 +64,50 @@ const SLUG_FILES = [
  */
 export function ingestClearance(sourceDir, destDir, opts = {}) {
   const { dryRun = false } = opts;
+  const absSourceDir = resolve(sourceDir);
+  const absDestDir = resolve(destDir);
 
   // 1. Read source runs.json
-  const sourceIndex = safeParseJson(join(sourceDir, "runs.json"), []);
+  const sourceIndex = safeParseJson(join(absSourceDir, "runs.json"), []);
   if (!Array.isArray(sourceIndex) || sourceIndex.length === 0) {
     console.log("  No source entries found in runs.json — nothing to ingest.");
     return { merged: 0, copied: 0, skipped: 0 };
   }
 
+  // Validate every manifest entry slug and containment before reading or writing anything
+  for (const entry of sourceIndex) {
+    if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
+      throw new Error("Invalid clearance manifest entry: must be a non-null object");
+    }
+    if (entry.slug !== undefined) {
+      assertSafeSlug(entry.slug, { label: "clearance manifest slug" });
+    } else if (entry.name !== undefined) {
+      assertSafeSlug(entry.name, { label: "clearance manifest name" });
+    }
+    const slug = entry.slug ?? entry.name;
+    if (slug !== undefined) {
+      assertContainedPath(absSourceDir, join(absSourceDir, slug), {
+        label: `clearance source dir for "${slug}"`,
+      });
+      assertContainedPath(absDestDir, join(absDestDir, slug), {
+        label: `clearance dest dir for "${slug}"`,
+      });
+    }
+  }
+
   // 2. Read existing dest runs.json
-  const destIndexPath = join(destDir, "runs.json");
+  const destIndexPath = assertContainedPath(absDestDir, join(absDestDir, "runs.json"), {
+    label: "clearance dest runs.json",
+  });
   const destIndex = safeParseJson(destIndexPath, []);
 
   // 3. Merge: source entries replace dest entries by slug (dedup)
   const bySlug = new Map();
   for (const entry of destIndex) {
-    if (entry.slug) bySlug.set(entry.slug, entry);
+    if (entry?.slug) {
+      assertSafeSlug(entry.slug, { label: "existing clearance slug" });
+      bySlug.set(entry.slug, entry);
+    }
   }
   for (const entry of sourceIndex) {
     if (entry.slug) bySlug.set(entry.slug, entry);
@@ -96,14 +125,18 @@ export function ingestClearance(sourceDir, destDir, opts = {}) {
   let skipped = 0;
 
   for (const entry of sourceIndex) {
-    const slug = entry.slug || entry.name;
+    const slug = entry.slug ?? entry.name;
     if (!slug) {
       skipped++;
       continue;
     }
 
-    const srcSlugDir = join(sourceDir, slug);
-    const destSlugDir = join(destDir, slug);
+    const srcSlugDir = assertContainedPath(absSourceDir, join(absSourceDir, slug), {
+      label: `clearance source dir for "${slug}"`,
+    });
+    const destSlugDir = assertContainedPath(absDestDir, join(absDestDir, slug), {
+      label: `clearance dest dir for "${slug}"`,
+    });
 
     if (!existsSync(srcSlugDir)) {
       console.log(`  ⚠ Source directory missing for ${slug} — skipping`);
@@ -116,12 +149,17 @@ export function ingestClearance(sourceDir, destDir, opts = {}) {
     }
 
     for (const file of SLUG_FILES) {
-      const srcFile = join(srcSlugDir, file);
+      const srcFile = assertContainedPath(srcSlugDir, join(srcSlugDir, file), {
+        label: `clearance source file "${slug}/${file}"`,
+      });
+      const destFile = assertContainedPath(destSlugDir, join(destSlugDir, file), {
+        label: `clearance dest file "${slug}/${file}"`,
+      });
       if (existsSync(srcFile)) {
         if (dryRun) {
           console.log(`  [dry-run] Would copy ${slug}/${file}`);
         } else {
-          copyFileSync(srcFile, join(destSlugDir, file));
+          copyFileSync(srcFile, destFile);
         }
         copied++;
       }
@@ -132,7 +170,7 @@ export function ingestClearance(sourceDir, destDir, opts = {}) {
   if (dryRun) {
     console.log(`  [dry-run] Would write merged runs.json with ${merged.length} entries`);
   } else {
-    mkdirSync(destDir, { recursive: true });
+    mkdirSync(absDestDir, { recursive: true });
     writeFileSync(destIndexPath, JSON.stringify(merged, null, 2) + "\n", "utf8");
   }
 

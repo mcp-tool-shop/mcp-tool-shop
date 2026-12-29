@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { loadRegistry, getToolStatus, findRepoPath } from './front-door.mjs';
+import { isSafeSlug, resolveScreenshotPath } from './sanitize.mjs';
 
 export function auditImages(rootPath) {
     const SITE_PUBLIC = path.join(rootPath, 'site', 'public');
@@ -11,14 +12,16 @@ export function auditImages(rootPath) {
 
     for (const tool of registry) {
       const id = tool.id;
+      if (!isSafeSlug(id)) {
+        throw new Error(`Invalid registry tool id for image audit: ${JSON.stringify(id)}`);
+      }
       const override = overrides[id] || {};
 
-      let relativePath = override.screenshot || `/screenshots/${id}.png`;
-      if (relativePath.startsWith('/')) {
-        relativePath = relativePath.substring(1); // remove leading slash
-      }
-
-      const fsPath = path.join(SITE_PUBLIC, relativePath);
+      const screenshotWebPath = override.screenshot || `/screenshots/${id}.png`;
+      const fsPath = resolveScreenshotPath(SITE_PUBLIC, screenshotWebPath, {
+        label: `screenshot for "${id}"`,
+      });
+      const relativePath = screenshotWebPath.replace(/^\//, '');
       const exists = fs.existsSync(fsPath);
 
       let status = 'missing';
