@@ -9,16 +9,45 @@
 import fs from "node:fs";
 import path from "node:path";
 
-// process.cwd() is the Astro project root (site/) during build
-const DATA_DIR = path.join(process.cwd(), "src", "data", "marketir");
+// Per-build in-memory caches keyed by resolved absolute path.
+// Negative-caches missing/unreadable files as `{ found: false, value: null }`
+// so repeated lookups during static generation read each path at most once.
+const jsonCache = new Map();
+const evidenceMapCache = new Map();
+const toolsWithPressCache = new Map();
+
+function getDataDir() {
+  return path.join(process.cwd(), "src", "data", "marketir");
+}
+
+/**
+ * Clear all in-memory MarketIR caches (primarily for unit tests).
+ */
+export function clearMarketIrCache() {
+  jsonCache.clear();
+  evidenceMapCache.clear();
+  toolsWithPressCache.clear();
+}
 
 function readJson(relPath) {
-  const full = path.join(DATA_DIR, relPath);
-  try {
-    return JSON.parse(fs.readFileSync(full, "utf8"));
-  } catch {
-    return null;
+  const full = path.resolve(getDataDir(), relPath);
+  const cached = jsonCache.get(full);
+  if (cached !== undefined) {
+    return cached.value;
   }
+
+  let value = null;
+  let found = false;
+  try {
+    value = JSON.parse(fs.readFileSync(full, "utf8"));
+    found = true;
+  } catch {
+    value = null;
+    found = false;
+  }
+
+  jsonCache.set(full, { found, value });
+  return value;
 }
 
 /**
@@ -32,12 +61,20 @@ export function loadSnapshot() {
  * Load the evidence manifest and return a Map of evidenceId → entry.
  */
 export function loadEvidenceMap() {
-  const manifest = readJson("manifests/evidence.manifest.json");
-  if (!manifest?.entries) return new Map();
-  const map = new Map();
-  for (const entry of manifest.entries) {
-    map.set(entry.id, entry);
+  const cacheKey = path.resolve(getDataDir(), "manifests/evidence.manifest.json");
+  const cached = evidenceMapCache.get(cacheKey);
+  if (cached !== undefined) {
+    return cached;
   }
+
+  const manifest = readJson("manifests/evidence.manifest.json");
+  const map = new Map();
+  if (manifest?.entries) {
+    for (const entry of manifest.entries) {
+      map.set(entry.id, entry);
+    }
+  }
+  evidenceMapCache.set(cacheKey, map);
   return map;
 }
 
@@ -121,16 +158,23 @@ export function getPressData(slug) {
  * Returns [{ slug, tool }] — callers should filter by publicProof separately.
  */
 export function getToolsWithPress() {
-  const index = readJson("data/marketing.index.json");
-  if (!index?.tools) return [];
+  const cacheKey = path.resolve(getDataDir(), "data/marketing.index.json");
+  const cached = toolsWithPressCache.get(cacheKey);
+  if (cached !== undefined) {
+    return cached;
+  }
 
+  const index = readJson("data/marketing.index.json");
   const results = [];
-  for (const { ref } of index.tools) {
-    const slug = ref.replace("tools/", "").replace(".json", "");
-    const tool = readJson(`data/${ref}`);
-    if (tool?.press) {
-      results.push({ slug, tool });
+  if (index?.tools) {
+    for (const { ref } of index.tools) {
+      const slug = ref.replace("tools/", "").replace(".json", "");
+      const tool = readJson(`data/${ref}`);
+      if (tool?.press) {
+        results.push({ slug, tool });
+      }
     }
   }
+  toolsWithPressCache.set(cacheKey, results);
   return results;
 }

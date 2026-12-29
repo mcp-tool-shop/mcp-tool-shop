@@ -8,15 +8,14 @@
  *   snapshot   — { lockSha256, fetchedAt } from loadSnapshot()
  */
 
+import { safeHref, safeEvidencePath } from '../../lib/safe-url';
+
 const { proofData, snapshot } = Astro.props;
 const { proven, aspirational, antiClaims } = proofData;
 
-function evidenceLocalPath(ev) {
+function evidenceLocalPath(ev: any) {
   if (ev.type === "link") return null;
-  if (!ev.path) return null;
-  // evidence/foo.png → /marketir/evidence/foo.png
-  const basename = ev.path.split("/").pop();
-  return `/marketir/evidence/${basename}`;
+  return safeEvidencePath(ev.path) || null;
 }
 
 function evidenceLabel(ev) {
@@ -51,9 +50,10 @@ const fetchedDate = snapshot?.fetchedAt
                         </a>
                       );
                     }
-                    if (ev.type === "link" && ev.url) {
+                    const extHref = ev.type === "link" ? safeHref(ev.url) : undefined;
+                    if (ev.type === "link" && extHref) {
                       return (
-                        <a href={ev.url} class="evidence-link evidence-ext" data-evidence-type="link" target="_blank" rel="noopener">
+                        <a href={extHref} class="evidence-link evidence-ext" data-evidence-type="link" target="_blank" rel="noopener">
                           {label}
                         </a>
                       );

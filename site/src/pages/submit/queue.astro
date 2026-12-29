@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { kit } from '../../lib/kit';
+import { safeHref } from '../../lib/safe-url';
 import fs from "node:fs";
 import path from "node:path";
 
@@ -88,7 +89,10 @@ function formatDate(iso: string | undefined) {
                   {s.pitch && <p class="card-pitch">{s.pitch}</p>}
                   <div class="card-footer">
                     <span class="submitted-at">Submitted {formatDate(s.submittedAt)}</span>
-                    {s.pr && <a href={s.pr} rel="noopener">View PR</a>}
+                    {(() => {
+                      const prHref = safeHref(s.pr);
+                      return prHref ? <a href={prHref} rel="noopener">View PR</a> : null;
+                    })()}
                   </div>
                 </div>
               ))}
@@ -120,8 +124,14 @@ function formatDate(iso: string | undefined) {
                   )}
                   <div class="card-footer">
                     {s.lastReviewedAt && <span class="submitted-at">Reviewed {formatDate(s.lastReviewedAt)}</span>}
-                    {s.sourcePr && <a href={s.sourcePr} rel="noopener">Source PR</a>}
-                    {s.pr && <a href={s.pr} rel="noopener">View PR</a>}
+                    {(() => {
+                      const sourcePrHref = safeHref(s.sourcePr);
+                      return sourcePrHref ? <a href={sourcePrHref} rel="noopener">Source PR</a> : null;
+                    })()}
+                    {(() => {
+                      const prHref = safeHref(s.pr);
+                      return prHref ? <a href={prHref} rel="noopener">View PR</a> : null;
+                    })()}
                   </div>
                 </div>
               ))}

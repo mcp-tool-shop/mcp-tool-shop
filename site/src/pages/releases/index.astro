@@ -4,6 +4,7 @@ import releases from '../../data/releases.json';
 import projects from '../../data/projects.json';
 import registryMeta from '../../data/registry/meta.json';
 import { plainText, relativeDate, shortDate } from '../../lib/labels';
+import { safeHref } from '../../lib/safe-url';
 
 const projectRepos = new Set((projects as any[]).map((p: any) => p.repo));
 const refreshed = shortDate((registryMeta as any).lastSyncAt);
@@ -41,10 +42,20 @@ const entries = (releases as any[]).map((rel: any) => ({
           ) : (
             <span class="release-tool release-tool--orphan">{rel.toolName}</span>
           )}
-          <a href={rel.url} class="release-tag" rel="noopener">
-            {rel.tag}
-            {rel.prerelease && <span class="badge-pre">pre-release</span>}
-          </a>
+          {(() => {
+            const relHref = safeHref(rel.url);
+            return relHref ? (
+              <a href={relHref} class="release-tag" rel="noopener">
+                {rel.tag}
+                {rel.prerelease && <span class="badge-pre">pre-release</span>}
+              </a>
+            ) : (
+              <span class="release-tag">
+                {rel.tag}
+                {rel.prerelease && <span class="badge-pre">pre-release</span>}
+              </span>
+            );
+          })()}
           <time class="release-date" datetime={rel.publishedAt} title={shortDate(rel.publishedAt)}>
             {relativeDate(rel.publishedAt)}
           </time>
