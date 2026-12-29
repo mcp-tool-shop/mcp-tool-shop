@@ -1,12 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
+import HomeWorkbench, { type WorkbenchTool, type WorkbenchPath } from '../components/HomeWorkbench.astro';
 import projects from '../data/projects.json';
 import collections from '../data/collections.json';
 import releases from '../data/releases.json';
 import stats from '../data/org-stats.json';
 import dogfoodLab from '../data/dogfood-lab.json';
 import ecosystem from '../data/ecosystem.json';
-import { kindLabel, relativeDate, PATH_QUESTIONS } from '../lib/labels';
+import { kindLabel, relativeDate, ecosystemOf, PATH_QUESTIONS } from '../lib/labels';
+import { releaseEcosystem } from '../lib/stack-builder.mjs';
 import { getPositioningData } from '../lib/marketir/loader.mjs';
 
 const all = projects as any[];
@@ -38,9 +40,19 @@ const classified = (ecosystem as any).counts?.catalogued ?? (stats as any).repoC
 const allReleases = releases as any[];
 const ninetyDaysAgo = Date.now() - 90 * 86400000;
 const recentCount = allReleases.filter((r: any) => new Date(r.publishedAt).getTime() > ninetyDaysAgo).length;
-// releases.json is capped by the sync script; if every entry is recent, the true count is higher.
 const releases90 = recentCount === allReleases.length && allReleases.length >= 50 ? `${allReleases.length}+` : String(recentCount);
-const releaseStrip = allReleases.slice(0, 6);
+
+const enrichedReleases = allReleases.map((rel: any) => {
+  const proj = byRepo.get(rel.repo);
+  return {
+    ...rel,
+    eco: releaseEcosystem(proj),
+    href: byRepo.has(rel.repo) ? `/tools/${rel.repo}/` : rel.url,
+    isExternal: !byRepo.has(rel.repo),
+  };
+});
+const npmReleaseCount = enrichedReleases.filter((r) => r.eco === 'npm').length;
+const pypiReleaseCount = enrichedReleases.filter((r) => r.eco === 'pypi').length;
 
 const catalogArea = new Map(((ecosystem as any).areas || []).map((a: any) => [a.id, a]));
 const areas = (collections as any[])
@@ -58,25 +70,70 @@ const NUMBER_WORDS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Sev
 const areaCount = ((ecosystem as any).areas || []).length || areas.length;
 const areaWord = NUMBER_WORDS[areaCount] ?? String(areaCount);
 
-const paths = ((ecosystem as any).paths || []).map((p: any) => ({
-  id: p.id,
-  question: PATH_QUESTIONS[p.id] || p.title,
-  starters: (p.starters || []).map((n: string) => byRepo.get(n)).filter(Boolean),
-}));
+const PATH_SHORT_TITLES: Record<string, string> = {
+  'a-mcp-servers': 'MCP Servers',
+  'b-ai-agents': 'AI Agents',
+  'c-game-tooling': 'Game Tooling',
+  'd-verification': 'Verification',
+  'e-local-ai': 'Local AI Workflows',
+};
 
+const workbenchPaths: WorkbenchPath[] = ((ecosystem as any).paths || [])
+  .map((p: any) => ({
+    id: p.id,
+    title: PATH_SHORT_TITLES[p.id] || p.title,
+    question: PATH_QUESTIONS[p.id] || p.title,
+    starters: (p.starters || []).filter((n: string) => byRepo.has(n)),
+  }))
+  .filter((p: WorkbenchPath) => p.starters.length > 0);
+
+// Build the unified catalog map for every interactive tool surface on the homepage
+const workbenchToolsByRepo: Record<string, WorkbenchTool> = {};
+function registerTool(proj: any) {
+  if (!proj || !proj.repo || workbenchToolsByRepo[proj.repo]) return;
+  const marketir = getPositioningData(proj.repo);
+  const desc = marketir?.webBlurb || marketir?.oneLiner || proj.tagline || proj.description || '';
+  workbenchToolsByRepo[proj.repo] = {
+    repo: proj.repo,
+    name: proj.name || proj.repo,
+    description: desc,
+    kind: proj.kind || '',
+    kindText: kindLabel(proj.kind),
+    language: proj.language || '',
+    stability: proj.stability || '',
+    install: proj.install || null,
+    ecosystem: ecosystemOf(proj.install),
+    latestTag: proj.latestRelease?.tag || null,
+    docsUrl: proj.docs || `/tools/${proj.repo}/`,
+    goodFor: Array.isArray(proj.goodFor) ? proj.goodFor : [],
+    notFor: Array.isArray(proj.notFor) ? proj.notFor : [],
+    package: proj.package,
+  };
+}
+
+for (const p of featured) registerTool(p);
+for (const path of workbenchPaths) {
+  for (const r of path.starters) registerTool(byRepo.get(r));
+}
+for (const area of areas) {
+  for (const p of area.items) registerTool(p);
+}
+
+const initialStack = ['tool-compass', 'ollama-intern-mcp'].filter((r) => Boolean(workbenchToolsByRepo[r]));
 const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/ECOSYSTEM.md';
 ---
 
 <Base title="MCP Tool Shop" currentPath="/">
   <section class="hero">
-    <p class="eyebrow">Open source · MIT licensed · Local-first</p>
+    <p class="eyebrow">Open source &middot; MIT licensed &middot; Local-first</p>
     <h1>Research and tooling for local-first AI.</h1>
     <p class="tagline">
       Measured research, datasets whose answers are proven by code, and the MCP servers,
       command-line tools and training pipelines that research needs. Built to run on your own hardware.
     </p>
     <div class="cta-group">
-      <a href="https://mcp-tool-shop-org.github.io/rnd/" class="btn btn-primary" rel="noopener">Read The Bench</a>
+      <a href="#start-here" class="btn btn-primary">Build your local stack</a>
+      <a href="https://mcp-tool-shop-org.github.io/rnd/" class="btn btn-secondary" rel="noopener">Read The Bench</a>
       <a href="/tools/" class="btn btn-secondary">Browse the catalog</a>
       <a href="https://github.com/mcp-tool-shop-org" class="btn btn-secondary" rel="noopener">View on GitHub</a>
     </div>
@@ -97,6 +154,195 @@ const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/EC
         <span class="number">MIT</span>
         <span class="label">every repository</span>
       </div>
+    </div>
+  </section>
+
+  {workbenchPaths.length > 0 && (
+    <HomeWorkbench
+      paths={workbenchPaths}
+      toolsByRepo={workbenchToolsByRepo}
+      initialStack={initialStack}
+    />
+  )}
+
+  <section class="home-section">
+    <div class="section-header">
+      <div>
+        <h2 class="section-heading">Featured tools</h2>
+        <p class="section-subheading">Installable today. Each has tagged releases, CI, and a support policy.</p>
+      </div>
+      <a href="/tools/" class="see-all">All tools</a>
+    </div>
+    <div class="project-grid">
+      {featured.map((project: any) => {
+        const marketir = getPositioningData(project.repo);
+        const cardDesc = marketir?.webBlurb || marketir?.oneLiner || project.tagline || project.description;
+        const inInitial = initialStack.includes(project.repo);
+        return (
+        <article class="project-card">
+          <div class="card-header-home">
+            <h3>
+              <a href={`/tools/${project.repo}/`}>{project.name}</a>
+            </h3>
+            {project.stability && (
+              <span class={`badge badge-${project.stability}`}>{project.stability}</span>
+            )}
+          </div>
+          <p>{cardDesc}</p>
+          {project.install && (
+            <div class="install-bar">
+              <code class="install-line">{project.install}</code>
+              <button
+                type="button"
+                class="install-copy-btn"
+                data-copy={project.install}
+                aria-label={`Copy install command for ${project.name}`}
+              >
+                Copy
+              </button>
+            </div>
+          )}
+          <div class="card-footer-row">
+            <div class="card-meta">
+              {kindLabel(project.kind) && <span class="meta-item">{kindLabel(project.kind)}</span>}
+              {project.language && <span class="meta-item">{project.language}</span>}
+            </div>
+            <button
+              type="button"
+              class:list={['wb-stack-toggle', inInitial && 'is-added']}
+              data-stack-toggle={project.repo}
+              aria-pressed={inInitial ? 'true' : 'false'}
+            >
+              {inInitial ? 'In Stack \u2713' : '+ Add to Stack'}
+            </button>
+          </div>
+        </article>
+        );
+      })}
+    </div>
+  </section>
+
+  {enrichedReleases.length > 0 && (
+    <section class="home-section recent-releases" id="recent-releases">
+      <div class="section-header">
+        <div class="release-header-left">
+          <h2 class="section-heading">Recent releases</h2>
+          <p class="section-subheading">Tagged on GitHub and published to npm or PyPI from CI.</p>
+          <div class="release-filter-group" role="group" aria-label="Filter releases by registry" id="release-filter-group">
+            <button type="button" class="rel-filter-btn is-active" data-rel-filter="all" aria-pressed="true">
+              All ({enrichedReleases.length})
+            </button>
+            <button type="button" class="rel-filter-btn" data-rel-filter="npm" aria-pressed="false">
+              npm ({npmReleaseCount})
+            </button>
+            <button type="button" class="rel-filter-btn" data-rel-filter="pypi" aria-pressed="false">
+              PyPI ({pypiReleaseCount})
+            </button>
+          </div>
+        </div>
+        <div class="release-header-actions">
+          {enrichedReleases.length > 6 && (
+            <button type="button" id="release-expand-btn" class="rel-expand-btn" aria-expanded="false">
+              Show all {enrichedReleases.length}
+            </button>
+          )}
+          <a href="/releases/" class="see-all">All releases</a>
+        </div>
+      </div>
+      <div class="release-grid" id="release-grid">
+        {enrichedReleases.map((rel: any, idx: number) => (
+          <a
+            href={rel.href}
+            class="release-chip"
+            data-rel-eco={rel.eco}
+            data-rel-idx={idx}
+            hidden={idx >= 6}
+            rel={rel.isExternal ? 'noopener' : undefined}
+          >
+            <span class="release-chip-name">{rel.toolName}</span>
+            <span class="release-chip-tag">{rel.tag}</span>
+            <span class="release-chip-date">{relativeDate(rel.publishedAt)}</span>
+          </a>
+        ))}
+      </div>
+      <p class="visually-hidden" id="release-live-status" role="status" aria-live="polite"></p>
+    </section>
+  )}
+
+  <section class="home-section" id="what-we-build">
+    <div class="section-header">
+      <div>
+        <h2 class="section-heading">What we build</h2>
+        <p class="section-subheading">{areaWord} areas. Select an area to inspect its flagship tools inline, or browse the full ecosystem spec.</p>
+      </div>
+      <a href={SPEC_URL} class="see-all" rel="noopener">Ecosystem spec</a>
+    </div>
+
+    <div class="area-explorer">
+      <div class="area-tablist" role="tablist" aria-label="Studio areas" id="area-tablist">
+        {areas.map((area: any, idx: number) => (
+          <button
+            type="button"
+            role="tab"
+            id={`area-tab-${area.id}`}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            aria-controls={`area-panel-${area.id}`}
+            tabindex={idx === 0 ? '0' : '-1'}
+            data-area-id={area.id}
+            class:list={['area-tab-btn', idx === 0 && 'is-active']}
+          >
+            <span>{area.title}</span>
+            <span class="area-tab-count">{area.count}</span>
+          </button>
+        ))}
+      </div>
+
+      {areas.map((area: any, idx: number) => (
+        <div
+          role="tabpanel"
+          id={`area-panel-${area.id}`}
+          aria-labelledby={`area-tab-${area.id}`}
+          class="area-panel"
+          hidden={idx !== 0}
+        >
+          <div class="area-panel-head">
+            <div>
+              <h3>{area.title}</h3>
+              <p class="area-desc">{area.description}</p>
+            </div>
+            <a href={`/tools/?area=${area.id}`} class="see-all">View all {area.count} in {area.title} &rarr;</a>
+          </div>
+          <ul class="area-inline-grid">
+            {area.items.map((p: any) => {
+              const added = initialStack.includes(p.repo);
+              return (
+                <li class="area-inline-item">
+                  <div class="area-inline-top">
+                    <a href={`/tools/${p.repo}/`} class="area-inline-title">{p.name}</a>
+                    {p.stability && <span class={`badge badge-${p.stability}`}>{p.stability}</span>}
+                  </div>
+                  <p class="area-inline-desc">{p.tagline || p.description}</p>
+                  <div class="area-inline-foot">
+                    {p.install ? (
+                      <code class="area-inline-cmd">{p.install}</code>
+                    ) : (
+                      <span class="area-inline-lang">{p.language || 'Source'}</span>
+                    )}
+                    <button
+                      type="button"
+                      class:list={['wb-stack-toggle', added && 'is-added']}
+                      data-stack-toggle={p.repo}
+                      aria-pressed={added ? 'true' : 'false'}
+                    >
+                      {added ? 'In Stack \u2713' : '+ Add to Stack'}
+                    </button>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
     </div>
   </section>
 
@@ -124,122 +370,6 @@ const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/EC
         <h3><a href="https://huggingface.co/mcp-tool-shop" rel="noopener">Hugging Face</a></h3>
         <p>Public datasets, fine-tuned models and demo Spaces from the research.</p>
       </div>
-    </div>
-  </section>
-
-  <section class="home-section">
-    <div class="section-header">
-      <div>
-        <h2 class="section-heading">Featured tools</h2>
-        <p class="section-subheading">Installable today. Each has tagged releases, CI, and a support policy.</p>
-      </div>
-      <a href="/tools/" class="see-all">All tools</a>
-    </div>
-    <div class="project-grid">
-      {featured.map((project: any) => {
-        const marketir = getPositioningData(project.repo);
-        const cardDesc = marketir?.webBlurb || marketir?.oneLiner || project.tagline || project.description;
-        return (
-        <article class="project-card">
-          <div class="card-header-home">
-            <h3>
-              <a href={`/tools/${project.repo}/`}>{project.name}</a>
-            </h3>
-            {project.stability && (
-              <span class={`badge badge-${project.stability}`}>{project.stability}</span>
-            )}
-          </div>
-          <p>{cardDesc}</p>
-          {project.install && (
-            <div class="install-bar">
-              <code class="install-line">{project.install}</code>
-              <button
-                type="button"
-                class="install-copy-btn"
-                data-copy={project.install}
-                aria-label={`Copy install command for ${project.name}`}
-              >
-                Copy
-              </button>
-            </div>
-          )}
-          <div class="card-meta">
-            {kindLabel(project.kind) && <span class="meta-item">{kindLabel(project.kind)}</span>}
-            {project.language && <span class="meta-item">{project.language}</span>}
-          </div>
-        </article>
-        );
-      })}
-    </div>
-  </section>
-
-  {releaseStrip.length > 0 && (
-    <section class="home-section recent-releases">
-      <div class="section-header">
-        <div>
-          <h2 class="section-heading">Recent releases</h2>
-          <p class="section-subheading">Tagged on GitHub and published to npm or PyPI from CI.</p>
-        </div>
-        <a href="/releases/" class="see-all">All releases</a>
-      </div>
-      <div class="release-strip">
-        {releaseStrip.map((rel: any) => (
-          <a href={byRepo.has(rel.repo) ? `/tools/${rel.repo}/` : rel.url} class="release-chip" rel={byRepo.has(rel.repo) ? undefined : 'noopener'}>
-            <span class="release-chip-name">{rel.toolName}</span>
-            <span class="release-chip-tag">{rel.tag}</span>
-            <span class="release-chip-date">{relativeDate(rel.publishedAt)}</span>
-          </a>
-        ))}
-      </div>
-    </section>
-  )}
-
-  {paths.length > 0 && (
-    <section class="home-section">
-      <div class="section-header">
-        <div>
-          <h2 class="section-heading">Start here</h2>
-          <p class="section-subheading">Five paths. Each names three or four repositories. You do not need the rest.</p>
-        </div>
-        <a href="/start/" class="see-all">All paths</a>
-      </div>
-      <div class="path-grid">
-        {paths.map((path: any) => (
-          <a href={`/start/#${path.id}`} class="path-card">
-            <h3>{path.question}</h3>
-            <p class="path-starters">{path.starters.map((s: any) => s.name).join(' · ')}</p>
-          </a>
-        ))}
-      </div>
-    </section>
-  )}
-
-  <section class="home-section">
-    <div class="section-header">
-      <div>
-        <h2 class="section-heading">What we build</h2>
-        <p class="section-subheading">{areaWord} areas. The names below are starting points; every public repository is classified.</p>
-      </div>
-      <a href={SPEC_URL} class="see-all" rel="noopener">Ecosystem spec</a>
-    </div>
-    <div class="area-grid">
-      {areas.map((area: any) => (
-        <div class="area-card">
-          <div class="area-card-head">
-            <h3>{area.title}</h3>
-            <a href={`/tools/?area=${area.id}`} class="area-count">{area.count}</a>
-          </div>
-          <p class="area-desc">{area.description}</p>
-          <ul class="area-list">
-            {area.items.map((p: any) => (
-              <li>
-                <a href={`/tools/${p.repo}/`}>{p.name}</a>
-                <span class="area-item-desc">{p.tagline || p.description}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
     </div>
   </section>
 
@@ -306,6 +436,105 @@ const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/EC
   </section>
 </Base>
 
+<script is:inline>
+  (function initHomeInteractiveSections() {
+    // 1. Recent Releases filter & expand toggle
+    const relGroup = document.getElementById('release-filter-group');
+    const relGrid = document.getElementById('release-grid');
+    const relExpandBtn = document.getElementById('release-expand-btn');
+    const relLive = document.getElementById('release-live-status');
+    let relFilter = 'all';
+    let relExpanded = false;
+
+    function updateReleases() {
+      if (!relGrid) return;
+      const items = Array.from(relGrid.querySelectorAll('.release-chip'));
+      let matched = 0;
+      items.forEach((el) => {
+        const eco = el.getAttribute('data-rel-eco') || 'other';
+        const fits = relFilter === 'all' || eco === relFilter;
+        if (fits) {
+          matched++;
+          el.hidden = !relExpanded && matched > 6;
+        } else {
+          el.hidden = true;
+        }
+      });
+      if (relExpandBtn) {
+        if (matched <= 6) {
+          relExpandBtn.hidden = true;
+        } else {
+          relExpandBtn.hidden = false;
+          relExpandBtn.setAttribute('aria-expanded', relExpanded ? 'true' : 'false');
+          relExpandBtn.textContent = relExpanded ? 'Show fewer' : 'Show all ' + matched;
+        }
+      }
+      if (relLive) {
+        relLive.textContent = 'Showing ' + (relExpanded ? matched : Math.min(6, matched)) + ' of ' + matched + ' matching releases.';
+      }
+    }
+
+    if (relGroup) {
+      relGroup.addEventListener('click', (e) => {
+        const btn = e.target && e.target.closest ? e.target.closest('[data-rel-filter]') : null;
+        if (!btn) return;
+        relFilter = btn.getAttribute('data-rel-filter') || 'all';
+        relExpanded = false;
+        relGroup.querySelectorAll('[data-rel-filter]').forEach((b) => {
+          const active = b.getAttribute('data-rel-filter') === relFilter;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        updateReleases();
+      });
+    }
+
+    if (relExpandBtn) {
+      relExpandBtn.addEventListener('click', () => {
+        relExpanded = !relExpanded;
+        updateReleases();
+      });
+    }
+
+    // 2. What We Build — 8 Studio Areas roving-tabindex tablist
+    const areaTablist = document.getElementById('area-tablist');
+    function selectAreaTab(tab) {
+      const areaId = tab.getAttribute('data-area-id');
+      if (!areaId || !areaTablist) return;
+      areaTablist.querySelectorAll('[role="tab"]').forEach((t) => {
+        const active = t.getAttribute('data-area-id') === areaId;
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+        t.setAttribute('tabindex', active ? '0' : '-1');
+        t.classList.toggle('is-active', active);
+      });
+      document.querySelectorAll('.area-panel').forEach((panel) => {
+        panel.hidden = panel.id !== 'area-panel-' + areaId;
+      });
+    }
+
+    if (areaTablist) {
+      areaTablist.addEventListener('click', (e) => {
+        const tab = e.target && e.target.closest ? e.target.closest('[role="tab"]') : null;
+        if (tab) selectAreaTab(tab);
+      });
+      areaTablist.addEventListener('keydown', (e) => {
+        const tabs = Array.from(areaTablist.querySelectorAll('[role="tab"]'));
+        const idx = tabs.indexOf(document.activeElement);
+        if (idx === -1) return;
+        let next = idx;
+        if (e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = tabs.length - 1;
+        else return;
+        e.preventDefault();
+        tabs[next].focus();
+        selectAreaTab(tabs[next]);
+      });
+    }
+  })();
+</script>
+
 <style>
   .eyebrow {
     font-family: var(--font-mono);
@@ -359,6 +588,16 @@ const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/EC
     margin: 0;
   }
 
+  .card-footer-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding-top: 0.5rem;
+    flex-wrap: wrap;
+  }
+
   .badge {
     font-family: var(--font-mono);
     font-size: 0.625rem;
@@ -401,25 +640,70 @@ const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/EC
     }
   }
 
-  .release-strip {
+  /* Interactive Recent Releases */
+  .release-header-left {
     display: flex;
-    gap: 0.75rem;
-    overflow-x: auto;
-    padding: 1.25rem 0 0.5rem;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .release-filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.25rem;
+  }
+
+  .rel-filter-btn,
+  .rel-expand-btn {
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+    border: 1px solid var(--color-border-interactive);
+    border-radius: 5px;
+    padding: 0.3rem 0.65rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+  }
+
+  .rel-filter-btn:hover,
+  .rel-expand-btn:hover {
+    color: var(--color-text);
+    border-color: var(--color-accent);
+  }
+
+  .rel-filter-btn.is-active {
+    background: var(--color-accent);
+    color: #0d1117;
+    border-color: var(--color-accent);
+  }
+
+  .release-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .release-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 0.65rem;
+    margin-top: 1.25rem;
   }
 
   .release-chip {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 0.5rem;
-    padding: 0.5rem 0.875rem;
+    padding: 0.6rem 0.875rem;
     background: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
     text-decoration: none;
-    white-space: nowrap;
     transition: border-color 0.15s;
-    flex-shrink: 0;
   }
 
   .release-chip:hover {
@@ -431,6 +715,9 @@ const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/EC
     font-size: 0.8125rem;
     font-weight: 600;
     color: var(--color-accent);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .release-chip-tag {
@@ -440,133 +727,161 @@ const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/EC
     background: var(--color-bg);
     padding: 0.1em 0.4em;
     border-radius: 3px;
+    flex-shrink: 0;
   }
 
   .release-chip-date {
     font-family: var(--font-mono);
-    font-size: 0.625rem;
+    font-size: 0.6875rem;
     color: var(--color-text-muted);
+    flex-shrink: 0;
   }
 
-  .area-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 1rem;
-    margin-top: 0.5rem;
-  }
-
-  .area-card {
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-    padding: 1.5rem;
-  }
-
-  .area-card-head {
+  /* Interactive 8-Area Studio Explorer */
+  .area-explorer {
+    margin-top: 1rem;
     display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.75rem;
-    margin-bottom: 0.375rem;
+    flex-direction: column;
+    gap: 1rem;
   }
 
-  .area-card h3 {
-    font-size: 1.0625rem;
-    margin: 0;
+  .area-tablist {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
   }
 
-  .area-count {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
+  .area-tab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: var(--color-surface);
     color: var(--color-text-muted);
-    text-decoration: none;
+    border: 1px solid var(--color-border-interactive);
+    border-radius: 6px;
+    padding: 0.45rem 0.75rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
   }
 
-  .area-count:hover {
-    color: var(--color-accent);
+  .area-tab-btn:hover {
+    color: var(--color-text);
+    border-color: var(--color-accent);
   }
 
-  .path-grid {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 0.75rem;
-    margin-top: 0.75rem;
+  .area-tab-btn.is-active {
+    background: var(--color-accent-subtle);
+    color: var(--color-accent-hover);
+    border-color: var(--color-accent);
   }
 
-  @media (max-width: 1024px) {
-    .path-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  .area-tab-count {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    padding: 0.05rem 0.4rem;
+    border-radius: 999px;
+    background: var(--color-bg);
+    color: var(--color-text-muted);
+    border: 1px solid var(--color-border);
   }
 
-  @media (max-width: 640px) {
-    .path-grid {
-      grid-template-columns: 1fr;
-    }
+  .area-tab-btn.is-active .area-tab-count {
+    color: var(--color-accent-hover);
+    border-color: var(--color-accent-muted);
   }
 
-  .path-card {
-    display: block;
+  .area-panel {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
-    padding: 1.125rem 1.25rem;
-    text-decoration: none;
-    transition: border-color 0.15s;
+    padding: 1.25rem;
   }
 
-  .path-card:hover {
-    border-color: var(--color-accent);
-    text-decoration: none;
+  .area-panel-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
   }
 
-  .path-card h3 {
-    font-size: 0.9375rem;
-    margin: 0 0 0.375rem;
-    color: var(--color-text);
-  }
-
-  .path-starters {
-    font-size: 0.75rem;
-    color: var(--color-text-muted);
-    line-height: 1.45;
-    margin: 0;
+  .area-panel-head h3 {
+    margin: 0 0 0.25rem;
+    font-size: 1.125rem;
   }
 
   .area-desc {
     font-size: 0.875rem;
     color: var(--color-text-muted);
     line-height: 1.5;
-    margin-bottom: 1rem;
+    margin: 0;
+    max-width: 66ch;
   }
 
-  .area-list {
+  .area-inline-grid {
     list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 0.75rem;
+    padding: 0;
+    margin: 0;
+  }
+
+  .area-inline-item {
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    padding: 0.9rem;
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
     gap: 0.5rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--color-border);
   }
 
-  .area-list li {
-    display: grid;
-    grid-template-columns: minmax(9rem, auto) 1fr;
-    gap: 0.75rem;
-    font-size: 0.8125rem;
-    align-items: baseline;
+  .area-inline-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
   }
 
-  .area-list a {
+  .area-inline-title {
     font-weight: 600;
-    white-space: nowrap;
+    font-size: 0.9375rem;
   }
 
-  .area-item-desc {
+  .area-inline-desc {
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+    line-height: 1.45;
+    margin: 0;
+  }
+
+  .area-inline-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-top: 0.4rem;
+    border-top: 1px solid var(--color-border-muted);
+  }
+
+  .area-inline-cmd {
+    font-size: 0.6875rem;
     color: var(--color-text-muted);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    max-width: 11rem;
+  }
+
+  .area-inline-lang {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    color: var(--color-text-muted);
   }
 
   .principles {
@@ -590,16 +905,5 @@ const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/EC
     font-size: 0.9rem;
     color: var(--color-text-muted);
     line-height: 1.6;
-  }
-
-  @media (max-width: 640px) {
-    .area-list li {
-      grid-template-columns: 1fr;
-      gap: 0.125rem;
-    }
-
-    .area-item-desc {
-      white-space: normal;
-    }
   }
 </style>

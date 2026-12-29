@@ -1,0 +1,1383 @@
+---
+import { buildMcpConfig, buildInstallScript } from '../lib/stack-builder.mjs';
+
+export interface WorkbenchTool {
+  repo: string;
+  name: string;
+  description: string;
+  kind: string;
+  kindText: string;
+  language: string;
+  stability: string;
+  install: string | null;
+  ecosystem: string;
+  latestTag: string | null;
+  docsUrl: string;
+  goodFor: string[];
+  notFor: string[];
+  package?: Record<string, string>;
+}
+
+export interface WorkbenchPath {
+  id: string;
+  title: string;
+  question: string;
+  starters: string[];
+}
+
+interface Props {
+  paths: WorkbenchPath[];
+  toolsByRepo: Record<string, WorkbenchTool>;
+  initialStack: string[];
+}
+
+const { paths, toolsByRepo, initialStack } = Astro.props;
+const defaultPath = paths[0];
+const defaultTools = (defaultPath?.starters || [])
+  .map((repo) => toolsByRepo[repo])
+  .filter(Boolean);
+const initialStackTools = initialStack
+  .map((repo) => toolsByRepo[repo])
+  .filter(Boolean);
+const initialMcp = buildMcpConfig(initialStackTools, 'claude');
+const initialScript = buildInstallScript(initialStackTools);
+
+const payload = JSON.stringify({
+  paths,
+  tools: toolsByRepo,
+  initialStack,
+}).replace(/</g, '\\u003c');
+---
+
+<section class="home-section workbench-section" id="start-here" aria-labelledby="workbench-heading">
+  <div class="wb-shell">
+    <div class="wb-header">
+      <div class="wb-title-row">
+        <span class="wb-eyebrow-pill">Start Here</span>
+        <div>
+          <h2 id="workbench-heading" class="section-heading wb-heading">Pathfinder &amp; Local Stack Builder</h2>
+          <p class="wb-sub">Pick a goal, add the tools you want, and copy a ready-to-paste client config or install script.</p>
+        </div>
+      </div>
+      <div class="wb-header-actions">
+        <button type="button" id="wb-load-path-btn" class="wb-btn-success">
+          + Load entire path into stack
+        </button>
+        <a href="/start/" class="see-all">All paths</a>
+      </div>
+    </div>
+
+    <!-- Path Switcher (roving tabindex tablist) -->
+    <div class="wb-path-tabs" role="tablist" aria-label="Studio starter paths" id="wb-path-tabs">
+      {paths.map((path, idx) => (
+        <button
+          type="button"
+          role="tab"
+          id={`wb-path-tab-${path.id}`}
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          aria-controls="wb-tool-grid"
+          tabindex={idx === 0 ? '0' : '-1'}
+          data-path-id={path.id}
+          class:list={['wb-path-tab', idx === 0 && 'is-active']}
+        >
+          <span class="wb-path-tab-title">{path.title}</span>
+        </button>
+      ))}
+    </div>
+
+    <!-- Client Focus Bar -->
+    <div class="wb-client-bar">
+      <div class="wb-client-group" role="group" aria-label="Target client focus">
+        <span class="wb-bar-label">Target client:</span>
+        <button type="button" class="wb-client-pill is-active" data-client-focus="claude" aria-pressed="true">Claude Code</button>
+        <button type="button" class="wb-client-pill" data-client-focus="cursor" aria-pressed="false">Cursor</button>
+        <button type="button" class="wb-client-pill" data-client-focus="vscode" aria-pressed="false">VS Code</button>
+        <button type="button" class="wb-client-pill" data-client-focus="cli" aria-pressed="false">CLI / Script</button>
+      </div>
+      <p class="wb-active-meta" id="wb-active-path-meta">
+        {defaultPath?.question} &middot; {defaultTools.length} tools
+      </p>
+    </div>
+
+    <!-- Main 2-Column Split: Pathfinder Tool Grid + Docked Local Stack Workbench -->
+    <div class="wb-layout">
+      <div
+        id="wb-tool-grid"
+        class="wb-tool-grid"
+        role="tabpanel"
+        aria-labelledby={defaultPath ? `wb-path-tab-${defaultPath.id}` : undefined}
+      >
+        {defaultTools.map((tool) => {
+          const inStack = initialStack.includes(tool.repo);
+          return (
+            <article class="wb-tool-card" data-tool-repo={tool.repo}>
+              <div class="wb-card-top">
+                <div class="wb-card-heading">
+                  <h3><a href={`/tools/${tool.repo}/`}>{tool.name}</a></h3>
+                  <div class="wb-card-badges">
+                    {tool.stability && <span class={`wb-badge wb-badge-${tool.stability}`}>{tool.stability}</span>}
+                    {tool.latestTag && <span class="wb-badge wb-badge-version">{tool.latestTag}</span>}
+                  </div>
+                </div>
+                <p class="wb-card-desc">{tool.description}</p>
+              </div>
+
+              {(tool.goodFor.length > 0 || tool.notFor.length > 0) && (
+                <ul class="wb-fit-list">
+                  {tool.goodFor.slice(0, 1).map((item) => (
+                    <li class="wb-fit-good"><span aria-hidden="true">&#10003;</span> {item}</li>
+                  ))}
+                  {tool.notFor.slice(0, 1).map((item) => (
+                    <li class="wb-fit-not"><span aria-hidden="true">&times;</span> Not for: {item}</li>
+                  ))}
+                </ul>
+              )}
+
+              <div class="wb-card-bottom">
+                {tool.install ? (
+                  <div class="install-bar wb-install-bar">
+                    <code class="install-line">{tool.install}</code>
+                    <button
+                      type="button"
+                      class="install-copy-btn"
+                      data-copy={tool.install}
+                      aria-label={`Copy install command for ${tool.name}`}
+                    >
+                      Copy
+                    </button>
+                  </div>
+                ) : (
+                  <div class="wb-source-note">Source repo &middot; inspect on GitHub</div>
+                )}
+
+                <div class="wb-card-actions">
+                  <div class="wb-card-links">
+                    <a href={tool.docsUrl} rel={tool.docsUrl.startsWith('http') ? 'noopener' : undefined} class="wb-docs-link">
+                      Docs &rarr;
+                    </a>
+                    {tool.kindText && <span class="wb-kind-tag">{tool.kindText}</span>}
+                  </div>
+                  <button
+                    type="button"
+                    class:list={['wb-stack-toggle', inStack && 'is-added']}
+                    data-stack-toggle={tool.repo}
+                    aria-pressed={inStack ? 'true' : 'false'}
+                  >
+                    {inStack ? 'In Stack \u2713' : '+ Add to Stack'}
+                  </button>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <!-- Docked Your Local Stack Workbench -->
+      <aside class="wb-stack-panel" id="local-stack-workbench" aria-label="Your Local Stack Workbench">
+        <div class="wb-stack-head">
+          <div class="wb-stack-title">
+            <h3>Your Local Stack</h3>
+            <span class="wb-count-pill" id="wb-stack-count" aria-label="Tools in stack">
+              {initialStackTools.length}
+            </span>
+          </div>
+          <button
+            type="button"
+            id="wb-clear-stack"
+            class="wb-link-btn"
+            disabled={initialStackTools.length === 0}
+          >
+            Clear
+          </button>
+        </div>
+
+        <div class="wb-chip-tray" id="wb-chip-tray" aria-label="Selected tools in your stack">
+          {initialStackTools.map((tool) => (
+            <span class="wb-selected-chip" data-chip-repo={tool.repo}>
+              <span>{tool.name}</span>
+              <button
+                type="button"
+                class="wb-chip-remove"
+                data-stack-remove={tool.repo}
+                aria-label={`Remove ${tool.name} from stack`}
+              >
+                &times;
+              </button>
+            </span>
+          ))}
+        </div>
+
+        <!-- Output Mode Tablist -->
+        <div class="wb-output-tabs" role="tablist" aria-label="Stack output format" id="wb-output-tabs">
+          <button
+            type="button"
+            role="tab"
+            id="wb-tab-mcp"
+            aria-selected="true"
+            aria-controls="wb-panel-mcp"
+            tabindex="0"
+            data-output-tab="mcp"
+            class="wb-output-tab is-active"
+          >
+            mcp.json
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="wb-tab-script"
+            aria-selected="false"
+            aria-controls="wb-panel-script"
+            tabindex="-1"
+            data-output-tab="script"
+            class="wb-output-tab"
+          >
+            Install Script
+          </button>
+        </div>
+
+        <!-- MCP Client Sub-switcher -->
+        <div class="wb-subclient-row" id="wb-subclient-row">
+          <div class="wb-subclient-pills" role="group" aria-label="mcp.json client format">
+            <span class="wb-sub-label">Format:</span>
+            <button type="button" class="wb-sub-pill is-active" data-wb-format="claude" aria-pressed="true">Claude</button>
+            <button type="button" class="wb-sub-pill" data-wb-format="cursor" aria-pressed="false">Cursor</button>
+            <button type="button" class="wb-sub-pill" data-wb-format="vscode" aria-pressed="false">VS Code</button>
+          </div>
+          <code class="wb-file-hint" id="wb-file-hint">{initialMcp.fileHint}</code>
+        </div>
+
+        <!-- Honest Notice Banner (e.g. CLI tools excluded or empty stack) -->
+        <div class="wb-notice" id="wb-notice" hidden={initialMcp.skippedNonMcp.length === 0 && initialMcp.mcpCount > 0}>
+          {initialMcp.mcpCount === 0
+            ? 'No MCP servers selected yet. Add an MCP server or switch to Install Script.'
+            : initialMcp.skippedNonMcp.length > 0
+              ? `${initialMcp.skippedNonMcp.length} non-MCP tool(s) excluded from mcp.json — switch to Install Script to install them.`
+              : ''}
+        </div>
+
+        <!-- Tab Panels -->
+        <div role="tabpanel" id="wb-panel-mcp" aria-labelledby="wb-tab-mcp" tabindex="0">
+          <pre class="wb-code-pre"><code id="wb-mcp-code">{initialMcp.json}</code></pre>
+        </div>
+        <div role="tabpanel" id="wb-panel-script" aria-labelledby="wb-tab-script" tabindex="0" hidden>
+          <pre class="wb-code-pre"><code id="wb-script-code">{initialScript}</code></pre>
+        </div>
+
+        <!-- Workbench Footer Actions -->
+        <div class="wb-panel-actions">
+          <button
+            type="button"
+            id="wb-copy-output"
+            class="wb-btn-secondary"
+            disabled={initialMcp.mcpCount === 0}
+          >
+            Copy Config
+          </button>
+          <button
+            type="button"
+            id="wb-copy-share"
+            class="wb-btn-primary"
+            disabled={initialStackTools.length === 0}
+          >
+            Copy Shareable Link
+          </button>
+        </div>
+
+        <p class="visually-hidden" id="wb-live-status" role="status" aria-live="polite"></p>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Sticky Mobile Stack Summary Bar (< 1024px) -->
+  <div class="wb-mobile-bar" id="wb-mobile-bar" hidden={initialStackTools.length === 0}>
+    <span class="wb-mobile-text">
+      Local Stack: <strong id="wb-mobile-count">{initialStackTools.length}</strong> tool(s)
+    </span>
+    <a href="#local-stack-workbench" class="wb-mobile-jump">View config &uarr;</a>
+  </div>
+
+  <script type="application/json" id="mcpt-workbench-data" set:html={payload}></script>
+</section>
+
+<script>
+  import {
+    buildMcpConfig,
+    buildInstallScript,
+    encodeStackHash,
+    decodeStackHash,
+  } from '../lib/stack-builder.mjs';
+
+  (function initHomeWorkbench() {
+    const dataEl = document.getElementById('mcpt-workbench-data');
+    if (!dataEl) return;
+    let payload;
+    try {
+      payload = JSON.parse(dataEl.textContent || '{}');
+    } catch {
+      return;
+    }
+
+    const paths = Array.isArray(payload.paths) ? payload.paths : [];
+    const toolsByRepo = payload.tools || {};
+    const validRepos = new Set(Object.keys(toolsByRepo));
+
+    const hashRepos = decodeStackHash(window.location.hash, validRepos);
+    const state = {
+      activePathId: paths[0]?.id || '',
+      clientFocus: 'claude',
+      mcpFormat: 'claude',
+      outputTab: 'mcp',
+      stack: hashRepos.length > 0 ? hashRepos : (Array.isArray(payload.initialStack) ? [...payload.initialStack] : []),
+    };
+
+    const gridEl = document.getElementById('wb-tool-grid');
+    const pathTabsEl = document.getElementById('wb-path-tabs');
+    const activeMetaEl = document.getElementById('wb-active-path-meta');
+    const chipTrayEl = document.getElementById('wb-chip-tray');
+    const countEl = document.getElementById('wb-stack-count');
+    const clearBtn = document.getElementById('wb-clear-stack');
+    const loadPathBtn = document.getElementById('wb-load-path-btn');
+    const outputTabsEl = document.getElementById('wb-output-tabs');
+    const subclientRow = document.getElementById('wb-subclient-row');
+    const fileHintEl = document.getElementById('wb-file-hint');
+    const noticeEl = document.getElementById('wb-notice');
+    const mcpPanel = document.getElementById('wb-panel-mcp');
+    const scriptPanel = document.getElementById('wb-panel-script');
+    const mcpCodeEl = document.getElementById('wb-mcp-code');
+    const scriptCodeEl = document.getElementById('wb-script-code');
+    const copyOutputBtn = document.getElementById('wb-copy-output');
+    const copyShareBtn = document.getElementById('wb-copy-share');
+    const liveEl = document.getElementById('wb-live-status');
+    const mobileBar = document.getElementById('wb-mobile-bar');
+    const mobileCount = document.getElementById('wb-mobile-count');
+
+    function announce(msg) {
+      if (!liveEl) return;
+      liveEl.textContent = '';
+      requestAnimationFrame(() => {
+        liveEl.textContent = msg;
+      });
+    }
+
+    function copyText(text, btn, doneLabel) {
+      const orig = btn.dataset.origLabel || btn.textContent || 'Copy';
+      btn.dataset.origLabel = orig;
+      const flash = () => {
+        btn.textContent = doneLabel;
+        clearTimeout(btn._t);
+        btn._t = setTimeout(() => {
+          btn.textContent = orig;
+        }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(flash, flash);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (_) {}
+        document.body.removeChild(ta);
+        flash();
+      }
+    }
+
+    function makeEl(tag, className, text) {
+      const el = document.createElement(tag);
+      if (className) el.className = className;
+      if (text !== undefined) el.textContent = text;
+      return el;
+    }
+
+    function renderToolCard(tool) {
+      const inStack = state.stack.includes(tool.repo);
+      const article = makeEl('article', 'wb-tool-card');
+      article.dataset.toolRepo = tool.repo;
+
+      const top = makeEl('div', 'wb-card-top');
+      const heading = makeEl('div', 'wb-card-heading');
+      const h3 = document.createElement('h3');
+      const titleLink = makeEl('a', '', tool.name);
+      titleLink.href = `/tools/${tool.repo}/`;
+      h3.appendChild(titleLink);
+      heading.appendChild(h3);
+
+      const badges = makeEl('div', 'wb-card-badges');
+      if (tool.stability) {
+        badges.appendChild(makeEl('span', `wb-badge wb-badge-${tool.stability}`, tool.stability));
+      }
+      if (tool.latestTag) {
+        badges.appendChild(makeEl('span', 'wb-badge wb-badge-version', tool.latestTag));
+      }
+      heading.appendChild(badges);
+      top.appendChild(heading);
+      top.appendChild(makeEl('p', 'wb-card-desc', tool.description));
+      article.appendChild(top);
+
+      if ((tool.goodFor && tool.goodFor.length) || (tool.notFor && tool.notFor.length)) {
+        const ul = makeEl('ul', 'wb-fit-list');
+        if (tool.goodFor && tool.goodFor[0]) {
+          const li = makeEl('li', 'wb-fit-good');
+          const icon = makeEl('span', '', '\u2713');
+          icon.setAttribute('aria-hidden', 'true');
+          li.appendChild(icon);
+          li.appendChild(document.createTextNode(' ' + tool.goodFor[0]));
+          ul.appendChild(li);
+        }
+        if (tool.notFor && tool.notFor[0]) {
+          const li = makeEl('li', 'wb-fit-not');
+          const icon = makeEl('span', '', '\u00d7');
+          icon.setAttribute('aria-hidden', 'true');
+          li.appendChild(icon);
+          li.appendChild(document.createTextNode(' Not for: ' + tool.notFor[0]));
+          ul.appendChild(li);
+        }
+        article.appendChild(ul);
+      }
+
+      const bottom = makeEl('div', 'wb-card-bottom');
+      if (tool.install) {
+        const bar = makeEl('div', 'install-bar wb-install-bar');
+        bar.appendChild(makeEl('code', 'install-line', tool.install));
+        const copyBtn = makeEl('button', 'install-copy-btn', 'Copy');
+        copyBtn.type = 'button';
+        copyBtn.setAttribute('data-copy', tool.install);
+        copyBtn.setAttribute('aria-label', `Copy install command for ${tool.name}`);
+        bar.appendChild(copyBtn);
+        bottom.appendChild(bar);
+      } else {
+        bottom.appendChild(makeEl('div', 'wb-source-note', 'Source repo \u00b7 inspect on GitHub'));
+      }
+
+      const actions = makeEl('div', 'wb-card-actions');
+      const links = makeEl('div', 'wb-card-links');
+      const docs = makeEl('a', 'wb-docs-link', 'Docs \u2192');
+      docs.href = tool.docsUrl;
+      if (tool.docsUrl.startsWith('http')) docs.rel = 'noopener';
+      links.appendChild(docs);
+      if (tool.kindText) {
+        links.appendChild(makeEl('span', 'wb-kind-tag', tool.kindText));
+      }
+      actions.appendChild(links);
+
+      const toggleBtn = makeEl(
+        'button',
+        inStack ? 'wb-stack-toggle is-added' : 'wb-stack-toggle',
+        inStack ? 'In Stack \u2713' : '+ Add to Stack'
+      );
+      toggleBtn.type = 'button';
+      toggleBtn.setAttribute('data-stack-toggle', tool.repo);
+      toggleBtn.setAttribute('aria-pressed', inStack ? 'true' : 'false');
+      actions.appendChild(toggleBtn);
+      bottom.appendChild(actions);
+      article.appendChild(bottom);
+
+      return article;
+    }
+
+    function renderPathGrid() {
+      const path = paths.find((p) => p.id === state.activePathId) || paths[0];
+      if (!path || !gridEl) return;
+      const tools = path.starters.map((r) => toolsByRepo[r]).filter(Boolean);
+      gridEl.replaceChildren(...tools.map(renderToolCard));
+      gridEl.setAttribute('aria-labelledby', `wb-path-tab-${path.id}`);
+      if (activeMetaEl) {
+        activeMetaEl.textContent = `${path.question} \u00b7 ${tools.length} tools`;
+      }
+
+      document.querySelectorAll('#wb-path-tabs [role="tab"]').forEach((tab) => {
+        const active = tab.getAttribute('data-path-id') === path.id;
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        tab.setAttribute('tabindex', active ? '0' : '-1');
+        tab.classList.toggle('is-active', active);
+      });
+    }
+
+    function syncAllStackButtons() {
+      const set = new Set(state.stack);
+      document.querySelectorAll('button[data-stack-toggle]').forEach((btn) => {
+        const repo = btn.getAttribute('data-stack-toggle') || '';
+        const added = set.has(repo);
+        btn.classList.toggle('is-added', added);
+        btn.setAttribute('aria-pressed', added ? 'true' : 'false');
+        btn.textContent = added ? 'In Stack \u2713' : '+ Add to Stack';
+      });
+    }
+
+    function renderStackWorkbench() {
+      const selectedTools = state.stack.map((r) => toolsByRepo[r]).filter(Boolean);
+      const count = selectedTools.length;
+
+      if (countEl) countEl.textContent = String(count);
+      if (mobileCount) mobileCount.textContent = String(count);
+      if (mobileBar) mobileBar.hidden = count === 0;
+      if (clearBtn) clearBtn.disabled = count === 0;
+
+      if (chipTrayEl) {
+        if (count === 0) {
+          chipTrayEl.replaceChildren(
+            makeEl('span', 'wb-empty-tray', 'No tools selected. Click "+ Add to Stack" on any tool card.')
+          );
+        } else {
+          const chips = selectedTools.map((tool) => {
+            const chip = makeEl('span', 'wb-selected-chip');
+            chip.appendChild(makeEl('span', '', tool.name));
+            const rm = makeEl('button', 'wb-chip-remove', '\u00d7');
+            rm.type = 'button';
+            rm.setAttribute('data-stack-remove', tool.repo);
+            rm.setAttribute('aria-label', `Remove ${tool.name} from stack`);
+            chip.appendChild(rm);
+            return chip;
+          });
+          chipTrayEl.replaceChildren(...chips);
+        }
+      }
+
+      const mcp = buildMcpConfig(selectedTools, state.mcpFormat);
+      const script = buildInstallScript(selectedTools);
+
+      if (mcpCodeEl) mcpCodeEl.textContent = mcp.json;
+      if (scriptCodeEl) scriptCodeEl.textContent = script;
+      if (fileHintEl) fileHintEl.textContent = mcp.fileHint;
+
+      const isMcp = state.outputTab === 'mcp';
+      if (mcpPanel) mcpPanel.hidden = !isMcp;
+      if (scriptPanel) scriptPanel.hidden = isMcp;
+      if (subclientRow) subclientRow.hidden = !isMcp;
+
+      document.querySelectorAll('#wb-output-tabs [role="tab"]').forEach((tab) => {
+        const active = tab.getAttribute('data-output-tab') === state.outputTab;
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        tab.setAttribute('tabindex', active ? '0' : '-1');
+        tab.classList.toggle('is-active', active);
+      });
+
+      document.querySelectorAll('[data-wb-format]').forEach((btn) => {
+        const active = btn.getAttribute('data-wb-format') === state.mcpFormat;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      if (noticeEl) {
+        if (count === 0) {
+          noticeEl.hidden = false;
+          noticeEl.textContent = 'Your stack is empty. Add any tool card or load a studio path to generate configs.';
+        } else if (isMcp && mcp.mcpCount === 0) {
+          noticeEl.hidden = false;
+          noticeEl.textContent = `None of the ${count} selected tool(s) are MCP servers — switch to Install Script to copy their install commands.`;
+        } else if (isMcp && (mcp.skippedNonMcp.length > 0 || mcp.skippedNoInstall.length > 0)) {
+          const excluded = mcp.skippedNonMcp.length + mcp.skippedNoInstall.length;
+          noticeEl.hidden = false;
+          noticeEl.textContent = `${excluded} CLI/library or source-only tool(s) excluded from mcp.json — switch to Install Script for all ${count}.`;
+        } else {
+          noticeEl.hidden = true;
+          noticeEl.textContent = '';
+        }
+      }
+
+      if (copyOutputBtn) {
+        const canCopyOutput = isMcp ? mcp.mcpCount > 0 : count > 0;
+        copyOutputBtn.disabled = !canCopyOutput;
+        const label = isMcp ? 'Copy mcp.json' : 'Copy Install Script';
+        copyOutputBtn.textContent = label;
+        copyOutputBtn.dataset.origLabel = label;
+      }
+
+      if (copyShareBtn) {
+        copyShareBtn.disabled = count === 0;
+      }
+
+      syncAllStackButtons();
+    }
+
+    function toggleRepoInStack(repo) {
+      if (!validRepos.has(repo)) return;
+      const tool = toolsByRepo[repo];
+      const idx = state.stack.indexOf(repo);
+      if (idx === -1) {
+        state.stack.push(repo);
+        announce(`Added ${tool.name} to your local stack (${state.stack.length} total).`);
+      } else {
+        state.stack.splice(idx, 1);
+        announce(`Removed ${tool.name} from your local stack (${state.stack.length} remaining).`);
+      }
+      renderStackWorkbench();
+    }
+
+    function wireTablistKeyboard(container, selector, onSelect) {
+      if (!container) return;
+      container.addEventListener('keydown', (e) => {
+        const tabs = Array.from(container.querySelectorAll(selector));
+        const idx = tabs.indexOf(document.activeElement);
+        if (idx === -1) return;
+        let next = idx;
+        if (e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = tabs.length - 1;
+        else return;
+        e.preventDefault();
+        tabs[next].focus();
+        onSelect(tabs[next]);
+      });
+    }
+
+    if (pathTabsEl) {
+      pathTabsEl.addEventListener('click', (e) => {
+        const tab = e.target.closest('[data-path-id]');
+        if (!tab) return;
+        state.activePathId = tab.getAttribute('data-path-id');
+        renderPathGrid();
+        announce(`Switched Pathfinder to ${tab.textContent?.trim()}.`);
+      });
+      wireTablistKeyboard(pathTabsEl, '[role="tab"]', (tab) => {
+        state.activePathId = tab.getAttribute('data-path-id');
+        renderPathGrid();
+        announce(`Switched Pathfinder to ${tab.textContent?.trim()}.`);
+      });
+    }
+
+    if (outputTabsEl) {
+      outputTabsEl.addEventListener('click', (e) => {
+        const tab = e.target.closest('[data-output-tab]');
+        if (!tab) return;
+        state.outputTab = tab.getAttribute('data-output-tab');
+        renderStackWorkbench();
+      });
+      wireTablistKeyboard(outputTabsEl, '[role="tab"]', (tab) => {
+        state.outputTab = tab.getAttribute('data-output-tab');
+        renderStackWorkbench();
+      });
+    }
+
+    document.querySelectorAll('[data-client-focus]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = btn.getAttribute('data-client-focus');
+        state.clientFocus = val;
+        document.querySelectorAll('[data-client-focus]').forEach((b) => {
+          const active = b.getAttribute('data-client-focus') === val;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        if (val === 'cli') {
+          state.outputTab = 'script';
+          announce('Switched Workbench to Install Script for CLI usage.');
+        } else {
+          state.mcpFormat = val;
+          state.outputTab = 'mcp';
+          announce(`Switched mcp.json format to ${btn.textContent?.trim()}.`);
+        }
+        renderStackWorkbench();
+      });
+    });
+
+    document.querySelectorAll('[data-wb-format]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.mcpFormat = btn.getAttribute('data-wb-format');
+        renderStackWorkbench();
+        announce(`Updated mcp.json format to ${btn.textContent?.trim()}.`);
+      });
+    });
+
+    if (loadPathBtn) {
+      loadPathBtn.addEventListener('click', () => {
+        const path = paths.find((p) => p.id === state.activePathId) || paths[0];
+        if (!path) return;
+        let added = 0;
+        for (const repo of path.starters) {
+          if (validRepos.has(repo) && !state.stack.includes(repo)) {
+            state.stack.push(repo);
+            added++;
+          }
+        }
+        renderStackWorkbench();
+        announce(
+          added > 0
+            ? `Loaded ${added} tool(s) from ${path.title} into your stack.`
+            : `All tools from ${path.title} are already in your stack.`
+        );
+      });
+    }
+
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        state.stack = [];
+        renderStackWorkbench();
+        announce('Cleared all tools from your local stack.');
+      });
+    }
+
+    if (copyOutputBtn) {
+      copyOutputBtn.addEventListener('click', () => {
+        const selected = state.stack.map((r) => toolsByRepo[r]).filter(Boolean);
+        const text =
+          state.outputTab === 'mcp'
+            ? buildMcpConfig(selected, state.mcpFormat).json
+            : buildInstallScript(selected);
+        copyText(text, copyOutputBtn, 'Copied \u2713');
+        announce(state.outputTab === 'mcp' ? 'Copied mcp.json configuration to clipboard.' : 'Copied install script to clipboard.');
+      });
+    }
+
+    if (copyShareBtn) {
+      copyShareBtn.addEventListener('click', () => {
+        const hash = encodeStackHash(state.stack);
+        if (!hash) return;
+        const url = `${window.location.origin}${window.location.pathname}${hash}`;
+        window.history.replaceState(null, '', hash);
+        copyText(url, copyShareBtn, 'Link Copied \u2713');
+        announce('Copied shareable stack URL to clipboard.');
+      });
+    }
+
+    // Global delegated listener so Featured Tools & Studio Areas also toggle stack live!
+    document.addEventListener('click', (e) => {
+      const target = e.target;
+      if (!(target instanceof Element)) return;
+      const toggle = target.closest('button[data-stack-toggle]');
+      if (toggle) {
+        const repo = toggle.getAttribute('data-stack-toggle');
+        if (repo) toggleRepoInStack(repo);
+        return;
+      }
+      const remove = target.closest('button[data-stack-remove]');
+      if (remove) {
+        const repo = remove.getAttribute('data-stack-remove');
+        if (repo) toggleRepoInStack(repo);
+      }
+    });
+
+    // Initial hydration (especially if #stack=... was in URL)
+    renderPathGrid();
+    renderStackWorkbench();
+  })();
+</script>
+
+<style>
+  .wb-shell {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .wb-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .wb-title-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .wb-eyebrow-pill {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-accent-hover);
+    background: var(--color-accent-subtle);
+    border: 1px solid var(--color-accent-muted);
+    padding: 0.25rem 0.625rem;
+    border-radius: 5px;
+    white-space: nowrap;
+    margin-top: 0.2rem;
+  }
+
+  .wb-heading {
+    margin: 0;
+  }
+
+  .wb-sub {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    margin: 0.25rem 0 0;
+  }
+
+  .wb-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .wb-btn-success {
+    background: var(--color-success-emphasis);
+    color: #ffffff;
+    border: 1px solid var(--color-success-fg);
+    border-radius: 6px;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: filter 0.15s;
+  }
+
+  .wb-btn-success:hover {
+    filter: brightness(1.1);
+  }
+
+  .wb-path-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .wb-path-tab {
+    background: var(--color-bg);
+    color: var(--color-text-muted);
+    border: 1px solid var(--color-border-interactive);
+    border-radius: 6px;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+  }
+
+  .wb-path-tab:hover {
+    color: var(--color-text);
+    border-color: var(--color-accent);
+  }
+
+  .wb-path-tab.is-active {
+    background: var(--color-accent-subtle);
+    color: var(--color-accent-hover);
+    border-color: var(--color-accent);
+  }
+
+  .wb-client-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    flex-wrap: wrap;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--color-border-muted);
+    border-bottom: 1px solid var(--color-border-muted);
+  }
+
+  .wb-client-group {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+  }
+
+  .wb-bar-label,
+  .wb-sub-label {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    margin-right: 0.15rem;
+  }
+
+  .wb-client-pill,
+  .wb-sub-pill {
+    background: var(--color-bg);
+    color: var(--color-text-muted);
+    border: 1px solid var(--color-border-interactive);
+    border-radius: 5px;
+    padding: 0.25rem 0.65rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+
+  .wb-client-pill:hover,
+  .wb-sub-pill:hover {
+    color: var(--color-text);
+    border-color: var(--color-accent);
+  }
+
+  .wb-client-pill.is-active,
+  .wb-sub-pill.is-active {
+    background: var(--color-accent);
+    color: #0d1117;
+    border-color: var(--color-accent);
+  }
+
+  .wb-active-meta {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    margin: 0;
+  }
+
+  .wb-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  @media (max-width: 1024px) {
+    .wb-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .wb-tool-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.875rem;
+  }
+
+  @media (max-width: 680px) {
+    .wb-tool-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .wb-shell :global(.wb-tool-card) {
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.75rem;
+    transition: border-color 0.15s;
+  }
+
+  .wb-shell :global(.wb-tool-card:hover) {
+    border-color: var(--color-border-interactive);
+  }
+
+  .wb-shell :global(.wb-card-top) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .wb-shell :global(.wb-card-heading) {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .wb-shell :global(.wb-card-heading h3) {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+
+  .wb-shell :global(.wb-card-heading h3 a) {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .wb-shell :global(.wb-card-heading h3 a:hover) {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+
+  .wb-shell :global(.wb-card-badges) {
+    display: flex;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    flex-shrink: 0;
+  }
+
+  .wb-shell :global(.wb-badge) {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    font-weight: 600;
+    padding: 0.125em 0.5em;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .wb-shell :global(.wb-badge-stable) {
+    color: var(--color-success-fg);
+    background: var(--color-success-subtle);
+  }
+
+  .wb-shell :global(.wb-badge-beta) {
+    color: var(--color-attention-fg);
+    background: var(--color-attention-subtle);
+  }
+
+  .wb-shell :global(.wb-badge-experimental) {
+    color: var(--color-danger-fg);
+    background: var(--color-danger-subtle);
+  }
+
+  .wb-shell :global(.wb-badge-version) {
+    color: var(--color-text-muted);
+    background: rgba(139, 148, 158, 0.14);
+    border: 1px solid var(--color-border);
+    text-transform: none;
+  }
+
+  .wb-shell :global(.wb-card-desc) {
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .wb-shell :global(.wb-fit-list) {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.75rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  .wb-shell :global(.wb-fit-good) {
+    color: var(--color-success-fg);
+  }
+
+  .wb-shell :global(.wb-fit-not) {
+    color: var(--color-text-muted);
+  }
+
+  .wb-shell :global(.wb-card-bottom) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .wb-shell :global(.wb-install-bar) {
+    margin: 0 !important;
+  }
+
+  .wb-shell :global(.wb-source-note) {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    padding: 0.45rem 0.65rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-muted);
+    border-radius: 5px;
+  }
+
+  .wb-shell :global(.wb-card-actions) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .wb-shell :global(.wb-card-links) {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .wb-shell :global(.wb-docs-link) {
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .wb-shell :global(.wb-kind-tag) {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    color: var(--color-text-muted);
+  }
+
+  :global(.wb-stack-toggle) {
+    background: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-border-interactive);
+    border-radius: 5px;
+    padding: 0.3rem 0.65rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+  }
+
+  :global(.wb-stack-toggle:hover) {
+    border-color: var(--color-accent);
+    color: var(--color-accent-hover);
+  }
+
+  :global(.wb-stack-toggle.is-added) {
+    background: var(--color-success-subtle);
+    border-color: var(--color-success-fg);
+    color: var(--color-success-fg);
+  }
+
+  /* Docked Stack Workbench */
+  .wb-stack-panel {
+    position: sticky;
+    top: 1.25rem;
+    background: var(--color-canvas-overlay);
+    border: 1px solid var(--color-border-interactive);
+    border-radius: var(--radius);
+    padding: 1.125rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+  }
+
+  .wb-stack-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .wb-stack-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .wb-stack-title h3 {
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  .wb-count-pill {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--color-accent-hover);
+    background: var(--color-accent-subtle);
+    border: 1px solid var(--color-accent-muted);
+    border-radius: 999px;
+    padding: 0.05rem 0.5rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .wb-link-btn {
+    background: transparent;
+    border: none;
+    color: var(--color-text-muted);
+    font-size: 0.8125rem;
+    cursor: pointer;
+    padding: 0.15rem 0.35rem;
+  }
+
+  .wb-link-btn:hover:not(:disabled) {
+    color: var(--color-text);
+    text-decoration: underline;
+  }
+
+  .wb-link-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .wb-chip-tray {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    min-height: 2rem;
+    align-items: center;
+  }
+
+  :global(.wb-selected-chip) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border-interactive);
+    color: var(--color-text);
+    border-radius: 5px;
+    padding: 0.2rem 0.45rem 0.2rem 0.6rem;
+    font-size: 0.75rem;
+  }
+
+  :global(.wb-chip-remove) {
+    background: transparent;
+    border: none;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    font-size: 0.95rem;
+    line-height: 1;
+    padding: 0 0.15rem;
+  }
+
+  :global(.wb-chip-remove:hover) {
+    color: var(--color-danger-fg);
+  }
+
+  :global(.wb-empty-tray) {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+  }
+
+  .wb-output-tabs {
+    display: inline-flex;
+    gap: 0.25rem;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    padding: 0.2rem;
+    align-self: flex-start;
+  }
+
+  .wb-output-tab {
+    background: transparent;
+    border: none;
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.35rem 0.7rem;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .wb-output-tab:hover {
+    color: var(--color-text);
+  }
+
+  .wb-output-tab.is-active {
+    background: var(--color-surface);
+    color: var(--color-accent-hover);
+  }
+
+  .wb-subclient-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .wb-subclient-pills {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+  }
+
+  .wb-file-hint {
+    font-size: 0.6875rem;
+    color: var(--color-text-muted);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border-muted);
+  }
+
+  .wb-notice {
+    font-size: 0.75rem;
+    color: var(--color-attention-fg);
+    background: var(--color-attention-subtle);
+    border: 1px solid var(--color-attention-muted);
+    border-radius: 6px;
+    padding: 0.5rem 0.65rem;
+    line-height: 1.45;
+  }
+
+  .wb-code-pre {
+    margin: 0;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    padding: 0.85rem;
+    max-height: 15.5rem;
+    overflow: auto;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--color-text);
+  }
+
+  .wb-code-pre code {
+    background: transparent;
+    padding: 0;
+    font-size: inherit;
+  }
+
+  .wb-panel-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+
+  .wb-btn-secondary,
+  .wb-btn-primary {
+    border-radius: 6px;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: filter 0.15s, border-color 0.15s;
+  }
+
+  .wb-btn-secondary {
+    background: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-border-interactive);
+  }
+
+  .wb-btn-secondary:hover:not(:disabled) {
+    border-color: var(--color-accent);
+  }
+
+  .wb-btn-primary {
+    background: var(--color-accent);
+    color: #0d1117;
+    border: 1px solid var(--color-accent);
+  }
+
+  .wb-btn-primary:hover:not(:disabled) {
+    background: var(--color-accent-hover);
+  }
+
+  .wb-btn-secondary:disabled,
+  .wb-btn-primary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .wb-mobile-bar {
+    display: none;
+  }
+
+  @media (max-width: 1024px) {
+    .wb-stack-panel {
+      position: static;
+    }
+
+    .wb-mobile-bar:not([hidden]) {
+      position: fixed;
+      left: 1rem;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: var(--color-canvas-overlay);
+      border: 1px solid var(--color-accent);
+      border-radius: 999px;
+      padding: 0.6rem 1rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      font-size: 0.8125rem;
+    }
+
+    .wb-mobile-jump {
+      font-weight: 600;
+      color: var(--color-accent-hover);
+      white-space: nowrap;
+    }
+  }
+</style>
