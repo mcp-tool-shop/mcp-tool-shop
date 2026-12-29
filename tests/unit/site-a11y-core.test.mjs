@@ -10,6 +10,18 @@ const SITE_SRC = path.join(REPO_ROOT, 'site', 'src');
 const SITE_DIST = path.join(REPO_ROOT, 'site', 'dist');
 
 const readSrc = (rel) => fs.readFileSync(path.join(SITE_SRC, rel), 'utf8');
+const readNewsletterSrc = () => {
+  const parts = [readSrc('components/NewsletterInteractive.astro')];
+  const modDir = path.join(SITE_SRC, 'scripts', 'newsletter');
+  if (fs.existsSync(modDir)) {
+    for (const file of fs.readdirSync(modDir).sort()) {
+      if (file.endsWith('.ts') || file.endsWith('.js')) {
+        parts.push(fs.readFileSync(path.join(modDir, file), 'utf8'));
+      }
+    }
+  }
+  return parts.join('\n');
+};
 
 /** Parse CSS custom properties declared in :root. */
 function parseRootTokens(css) {
@@ -258,7 +270,7 @@ describe('SC 1.1.1, 2.2.2, 4.1.3 & Perf: pulse.astro force graph', () => {
 
 describe('SC 2.1.1, 2.2.2, 2.5.8, 4.1.2: NewsletterInteractive.astro', () => {
   it('uses button needle slots, Pause/Play + reduced motion, no aria-live on ticking nw-body, >= 28px round buttons, and labels', () => {
-    const src = readSrc('components/NewsletterInteractive.astro');
+    const src = readNewsletterSrc();
 
     assert.doesNotMatch(src, /class="nw-body"[^>]*aria-live=/);
     assert.match(src, /class="visually-hidden nw-status" role="status" aria-live="polite"/);

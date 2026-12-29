@@ -6,6 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import { fileURLToPath } from "node:url";
 
 const DATA_DIR = path.join(process.cwd(), "site", "src", "data");
 const OUT_PATH = path.join(DATA_DIR, "readme-health.json");
@@ -15,9 +16,9 @@ const PROJECTS_PATH = path.join(DATA_DIR, "projects.json");
 const RECENT_DAYS = 7;
 const RANDOM_SAMPLE_SIZE = 10;
 const VERSION = "2.0";
-
-// Ensure directory exists
-fs.mkdirSync(path.dirname(OUT_PATH), { recursive: true });
+export const DEFAULT_CONCURRENCY = 6;
+export const FETCH_TIMEOUT_MS = 4000;
+const MAX_BACKOFF_MS = 10000;
 
 // Deterministic PRNG based on date string (YYYY-MM-DD)
 // Simple LCG: X_{n+1} = (aX_n + c) % m
@@ -33,34 +34,195 @@ function createSeededRandom(seedSlug) {
   };
 }
 
-async function fetchWithRetry(url, retries = 1) {
+function getRateLimitDelayMs(res, nowMs = Date.now()) {
+  const retryAfter = res.headers?.get?.("retry-after");
+  if (retryAfter) {
+    const secs = Number(retryAfter);
+    if (Number.isFinite(secs) && secs >= 0) {
+      return Math.min(MAX_BACKOFF_MS, Math.round(secs * 1000));
+    }
+    const targetMs = Date.parse(retryAfter);
+    if (Number.isFinite(targetMs)) {
+      return Math.min(MAX_BACKOFF_MS, Math.max(0, targetMs - nowMs));
+    }
+  }
+  const reset = res.headers?.get?.("x-ratelimit-reset");
+  if (reset) {
+    const resetMs = Number(reset) * 1000;
+    if (Number.isFinite(resetMs)) {
+      return Math.min(MAX_BACKOFF_MS, Math.max(0, resetMs - nowMs));
+    }
+  }
+  return 1000;
+}
+
+export async function fetchWithRetry(
+  url,
+  {
+    retries = 1,
+    timeoutMs = FETCH_TIMEOUT_MS,
+    fetchImpl = fetch,
+    sleepImpl = (ms) => new Promise((r) => setTimeout(r, ms)),
+    now = () => Date.now(),
+  } = {}
+) {
   for (let i = 0; i <= retries; i++) {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
     try {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 5000); // 5s timeout
-      
-      const res = await fetch(url, { signal: controller.signal });
-      clearTimeout(timeoutId);
-      
+      const res = await fetchImpl(url, { signal: controller.signal });
+
       if (res.ok) return { ok: true, text: await res.text(), status: res.status };
+
+      const remaining = res.headers?.get?.("x-ratelimit-remaining");
+      const isRateLimited =
+        res.status === 429 || (res.status === 403 && remaining === "0");
+
+      if (isRateLimited) {
+        if (i < retries) {
+          await sleepImpl(getRateLimitDelayMs(res, now()));
+          continue;
+        }
+        return { ok: false, status: res.status, rateLimited: true };
+      }
+
       if (res.status >= 500) {
         if (i < retries) {
-          await new Promise(r => setTimeout(r, 1000)); // wait 1s before retry
+          await sleepImpl(500);
           continue;
         }
       }
       return { ok: false, status: res.status };
     } catch (e) {
       if (i < retries) {
-        await new Promise(r => setTimeout(r, 1000));
+        await sleepImpl(500);
         continue;
       }
       return { ok: false, error: e.message, status: "network_error" };
+    } finally {
+      clearTimeout(timeoutId);
     }
   }
+  return { ok: false, status: "network_error" };
+}
+
+async function mapWithConcurrency(items, concurrency, fn) {
+  if (!items.length) return [];
+  const limit = Math.max(1, Math.min(Math.floor(concurrency) || 1, items.length));
+  const results = new Array(items.length);
+  let nextIdx = 0;
+
+  async function worker() {
+    while (true) {
+      const idx = nextIdx++;
+      if (idx >= items.length) return;
+      results[idx] = await fn(items[idx], idx);
+    }
+  }
+
+  await Promise.all(Array.from({ length: limit }, () => worker()));
+  return results;
+}
+
+export async function auditReadmeQueue(
+  uniqueQueue,
+  {
+    org = "mcp-tool-shop-org",
+    concurrency = DEFAULT_CONCURRENCY,
+    timeoutMs = FETCH_TIMEOUT_MS,
+    retries = 1,
+    previousResults = {},
+    nowIso = new Date().toISOString(),
+    fetchImpl = fetch,
+    sleepImpl = (ms) => new Promise((r) => setTimeout(r, ms)),
+    warn = console.warn,
+  } = {}
+) {
+  const checkedRepos = new Set();
+  const validQueue = uniqueQueue.filter((p) => p?.repo);
+  for (const p of validQueue) checkedRepos.add(p.repo);
+
+  const outcomes = await mapWithConcurrency(validQueue, concurrency, async (p) => {
+    const primaryBranch = p.defaultBranch || p.default_branch || "main";
+    const fallbackBranch = primaryBranch === "main" ? "master" : "main";
+    const retryOpts = { retries, timeoutMs, fetchImpl, sleepImpl };
+
+    try {
+      let res = await fetchWithRetry(
+        `https://raw.githubusercontent.com/${org}/${p.repo}/${primaryBranch}/README.md`,
+        retryOpts
+      );
+
+      if (!res.ok && res.status === 404) {
+        res = await fetchWithRetry(
+          `https://raw.githubusercontent.com/${org}/${p.repo}/${fallbackBranch}/README.md`,
+          retryOpts
+        );
+      }
+
+      if (res.ok) {
+        const analysis = analyzeReadme(res.text);
+        return {
+          result: {
+            repo: p.repo,
+            ...analysis,
+            checkStatus: "ok",
+            checkedAt: nowIso,
+            lastCheckedAt: nowIso,
+          },
+          error: null,
+        };
+      }
+
+      if (res.status === "network_error" || res.status >= 500 || res.rateLimited) {
+        warn(`Skipping ${p.repo} due to ${res.rateLimited ? "rate limit" : "network error"}, preserving old score.`);
+        return {
+          result: previousResults[p.repo] || {
+            repo: p.repo,
+            score: 0,
+            checkStatus: "unreachable",
+            missing: ["Repo unreachable"],
+            evidence: {},
+            checkedAt: nowIso,
+            lastCheckedAt: null,
+          },
+          error: null,
+        };
+      }
+
+      return {
+        result: {
+          repo: p.repo,
+          score: 0,
+          checkStatus: "missing_readme",
+          capReason: "no_readme",
+          missing: ["README file"],
+          evidence: { hasReadme: false },
+          checkedAt: nowIso,
+          lastCheckedAt: nowIso,
+        },
+        error: null,
+      };
+    } catch (e) {
+      return {
+        result: previousResults[p.repo] || null,
+        error: { repo: p.repo, error: e.message },
+      };
+    }
+  });
+
+  const results = [];
+  const errors = [];
+  for (const outcome of outcomes) {
+    if (outcome.error) errors.push(outcome.error);
+    if (outcome.result) results.push(outcome.result);
+  }
+
+  return { results, errors, checkedRepos, checkCounter: validQueue.length };
 }
 
 async function main() {
+  fs.mkdirSync(path.dirname(OUT_PATH), { recursive: true });
   const projects = JSON.parse(fs.readFileSync(PROJECTS_PATH, "utf8"));
   
   // Load previous results if available
@@ -115,91 +277,17 @@ async function main() {
   const uniqueQueue = Array.from(new Set(finalQueue.map(p => p.repo)))
     .map(repo => finalQueue.find(p => p.repo === repo));
 
-  console.log(`Auditing READMEs for ${uniqueQueue.length} projects (${toCheck.length} priority + ${stableRandomSample.length} random sample)...`);
-  
-  const results = [];
-  const errors = [];
-  const checkedRepos = new Set();
-  const org = "mcp-tool-shop-org"; 
+  console.log(
+    `Auditing READMEs for ${uniqueQueue.length} projects (${toCheck.length} priority + ${stableRandomSample.length} random sample, concurrency=${DEFAULT_CONCURRENCY})...`
+  );
 
-  let checkCounter = 0;
-
-  for (const p of uniqueQueue) {
-    if (!p.repo) continue;
-    checkedRepos.add(p.repo);
-    checkCounter++;
-    
-    // Default to main branch, but could ideally check default_branch from API
-    let attempts = [`https://raw.githubusercontent.com/${org}/${p.repo}/main/README.md`];
-    // Fallback logic handled inside loop
-    
-    let analysis = null;
-    let fetchStatus = "unknown";
-
-    try {
-        let res = await fetchWithRetry(attempts[0]);
-        
-        if (!res.ok && res.status === 404) {
-             // Try master
-             res = await fetchWithRetry(`https://raw.githubusercontent.com/${org}/${p.repo}/master/README.md`);
-        }
-
-        if (res.ok) {
-            analysis = analyzeReadme(res.text);
-            fetchStatus = "success";
-        } else if (res.status === "network_error" || res.status >= 500) {
-            fetchStatus = "unreachable";
-        } else {
-            fetchStatus = "missing";
-        }
-
-        if (fetchStatus === "success") {
-            results.push({
-                repo: p.repo,
-                ...analysis,
-                checkStatus: "ok",
-                checkedAt: now.toISOString(),
-                lastCheckedAt: now.toISOString() // New field
-            });
-        } else if (fetchStatus === "unreachable") {
-            console.warn(`Skipping ${p.repo} due to network error, preserving old score.`);
-            if (previousResults[p.repo]) {
-                results.push(previousResults[p.repo]);
-            } else {
-                results.push({
-                    repo: p.repo,
-                    score: 0,
-                    checkStatus: "unreachable",
-                    missing: ["Repo unreachable"],
-                    evidence: {},
-                    checkedAt: now.toISOString(),
-                    lastCheckedAt: null
-                });
-            }
-        } else {
-            // 404/Missing
-            results.push({
-                repo: p.repo,
-                score: 0,
-                checkStatus: "missing_readme",
-                capReason: "no_readme",
-                missing: ["README file"],
-                evidence: { hasReadme: false },
-                checkedAt: now.toISOString(),
-                lastCheckedAt: now.toISOString()
-            });
-        }
-
-    } catch (e) {
-      errors.push({ repo: p.repo, error: e.message });
-      if (previousResults[p.repo]) {
-         results.push(previousResults[p.repo]);
-      }
-    }
-    
-    // rate limit protection
-    await new Promise(r => setTimeout(r, 100));
-  }
+  const { results, checkedRepos, checkCounter } = await auditReadmeQueue(uniqueQueue, {
+    org: "mcp-tool-shop-org",
+    concurrency: DEFAULT_CONCURRENCY,
+    timeoutMs: FETCH_TIMEOUT_MS,
+    previousResults,
+    nowIso: now.toISOString(),
+  });
   
   // Fill in the rest from previous results
   for (const p of allTargets) {
@@ -220,7 +308,7 @@ async function main() {
             seed: dateStr
         }
     },
-    results: results.sort((a, b) => a.score - b.score) // lowest score first
+    results: results.sort((a, b) => a.score - b.score || a.repo.localeCompare(b.repo)) // lowest score first, deterministic tie-break
   };
   
   // 6. Invariant Test
@@ -352,4 +440,10 @@ function analyzeReadme(text) {
   };
 }
 
-main();
+const isMain =
+  process.argv[1] &&
+  path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
+
+if (isMain) {
+  main();
+}

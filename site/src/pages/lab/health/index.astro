@@ -66,7 +66,7 @@ const lastRun = new Date(meta.generatedAt).toLocaleString('en-US', {
 ---
 
 <Layout title="Health Dashboard">
-  <div class="dashboard">
+  <div class="dashboard health-page">
     <header class="dashboard-header">
       <div class="title-block">
         <h1>Repo Health Lab</h1>
@@ -213,8 +213,8 @@ const lastRun = new Date(meta.generatedAt).toLocaleString('en-US', {
   });
 </script>
 
-<style>
-  .dashboard {
+<style is:global>
+  .health-page {
     /* Keeping semantic colors but adjusting UI surfaces for dark mode compatibility */
     --c-success: #34d399;
     --c-warning: #f59e0b;
@@ -241,7 +241,7 @@ const lastRun = new Date(meta.generatedAt).toLocaleString('en-US', {
 
   /* Header & Stats */
 
-  .dashboard-header {
+  .health-page .dashboard-header {
     margin-bottom: 2rem;
     display: flex;
     justify-content: space-between;
@@ -250,25 +250,25 @@ const lastRun = new Date(meta.generatedAt).toLocaleString('en-US', {
     gap: 1rem;
   }
   
-  h1 { font-size: 1.8rem; font-weight: 700; margin: 0 0 0.5rem 0; letter-spacing: -0.02em; }
-  .meta { color: var(--c-text-muted); font-size: 0.9rem; margin: 0; }
+  .health-page h1 { font-size: 1.8rem; font-weight: 700; margin: 0 0 0.5rem 0; letter-spacing: -0.02em; }
+  .health-page .meta { color: var(--c-text-muted); font-size: 0.9rem; margin: 0; }
 
-  .stats-strip { display: flex; flex-wrap: wrap; gap: 0.75rem; max-width: 100%; }
-  .stat-pill {
+  .health-page .stats-strip { display: flex; flex-wrap: wrap; gap: 0.75rem; max-width: 100%; }
+  .health-page .stat-pill {
     display: flex; flex-direction: column;
     background: var(--c-card); border: 1px solid var(--c-border);
     padding: 0.5rem 1rem; border-radius: 8px; min-width: 96px; flex: 1 1 96px;
   }
-  .stat-pill .label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; color: var(--c-text-muted); }
-  .stat-pill .value { font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
+  .health-page .stat-pill .label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; color: var(--c-text-muted); }
+  .health-page .stat-pill .value { font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
   
-  .stat-pill.success .value { color: var(--c-success); }
-  .stat-pill.warning .value { color: var(--c-warning); }
-  .stat-pill.critical .value { color: var(--c-critical); }
+  .health-page .stat-pill.success .value { color: var(--c-success); }
+  .health-page .stat-pill.warning .value { color: var(--c-warning); }
+  .health-page .stat-pill.critical .value { color: var(--c-critical); }
 
   /* Controls */
-  .controls { display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
-  .search-input {
+  .health-page .controls { display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .health-page .search-input {
     padding: 0.5rem 1rem;
     background: var(--c-input-bg);
     border: 1px solid var(--c-border-interactive);
@@ -281,23 +281,23 @@ const lastRun = new Date(meta.generatedAt).toLocaleString('en-US', {
     min-height: 36px;
   }
 
-  .filter-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .chip {
+  .health-page .filter-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .health-page .chip {
     background: transparent; border: 1px solid var(--c-border-interactive);
     padding: 0.4rem 0.8rem; border-radius: 20px; min-height: 28px;
     font-size: 0.85rem; font-weight: 500; cursor: pointer;
     color: var(--c-text-muted); transition: all 0.2s;
   }
-  .chip:hover { background: var(--c-border); color: var(--c-text); }
-  .chip.active { background: var(--c-text); color: var(--c-bg); border-color: var(--c-text); }
+  .health-page .chip:hover { background: var(--c-border); color: var(--c-text); }
+  .health-page .chip.active { background: var(--c-text); color: var(--c-bg); border-color: var(--c-text); }
 
   /* Status specific active states if we wanted colorful filters */
-  .chip.active[data-filter="broken"] { background: #b91c1c; border-color: #b91c1c; color: #ffffff; }
-  .chip.active[data-filter="needs-work"] { background: var(--c-warning); border-color: var(--c-warning); color: #0f172a; }
-  .chip.active[data-filter="healthy"] { background: var(--c-success); border-color: var(--c-success); color: #0f172a; }
+  .health-page .chip.active[data-filter="broken"] { background: #b91c1c; border-color: #b91c1c; color: #ffffff; }
+  .health-page .chip.active[data-filter="needs-work"] { background: var(--c-warning); border-color: var(--c-warning); color: #0f172a; }
+  .health-page .chip.active[data-filter="healthy"] { background: var(--c-success); border-color: var(--c-success); color: #0f172a; }
 
   /* Fix Queue */
-  .fix-queue {
+  .health-page .fix-queue {
     background: var(--c-card);
     border: 1px solid var(--c-border);
     border-radius: 8px;
@@ -306,7 +306,7 @@ const lastRun = new Date(meta.generatedAt).toLocaleString('en-US', {
     box-shadow: 0 1px 3px rgba(0,0,0,0.2);
   }
 
-  .queue-header {
+  .health-page .queue-header {
     display: grid;
     grid-template-columns: 2fr 1.5fr 2fr minmax(132px, 1.2fr) 100px;
     padding: 0.75rem 1.5rem;
@@ -318,7 +318,7 @@ const lastRun = new Date(meta.generatedAt).toLocaleString('en-US', {
     text-transform: uppercase;
   }
 
-  .queue-row {
+  .health-page .queue-row {
     display: grid;
     grid-template-columns: 2fr 1.5fr 2fr minmax(132px, 1.2fr) 100px;
     padding: 1rem 1.5rem;
@@ -327,26 +327,26 @@ const lastRun = new Date(meta.generatedAt).toLocaleString('en-US', {
     transition: background 0.1s;
     gap: 1rem;
   }
-  .queue-row:last-child { border-bottom: none; }
-  .queue-row:hover { background: rgba(255,255,255,0.03); }
+  .health-page .queue-row:last-child { border-bottom: none; }
+  .health-page .queue-row:hover { background: rgba(255,255,255,0.03); }
 
   /* Columns */
-  .queue-row > * { min-width: 0; overflow-wrap: anywhere; }
-  .col-repo { display: flex; flex-direction: column; }
-  .repo-link { font-weight: 600; color: var(--c-text); text-decoration: none; font-size: 1rem; display: inline-block; min-height: 24px; }
-  .repo-link:hover { text-decoration: underline; color: #60a5fa; }
-  .score-mini { font-size: 0.75rem; color: var(--c-text-muted); margin-top: 2px; }
+  .health-page .queue-row > * { min-width: 0; overflow-wrap: anywhere; }
+  .health-page .col-repo { display: flex; flex-direction: column; }
+  .health-page .repo-link { font-weight: 600; color: var(--c-text); text-decoration: none; font-size: 1rem; display: inline-block; min-height: 24px; }
+  .health-page .repo-link:hover { text-decoration: underline; color: #60a5fa; }
+  .health-page .score-mini { font-size: 0.75rem; color: var(--c-text-muted); margin-top: 2px; }
 
-  .col-issue { display: flex; flex-direction: column; gap: 4px; }
-  .badge {
+  .health-page .col-issue { display: flex; flex-direction: column; gap: 4px; }
+  .health-page .badge {
     display: inline-block; padding: 2px 8px; border-radius: 4px;
     font-size: 0.75rem; font-weight: 700; width: fit-content;
   }
   /* Adjusted for dark mode contrast */
-  .badge.critical { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
-  .badge.warning { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
-  .badge.success { background: rgba(16, 185, 129, 0.12); color: var(--c-success); border: 1px solid rgba(52, 211, 153, 0.45); }
-  .btn-action {
+  .health-page .badge.critical { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+  .health-page .badge.warning { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
+  .health-page .badge.success { background: rgba(16, 185, 129, 0.12); color: var(--c-success); border: 1px solid rgba(52, 211, 153, 0.45); }
+  .health-page .btn-action {
     display: inline-block; padding: 0.4rem 0.8rem;
     background: rgba(30, 41, 59, 1); /* Ensure it's not transparent/white. Using Slate 800 */
     border: 1px solid var(--c-border-interactive);
@@ -355,30 +355,30 @@ const lastRun = new Date(meta.generatedAt).toLocaleString('en-US', {
     text-align: center;
     transition: all 0.2s;
   }
-  .btn-action:hover { border-color: var(--c-text-muted); background: rgba(51, 65, 85, 1); /* Slate 700 */ }
+  .health-page .btn-action:hover { border-color: var(--c-text-muted); background: rgba(51, 65, 85, 1); /* Slate 700 */ }
 
   /* Micro checks */
-  .micro-checks { display: flex; flex-wrap: wrap; gap: 4px; }
-  .chk { 
+  .health-page .micro-checks { display: flex; flex-wrap: wrap; gap: 4px; }
+  .health-page .chk { 
       font-size: 0.7rem; min-width: 28px; height: 20px; padding: 0 4px;
       display: inline-flex; align-items: center; justify-content: center; gap: 1px;
       border-radius: 3px; font-weight: 700; cursor: help;
       border: 1px solid transparent;
   }
-  .chk.yes { background: rgba(16, 185, 129, 0.2); color: var(--c-success); border-color: var(--c-success); }
-  .chk.no { background: rgba(255,255,255,0.05); color: var(--c-text-muted); border-style: dashed; border-color: var(--c-border-interactive); } 
-  .critical .chk.no { color: var(--c-critical); border-color: var(--c-critical); }
+  .health-page .chk.yes { background: rgba(16, 185, 129, 0.2); color: var(--c-success); border-color: var(--c-success); }
+  .health-page .chk.no { background: rgba(255,255,255,0.05); color: var(--c-text-muted); border-style: dashed; border-color: var(--c-border-interactive); } 
+  .health-page .critical .chk.no { color: var(--c-critical); border-color: var(--c-critical); }
   
-  .empty-state { padding: 3rem; text-align: center; color: var(--c-text-muted); }
-  .hidden { display: none; }
+  .health-page .empty-state { padding: 3rem; text-align: center; color: var(--c-text-muted); }
+  .health-page .hidden { display: none; }
 
   /* Responsive */
   @media (max-width: 768px) {
-    .dashboard { padding: 1rem 0; }
-    .queue-header { display: none; }
-    .queue-row { grid-template-columns: 1fr; gap: 0.5rem; padding: 1rem; }
-    .col-action { margin-top: 0.5rem; }
-    .controls { flex-direction: column; }
-    .search-input { width: 100%; max-width: 100%; }
+    .health-page { padding: 1rem 0; }
+    .health-page .queue-header { display: none; }
+    .health-page .queue-row { grid-template-columns: 1fr; gap: 0.5rem; padding: 1rem; }
+    .health-page .col-action { margin-top: 0.5rem; }
+    .health-page .controls { flex-direction: column; }
+    .health-page .search-input { width: 100%; max-width: 100%; }
   }
 </style>

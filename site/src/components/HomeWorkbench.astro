@@ -3,20 +3,17 @@ import { buildMcpConfig, buildInstallScript } from '../lib/stack-builder.mjs';
 import { safeHref } from '../lib/safe-url.mjs';
 
 export interface WorkbenchTool {
-  repo: string;
+  repo?: string;
   name: string;
-  description: string;
-  kind: string;
-  kindText: string;
-  language: string;
-  stability: string;
-  install: string | null;
-  ecosystem: string;
-  latestTag: string | null;
-  docsUrl: string;
-  goodFor: string[];
-  notFor: string[];
-  package?: Record<string, string>;
+  description?: string;
+  kind?: string;
+  kindText?: string;
+  stability?: string;
+  install?: string | null;
+  latestTag?: string | null;
+  docsUrl?: string;
+  goodFor?: string[];
+  notFor?: string[];
 }
 
 export interface WorkbenchPath {
@@ -35,11 +32,11 @@ interface Props {
 const { paths, toolsByRepo, initialStack } = Astro.props;
 const defaultPath = paths[0];
 const defaultTools = (defaultPath?.starters || [])
-  .map((repo) => toolsByRepo[repo])
-  .filter(Boolean);
+  .map((repo) => (toolsByRepo[repo] ? { ...toolsByRepo[repo], repo } : null))
+  .filter(Boolean) as Array<WorkbenchTool & { repo: string }>;
 const initialStackTools = initialStack
-  .map((repo) => toolsByRepo[repo])
-  .filter(Boolean);
+  .map((repo) => (toolsByRepo[repo] ? { ...toolsByRepo[repo], repo } : null))
+  .filter(Boolean) as Array<WorkbenchTool & { repo: string }>;
 const initialMcp = buildMcpConfig(initialStackTools, 'claude');
 const initialScript = buildInstallScript(initialStackTools);
 
@@ -123,16 +120,16 @@ const payload = JSON.stringify({
                 <p class="wb-card-desc">{tool.description}</p>
               </div>
 
-              {(tool.goodFor.length > 0 || tool.notFor.length > 0) && (
+              {(tool.goodFor?.length || tool.notFor?.length) ? (
                 <ul class="wb-fit-list">
-                  {tool.goodFor.slice(0, 1).map((item) => (
+                  {tool.goodFor?.slice(0, 1).map((item) => (
                     <li class="wb-fit-good"><span aria-hidden="true">&#10003;</span> {item}</li>
                   ))}
-                  {tool.notFor.slice(0, 1).map((item) => (
+                  {tool.notFor?.slice(0, 1).map((item) => (
                     <li class="wb-fit-not"><span aria-hidden="true">&times;</span> Not for: {item}</li>
                   ))}
                 </ul>
-              )}
+              ) : null}
 
               <div class="wb-card-bottom">
                 {tool.install ? (
@@ -154,7 +151,7 @@ const payload = JSON.stringify({
                 <div class="wb-card-actions">
                   <div class="wb-card-links">
                     {(() => {
-                      const docsHref = safeHref(tool.docsUrl, { allowRelative: true });
+                      const docsHref = safeHref(tool.docsUrl || `/tools/${tool.repo}/`, { allowRelative: true });
                       return docsHref ? (
                         <a href={docsHref} rel={docsHref.startsWith('http') ? 'noopener' : undefined} class="wb-docs-link">
                           Docs &rarr;
@@ -326,16 +323,28 @@ const payload = JSON.stringify({
 
     const paths = Array.isArray(payload.paths) ? payload.paths : [];
     const toolsByRepo = payload.tools || {};
+    for (const key of Object.keys(toolsByRepo)) {
+      const t = toolsByRepo[key];
+      if (t && !t.repo) t.repo = key;
+      if (t && !t.docsUrl) t.docsUrl = `/tools/${key}/`;
+    }
     const validRepos = new Set(Object.keys(toolsByRepo));
 
     const hashRepos = decodeStackHash(window.location.hash, validRepos);
+    const initialRepos = Array.isArray(payload.initialStack) ? [...payload.initialStack] : [];
     const state = {
       activePathId: paths[0]?.id || '',
       clientFocus: 'claude',
       mcpFormat: 'claude',
       outputTab: 'mcp',
-      stack: hashRepos.length > 0 ? hashRepos : (Array.isArray(payload.initialStack) ? [...payload.initialStack] : []),
+      stack: hashRepos.length > 0 ? hashRepos : initialRepos,
     };
+
+    let prevStackSet = new Set(initialRepos);
+    let prevStackKey = initialRepos.join(',');
+    let prevMcpFormat = 'claude';
+    let lastMcp = null;
+    let scriptDirty = false;
 
     const gridEl = document.getElementById('wb-tool-grid');
     const pathTabsEl = document.getElementById('wb-path-tabs');
@@ -513,20 +522,44 @@ const payload = JSON.stringify({
       }
     }
 
-    function syncAllStackButtons() {
-      const set = new Set(state.stack);
-      document.querySelectorAll('button[data-stack-toggle]').forEach((btn) => {
+    function syncButtonsIn(root, stackSet) {
+      root.querySelectorAll('button[data-stack-toggle]').forEach((btn) => {
         const repo = btn.getAttribute('data-stack-toggle') || '';
-        const added = set.has(repo);
+        const added = stackSet.has(repo);
+        if (btn.classList.contains('is-added') === added) return;
         btn.classList.toggle('is-added', added);
         btn.setAttribute('aria-pressed', added ? 'true' : 'false');
         btn.textContent = added ? 'In Stack \u2713' : '+ Add to Stack';
       });
     }
 
+    function syncChangedStackButtons(nextSet) {
+      const changed = new Set();
+      for (const r of prevStackSet) {
+        if (!nextSet.has(r)) changed.add(r);
+      }
+      for (const r of nextSet) {
+        if (!prevStackSet.has(r)) changed.add(r);
+      }
+      if (changed.size === 0) return;
+      for (const repo of changed) {
+        const added = nextSet.has(repo);
+        document.querySelectorAll(`button[data-stack-toggle="${CSS.escape(repo)}"]`).forEach((btn) => {
+          btn.classList.toggle('is-added', added);
+          btn.setAttribute('aria-pressed', added ? 'true' : 'false');
+          btn.textContent = added ? 'In Stack \u2713' : '+ Add to Stack';
+        });
+      }
+      prevStackSet = nextSet;
+    }
+
     function renderStackWorkbench() {
       const selectedTools = state.stack.map((r) => toolsByRepo[r]).filter(Boolean);
       const count = selectedTools.length;
+      const nextStackSet = new Set(state.stack);
+      const stackKey = state.stack.join(',');
+      const stackChanged = stackKey !== prevStackKey;
+      const isMcp = state.outputTab === 'mcp';
 
       // Track keyboard focus before DOM replacement / button disabling
       const activeEl = document.activeElement;
@@ -542,7 +575,7 @@ const payload = JSON.stringify({
       document.documentElement.classList.toggle('has-wb-mobile-bar', count > 0);
       if (clearBtn) clearBtn.disabled = count === 0;
 
-      if (chipTrayEl) {
+      if (chipTrayEl && stackChanged) {
         if (count === 0) {
           chipTrayEl.replaceChildren(
             makeEl('span', 'wb-empty-tray', 'No tools selected. Click "+ Add to Stack" on any tool card.')
@@ -562,14 +595,22 @@ const payload = JSON.stringify({
         }
       }
 
-      const mcp = buildMcpConfig(selectedTools, state.mcpFormat);
-      const script = buildInstallScript(selectedTools);
+      const mcpStale = stackChanged || state.mcpFormat !== prevMcpFormat || !lastMcp;
+      if (isMcp && mcpStale) {
+        lastMcp = buildMcpConfig(selectedTools, state.mcpFormat);
+        if (mcpCodeEl) mcpCodeEl.textContent = lastMcp.json;
+        if (fileHintEl) fileHintEl.textContent = lastMcp.fileHint;
+        prevMcpFormat = state.mcpFormat;
+      }
 
-      if (mcpCodeEl) mcpCodeEl.textContent = mcp.json;
-      if (scriptCodeEl) scriptCodeEl.textContent = script;
-      if (fileHintEl) fileHintEl.textContent = mcp.fileHint;
+      if (stackChanged) scriptDirty = true;
+      if (!isMcp && scriptDirty && scriptCodeEl) {
+        scriptCodeEl.textContent = buildInstallScript(selectedTools);
+        scriptDirty = false;
+      }
 
-      const isMcp = state.outputTab === 'mcp';
+      prevStackKey = stackKey;
+
       if (mcpPanel) mcpPanel.hidden = !isMcp;
       if (scriptPanel) scriptPanel.hidden = isMcp;
       if (subclientRow) subclientRow.hidden = !isMcp;
@@ -587,14 +628,15 @@ const payload = JSON.stringify({
         btn.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
 
+      const mcp = lastMcp;
       if (noticeEl) {
         if (count === 0) {
           noticeEl.hidden = false;
           noticeEl.textContent = 'Your stack is empty. Add any tool card or load a studio path to generate configs.';
-        } else if (isMcp && mcp.mcpCount === 0) {
+        } else if (isMcp && mcp && mcp.mcpCount === 0) {
           noticeEl.hidden = false;
           noticeEl.textContent = `None of the ${count} selected tool(s) are MCP servers — switch to Install Script to copy their install commands.`;
-        } else if (isMcp && (mcp.skippedNonMcp.length > 0 || mcp.skippedNoInstall.length > 0)) {
+        } else if (isMcp && mcp && (mcp.skippedNonMcp.length > 0 || mcp.skippedNoInstall.length > 0)) {
           const excluded = mcp.skippedNonMcp.length + mcp.skippedNoInstall.length;
           noticeEl.hidden = false;
           noticeEl.textContent = `${excluded} CLI/library or source-only tool(s) excluded from mcp.json — switch to Install Script for all ${count}.`;
@@ -605,7 +647,7 @@ const payload = JSON.stringify({
       }
 
       if (copyOutputBtn) {
-        const canCopyOutput = isMcp ? mcp.mcpCount > 0 : count > 0;
+        const canCopyOutput = isMcp ? Boolean(mcp && mcp.mcpCount > 0) : count > 0;
         copyOutputBtn.disabled = !canCopyOutput;
         const label = isMcp ? 'Copy mcp.json' : 'Copy Install Script';
         copyOutputBtn.textContent = label;
@@ -616,7 +658,7 @@ const payload = JSON.stringify({
         copyShareBtn.disabled = count === 0;
       }
 
-      syncAllStackButtons();
+      syncChangedStackButtons(nextStackSet);
 
       // Restore focus cleanly if the active control was replaced or disabled
       const focusFallback = () => {
@@ -799,14 +841,24 @@ const payload = JSON.stringify({
       }
     });
 
-    // Initial hydration (especially if #stack=... was in URL)
-    renderPathGrid();
-    renderStackWorkbench();
+    // Sync newly mounted lazy area panel buttons without touching the rest of the DOM
+    document.addEventListener('mcpt-sync-panel', (e) => {
+      const panel = e instanceof CustomEvent ? e.detail?.panel : null;
+      if (panel instanceof Element) {
+        syncButtonsIn(panel, new Set(state.stack));
+      }
+    });
+
+    // Avoid rebuilding matching SSR cards/outputs on initial hydration; only sync if #stack= is present
+    document.documentElement.classList.toggle('has-wb-mobile-bar', state.stack.length > 0);
+    if (hashRepos.length > 0) {
+      renderStackWorkbench();
+    }
   })();
 </script>
 
-<style>
-  .wb-shell {
+<style is:global>
+  .workbench-section .wb-shell {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: 10px;
@@ -817,29 +869,25 @@ const payload = JSON.stringify({
     min-width: 0;
     max-width: 100%;
   }
-
-  @media (max-width: 480px) {
-    .wb-shell {
+@media (max-width: 480px) {
+  .workbench-section .wb-shell {
       padding: 1rem;
     }
   }
-
-  .wb-header {
+  .workbench-section .wb-header {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
     gap: 1rem;
     flex-wrap: wrap;
   }
-
-  .wb-title-row {
+  .workbench-section .wb-title-row {
     display: flex;
     align-items: flex-start;
     gap: 0.75rem;
     flex-wrap: wrap;
   }
-
-  .wb-eyebrow-pill {
+  .workbench-section .wb-eyebrow-pill {
     font-family: var(--font-mono);
     font-size: 0.75rem;
     font-weight: 600;
@@ -851,25 +899,21 @@ const payload = JSON.stringify({
     white-space: nowrap;
     margin-top: 0.2rem;
   }
-
-  .wb-heading {
+  .workbench-section .wb-heading {
     margin: 0;
   }
-
-  .wb-sub {
+  .workbench-section .wb-sub {
     color: var(--color-text-muted);
     font-size: 0.9rem;
     margin: 0.25rem 0 0;
   }
-
-  .wb-header-actions {
+  .workbench-section .wb-header-actions {
     display: flex;
     align-items: center;
     gap: 1rem;
     flex-wrap: wrap;
   }
-
-  .wb-btn-success {
+  .workbench-section .wb-btn-success {
     display: inline-flex;
     align-items: center;
     min-height: 32px;
@@ -883,18 +927,15 @@ const payload = JSON.stringify({
     cursor: pointer;
     transition: filter 0.15s;
   }
-
-  .wb-btn-success:hover {
+  .workbench-section .wb-btn-success:hover {
     filter: brightness(1.1);
   }
-
-  .wb-path-tabs {
+  .workbench-section .wb-path-tabs {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
   }
-
-  .wb-path-tab {
+  .workbench-section .wb-path-tab {
     display: inline-flex;
     align-items: center;
     min-height: 30px;
@@ -908,19 +949,16 @@ const payload = JSON.stringify({
     cursor: pointer;
     transition: border-color 0.15s, color 0.15s, background 0.15s;
   }
-
-  .wb-path-tab:hover {
+  .workbench-section .wb-path-tab:hover {
     color: var(--color-text);
     border-color: var(--color-accent);
   }
-
-  .wb-path-tab.is-active {
+  .workbench-section .wb-path-tab.is-active {
     background: var(--color-accent-subtle);
     color: var(--color-accent-hover);
     border-color: var(--color-accent);
   }
-
-  .wb-client-bar {
+  .workbench-section .wb-client-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -930,23 +968,20 @@ const payload = JSON.stringify({
     border-top: 1px solid var(--color-border-muted);
     border-bottom: 1px solid var(--color-border-muted);
   }
-
-  .wb-client-group {
+  .workbench-section .wb-client-group {
     display: flex;
     align-items: center;
     gap: 0.45rem;
     flex-wrap: wrap;
   }
-
-  .wb-bar-label,
-  .wb-sub-label {
+  .workbench-section .wb-bar-label,
+  .workbench-section .wb-sub-label {
     font-size: 0.75rem;
     color: var(--color-text-muted);
     margin-right: 0.15rem;
   }
-
-  .wb-client-pill,
-  .wb-sub-pill {
+  .workbench-section .wb-client-pill,
+  .workbench-section .wb-sub-pill {
     display: inline-flex;
     align-items: center;
     min-height: 28px;
@@ -960,53 +995,45 @@ const payload = JSON.stringify({
     cursor: pointer;
     transition: background 0.15s, color 0.15s, border-color 0.15s;
   }
-
-  .wb-client-pill:hover,
-  .wb-sub-pill:hover {
+  .workbench-section .wb-client-pill:hover,
+  .workbench-section .wb-sub-pill:hover {
     color: var(--color-text);
     border-color: var(--color-accent);
   }
-
-  .wb-client-pill.is-active,
-  .wb-sub-pill.is-active {
+  .workbench-section .wb-client-pill.is-active,
+  .workbench-section .wb-sub-pill.is-active {
     background: var(--color-accent);
     color: #0d1117;
     border-color: var(--color-accent);
   }
-
-  .wb-active-meta {
+  .workbench-section .wb-active-meta {
     font-family: var(--font-mono);
     font-size: 0.75rem;
     color: var(--color-text-muted);
     margin: 0;
   }
-
-  .wb-layout {
+  .workbench-section .wb-layout {
     display: grid;
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     gap: 1.25rem;
     align-items: start;
   }
-
-  @media (max-width: 1024px) {
-    .wb-layout {
+@media (max-width: 1024px) {
+  .workbench-section .wb-layout {
       grid-template-columns: 1fr;
     }
   }
-
-  .wb-tool-grid {
+  .workbench-section .wb-tool-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.875rem;
   }
-
-  @media (max-width: 680px) {
-    .wb-tool-grid {
+@media (max-width: 680px) {
+  .workbench-section .wb-tool-grid {
       grid-template-columns: 1fr;
     }
   }
-
-  .wb-shell :global(.wb-tool-card) {
+  .workbench-section .wb-shell .wb-tool-card {
     background: var(--color-bg);
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
@@ -1019,19 +1046,16 @@ const payload = JSON.stringify({
     min-width: 0;
     max-width: 100%;
   }
-
-  .wb-shell :global(.wb-tool-card:hover) {
+  .workbench-section .wb-shell .wb-tool-card:hover {
     border-color: var(--color-border-interactive);
   }
-
-  .wb-shell :global(.wb-card-top) {
+  .workbench-section .wb-shell .wb-card-top {
     display: flex;
     flex-direction: column;
     gap: 0.35rem;
     min-width: 0;
   }
-
-  .wb-shell :global(.wb-card-heading) {
+  .workbench-section .wb-shell .wb-card-heading {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
@@ -1039,32 +1063,27 @@ const payload = JSON.stringify({
     gap: 0.5rem;
     min-width: 0;
   }
-
-  .wb-shell :global(.wb-card-heading h3) {
+  .workbench-section .wb-shell .wb-card-heading h3 {
     margin: 0;
     font-size: 1rem;
     line-height: 1.3;
   }
-
-  .wb-shell :global(.wb-card-heading h3 a) {
+  .workbench-section .wb-shell .wb-card-heading h3 a {
     color: var(--color-text);
     text-decoration: none;
   }
-
-  .wb-shell :global(.wb-card-heading h3 a:hover) {
+  .workbench-section .wb-shell .wb-card-heading h3 a:hover {
     color: var(--color-accent);
     text-decoration: underline;
   }
-
-  .wb-shell :global(.wb-card-badges) {
+  .workbench-section .wb-shell .wb-card-badges {
     display: flex;
     gap: 0.35rem;
     flex-wrap: wrap;
     justify-content: flex-end;
     flex-shrink: 0;
   }
-
-  .wb-shell :global(.wb-badge) {
+  .workbench-section .wb-shell .wb-badge {
     font-family: var(--font-mono);
     font-size: 0.625rem;
     font-weight: 600;
@@ -1075,37 +1094,31 @@ const payload = JSON.stringify({
     white-space: nowrap;
     flex-shrink: 0;
   }
-
-  .wb-shell :global(.wb-badge-stable) {
+  .workbench-section .wb-shell .wb-badge-stable {
     color: var(--color-success-fg);
     background: var(--color-success-subtle);
   }
-
-  .wb-shell :global(.wb-badge-beta) {
+  .workbench-section .wb-shell .wb-badge-beta {
     color: var(--color-attention-fg);
     background: var(--color-attention-subtle);
   }
-
-  .wb-shell :global(.wb-badge-experimental) {
+  .workbench-section .wb-shell .wb-badge-experimental {
     color: var(--color-danger-fg);
     background: var(--color-danger-subtle);
   }
-
-  .wb-shell :global(.wb-badge-version) {
+  .workbench-section .wb-shell .wb-badge-version {
     color: var(--color-text-muted);
     background: rgba(139, 148, 158, 0.14);
     border: 1px solid var(--color-border);
     text-transform: none;
   }
-
-  .wb-shell :global(.wb-card-desc) {
+  .workbench-section .wb-shell .wb-card-desc {
     font-size: 0.8125rem;
     color: var(--color-text-muted);
     line-height: 1.5;
     margin: 0;
   }
-
-  .wb-shell :global(.wb-fit-list) {
+  .workbench-section .wb-shell .wb-fit-list {
     list-style: none;
     display: flex;
     flex-direction: column;
@@ -1114,26 +1127,21 @@ const payload = JSON.stringify({
     margin: 0;
     padding: 0;
   }
-
-  .wb-shell :global(.wb-fit-good) {
+  .workbench-section .wb-shell .wb-fit-good {
     color: var(--color-success-fg);
   }
-
-  .wb-shell :global(.wb-fit-not) {
+  .workbench-section .wb-shell .wb-fit-not {
     color: var(--color-text-muted);
   }
-
-  .wb-shell :global(.wb-card-bottom) {
+  .workbench-section .wb-shell .wb-card-bottom {
     display: flex;
     flex-direction: column;
     gap: 0.65rem;
   }
-
-  .wb-shell :global(.wb-install-bar) {
+  .workbench-section .wb-shell .wb-install-bar {
     margin: 0 !important;
   }
-
-  .wb-shell :global(.wb-source-note) {
+  .workbench-section .wb-shell .wb-source-note {
     font-family: var(--font-mono);
     font-size: 0.75rem;
     color: var(--color-text-muted);
@@ -1142,22 +1150,19 @@ const payload = JSON.stringify({
     border: 1px solid var(--color-border-muted);
     border-radius: 5px;
   }
-
-  .wb-shell :global(.wb-card-actions) {
+  .workbench-section .wb-shell .wb-card-actions {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem;
     flex-wrap: wrap;
   }
-
-  .wb-shell :global(.wb-card-links) {
+  .workbench-section .wb-shell .wb-card-links {
     display: flex;
     align-items: center;
     gap: 0.5rem;
   }
-
-  .wb-shell :global(.wb-docs-link) {
+  .workbench-section .wb-shell .wb-docs-link {
     display: inline-flex;
     align-items: center;
     min-height: 24px;
@@ -1165,14 +1170,12 @@ const payload = JSON.stringify({
     font-size: 0.75rem;
     font-weight: 600;
   }
-
-  .wb-shell :global(.wb-kind-tag) {
+  .workbench-section .wb-shell .wb-kind-tag {
     font-family: var(--font-mono);
     font-size: 0.6875rem;
     color: var(--color-text-muted);
   }
-
-  :global(.wb-stack-toggle) {
+  .wb-stack-toggle {
     display: inline-flex;
     align-items: center;
     min-height: 28px;
@@ -1187,20 +1190,18 @@ const payload = JSON.stringify({
     white-space: nowrap;
     transition: background 0.15s, border-color 0.15s, color 0.15s;
   }
-
-  :global(.wb-stack-toggle:hover) {
+  .wb-stack-toggle:hover {
     border-color: var(--color-accent);
     color: var(--color-accent-hover);
   }
-
-  :global(.wb-stack-toggle.is-added) {
+  .wb-stack-toggle.is-added {
     background: var(--color-success-subtle);
     border-color: var(--color-success-fg);
     color: var(--color-success-fg);
   }
 
   /* Docked Stack Workbench */
-  .wb-stack-panel {
+  .workbench-section .wb-stack-panel {
     position: sticky;
     top: 1.25rem;
     background: var(--color-canvas-overlay);
@@ -1213,26 +1214,22 @@ const payload = JSON.stringify({
     min-width: 0;
     max-width: 100%;
   }
-
-  .wb-stack-head {
+  .workbench-section .wb-stack-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem;
   }
-
-  .wb-stack-title {
+  .workbench-section .wb-stack-title {
     display: flex;
     align-items: center;
     gap: 0.5rem;
   }
-
-  .wb-stack-title h3 {
+  .workbench-section .wb-stack-title h3 {
     margin: 0;
     font-size: 1rem;
   }
-
-  .wb-count-pill {
+  .workbench-section .wb-count-pill {
     font-family: var(--font-mono);
     font-size: 0.75rem;
     font-weight: 700;
@@ -1243,8 +1240,7 @@ const payload = JSON.stringify({
     padding: 0.05rem 0.5rem;
     font-variant-numeric: tabular-nums;
   }
-
-  .wb-link-btn {
+  .workbench-section .wb-link-btn {
     display: inline-flex;
     align-items: center;
     min-height: 24px;
@@ -1255,26 +1251,22 @@ const payload = JSON.stringify({
     cursor: pointer;
     padding: 0.25rem 0.45rem;
   }
-
-  .wb-link-btn:hover:not(:disabled) {
+  .workbench-section .wb-link-btn:hover:not(:disabled) {
     color: var(--color-text);
     text-decoration: underline;
   }
-
-  .wb-link-btn:disabled {
+  .workbench-section .wb-link-btn:disabled {
     opacity: 0.45;
     cursor: not-allowed;
   }
-
-  .wb-chip-tray {
+  .workbench-section .wb-chip-tray {
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem;
     min-height: 2rem;
     align-items: center;
   }
-
-  :global(.wb-selected-chip) {
+  .workbench-section .wb-selected-chip {
     display: inline-flex;
     align-items: center;
     gap: 0.25rem;
@@ -1286,8 +1278,7 @@ const payload = JSON.stringify({
     font-size: 0.75rem;
     max-width: 100%;
   }
-
-  :global(.wb-chip-remove) {
+  .wb-shell :is(.wb-chip-remove) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1302,18 +1293,15 @@ const payload = JSON.stringify({
     line-height: 1;
     padding: 0;
   }
-
-  :global(.wb-chip-remove:hover) {
+  .workbench-section .wb-chip-remove:hover {
     color: var(--color-danger-fg);
     background: var(--color-danger-subtle);
   }
-
-  :global(.wb-empty-tray) {
+  .workbench-section .wb-empty-tray {
     font-size: 0.75rem;
     color: var(--color-text-muted);
   }
-
-  .wb-output-tabs {
+  .workbench-section .wb-output-tabs {
     display: inline-flex;
     gap: 0.25rem;
     background: var(--color-bg);
@@ -1322,8 +1310,7 @@ const payload = JSON.stringify({
     padding: 0.2rem;
     align-self: flex-start;
   }
-
-  .wb-output-tab {
+  .workbench-section .wb-output-tab {
     display: inline-flex;
     align-items: center;
     min-height: 28px;
@@ -1337,39 +1324,33 @@ const payload = JSON.stringify({
     border-radius: 4px;
     cursor: pointer;
   }
-
-  .wb-output-tab:hover {
+  .workbench-section .wb-output-tab:hover {
     color: var(--color-text);
   }
-
-  .wb-output-tab.is-active {
+  .workbench-section .wb-output-tab.is-active {
     background: var(--color-surface);
     color: var(--color-accent-hover);
   }
-
-  .wb-subclient-row {
+  .workbench-section .wb-subclient-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem;
     flex-wrap: wrap;
   }
-
-  .wb-subclient-pills {
+  .workbench-section .wb-subclient-pills {
     display: flex;
     align-items: center;
     gap: 0.35rem;
     flex-wrap: wrap;
   }
-
-  .wb-file-hint {
+  .workbench-section .wb-file-hint {
     font-size: 0.6875rem;
     color: var(--color-text-muted);
     background: var(--color-bg);
     border: 1px solid var(--color-border-muted);
   }
-
-  .wb-notice {
+  .workbench-section .wb-notice {
     font-size: 0.75rem;
     color: var(--color-attention-fg);
     background: var(--color-attention-subtle);
@@ -1378,8 +1359,7 @@ const payload = JSON.stringify({
     padding: 0.5rem 0.65rem;
     line-height: 1.45;
   }
-
-  .wb-code-pre {
+  .workbench-section .wb-code-pre {
     margin: 0;
     background: var(--color-bg);
     border: 1px solid var(--color-border);
@@ -1392,27 +1372,23 @@ const payload = JSON.stringify({
     line-height: 1.5;
     color: var(--color-text);
   }
-
-  .wb-code-pre code {
+  .workbench-section .wb-code-pre code {
     background: transparent;
     padding: 0;
     font-size: inherit;
   }
-
-  .wb-panel-actions {
+  .workbench-section .wb-panel-actions {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.6rem;
   }
-
-  @media (max-width: 420px) {
-    .wb-panel-actions {
+@media (max-width: 420px) {
+  .workbench-section .wb-panel-actions {
       grid-template-columns: 1fr;
     }
   }
-
-  .wb-btn-secondary,
-  .wb-btn-primary {
+  .workbench-section .wb-btn-secondary,
+  .workbench-section .wb-btn-primary {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1425,43 +1401,35 @@ const payload = JSON.stringify({
     text-align: center;
     transition: filter 0.15s, border-color 0.15s;
   }
-
-  .wb-btn-secondary {
+  .workbench-section .wb-btn-secondary {
     background: var(--color-surface);
     color: var(--color-text);
     border: 1px solid var(--color-border-interactive);
   }
-
-  .wb-btn-secondary:hover:not(:disabled) {
+  .workbench-section .wb-btn-secondary:hover:not(:disabled) {
     border-color: var(--color-accent);
   }
-
-  .wb-btn-primary {
+  .workbench-section .wb-btn-primary {
     background: var(--color-accent);
     color: #0d1117;
     border: 1px solid var(--color-accent);
   }
-
-  .wb-btn-primary:hover:not(:disabled) {
+  .workbench-section .wb-btn-primary:hover:not(:disabled) {
     background: var(--color-accent-hover);
   }
-
-  .wb-btn-secondary:disabled,
-  .wb-btn-primary:disabled {
+  .workbench-section .wb-btn-secondary:disabled,
+  .workbench-section .wb-btn-primary:disabled {
     opacity: 0.45;
     cursor: not-allowed;
   }
-
-  .wb-mobile-bar {
+  .workbench-section .wb-mobile-bar {
     display: none;
   }
-
-  @media (max-width: 1024px) {
-    .wb-stack-panel {
+@media (max-width: 1024px) {
+  .workbench-section .wb-stack-panel {
       position: static;
     }
-
-    .wb-mobile-bar:not([hidden]) {
+  .workbench-section .wb-mobile-bar:not([hidden]) {
       position: fixed;
       left: 0.75rem;
       right: 0.75rem;
@@ -1480,8 +1448,7 @@ const payload = JSON.stringify({
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
       font-size: 0.8125rem;
     }
-
-    .wb-mobile-jump {
+  .workbench-section .wb-mobile-jump {
       display: inline-flex;
       align-items: center;
       min-height: 24px;

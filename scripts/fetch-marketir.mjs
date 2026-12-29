@@ -40,6 +40,8 @@ const ROOT = path.resolve(__dirname, "..");
 
 // ─── Config ──────────────────────────────────────────────────────────────────
 
+export const MARKETIR_FETCH_CONCURRENCY = 6;
+
 const REPO = process.env.MARKETIR_REPO || "mcp-tool-shop/mcpt-marketing";
 const OUTPUT_DIR = path.join(ROOT, "site", "src", "data", "marketir");
 const EVIDENCE_DIR = path.join(ROOT, "site", "public", "marketir", "evidence");
@@ -51,6 +53,84 @@ const BRANCH =
   branchIdx !== -1 && process.argv[branchIdx + 1] ? process.argv[branchIdx + 1] : "main";
 
 const TOKEN = process.env.GITHUB_TOKEN || "";
+
+// ─── Concurrency ─────────────────────────────────────────────────────────────
+
+/**
+ * Run an async worker over `items` with bounded concurrency while preserving output order.
+ *
+ * @template T, R
+ * @param {T[]} items
+ * @param {number} concurrency
+ * @param {(item: T, index: number) => Promise<R>} fn
+ * @returns {Promise<R[]>}
+ */
+export async function mapWithConcurrency(items, concurrency, fn) {
+  if (!Array.isArray(items) || items.length === 0) return [];
+  const limit = Math.max(1, Math.min(Math.floor(concurrency) || 1, items.length));
+  const results = new Array(items.length);
+  let nextIdx = 0;
+
+  async function worker() {
+    while (true) {
+      const idx = nextIdx++;
+      if (idx >= items.length) return;
+      results[idx] = await fn(items[idx], idx);
+    }
+  }
+
+  await Promise.all(Array.from({ length: limit }, () => worker()));
+  return results;
+}
+
+/**
+ * Fetch and JSON-parse all validated MarketIR lockfile entries concurrently.
+ * Preserves deterministic entry order in the returned Map.
+ *
+ * @param {Array<{ entry: { path: string, sha256?: string, bytes?: number }, localRel: string }>} validatedEntries
+ * @param {{ concurrency?: number, fetchTextImpl?: (remotePath: string) => Promise<string>, onLog?: (msg: string) => void }} opts
+ * @returns {Promise<Map<string, { text: string, localRel: string }>>}
+ */
+export async function fetchMarketirFiles(
+  validatedEntries,
+  { concurrency = MARKETIR_FETCH_CONCURRENCY, fetchTextImpl = fetchRaw, onLog = console.log } = {}
+) {
+  const results = await mapWithConcurrency(validatedEntries, concurrency, async ({ entry, localRel }) => {
+    const remotePath = entry.path;
+    onLog(`   fetching ${remotePath}...`);
+    const text = await fetchTextImpl(remotePath);
+    JSON.parse(text); // validate JSON
+    return { remotePath, text, localRel };
+  });
+
+  const fetched = new Map();
+  for (const item of results) {
+    fetched.set(item.remotePath, { text: item.text, localRel: item.localRel });
+  }
+  return fetched;
+}
+
+/**
+ * Fetch and hash-verify all local evidence binary artifacts concurrently.
+ * Returns verified buffers in deterministic manifest order (without writing yet).
+ *
+ * @param {Array<{ entry: { id?: string, path?: string, sha256?: string }, outPath: string | null }>} validatedEvidence
+ * @param {{ concurrency?: number, fetchBinaryImpl?: (remotePath: string) => Promise<Buffer>, onLog?: (msg: string) => void }} opts
+ * @returns {Promise<Array<{ entry: any, outPath: string, buf: Buffer, actualHash: string }>>}
+ */
+export async function fetchEvidenceArtifacts(
+  validatedEvidence,
+  { concurrency = MARKETIR_FETCH_CONCURRENCY, fetchBinaryImpl = fetchBinary, onLog = console.log } = {}
+) {
+  const targets = validatedEvidence.filter(({ entry, outPath }) => Boolean(entry.path && outPath));
+  return mapWithConcurrency(targets, concurrency, async ({ entry, outPath }) => {
+    const remotePath = `marketing/${normalizeMarketirPath(entry.path)}`;
+    onLog(`   fetching ${remotePath}...`);
+    const buf = await fetchBinaryImpl(remotePath);
+    const actualHash = sha256Buf(buf);
+    return { entry, outPath, buf, actualHash };
+  });
+}
 
 // ─── Fetch ───────────────────────────────────────────────────────────────────
 
@@ -188,17 +268,12 @@ async function main() {
     validatedEntries.push({ entry, localRel });
   }
 
-  // Step 2: Fetch all files referenced in the lockfile
-  console.log("\n2. Fetching data files...");
-  const fetched = new Map(); // remotePath → { text, localRel }
-
-  for (const { entry, localRel } of validatedEntries) {
-    const remotePath = entry.path;
-    console.log(`   fetching ${remotePath}...`);
-    const text = await fetchRaw(remotePath);
-    JSON.parse(text); // validate JSON
-    fetched.set(remotePath, { text, localRel });
-  }
+  // Step 2: Fetch all files referenced in the lockfile (bounded concurrency)
+  console.log(`\n2. Fetching data files (concurrency=${MARKETIR_FETCH_CONCURRENCY})...`);
+  const fetched = await fetchMarketirFiles(validatedEntries, {
+    concurrency: MARKETIR_FETCH_CONCURRENCY,
+    fetchTextImpl: fetchRaw,
+  });
 
   // Also fetch the lockfile itself (not in lock.files, but we want it locally)
   fetched.set("marketing/manifests/marketing.lock.json", {
@@ -268,23 +343,26 @@ async function main() {
     console.log(`   wrote ${localRel} (${Buffer.byteLength(text)} bytes)`);
   }
 
-  // Step 4b: Fetch local evidence files
-  console.log("\n4b. Fetching evidence artifacts...");
+  // Step 4b: Fetch local evidence files (bounded concurrency)
+  console.log(`\n4b. Fetching evidence artifacts (concurrency=${MARKETIR_FETCH_CONCURRENCY})...`);
   let evidenceCount = 0;
-  if (parsedManifest?.entries) {
-    fs.mkdirSync(EVIDENCE_DIR, { recursive: true });
-    for (const { entry, outPath } of validatedEvidence) {
-      if (!entry.path || !outPath) continue; // link-only evidence, skip
-      const remotePath = `marketing/${normalizeMarketirPath(entry.path)}`;
-      console.log(`   fetching ${remotePath}...`);
-      const buf = await fetchBinary(remotePath);
-      const actualHash = sha256Buf(buf);
+  if (validatedEvidence.length > 0) {
+    const fetchedEvidence = await fetchEvidenceArtifacts(validatedEvidence, {
+      concurrency: MARKETIR_FETCH_CONCURRENCY,
+      fetchBinaryImpl: fetchBinary,
+    });
+    for (const { entry, actualHash } of fetchedEvidence) {
       if (actualHash !== entry.sha256) {
         fail("MKT.HASH.MISMATCH", `Evidence artifact "${entry.id}" failed hash verification`, {
           fix: "Re-run the script. The upstream evidence file may have changed without a lockfile update.",
           nerd: `expected ${entry.sha256}, got ${actualHash}`,
         });
       }
+    }
+    if (fetchedEvidence.length > 0) {
+      fs.mkdirSync(EVIDENCE_DIR, { recursive: true });
+    }
+    for (const { entry, outPath, buf } of fetchedEvidence) {
       assertContainedPath(EVIDENCE_DIR, outPath, {
         label: `evidence artifact "${entry.id || entry.path}"`,
       });

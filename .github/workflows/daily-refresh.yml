@@ -54,13 +54,25 @@ jobs:
         continue-on-error: true
 
       # gen-placeholders.mjs resolves sharp from the repo root and then from
-      # site/node_modules. This job only runs `npm ci` at the root, so neither
-      # path existed and the step below failed every day behind its
-      # continue-on-error. screenshots-weekly.yml installs it the same way.
+      # site/node_modules. Preflight missing count first so we only install
+      # sharp when at least one placeholder image actually needs generating.
+      - name: Check for missing placeholders
+        id: placeholders_check
+        run: |
+          MISSING=$(node scripts/gen-placeholders.mjs --count)
+          echo "Missing placeholders: ${MISSING}"
+          if [ "${MISSING}" -gt 0 ]; then
+            echo "needed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "needed=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Install sharp (needed for PNG generation)
+        if: steps.placeholders_check.outputs.needed == 'true'
         run: cd site && npm install sharp --no-save
 
       - name: Generate placeholders
+        if: steps.placeholders_check.outputs.needed == 'true'
         run: npm run placeholders
         continue-on-error: true
 

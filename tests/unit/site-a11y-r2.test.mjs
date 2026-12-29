@@ -10,6 +10,18 @@ const SITE_SRC = path.join(REPO_ROOT, 'site', 'src');
 const SITE_DIST = path.join(REPO_ROOT, 'site', 'dist');
 
 const readSrc = (rel) => fs.readFileSync(path.join(SITE_SRC, rel), 'utf8');
+const readNewsletterSrc = () => {
+  const parts = [readSrc('components/NewsletterInteractive.astro')];
+  const modDir = path.join(SITE_SRC, 'scripts', 'newsletter');
+  if (fs.existsSync(modDir)) {
+    for (const file of fs.readdirSync(modDir).sort()) {
+      if (file.endsWith('.ts') || file.endsWith('.js')) {
+        parts.push(fs.readFileSync(path.join(modDir, file), 'utf8'));
+      }
+    }
+  }
+  return parts.join('\n');
+};
 
 function walkFiles(dir, ext, out = []) {
   if (!fs.existsSync(dir)) return out;
@@ -57,7 +69,7 @@ describe('[4f6ac557] Pulse graph single-pointer and keyboard node controls', () 
 
 describe('[a09a5801] Non-color status indicators in NewsletterInteractive and lab/health', () => {
   it('renders visible glyphs/patterns in all four NewsletterInteractive widgets', () => {
-    const src = readSrc('components/NewsletterInteractive.astro');
+    const src = readNewsletterSrc();
     // working-set cells: pattern + glyphs
     assert.match(src, /\.nw-cell\.fault\s*\{[^}]*repeating-linear-gradient/);
     assert.match(src, /faulted\.has\(id\)\s*\?\s*'!'\s*:\s*id\.startsWith\('f'\)\s*\?\s*'✓'\s*:\s*'·'/);
@@ -133,7 +145,7 @@ describe('[c580ae05] Focus preservation in HomeWorkbench and NewsletterInteracti
   });
 
   it('restores focus on re-render/disable/hide in needle, quiz, bets, and one-slip', () => {
-    const src = readSrc('components/NewsletterInteractive.astro');
+    const src = readNewsletterSrc();
     assert.match(src, /\(slots\.children\[pos\] as HTMLElement \| undefined\)\?\.focus\(\)/);
     assert.match(src, /if \(reason === 'answered'\) next\.focus\(\)/);
     assert.match(src, /else if \(reason === 'advance'\) btns\[0\]\?\.focus\(\)/);

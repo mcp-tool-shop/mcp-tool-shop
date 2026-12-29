@@ -89,28 +89,38 @@ const workbenchPaths: WorkbenchPath[] = ((ecosystem as any).paths || [])
   }))
   .filter((p: WorkbenchPath) => p.starters.length > 0);
 
-// Build the unified catalog map for every interactive tool surface on the homepage
+const workbenchPathRepos = new Set<string>();
+for (const path of workbenchPaths) {
+  for (const r of path.starters) workbenchPathRepos.add(r);
+}
+
+// Build the unified catalog map for every interactive tool surface on the homepage.
+// Area-only / featured-only tools are never rendered as workbench cards, so keep
+// only the fields required by stack-builder (name, kind, install).
 const workbenchToolsByRepo: Record<string, WorkbenchTool> = {};
 function registerTool(proj: any) {
   if (!proj || !proj.repo || workbenchToolsByRepo[proj.repo]) return;
-  const marketir = getPositioningData(proj.repo);
-  const desc = marketir?.webBlurb || marketir?.oneLiner || proj.tagline || proj.description || '';
-  workbenchToolsByRepo[proj.repo] = {
-    repo: proj.repo,
+  const compact: WorkbenchTool = {
     name: proj.name || proj.repo,
-    description: desc,
-    kind: proj.kind || '',
-    kindText: kindLabel(proj.kind),
-    language: proj.language || '',
-    stability: proj.stability || '',
-    install: proj.install || null,
-    ecosystem: ecosystemOf(proj.install),
-    latestTag: proj.latestRelease?.tag || null,
-    docsUrl: safeHref(proj.docs, { allowRelative: true }) || `/tools/${proj.repo}/`,
-    goodFor: Array.isArray(proj.goodFor) ? proj.goodFor : [],
-    notFor: Array.isArray(proj.notFor) ? proj.notFor : [],
-    package: proj.package,
   };
+  if (proj.kind) compact.kind = proj.kind;
+  if (proj.install) compact.install = proj.install;
+
+  if (workbenchPathRepos.has(proj.repo)) {
+    const marketir = getPositioningData(proj.repo);
+    const desc = marketir?.webBlurb || marketir?.oneLiner || proj.tagline || proj.description || '';
+    if (desc) compact.description = desc;
+    const kText = kindLabel(proj.kind);
+    if (kText) compact.kindText = kText;
+    if (proj.stability) compact.stability = proj.stability;
+    if (proj.latestRelease?.tag) compact.latestTag = proj.latestRelease.tag;
+    const docs = safeHref(proj.docs, { allowRelative: true });
+    if (docs && docs !== `/tools/${proj.repo}/`) compact.docsUrl = docs;
+    if (Array.isArray(proj.goodFor) && proj.goodFor[0]) compact.goodFor = [proj.goodFor[0]];
+    if (Array.isArray(proj.notFor) && proj.notFor[0]) compact.notFor = [proj.notFor[0]];
+  }
+
+  workbenchToolsByRepo[proj.repo] = compact;
 }
 
 for (const p of featured) registerTool(p);
@@ -123,9 +133,43 @@ for (const area of areas) {
 
 const initialStack = ['tool-compass', 'ollama-intern-mcp'].filter((r) => Boolean(workbenchToolsByRepo[r]));
 const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/ECOSYSTEM.md';
+
+// Compact JSON payloads for lazy-rendered releases (>6) and inactive area panels (1..N-1).
+const releasesPayload = JSON.stringify(
+  enrichedReleases.map((rel: any) => [
+    rel.href || '',
+    rel.toolName || '',
+    rel.tag || '',
+    relativeDate(rel.publishedAt),
+    rel.eco || 'other',
+    rel.isExternal ? 1 : 0,
+  ]),
+).replace(/</g, '\\u003c');
+
+const lazyAreasPayload = JSON.stringify(
+  Object.fromEntries(
+    areas.slice(1).map((area: any) => [
+      area.id,
+      {
+        t: area.title,
+        d: area.description || '',
+        c: area.count,
+        i: area.items.map((p: any) => [
+          p.repo,
+          p.name || p.repo,
+          p.stability || '',
+          p.tagline || p.description || '',
+          p.install || '',
+          p.language || 'Source',
+        ]),
+      },
+    ]),
+  ),
+).replace(/</g, '\\u003c');
 ---
 
 <Base title="MCP Tool Shop" currentPath="/">
+  <div class="home-page">
   <section class="hero">
     <p class="eyebrow">Open source &middot; MIT licensed &middot; Local-first</p>
     <h1>Research and tooling for local-first AI.</h1>
@@ -252,13 +296,11 @@ const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/EC
         </div>
       </div>
       <div class="release-grid" id="release-grid">
-        {enrichedReleases.map((rel: any, idx: number) => (
+        {enrichedReleases.slice(0, 6).map((rel: any) => (
           <a
             href={rel.href}
             class="release-chip"
             data-rel-eco={rel.eco}
-            data-rel-idx={idx}
-            hidden={idx >= 6}
             rel={rel.isExternal ? 'noopener' : undefined}
           >
             <span class="release-chip-name">{rel.toolName}</span>
@@ -267,6 +309,9 @@ const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/EC
           </a>
         ))}
       </div>
+      {enrichedReleases.length > 6 && (
+        <script type="application/json" id="home-releases-data" set:html={releasesPayload}></script>
+      )}
       <p class="visually-hidden" id="release-live-status" role="status" aria-live="polite"></p>
     </section>
   )}
@@ -288,7 +333,7 @@ const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/EC
             role="tab"
             id={`area-tab-${area.id}`}
             aria-selected={idx === 0 ? 'true' : 'false'}
-            aria-controls={`area-panel-${area.id}`}
+            aria-controls="area-panel"
             tabindex={idx === 0 ? '0' : '-1'}
             data-area-id={area.id}
             class:list={['area-tab-btn', idx === 0 && 'is-active']}
@@ -299,23 +344,23 @@ const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/EC
         ))}
       </div>
 
-      {areas.map((area: any, idx: number) => (
+      {areas[0] && (
         <div
           role="tabpanel"
-          id={`area-panel-${area.id}`}
-          aria-labelledby={`area-tab-${area.id}`}
+          id="area-panel"
+          aria-labelledby={`area-tab-${areas[0].id}`}
           class="area-panel"
-          hidden={idx !== 0}
+          data-area-id={areas[0].id}
         >
           <div class="area-panel-head">
             <div>
-              <h3>{area.title}</h3>
-              <p class="area-desc">{area.description}</p>
+              <h3>{areas[0].title}</h3>
+              <p class="area-desc">{areas[0].description}</p>
             </div>
-            <a href={`/tools/?area=${area.id}`} class="see-all">View all {area.count} in {area.title} &rarr;</a>
+            <a href={`/tools/?area=${areas[0].id}`} class="see-all">View all {areas[0].count} in {areas[0].title} &rarr;</a>
           </div>
           <ul class="area-inline-grid">
-            {area.items.map((p: any) => {
+            {areas[0].items.map((p: any) => {
               const added = initialStack.includes(p.repo);
               return (
                 <li class="area-inline-item">
@@ -344,7 +389,10 @@ const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/EC
             })}
           </ul>
         </div>
-      ))}
+      )}
+      {areas.length > 1 && (
+        <script type="application/json" id="home-areas-data" set:html={lazyAreasPayload}></script>
+      )}
     </div>
   </section>
 
@@ -440,43 +488,81 @@ const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/EC
       </div>
     </div>
   </section>
+  </div>
 </Base>
 
 <script is:inline>
   (function initHomeInteractiveSections() {
-    // 1. Recent Releases filter & expand toggle
+    function safeUrl(raw) {
+      if (typeof raw !== 'string' || !raw) return '';
+      if (raw.startsWith('/') && !raw.startsWith('//')) return raw;
+      try {
+        const u = new URL(raw);
+        return u.protocol === 'https:' || u.protocol === 'http:' ? u.href : '';
+      } catch {
+        return '';
+      }
+    }
+
+    function mk(tag, cls, text) {
+      const el = document.createElement(tag);
+      if (cls) el.className = cls;
+      if (text !== undefined) el.textContent = text;
+      return el;
+    }
+
+    // 1. Recent Releases filter & expand toggle (lazy DOM creation from compact JSON)
     const relGroup = document.getElementById('release-filter-group');
     const relGrid = document.getElementById('release-grid');
     const relExpandBtn = document.getElementById('release-expand-btn');
     const relLive = document.getElementById('release-live-status');
+    const relDataEl = document.getElementById('home-releases-data');
+    let allReleases = null;
     let relFilter = 'all';
     let relExpanded = false;
 
+    function getReleases() {
+      if (allReleases) return allReleases;
+      if (!relDataEl) return null;
+      try {
+        allReleases = JSON.parse(relDataEl.textContent || '[]');
+      } catch {
+        allReleases = [];
+      }
+      return allReleases;
+    }
+
+    function buildReleaseChip(entry) {
+      const [href, name, tag, date, eco, isExt] = entry;
+      const a = mk('a', 'release-chip');
+      const safe = safeUrl(href);
+      if (safe) a.href = safe;
+      a.setAttribute('data-rel-eco', eco || 'other');
+      if (isExt) a.rel = 'noopener';
+      a.appendChild(mk('span', 'release-chip-name', name));
+      a.appendChild(mk('span', 'release-chip-tag', tag));
+      a.appendChild(mk('span', 'release-chip-date', date));
+      return a;
+    }
+
     function updateReleases() {
       if (!relGrid) return;
-      const items = Array.from(relGrid.querySelectorAll('.release-chip'));
-      let matched = 0;
-      items.forEach((el) => {
-        const eco = el.getAttribute('data-rel-eco') || 'other';
-        const fits = relFilter === 'all' || eco === relFilter;
-        if (fits) {
-          matched++;
-          el.hidden = !relExpanded && matched > 6;
-        } else {
-          el.hidden = true;
-        }
-      });
+      const data = getReleases();
+      if (!data) return;
+      const matching = relFilter === 'all' ? data : data.filter((r) => (r[4] || 'other') === relFilter);
+      const visibleCount = relExpanded ? matching.length : Math.min(6, matching.length);
+      relGrid.replaceChildren(...matching.slice(0, visibleCount).map(buildReleaseChip));
       if (relExpandBtn) {
-        if (matched <= 6) {
+        if (matching.length <= 6) {
           relExpandBtn.hidden = true;
         } else {
           relExpandBtn.hidden = false;
           relExpandBtn.setAttribute('aria-expanded', relExpanded ? 'true' : 'false');
-          relExpandBtn.textContent = relExpanded ? 'Show fewer' : 'Show all ' + matched;
+          relExpandBtn.textContent = relExpanded ? 'Show fewer' : 'Show all ' + matching.length;
         }
       }
       if (relLive) {
-        relLive.textContent = 'Showing ' + (relExpanded ? matched : Math.min(6, matched)) + ' of ' + matched + ' matching releases.';
+        relLive.textContent = 'Showing ' + visibleCount + ' of ' + matching.length + ' matching releases.';
       }
     }
 
@@ -502,20 +588,91 @@ const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/EC
       });
     }
 
-    // 2. What We Build — 8 Studio Areas roving-tabindex tablist
+    // 2. What We Build — 8 Studio Areas roving-tabindex tablist (lazy panel rendering)
     const areaTablist = document.getElementById('area-tablist');
+    const areaPanel = document.getElementById('area-panel');
+    const areaDataEl = document.getElementById('home-areas-data');
+    let lazyAreas = null;
+    const areaCache = new Map();
+
+    if (areaPanel) {
+      const initId = areaPanel.getAttribute('data-area-id');
+      if (initId) {
+        areaCache.set(initId, Array.from(areaPanel.childNodes));
+      }
+    }
+
+    function getLazyAreas() {
+      if (lazyAreas) return lazyAreas;
+      if (!areaDataEl) return {};
+      try {
+        lazyAreas = JSON.parse(areaDataEl.textContent || '{}');
+      } catch {
+        lazyAreas = {};
+      }
+      return lazyAreas;
+    }
+
+    function buildAreaNodes(areaId, area) {
+      const head = mk('div', 'area-panel-head');
+      const headText = document.createElement('div');
+      headText.appendChild(mk('h3', '', area.t));
+      headText.appendChild(mk('p', 'area-desc', area.d));
+      head.appendChild(headText);
+      const viewAll = mk('a', 'see-all', 'View all ' + area.c + ' in ' + area.t + ' \u2192');
+      viewAll.href = '/tools/?area=' + encodeURIComponent(areaId);
+      head.appendChild(viewAll);
+
+      const ul = mk('ul', 'area-inline-grid');
+      for (const item of area.i || []) {
+        const [repo, name, stability, desc, install, lang] = item;
+        const li = mk('li', 'area-inline-item');
+        const top = mk('div', 'area-inline-top');
+        const title = mk('a', 'area-inline-title', name);
+        title.href = '/tools/' + encodeURIComponent(repo) + '/';
+        top.appendChild(title);
+        if (stability) top.appendChild(mk('span', 'badge badge-' + stability, stability));
+        li.appendChild(top);
+        li.appendChild(mk('p', 'area-inline-desc', desc));
+        const foot = mk('div', 'area-inline-foot');
+        if (install) {
+          foot.appendChild(mk('code', 'area-inline-cmd', install));
+        } else {
+          foot.appendChild(mk('span', 'area-inline-lang', lang || 'Source'));
+        }
+        const toggle = mk('button', 'wb-stack-toggle', '+ Add to Stack');
+        toggle.type = 'button';
+        toggle.setAttribute('data-stack-toggle', repo);
+        toggle.setAttribute('aria-pressed', 'false');
+        foot.appendChild(toggle);
+        li.appendChild(foot);
+        ul.appendChild(li);
+      }
+      return [head, ul];
+    }
+
     function selectAreaTab(tab) {
       const areaId = tab.getAttribute('data-area-id');
-      if (!areaId || !areaTablist) return;
+      if (!areaId || !areaTablist || !areaPanel) return;
       areaTablist.querySelectorAll('[role="tab"]').forEach((t) => {
         const active = t.getAttribute('data-area-id') === areaId;
         t.setAttribute('aria-selected', active ? 'true' : 'false');
         t.setAttribute('tabindex', active ? '0' : '-1');
         t.classList.toggle('is-active', active);
       });
-      document.querySelectorAll('.area-panel').forEach((panel) => {
-        panel.hidden = panel.id !== 'area-panel-' + areaId;
-      });
+      if (areaPanel.getAttribute('data-area-id') === areaId) return;
+
+      let nodes = areaCache.get(areaId);
+      if (!nodes) {
+        const area = getLazyAreas()[areaId];
+        if (!area) return;
+        nodes = buildAreaNodes(areaId, area);
+        areaCache.set(areaId, nodes);
+      }
+      areaPanel.setAttribute('data-area-id', areaId);
+      areaPanel.setAttribute('aria-labelledby', 'area-tab-' + areaId);
+      areaPanel.replaceChildren(...nodes);
+      document.dispatchEvent(new CustomEvent('mcpt-sync-panel', { detail: { panel: areaPanel } }));
     }
 
     if (areaTablist) {
@@ -541,8 +698,8 @@ const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/EC
   })();
 </script>
 
-<style>
-  .eyebrow {
+<style is:global>
+  .home-page .eyebrow {
     font-family: var(--font-mono);
     font-size: 0.75rem;
     letter-spacing: 0.08em;
@@ -550,28 +707,23 @@ const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/EC
     color: var(--color-text-muted);
     margin-bottom: 1.25rem;
   }
-
-  .hero .tagline {
+  .home-page .hero .tagline {
     max-width: 62ch;
   }
-
-  .home-section {
+  .home-page .home-section {
     margin: 0 0 4rem;
   }
-
-  .section-header {
+  .home-page .section-header {
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
     gap: 1rem;
     flex-wrap: wrap;
   }
-
-  .section-header .section-subheading {
+  .home-page .section-header .section-subheading {
     margin-bottom: 0;
   }
-
-  .see-all {
+  .home-page .see-all {
     display: inline-flex;
     align-items: center;
     min-height: 24px;
@@ -580,30 +732,25 @@ const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/EC
     color: var(--color-text-muted);
     white-space: nowrap;
   }
-
-  @media (max-width: 480px) {
-    .see-all {
+@media (max-width: 480px) {
+  .home-page .see-all {
       white-space: normal;
     }
   }
-
-  .see-all:hover {
+  .home-page .see-all:hover {
     color: var(--color-accent);
   }
-
-  .card-header-home {
+  .home-page .card-header-home {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
     gap: 0.5rem;
     margin-bottom: 0.5rem;
   }
-
-  .card-header-home h3 {
+  .home-page .card-header-home h3 {
     margin: 0;
   }
-
-  .card-footer-row {
+  .home-page .card-footer-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -612,8 +759,7 @@ const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/EC
     padding-top: 0.5rem;
     flex-wrap: wrap;
   }
-
-  .badge {
+  .home-page .badge {
     font-family: var(--font-mono);
     font-size: 0.625rem;
     padding: 0.125em 0.5em;
@@ -623,54 +769,46 @@ const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/EC
     white-space: nowrap;
     flex-shrink: 0;
   }
-
-  .badge-stable {
+  .home-page .badge-stable {
     color: var(--color-success);
     background: var(--color-success-subtle);
   }
-
-  .badge-beta {
+  .home-page .badge-beta {
     color: var(--color-attention-fg);
     background: var(--color-attention-subtle);
   }
-
-  .badge-experimental {
+  .home-page .badge-experimental {
     color: var(--color-danger-fg);
     background: var(--color-danger-subtle);
   }
-
-  .badge-version {
+  .home-page .badge-version {
     color: var(--color-text-muted);
     background: rgba(139, 148, 158, 0.12);
     text-transform: none;
   }
-
-  .sister-grid {
+  .home-page .sister-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  @media (max-width: 640px) {
-    .sister-grid {
+@media (max-width: 640px) {
+  .home-page .sister-grid {
       grid-template-columns: 1fr;
     }
   }
 
   /* Interactive Recent Releases */
-  .release-header-left {
+  .home-page .release-header-left {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
   }
-
-  .release-filter-group {
+  .home-page .release-filter-group {
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem;
     margin-top: 0.25rem;
   }
-
-  .rel-filter-btn,
-  .rel-expand-btn {
+  .home-page .rel-filter-btn,
+  .home-page .rel-expand-btn {
     display: inline-flex;
     align-items: center;
     min-height: 28px;
@@ -685,33 +823,28 @@ const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/EC
     cursor: pointer;
     transition: border-color 0.15s, color 0.15s, background 0.15s;
   }
-
-  .rel-filter-btn:hover,
-  .rel-expand-btn:hover {
+  .home-page .rel-filter-btn:hover,
+  .home-page .rel-expand-btn:hover {
     color: var(--color-text);
     border-color: var(--color-accent);
   }
-
-  .rel-filter-btn.is-active {
+  .home-page .rel-filter-btn.is-active {
     background: var(--color-accent);
     color: #0d1117;
     border-color: var(--color-accent);
   }
-
-  .release-header-actions {
+  .home-page .release-header-actions {
     display: flex;
     align-items: center;
     gap: 0.85rem;
   }
-
-  .release-grid {
+  .home-page .release-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
     gap: 0.65rem;
     margin-top: 1.25rem;
   }
-
-  .release-chip {
+  .home-page .release-chip {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -726,13 +859,11 @@ const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/EC
     text-decoration: none;
     transition: border-color 0.15s;
   }
-
-  .release-chip:hover {
+  .home-page .release-chip:hover {
     border-color: var(--color-accent);
     text-decoration: none;
   }
-
-  .release-chip-name {
+  .home-page .release-chip-name {
     font-size: 0.8125rem;
     font-weight: 600;
     color: var(--color-accent);
@@ -740,8 +871,7 @@ const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/EC
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-
-  .release-chip-tag {
+  .home-page .release-chip-tag {
     font-family: var(--font-mono);
     font-size: 0.6875rem;
     color: var(--color-text);
@@ -750,8 +880,7 @@ const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/EC
     border-radius: 3px;
     flex-shrink: 0;
   }
-
-  .release-chip-date {
+  .home-page .release-chip-date {
     font-family: var(--font-mono);
     font-size: 0.6875rem;
     color: var(--color-text-muted);
@@ -759,20 +888,18 @@ const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/EC
   }
 
   /* Interactive 8-Area Studio Explorer */
-  .area-explorer {
+  .home-page .area-explorer {
     margin-top: 1rem;
     display: flex;
     flex-direction: column;
     gap: 1rem;
   }
-
-  .area-tablist {
+  .home-page .area-tablist {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
   }
-
-  .area-tab-btn {
+  .home-page .area-tab-btn {
     display: inline-flex;
     align-items: center;
     min-height: 32px;
@@ -787,19 +914,16 @@ const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/EC
     cursor: pointer;
     transition: border-color 0.15s, color 0.15s, background 0.15s;
   }
-
-  .area-tab-btn:hover {
+  .home-page .area-tab-btn:hover {
     color: var(--color-text);
     border-color: var(--color-accent);
   }
-
-  .area-tab-btn.is-active {
+  .home-page .area-tab-btn.is-active {
     background: var(--color-accent-subtle);
     color: var(--color-accent-hover);
     border-color: var(--color-accent);
   }
-
-  .area-tab-count {
+  .home-page .area-tab-count {
     font-family: var(--font-mono);
     font-size: 0.6875rem;
     padding: 0.05rem 0.4rem;
@@ -808,13 +932,11 @@ const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/EC
     color: var(--color-text-muted);
     border: 1px solid var(--color-border);
   }
-
-  .area-tab-btn.is-active .area-tab-count {
+  .home-page .area-tab-btn.is-active .area-tab-count {
     color: var(--color-accent-hover);
     border-color: var(--color-accent-muted);
   }
-
-  .area-panel {
+  .home-page .area-panel {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
@@ -822,8 +944,7 @@ const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/EC
     min-width: 0;
     max-width: 100%;
   }
-
-  .area-panel-head {
+  .home-page .area-panel-head {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
@@ -831,21 +952,18 @@ const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/EC
     flex-wrap: wrap;
     margin-bottom: 1rem;
   }
-
-  .area-panel-head h3 {
+  .home-page .area-panel-head h3 {
     margin: 0 0 0.25rem;
     font-size: 1.125rem;
   }
-
-  .area-desc {
+  .home-page .area-desc {
     font-size: 0.875rem;
     color: var(--color-text-muted);
     line-height: 1.5;
     margin: 0;
     max-width: 66ch;
   }
-
-  .area-inline-grid {
+  .home-page .area-inline-grid {
     list-style: none;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr));
@@ -853,8 +971,7 @@ const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/EC
     padding: 0;
     margin: 0;
   }
-
-  .area-inline-item {
+  .home-page .area-inline-item {
     background: var(--color-bg);
     border: 1px solid var(--color-border);
     border-radius: 6px;
@@ -866,8 +983,7 @@ const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/EC
     min-width: 0;
     max-width: 100%;
   }
-
-  .area-inline-top {
+  .home-page .area-inline-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -875,23 +991,20 @@ const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/EC
     gap: 0.5rem;
     min-width: 0;
   }
-
-  .area-inline-title {
+  .home-page .area-inline-title {
     font-weight: 600;
     font-size: 0.9375rem;
     min-height: 24px;
     display: inline-flex;
     align-items: center;
   }
-
-  .area-inline-desc {
+  .home-page .area-inline-desc {
     font-size: 0.8125rem;
     color: var(--color-text-muted);
     line-height: 1.45;
     margin: 0;
   }
-
-  .area-inline-foot {
+  .home-page .area-inline-foot {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -901,8 +1014,7 @@ const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/EC
     border-top: 1px solid var(--color-border-muted);
     min-width: 0;
   }
-
-  .area-inline-cmd {
+  .home-page .area-inline-cmd {
     font-size: 0.6875rem;
     color: var(--color-text-muted);
     overflow: hidden;
@@ -911,35 +1023,29 @@ const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/EC
     max-width: 100%;
     min-width: 0;
   }
-
-  .area-inline-lang {
+  .home-page .area-inline-lang {
     font-family: var(--font-mono);
     font-size: 0.6875rem;
     color: var(--color-text-muted);
   }
-
-  .principles {
+  .home-page .principles {
     padding-top: 3rem;
     border-top: 1px solid var(--color-border);
   }
-
-  .principle-grid {
+  .home-page .principle-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
     gap: 2rem 2.5rem;
     margin-top: 1.5rem;
   }
-
-  .principle {
+  .home-page .principle {
     min-width: 0;
   }
-
-  .principle h3 {
+  .home-page .principle h3 {
     font-size: 1rem;
     margin-bottom: 0.5rem;
   }
-
-  .principle p {
+  .home-page .principle p {
     font-size: 0.9rem;
     color: var(--color-text-muted);
     line-height: 1.6;
