@@ -225,12 +225,13 @@ function getTierLabel(score: number): string {
         <p class="section-note">Attribution-tracked links for distribution channels.</p>
         <div class="links-table-wrap">
           <table class="links-table">
+            <caption class="visually-hidden">Attribution-tracked links for {tool.name}</caption>
             <thead>
               <tr>
-                <th>ID</th>
-                <th>Channel</th>
-                <th>Target</th>
-                <th>Campaign</th>
+                <th scope="col">ID</th>
+                <th scope="col">Channel</th>
+                <th scope="col">Target</th>
+                <th scope="col">Campaign</th>
               </tr>
             </thead>
             <tbody>
@@ -358,7 +359,7 @@ function getTierLabel(score: number): string {
   }
   .badge-stable { background: #23863622; color: #3fb950; }
   .badge-beta { background: #d2992222; color: #d29922; }
-  .badge-experimental { background: #f8514922; color: #f85149; }
+  .badge-experimental { background: #f8514922; color: #ff7b72; }
   .badge-kind { background: #58a6ff22; color: #58a6ff; }
 
   /* Sections */
@@ -432,9 +433,12 @@ function getTierLabel(score: number): string {
     font-size: 0.7rem;
   }
   .ev-badge a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
     background: #58a6ff22;
-    color: #58a6ff;
-    padding: 0.15rem 0.4rem;
+    color: #79c0ff;
+    padding: 0.15rem 0.45rem;
     border-radius: 3px;
     text-decoration: none;
   }
@@ -497,7 +501,7 @@ function getTierLabel(score: number): string {
   }
   .tier-green { background: #3fb95022; color: #3fb950; }
   .tier-yellow { background: #d2992222; color: #d29922; }
-  .tier-red { background: #f8514922; color: #f85149; }
+  .tier-red { background: #f8514922; color: #ff7b72; }
   .clearance-score {
     font-size: 0.9rem;
     font-variant-numeric: tabular-nums;
@@ -527,7 +531,8 @@ function getTierLabel(score: number): string {
   }
   .links-table a {
     color: var(--color-accent);
-    text-decoration: none;
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
   .links-table a:hover {
     text-decoration: underline;
@@ -594,8 +599,9 @@ function getTierLabel(score: number): string {
 
   /* Copy buttons */
   .claim-copy-btn {
-    font-size: 0.65rem;
-    padding: 0.15rem 0.4rem;
+    font-size: 0.7rem;
+    padding: 0.25rem 0.55rem;
+    min-height: 24px;
     border: 1px solid var(--color-border);
     border-radius: 3px;
     background: var(--color-surface);

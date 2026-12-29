@@ -64,7 +64,7 @@ function tierColor(t: string | null) {
   const colors: Record<string, string> = {
     GREEN: "#22c55e",
     YELLOW: "#eab308",
-    RED: "#ef4444",
+    RED: "#f87171",
   };
   return colors[t.toUpperCase()] || "#8b949e";
 }
@@ -166,7 +166,7 @@ function formatDate(dateStr: string | null) {
     </div>
 
     <div class="provenance">
-      <h3>Data Sources</h3>
+      <h2>Data Sources</h2>
       <ul>
         <li>Report: <code>public/lab/clearance/{slug}/report.html</code></li>
         <li>Index: <code>public/lab/clearance/{slug}/clearance-index.json</code></li>
@@ -197,7 +197,9 @@ function formatDate(dateStr: string | null) {
   }
 
   .back-link {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
     color: var(--color-link, #58a6ff);
     text-decoration: none;
     font-size: 0.9rem;
@@ -301,6 +303,9 @@ function formatDate(dateStr: string | null) {
   }
 
   .action-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
     font-size: 0.85rem;
     color: var(--color-link, #58a6ff);
     text-decoration: none;
@@ -331,7 +336,7 @@ function formatDate(dateStr: string | null) {
     font-size: 0.8rem;
   }
 
-  .provenance h3 {
+  .provenance h2 {
     font-size: 0.85rem;
     margin: 0 0 0.5rem;
     color: var(--color-text-muted, #8b949e);

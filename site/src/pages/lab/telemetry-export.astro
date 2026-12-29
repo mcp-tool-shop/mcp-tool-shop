@@ -23,8 +23,8 @@ import Base from '../../layouts/Base.astro';
         <span id="event-count">0</span> events buffered
       </div>
       <div class="actions">
-        <button id="download-btn" class="btn btn-primary">Download JSONL</button>
-        <button id="clear-btn" class="btn btn-danger">Clear Buffer</button>
+        <button type="button" id="download-btn" class="btn btn-primary">Download JSONL</button>
+        <button type="button" id="clear-btn" class="btn btn-danger">Clear Buffer</button>
       </div>
     </div>
 
@@ -44,11 +44,12 @@ import Base from '../../layouts/Base.astro';
       <h2>Recent Events (last 20)</h2>
       <div class="table-wrap">
         <table id="preview-table">
+          <caption class="visually-hidden">Recent buffered telemetry events</caption>
           <thead>
             <tr>
-              <th>Type</th>
-              <th>Timestamp</th>
-              <th>Payload</th>
+              <th scope="col">Type</th>
+              <th scope="col">Timestamp</th>
+              <th scope="col">Payload</th>
             </tr>
           </thead>
           <tbody id="preview-body">
@@ -198,8 +199,8 @@ import Base from '../../layouts/Base.astro';
     color: #fff;
   }
   .btn-primary:hover {
-    background: #2ea043;
-    border-color: #2ea043;
+    background: #196c2e;
+    border-color: #196c2e;
   }
   .btn-danger {
     color: #f85149;
@@ -228,8 +229,9 @@ import Base from '../../layouts/Base.astro';
     line-height: 1.7;
   }
   .instructions a {
-    color: #388bfd;
-    text-decoration: none;
+    color: var(--color-accent-fg, #58a6ff);
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
   .instructions a:hover {
     text-decoration: underline;

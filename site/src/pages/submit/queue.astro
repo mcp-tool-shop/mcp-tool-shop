@@ -270,8 +270,9 @@ function formatDate(iso: string | undefined) {
   .empty-state p { margin: 0.5rem 0; }
 
   .empty-state a {
-    color: #388bfd;
-    text-decoration: none;
+    color: var(--color-accent-fg, #58a6ff);
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 
   .empty-state a:hover { text-decoration: underline; }
@@ -292,6 +293,8 @@ function formatDate(iso: string | undefined) {
 
   .card-header {
     display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 0.4rem;
@@ -313,11 +316,12 @@ function formatDate(iso: string | undefined) {
     letter-spacing: 0.04em;
   }
 
-  .lane-promo { background: rgba(56, 139, 253, 0.15); color: #388bfd; }
+  .lane-promo { background: rgba(56, 139, 253, 0.15); color: #79c0ff; }
   .lane-experiment { background: rgba(210, 153, 34, 0.15); color: #d29922; }
 
   .card-meta {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.5rem;
     align-items: center;
     margin-bottom: 0.5rem;
@@ -371,6 +375,7 @@ function formatDate(iso: string | undefined) {
 
   .compact-row {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.75rem;
     align-items: center;
     padding: 0.5rem 0.75rem;
@@ -433,8 +438,9 @@ function formatDate(iso: string | undefined) {
   }
 
   .provenance a {
-    color: #388bfd;
-    text-decoration: none;
+    color: var(--color-accent-fg, #58a6ff);
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 
   .provenance a:hover { text-decoration: underline; }

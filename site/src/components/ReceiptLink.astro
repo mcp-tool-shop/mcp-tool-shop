@@ -33,10 +33,14 @@ const week = weekMatch ? weekMatch[1] : "";
 
 <style>
   .receipt-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
     font-family: monospace;
     font-size: 0.8rem;
     color: var(--color-accent-fg, #58a6ff);
-    text-decoration: none;
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 
   .receipt-link:hover {

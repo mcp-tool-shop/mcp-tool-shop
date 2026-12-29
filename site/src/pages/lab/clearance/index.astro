@@ -22,7 +22,7 @@ function tierColor(tier: string) {
   const colors: Record<string, string> = {
     GREEN: "#22c55e",
     YELLOW: "#eab308",
-    RED: "#ef4444",
+    RED: "#f87171",
   };
   return colors[tier?.toUpperCase()] || "#8b949e";
 }
@@ -72,13 +72,14 @@ function formatDate(dateStr: string) {
     ) : (
       <div class="table-wrap">
         <table>
+          <caption class="visually-hidden">Name clearance reports</caption>
           <thead>
             <tr>
-              <th>Name</th>
-              <th>Tier</th>
-              <th class="num-header">Score</th>
-              <th>Date</th>
-              <th>Report</th>
+              <th scope="col">Name</th>
+              <th scope="col">Tier</th>
+              <th scope="col" class="num-header">Score</th>
+              <th scope="col">Date</th>
+              <th scope="col">Report</th>
             </tr>
           </thead>
           <tbody>
@@ -110,7 +111,7 @@ function formatDate(dateStr: string) {
     )}
 
     <div class="provenance">
-      <h3>Data Sources</h3>
+      <h2>Data Sources</h2>
       <ul>
         <li>Reports: <code>public/lab/clearance/runs.json</code></li>
         <li>Generator: <code>coe check &lt;name&gt;</code></li>
@@ -224,6 +225,9 @@ function formatDate(dateStr: string) {
   }
 
   .report-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
     color: var(--color-link, #58a6ff);
     text-decoration: none;
     font-size: 0.85rem;
@@ -250,7 +254,7 @@ function formatDate(dateStr: string) {
     font-size: 0.8rem;
   }
 
-  .provenance h3 {
+  .provenance h2 {
     font-size: 0.85rem;
     margin: 0 0 0.5rem;
     color: var(--color-text-muted, #8b949e);

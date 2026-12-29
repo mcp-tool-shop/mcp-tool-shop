@@ -279,7 +279,7 @@ const screenshotSrc = safeHref(override.screenshot, { allowRelative: true });
   }
   .badge-stable { background: #23863622; color: #3fb950; }
   .badge-beta { background: #d2992222; color: #d29922; }
-  .badge-experimental { background: #f8514922; color: #f85149; }
+  .badge-experimental { background: #f8514922; color: #ff7b72; }
   .badge-kind { background: #58a6ff22; color: #58a6ff; }
 
   /* Sections */
@@ -341,9 +341,12 @@ const screenshotSrc = safeHref(override.screenshot, { allowRelative: true });
     font-size: 0.7rem;
   }
   .ev-badge a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
     background: #58a6ff22;
-    color: #58a6ff;
-    padding: 0.15rem 0.4rem;
+    color: #79c0ff;
+    padding: 0.15rem 0.45rem;
     border-radius: 3px;
     text-decoration: none;
   }

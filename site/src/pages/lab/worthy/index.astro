@@ -92,12 +92,13 @@ const notWorthyRepos = repoEntries.filter(([, e]) => !e.worthy).sort(([, a], [, 
             <h2>Worthy Repos</h2>
             <div class="table-wrap">
               <table>
+                <caption class="visually-hidden">Repositories meeting the worthy rubric</caption>
                 <thead>
                   <tr>
-                    <th>Repo</th>
-                    <th class="num-header">Score</th>
-                    <th>Assessed</th>
-                    <th>Reason</th>
+                    <th scope="col">Repo</th>
+                    <th scope="col" class="num-header">Score</th>
+                    <th scope="col">Assessed</th>
+                    <th scope="col">Reason</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -121,12 +122,13 @@ const notWorthyRepos = repoEntries.filter(([, e]) => !e.worthy).sort(([, a], [, 
             <h2>Not Worthy</h2>
             <div class="table-wrap">
               <table>
+                <caption class="visually-hidden">Repositories not yet meeting the worthy rubric</caption>
                 <thead>
                   <tr>
-                    <th>Repo</th>
-                    <th class="num-header">Score</th>
-                    <th class="num-header">Missing</th>
-                    <th>Scorecard</th>
+                    <th scope="col">Repo</th>
+                    <th scope="col" class="num-header">Score</th>
+                    <th scope="col" class="num-header">Missing</th>
+                    <th scope="col">Scorecard</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -147,7 +149,7 @@ const notWorthyRepos = repoEntries.filter(([, e]) => !e.worthy).sort(([, a], [, 
     )}
 
     <div class="provenance">
-      <h3>Data Sources</h3>
+      <h2>Data Sources</h2>
       <ul>
         <li>Rubric: <code>site/src/data/worthy.json</code></li>
         <li>Scorecards: <code>scripts/gen-worthy-scorecard.mjs</code></li>
@@ -298,8 +300,9 @@ const notWorthyRepos = repoEntries.filter(([, e]) => !e.worthy).sort(([, a], [, 
   }
 
   td a {
-    color: #388bfd;
-    text-decoration: none;
+    color: var(--color-accent-fg, #58a6ff);
+    text-decoration: underline;
+    text-underline-offset: 2px;
     font-size: 0.8rem;
   }
 
@@ -313,7 +316,7 @@ const notWorthyRepos = repoEntries.filter(([, e]) => !e.worthy).sort(([, a], [, 
     font-size: 0.8rem;
   }
 
-  .provenance h3 {
+  .provenance h2 {
     font-size: 0.85rem;
     margin: 0 0 0.5rem;
     color: var(--color-text-muted, #8b949e);

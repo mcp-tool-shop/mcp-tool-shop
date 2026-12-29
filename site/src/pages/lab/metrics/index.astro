@@ -119,13 +119,14 @@ const frictionEntries: Array<{slug: string; score: number}> = Object.entries(rec
           <h2>Verification Funnel</h2>
           <div class="table-wrap">
             <table>
+              <caption class="visually-hidden">Verification funnel events by week</caption>
               <thead>
                 <tr>
-                  <th>Week</th>
-                  <th>copy_proof_link</th>
-                  <th>copy_bundle</th>
-                  <th>copy_verify_cmd</th>
-                  <th>Rate</th>
+                  <th scope="col">Week</th>
+                  <th scope="col">copy_proof_link</th>
+                  <th scope="col">copy_bundle</th>
+                  <th scope="col">copy_verify_cmd</th>
+                  <th scope="col">Rate</th>
                 </tr>
               </thead>
               <tbody>
@@ -149,13 +150,14 @@ const frictionEntries: Array<{slug: string; score: number}> = Object.entries(rec
             <h2>Proof Engagement (Top 10)</h2>
             <div class="table-wrap">
               <table>
+                <caption class="visually-hidden">Top 10 tools by proof engagement</caption>
                 <thead>
                   <tr>
-                    <th>Tool</th>
-                    <th>Bullets</th>
-                    <th>Claims</th>
-                    <th>Evidence</th>
-                    <th>Total</th>
+                    <th scope="col">Tool</th>
+                    <th scope="col">Bullets</th>
+                    <th scope="col">Claims</th>
+                    <th scope="col">Evidence</th>
+                    <th scope="col">Total</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -239,10 +241,11 @@ const frictionEntries: Array<{slug: string; score: number}> = Object.entries(rec
             <p class="section-desc">copy_bundle + copy_verify_cmd + click_receipt_link per week.</p>
             <div class="table-wrap">
               <table>
+                <caption class="visually-hidden">Trust interaction score by week</caption>
                 <thead>
                   <tr>
-                    <th>Week</th>
-                    <th>Score</th>
+                    <th scope="col">Week</th>
+                    <th scope="col">Score</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -265,10 +268,11 @@ const frictionEntries: Array<{slug: string; score: number}> = Object.entries(rec
             <p class="section-desc">click_evidence_link + copy_proof_bullets per tool.</p>
             <div class="table-wrap">
               <table>
+                <caption class="visually-hidden">Proof engagement score by tool</caption>
                 <thead>
                   <tr>
-                    <th>Tool</th>
-                    <th>Engagement Score</th>
+                    <th scope="col">Tool</th>
+                    <th scope="col">Engagement Score</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -290,10 +294,11 @@ const frictionEntries: Array<{slug: string; score: number}> = Object.entries(rec
             <p class="section-desc">Lint warnings + needs-info penalty + stuck penalty per submission.</p>
             <div class="table-wrap">
               <table>
+                <caption class="visually-hidden">Submission friction score by tool</caption>
                 <thead>
                   <tr>
-                    <th>Submission</th>
-                    <th>Friction Score</th>
+                    <th scope="col">Submission</th>
+                    <th scope="col">Friction Score</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -371,8 +376,9 @@ const frictionEntries: Array<{slug: string; score: number}> = Object.entries(rec
     margin: 0.25rem 0;
   }
   .summary-banner.empty a {
-    color: #388bfd;
-    text-decoration: none;
+    color: var(--color-accent-fg, #58a6ff);
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
   .summary-banner.empty a:hover {
     text-decoration: underline;

@@ -32,7 +32,7 @@ const displayPills = pills.slice(0, 3);
 <div class="proof-pills">
     {displayPills.map(pill => (
         <span class={`proof-pill pill-${pill.type}`} title={pill.label}>
-            <span class="pill-icon">{pill.icon}</span>
+            <span class="pill-icon" aria-hidden="true">{pill.icon}</span>
             <span class="pill-label">{pill.label}</span>
         </span>
     ))}

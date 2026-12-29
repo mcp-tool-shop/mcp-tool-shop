@@ -132,6 +132,7 @@ const description = `Tools spotlighted during the week of ${week}.`;
                     <a href={links.snippets}>Snippets</a>
                   )}
                   <button
+                    type="button"
                     class="copy-btn"
                     data-url={`${Astro.site || ""}proof/${item.slug}/`}
                     title="Copy proof link"
@@ -165,10 +166,11 @@ const description = `Tools spotlighted during the week of ${week}.`;
         {verifyInputs.length > 0 && (
           <div class="verify-inputs-table">
             <table>
+              <caption class="visually-hidden">Hashed verification input files for {week}</caption>
               <thead>
                 <tr>
-                  <th>Input file</th>
-                  <th>SHA-256</th>
+                  <th scope="col">Input file</th>
+                  <th scope="col">SHA-256</th>
                 </tr>
               </thead>
               <tbody>
@@ -185,6 +187,7 @@ const description = `Tools spotlighted during the week of ${week}.`;
 
         <div class="verify-actions">
           <button
+            type="button"
             class="verify-copy-btn"
             id="copy-bundle-btn"
             data-week={week}
@@ -196,6 +199,7 @@ const description = `Tools spotlighted during the week of ${week}.`;
             Copy Verification Bundle
           </button>
           <button
+            type="button"
             class="verify-copy-btn"
             id="copy-verify-cmd-btn"
             data-commit={commitSha || ""}
@@ -353,7 +357,7 @@ const description = `Tools spotlighted during the week of ${week}.`;
     letter-spacing: 0.04em;
   }
 
-  .type-own { background: rgba(56, 139, 253, 0.15); color: #388bfd; }
+  .type-own { background: rgba(56, 139, 253, 0.15); color: #79c0ff; }
   .type-partner { background: rgba(210, 153, 34, 0.15); color: #d29922; }
   .type-cross { background: rgba(63, 185, 80, 0.15); color: #3fb950; }
 
@@ -417,11 +421,12 @@ const description = `Tools spotlighted during the week of ${week}.`;
   .tool-actions a:hover { text-decoration: underline; }
 
   .copy-btn {
-    padding: 0.25rem 0.6rem;
+    padding: 0.3rem 0.65rem;
+    min-height: 28px;
     background: rgba(110, 118, 129, 0.2);
     border: 1px solid var(--color-border, #30363d);
     border-radius: 4px;
-    color: var(--color-text-muted, #8b949e);
+    color: var(--color-text, #e6edf3);
     font-size: 0.75rem;
     cursor: pointer;
   }
@@ -506,10 +511,11 @@ const description = `Tools spotlighted during the week of ${week}.`;
 
   .verify-copy-btn {
     padding: 0.4rem 0.8rem;
-    background: rgba(56, 139, 253, 0.1);
-    border: 1px solid rgba(56, 139, 253, 0.3);
+    min-height: 32px;
+    background: rgba(56, 139, 253, 0.12);
+    border: 1px solid rgba(56, 139, 253, 0.35);
     border-radius: 4px;
-    color: #388bfd;
+    color: #79c0ff;
     font-size: 0.8rem;
     font-weight: 600;
     cursor: pointer;

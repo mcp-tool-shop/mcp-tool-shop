@@ -98,17 +98,18 @@ function slugLabel(entry: any): string {
         <h2>Current Queue</h2>
         <div class="table-wrap">
           <table>
+            <caption class="visually-hidden">Current spotlight queue details</caption>
             <tbody>
               <tr>
-                <td>Week</td>
+                <th scope="row">Week</th>
                 <td class="mono">{calendar.currentWeek?.week || "N/A"}</td>
               </tr>
               <tr>
-                <td>Promotion type</td>
+                <th scope="row">Promotion type</th>
                 <td class="mono">{calendar.currentWeek?.promotionType || "own"}</td>
               </tr>
               <tr>
-                <td>Slugs</td>
+                <th scope="row">Slugs</th>
                 <td class="mono">
                   {calendar.currentWeek?.slugs?.length > 0
                     ? calendar.currentWeek.slugs.map((s: any) => slugLabel(s)).join(", ")
@@ -116,7 +117,7 @@ function slugLabel(entry: any): string {
                 </td>
               </tr>
               <tr>
-                <td>Notes</td>
+                <th scope="row">Notes</th>
                 <td>{calendar.currentWeek?.notes || "(none)"}</td>
               </tr>
             </tbody>
@@ -128,12 +129,13 @@ function slugLabel(entry: any): string {
             <h3>Campaign</h3>
             <div class="table-wrap">
               <table>
+                <caption class="visually-hidden">Active campaign details</caption>
                 <tbody>
-                  <tr><td>ID</td><td class="mono">{calendar.currentWeek.campaign.id}</td></tr>
-                  <tr><td>Goal</td><td>{calendar.currentWeek.campaign.goal || "N/A"}</td></tr>
+                  <tr><th scope="row">ID</th><td class="mono">{calendar.currentWeek.campaign.id}</td></tr>
+                  <tr><th scope="row">Goal</th><td>{calendar.currentWeek.campaign.goal || "N/A"}</td></tr>
                   {calendar.currentWeek.campaign.period && (
                     <tr>
-                      <td>Period</td>
+                      <th scope="row">Period</th>
                       <td class="mono">
                         {calendar.currentWeek.campaign.period.start} &mdash; {calendar.currentWeek.campaign.period.end}
                       </td>
@@ -159,27 +161,28 @@ function slugLabel(entry: any): string {
             <h2>Last Run</h2>
             <div class="table-wrap">
               <table>
+                <caption class="visually-hidden">Last promotion pipeline run summary</caption>
                 <tbody>
                   <tr>
-                    <td>Run ID</td>
+                    <th scope="row">Run ID</th>
                     <td class="mono">{calendar.lastRun.runId}</td>
                   </tr>
                   <tr>
-                    <td>Date</td>
+                    <th scope="row">Date</th>
                     <td class="mono">{formatDate(calendar.lastRun.date)}</td>
                   </tr>
                   <tr>
-                    <td>Batch OK</td>
+                    <th scope="row">Batch OK</th>
                     <td class={calendar.lastRun.batchOk ? "status-ok" : "status-fail"}>
                       {calendar.lastRun.batchOk ? "Yes" : "No"}
                     </td>
                   </tr>
                   <tr>
-                    <td>Slug count</td>
+                    <th scope="row">Slug count</th>
                     <td class="mono num">{calendar.lastRun.slugCount}</td>
                   </tr>
                   <tr>
-                    <td>Cache hit rate</td>
+                    <th scope="row">Cache hit rate</th>
                     <td class="mono num">{Math.round((calendar.lastRun.cacheHitRate || 0) * 100)}%</td>
                   </tr>
                 </tbody>
@@ -192,17 +195,18 @@ function slugLabel(entry: any): string {
         <h2>Stats</h2>
         <div class="table-wrap">
           <table>
+            <caption class="visually-hidden">Promotion pipeline lifetime statistics</caption>
             <tbody>
               <tr>
-                <td>Total pipeline runs</td>
+                <th scope="row">Total pipeline runs</th>
                 <td class="mono num">{calendar.stats?.totalRuns || 0}</td>
               </tr>
               <tr>
-                <td>Runs with promoted slugs</td>
+                <th scope="row">Runs with promoted slugs</th>
                 <td class="mono num">{calendar.stats?.totalPromoted || 0}</td>
               </tr>
               <tr>
-                <td>Last promotion date</td>
+                <th scope="row">Last promotion date</th>
                 <td class="mono">{formatDate(calendar.stats?.lastPromotionDate)}</td>
               </tr>
             </tbody>
@@ -300,7 +304,8 @@ function slugLabel(entry: any): string {
 
   .summary-banner {
     display: flex;
-    gap: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem 1.5rem;
     margin-bottom: 1rem;
     padding: 1rem;
     background: var(--color-surface, #161b22);
@@ -399,6 +404,14 @@ function slugLabel(entry: any): string {
     font-size: 0.85rem;
   }
 
+  th[scope="row"] {
+    text-align: left;
+    padding: 0.5rem;
+    border-bottom: 1px solid var(--color-border, #30363d);
+    color: var(--color-text, #e6edf3);
+    font-weight: 400;
+  }
+
   td {
     padding: 0.5rem;
     border-bottom: 1px solid var(--color-border, #30363d);
@@ -420,7 +433,7 @@ function slugLabel(entry: any): string {
   .channel-badge {
     display: inline-block;
     background: rgba(56, 139, 253, 0.15);
-    color: #388bfd;
+    color: #79c0ff;
     font-size: 0.8rem;
     font-weight: 500;
     padding: 0.25rem 0.75rem;
@@ -431,7 +444,7 @@ function slugLabel(entry: any): string {
   .channel-badge-sm {
     display: inline-block;
     background: rgba(56, 139, 253, 0.1);
-    color: #388bfd;
+    color: #79c0ff;
     font-size: 0.7rem;
     padding: 0.15rem 0.5rem;
     border-radius: 8px;

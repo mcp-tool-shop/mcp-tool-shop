@@ -22,7 +22,7 @@ const lastRun = new Date(scoreboardData.generatedAt).toLocaleString();
 ---
 
 <Layout title="Tool Audit Scoreboard">
-  <main class="dashboard">
+  <div class="dashboard">
     <header class="dashboard-header">
       <div class="title-block">
         <h1>Tool Audit Scoreboard</h1>
@@ -49,14 +49,15 @@ const lastRun = new Date(scoreboardData.generatedAt).toLocaleString();
     </header>
     
     <div class="controls">
-       <input type="text" id="search" placeholder="Search tools..." class="search-input">
-        <div class="filter-chips">
-            <button class="chip active" data-filter="all">All</button>
-            <button class="chip success" data-filter="Stable">Stable</button>
-            <button class="chip neutral" data-filter="Prototype">Prototype</button>
-            <button class="chip warning" data-filter="Needs Work">Needs Work</button>
-            <button class="chip critical" data-filter="Deprecated">Deprecated</button>
-        </div>
+      <label for="search" class="visually-hidden">Search tools</label>
+      <input type="text" id="search" placeholder="Search tools..." class="search-input">
+      <div class="filter-chips" role="group" aria-label="Filter tools by label">
+        <button type="button" class="chip active" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="chip success" data-filter="Stable" aria-pressed="false">Stable</button>
+        <button type="button" class="chip neutral" data-filter="Prototype" aria-pressed="false">Prototype</button>
+        <button type="button" class="chip warning" data-filter="Needs Work" aria-pressed="false">Needs Work</button>
+        <button type="button" class="chip critical" data-filter="Deprecated" aria-pressed="false">Deprecated</button>
+      </div>
     </div>
 
     <div class="audit-table">
@@ -103,7 +104,7 @@ const lastRun = new Date(scoreboardData.generatedAt).toLocaleString();
         </div>
     </div>
 
-  </main>
+  </div>
 </Layout>
 
 <script>
@@ -139,9 +140,14 @@ const lastRun = new Date(scoreboardData.generatedAt).toLocaleString();
 
   filters.forEach(btn => {
     btn.addEventListener('click', (e) => {
-      filters.forEach(b => b.classList.remove('active'));
-      (e.target as HTMLElement).classList.add('active');
-      currentFilter = (e.target as HTMLElement).dataset.filter || 'all';
+      const target = e.currentTarget as HTMLButtonElement;
+      filters.forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      target.classList.add('active');
+      target.setAttribute('aria-pressed', 'true');
+      currentFilter = target.dataset.filter || 'all';
       render();
     });
   });
@@ -153,22 +159,20 @@ const lastRun = new Date(scoreboardData.generatedAt).toLocaleString();
 </script>
 
 <style>
-  :root {
+  .dashboard {
     --c-success: #10b981;
     --c-warning: #f59e0b;
-    --c-critical: #ef4444;
+    --c-critical: #f87171;
     --c-neutral: #94a3b8;
-    
+
     /* Dark mode palette */
     --c-bg: #0f172a;
-    --c-card: #1e293b; 
+    --c-card: #1e293b;
     --c-text: #f8fafc;
     --c-text-muted: #94a3b8;
     --c-border: #334155;
     --c-input-bg: #0f172a;
-  }
 
-  .dashboard {
     max-width: 1200px;
     margin: 0 auto;
     padding: 2rem;
@@ -189,11 +193,11 @@ const lastRun = new Date(scoreboardData.generatedAt).toLocaleString();
   .meta { color: var(--c-text-muted); font-size: 0.9rem; margin: 0; }
 
   /* Stats */
-  .stats-strip { display: flex; gap: 1rem; }
+  .stats-strip { display: flex; flex-wrap: wrap; gap: 0.75rem; max-width: 100%; }
   .stat-pill {
-    display: flex; flex-direction: column; 
+    display: flex; flex-direction: column;
     background: var(--c-card); border: 1px solid var(--c-border);
-    padding: 0.5rem 1rem; border-radius: 8px; min-width: 100px;
+    padding: 0.5rem 1rem; border-radius: 8px; min-width: 96px; flex: 1 1 96px;
   }
   .stat-pill .label { font-size: 0.75rem; text-transform: uppercase; font-weight: 600; color: var(--c-text-muted); }
   .stat-pill .value { font-size: 1.5rem; font-weight: 700; }
@@ -203,35 +207,39 @@ const lastRun = new Date(scoreboardData.generatedAt).toLocaleString();
   .stat-pill.neutral .value { color: var(--c-neutral); }
 
   /* Controls */
-   .controls { display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .controls { display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
   .search-input {
     padding: 0.5rem 1rem;
     background: var(--c-input-bg);
     border: 1px solid var(--c-border);
     color: var(--c-text);
     border-radius: 6px;
-    min-width: 250px;
+    min-width: 0;
+    width: 100%;
+    max-width: 300px;
+    min-height: 36px;
   }
-  .filter-chips { display: flex; gap: 0.5rem; }
+  .filter-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .chip {
     background: transparent; border: 1px solid var(--c-border);
-    padding: 0.4rem 0.8rem; border-radius: 20px;
+    padding: 0.4rem 0.8rem; border-radius: 20px; min-height: 28px;
     font-size: 0.85rem; font-weight: 500; cursor: pointer;
     color: var(--c-text-muted); transition: all 0.2s;
   }
   .chip:hover { background: var(--c-border); color: var(--c-text); }
   .chip.active { background: var(--c-text); color: var(--c-bg); border-color: var(--c-text); }
-  .chip.active[data-filter="Stable"] { background: var(--c-success); border-color: var(--c-success); color: black; }
-  .chip.active[data-filter="Prototype"] { background: var(--c-neutral); border-color: var(--c-neutral); color: white; }
-  .chip.active[data-filter="Needs Work"] { background: var(--c-warning); border-color: var(--c-warning); color: black; }
-  .chip.active[data-filter="Deprecated"] { background: var(--c-critical); border-color: var(--c-critical); color: white; }
+  .chip.active[data-filter="Stable"] { background: var(--c-success); border-color: var(--c-success); color: #0f172a; }
+  .chip.active[data-filter="Prototype"] { background: var(--c-neutral); border-color: var(--c-neutral); color: #0f172a; }
+  .chip.active[data-filter="Needs Work"] { background: var(--c-warning); border-color: var(--c-warning); color: #0f172a; }
+  .chip.active[data-filter="Deprecated"] { background: #b91c1c; border-color: #b91c1c; color: #ffffff; }
 
   /* Table */
   .audit-table {
     background: var(--c-card);
     border: 1px solid var(--c-border);
     border-radius: 8px;
-    overflow: hidden;
+    overflow-x: auto;
+    max-width: 100%;
   }
   .table-header {
     display: grid;
@@ -243,6 +251,7 @@ const lastRun = new Date(scoreboardData.generatedAt).toLocaleString();
     color: var(--c-text-muted);
     text-transform: uppercase;
     font-size: 0.85rem;
+    gap: 1rem;
   }
   .table-row {
     display: grid;
@@ -252,11 +261,12 @@ const lastRun = new Date(scoreboardData.generatedAt).toLocaleString();
     align-items: flex-start;
     gap: 1rem;
   }
+  .table-row > * { min-width: 0; overflow-wrap: anywhere; }
   .table-row:last-child { border-bottom: none; }
   .table-row:hover { background: rgba(255,255,255,0.03); }
 
   .col-name strong { color: var(--c-text); font-size: 1rem; }
-  
+
   .badge {
     display: inline-block; padding: 2px 8px; border-radius: 4px;
     font-size: 0.75rem; font-weight: 700;
@@ -268,7 +278,15 @@ const lastRun = new Date(scoreboardData.generatedAt).toLocaleString();
 
   .issue-list { margin: 0; padding-left: 1.2rem; font-size: 0.85rem; color: var(--c-text-muted); }
   .text-muted { color: var(--c-text-muted); font-size: 0.85rem; font-style: italic; }
-  
+
   .empty-state { padding: 3rem; text-align: center; color: var(--c-text-muted); }
   .hidden { display: none; }
+
+  @media (max-width: 768px) {
+    .dashboard { padding: 1rem 0; }
+    .table-header { display: none; }
+    .table-row { grid-template-columns: 1fr; gap: 0.5rem; padding: 1rem; }
+    .controls { flex-direction: column; }
+    .search-input { max-width: 100%; }
+  }
 </style>
