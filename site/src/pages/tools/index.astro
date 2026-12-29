@@ -155,8 +155,6 @@ const indexJson = JSON.stringify(indexData).replace(/</g, '\\u003c');
                 <code
                   class="install-line"
                   tabindex="0"
-                  role="region"
-                  aria-label={`Install command for ${project.name}`}
                 >{project.install}</code>
                 <button
                   type="button"
@@ -221,7 +219,7 @@ const indexJson = JSON.stringify(indexData).replace(/</g, '\\u003c');
     width: 100%;
     padding: 0.5rem 4rem 0.5rem 0.75rem;
     background: var(--color-surface);
-    border: 1px solid var(--color-border);
+    border: 1px solid var(--color-border-interactive);
     border-radius: var(--radius);
     color: var(--color-text);
     font-size: 0.875rem;

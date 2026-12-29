@@ -223,7 +223,7 @@ function getTierLabel(score: number): string {
       <section class="section">
         <h2>Tracked Links</h2>
         <p class="section-note">Attribution-tracked links for distribution channels.</p>
-        <div class="links-table-wrap">
+        <div class="links-table-wrap" tabindex="0">
           <table class="links-table">
             <caption class="visually-hidden">Attribution-tracked links for {tool.name}</caption>
             <thead>
@@ -283,12 +283,19 @@ function getTierLabel(score: number): string {
         <p class="lock-hash">MarketIR lock: {snapshot.lockSha256?.slice(0, 12)}</p>
       )}
     </footer>
+    <p class="visually-hidden" id="proof-copy-status" role="status" aria-live="polite"></p>
   </div>
 
   <script>
     import { trackEvent } from '../../lib/tracker';
 
     const slug = window.location.pathname.split('/proof/')[1]?.replace(/\/$/, '') || '';
+    const statusEl = document.getElementById('proof-copy-status');
+    const announce = (msg: string) => {
+      if (!statusEl) return;
+      statusEl.textContent = '';
+      requestAnimationFrame(() => { statusEl.textContent = msg; });
+    };
 
     // Copy all proof bullets
     document.getElementById('copy-proof-bullets')?.addEventListener('click', async function() {
@@ -298,8 +305,13 @@ function getTierLabel(score: number): string {
         await navigator.clipboard.writeText(text);
         trackEvent('copy_proof_bullets', { slug });
         this.textContent = 'Copied!';
+        announce('Copied all proof bullets to clipboard.');
         setTimeout(() => { this.textContent = 'Copy All'; }, 1500);
-      } catch { this.textContent = 'Failed'; setTimeout(() => { this.textContent = 'Copy All'; }, 1500); }
+      } catch {
+        this.textContent = 'Failed';
+        announce('Could not copy proof bullets.');
+        setTimeout(() => { this.textContent = 'Copy All'; }, 1500);
+      }
     });
 
     // Copy individual claims
@@ -312,8 +324,13 @@ function getTierLabel(score: number): string {
           await navigator.clipboard.writeText(text);
           trackEvent('copy_claim', { slug, claimIndex: idx });
           this.textContent = 'Copied!';
+          announce('Copied claim to clipboard.');
           setTimeout(() => { this.textContent = 'Copy'; }, 1500);
-        } catch { this.textContent = 'Failed'; setTimeout(() => { this.textContent = 'Copy'; }, 1500); }
+        } catch {
+          this.textContent = 'Failed';
+          announce('Could not copy claim.');
+          setTimeout(() => { this.textContent = 'Copy'; }, 1500);
+        }
       });
     });
   </script>

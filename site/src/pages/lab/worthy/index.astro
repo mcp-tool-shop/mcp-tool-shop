@@ -90,7 +90,7 @@ const notWorthyRepos = repoEntries.filter(([, e]) => !e.worthy).sort(([, a], [, 
         {worthyRepos.length > 0 && (
           <>
             <h2>Worthy Repos</h2>
-            <div class="table-wrap">
+            <div class="table-wrap" tabindex="0">
               <table>
                 <caption class="visually-hidden">Repositories meeting the worthy rubric</caption>
                 <thead>
@@ -120,7 +120,7 @@ const notWorthyRepos = repoEntries.filter(([, e]) => !e.worthy).sort(([, a], [, 
         {notWorthyRepos.length > 0 && (
           <>
             <h2>Not Worthy</h2>
-            <div class="table-wrap">
+            <div class="table-wrap" tabindex="0">
               <table>
                 <caption class="visually-hidden">Repositories not yet meeting the worthy rubric</caption>
                 <thead>

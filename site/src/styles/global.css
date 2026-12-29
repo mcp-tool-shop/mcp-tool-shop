@@ -390,7 +390,7 @@ main {
 .btn-secondary {
   background: transparent;
   color: var(--color-text);
-  border-color: var(--color-border);
+  border-color: var(--color-border-interactive);
 }
 
 .btn-secondary:hover {

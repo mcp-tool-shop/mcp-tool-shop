@@ -236,7 +236,7 @@ describe('SC 1.4.13: GlossaryTerm hoverable, dismissible, unique IDs', () => {
 });
 
 describe('SC 1.1.1, 2.2.2, 4.1.3 & Perf: pulse.astro force graph', () => {
-  it('uses Map / pre-resolved node refs, zero nodes.find in script, Pause/Play, reduced motion, auto-pause, and canvas role=img', () => {
+  it('uses Map / pre-resolved node refs, zero nodes.find in script, Pause/Play, reduced motion, auto-pause, and interactive canvas controls', () => {
     const src = readSrc('pages/pulse.astro');
     const lower = src.toLowerCase();
     const openIdx = lower.indexOf('<script');
@@ -252,7 +252,7 @@ describe('SC 1.1.1, 2.2.2, 4.1.3 & Perf: pulse.astro force graph', () => {
     assert.match(script, /maxDelta\s*<\s*0\.05/);
     assert.match(script, /cancelAnimationFrame/);
     assert.match(src, /id="pulse-toggle-anim"[^>]*aria-pressed="false"/);
-    assert.match(src, /<canvas[\s\S]*?role="img"[\s\S]*?aria-label=/);
+    assert.match(src, /<canvas[\s\S]*?tabindex="0"[\s\S]*?role="application"[\s\S]*?aria-label=/);
   });
 });
 

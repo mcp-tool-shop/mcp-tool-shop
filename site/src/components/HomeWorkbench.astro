@@ -137,7 +137,7 @@ const payload = JSON.stringify({
               <div class="wb-card-bottom">
                 {tool.install ? (
                   <div class="install-bar wb-install-bar">
-                    <code class="install-line" tabindex="0" role="region" aria-label={`Install command for ${tool.name}`}>{tool.install}</code>
+                    <code class="install-line" tabindex="0">{tool.install}</code>
                     <button
                       type="button"
                       class="install-copy-btn"
@@ -253,7 +253,7 @@ const payload = JSON.stringify({
         </div>
 
         <!-- Honest Notice Banner (e.g. CLI tools excluded or empty stack) -->
-        <div class="wb-notice" id="wb-notice" hidden={initialMcp.skippedNonMcp.length === 0 && initialMcp.mcpCount > 0}>
+        <div class="wb-notice" id="wb-notice" role="status" aria-live="polite" hidden={initialMcp.skippedNonMcp.length === 0 && initialMcp.mcpCount > 0}>
           {initialMcp.mcpCount === 0
             ? 'No MCP servers selected yet. Add an MCP server or switch to Install Script.'
             : initialMcp.skippedNonMcp.length > 0
@@ -449,8 +449,6 @@ const payload = JSON.stringify({
         const bar = makeEl('div', 'install-bar wb-install-bar');
         const cmd = makeEl('code', 'install-line', tool.install);
         cmd.setAttribute('tabindex', '0');
-        cmd.setAttribute('role', 'region');
-        cmd.setAttribute('aria-label', `Install command for ${tool.name}`);
         bar.appendChild(cmd);
         const copyBtn = makeEl('button', 'install-copy-btn', 'Copy');
         copyBtn.type = 'button';
@@ -494,6 +492,7 @@ const payload = JSON.stringify({
     function renderPathGrid() {
       const path = paths.find((p) => p.id === state.activePathId) || paths[0];
       if (!path || !gridEl) return;
+      const focusWasInGrid = gridEl.contains(document.activeElement);
       const tools = path.starters.map((r) => toolsByRepo[r]).filter(Boolean);
       gridEl.replaceChildren(...tools.map(renderToolCard));
       gridEl.setAttribute('aria-labelledby', `wb-path-tab-${path.id}`);
@@ -507,6 +506,11 @@ const payload = JSON.stringify({
         tab.setAttribute('tabindex', active ? '0' : '-1');
         tab.classList.toggle('is-active', active);
       });
+
+      if (focusWasInGrid) {
+        const activeTab = document.querySelector('#wb-path-tabs [role="tab"][aria-selected="true"]');
+        if (activeTab instanceof HTMLElement) activeTab.focus();
+      }
     }
 
     function syncAllStackButtons() {
@@ -523,6 +527,14 @@ const payload = JSON.stringify({
     function renderStackWorkbench() {
       const selectedTools = state.stack.map((r) => toolsByRepo[r]).filter(Boolean);
       const count = selectedTools.length;
+
+      // Track keyboard focus before DOM replacement / button disabling
+      const activeEl = document.activeElement;
+      const chipRemoveButtons = chipTrayEl ? Array.from(chipTrayEl.querySelectorAll('.wb-chip-remove')) : [];
+      const focusedChipIdx = activeEl instanceof HTMLElement ? chipRemoveButtons.indexOf(activeEl) : -1;
+      const focusedClear = activeEl === clearBtn;
+      const focusedCopyOutput = activeEl === copyOutputBtn;
+      const focusedCopyShare = activeEl === copyShareBtn;
 
       if (countEl) countEl.textContent = String(count);
       if (mobileCount) mobileCount.textContent = String(count);
@@ -605,6 +617,29 @@ const payload = JSON.stringify({
       }
 
       syncAllStackButtons();
+
+      // Restore focus cleanly if the active control was replaced or disabled
+      const focusFallback = () => {
+        const activeTab = document.querySelector('#wb-output-tabs [role="tab"][aria-selected="true"]');
+        if (loadPathBtn instanceof HTMLElement && !loadPathBtn.disabled) loadPathBtn.focus();
+        else if (activeTab instanceof HTMLElement) activeTab.focus();
+      };
+      if (focusedChipIdx !== -1 && chipTrayEl) {
+        const remaining = Array.from(chipTrayEl.querySelectorAll('.wb-chip-remove'));
+        if (remaining.length > 0) {
+          const nextIdx = Math.min(focusedChipIdx, remaining.length - 1);
+          if (remaining[nextIdx] instanceof HTMLElement) remaining[nextIdx].focus();
+        } else {
+          focusFallback();
+        }
+      } else if (focusedClear && clearBtn?.disabled) {
+        focusFallback();
+      } else if (focusedCopyOutput && copyOutputBtn?.disabled) {
+        const activeTab = document.querySelector('#wb-output-tabs [role="tab"][aria-selected="true"]');
+        if (activeTab instanceof HTMLElement) activeTab.focus();
+      } else if (focusedCopyShare && copyShareBtn?.disabled) {
+        focusFallback();
+      }
     }
 
     function toggleRepoInStack(repo) {

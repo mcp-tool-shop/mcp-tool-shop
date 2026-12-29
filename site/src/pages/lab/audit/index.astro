@@ -60,7 +60,7 @@ const lastRun = new Date(scoreboardData.generatedAt).toLocaleString();
       </div>
     </div>
 
-    <div class="audit-table">
+    <div class="audit-table" tabindex="0">
         <div class="table-header">
             <span>Tool / Repo</span>
             <span>Label</span>
@@ -171,6 +171,7 @@ const lastRun = new Date(scoreboardData.generatedAt).toLocaleString();
     --c-text: #f8fafc;
     --c-text-muted: #94a3b8;
     --c-border: #334155;
+    --c-border-interactive: var(--color-border-interactive, #768390);
     --c-input-bg: #0f172a;
 
     max-width: 1200px;
@@ -211,7 +212,7 @@ const lastRun = new Date(scoreboardData.generatedAt).toLocaleString();
   .search-input {
     padding: 0.5rem 1rem;
     background: var(--c-input-bg);
-    border: 1px solid var(--c-border);
+    border: 1px solid var(--c-border-interactive);
     color: var(--c-text);
     border-radius: 6px;
     min-width: 0;
@@ -221,7 +222,7 @@ const lastRun = new Date(scoreboardData.generatedAt).toLocaleString();
   }
   .filter-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .chip {
-    background: transparent; border: 1px solid var(--c-border);
+    background: transparent; border: 1px solid var(--c-border-interactive);
     padding: 0.4rem 0.8rem; border-radius: 20px; min-height: 28px;
     font-size: 0.85rem; font-weight: 500; cursor: pointer;
     color: var(--c-text-muted); transition: all 0.2s;

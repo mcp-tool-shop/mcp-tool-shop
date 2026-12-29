@@ -52,13 +52,13 @@ const { kind, title, caption = '', ...params } = Astro.props;
   .nw-badge.ok { background: var(--color-success-subtle); color: var(--color-success-fg); }
   .nw-badge.warn { background: var(--color-attention-subtle); color: var(--color-attention-fg); }
   .nw-badge.bad { background: var(--color-danger-subtle); color: var(--color-danger-fg); }
-  .nw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(18px, 1fr)); gap: 3px; margin: .5rem 0; }
-  .nw-cell { aspect-ratio: 1; border-radius: 3px; background: var(--color-canvas-default); border: 1px solid var(--color-border-muted); transition: background .15s; }
-  .nw-cell.hot { background: var(--color-success-emphasis); border-color: var(--color-success-fg); }
-  .nw-cell.junk { background: var(--color-border-default); }
-  .nw-cell.fault { background: var(--color-danger-emphasis); border-color: var(--color-danger-fg); }
+  .nw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(22px, 1fr)); gap: 3px; margin: .5rem 0; }
+  .nw-cell { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 11px; font-weight: 700; line-height: 1; border-radius: 3px; background: var(--color-canvas-default); border: 1px solid var(--color-border-muted); color: var(--color-text-muted); transition: background .15s; }
+  .nw-cell.hot { background: var(--color-success-emphasis); border-color: var(--color-success-fg); color: #ffffff; }
+  .nw-cell.junk { background: var(--color-border-default); border-style: dashed; border-color: var(--color-border-interactive); color: #e6edf3; }
+  .nw-cell.fault { background: repeating-linear-gradient(45deg, var(--color-danger-emphasis), var(--color-danger-emphasis) 4px, #b62324 4px, #b62324 8px); border-color: var(--color-danger-fg); color: #ffffff; }
   .nw-legend { display: flex; gap: 1rem; flex-wrap: wrap; font-size: .75rem; color: var(--color-fg-subtle); font-family: var(--font-mono); }
-  .nw-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: .35rem; vertical-align: middle; }
+  .nw-legend i { display: inline-flex; align-items: center; justify-content: center; font-style: normal; font-size: 10px; font-weight: 700; width: 16px; height: 16px; border-radius: 2px; margin-right: .35rem; vertical-align: middle; line-height: 1; color: #ffffff; border: 1px solid var(--color-border-interactive); }
   .nw canvas { width: 100%; height: auto; display: block; border-radius: 6px; background: var(--color-canvas-default); }
   .nw-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(28px, 1fr)); gap: 6px; margin: .5rem 0; }
   .nw-slot { appearance: none; min-width: 28px; min-height: 44px; padding: 0 0 3px; border-radius: 4px; border: 1px solid var(--color-border-interactive); background: var(--color-canvas-default); cursor: pointer; position: relative; font-family: var(--font-mono); font-size: .7rem; color: var(--color-text-muted); display: flex; align-items: flex-end; justify-content: center; }
@@ -67,9 +67,9 @@ const { kind, title, caption = '', ...params } = Astro.props;
   .nw-slot.needle { background: var(--color-accent-subtle); border-color: var(--color-accent-fg); color: var(--color-accent-hover); }
   .nw-slot .bar { position: absolute; left: 3px; right: 3px; bottom: 18px; background: var(--color-accent-muted); border-radius: 2px; pointer-events: none; }
   .nw-tries { display: flex; gap: 3px; flex-wrap: wrap; margin: .5rem 0; }
-  .nw-try { width: 14px; height: 14px; border-radius: 3px; }
-  .nw-try.hit { background: var(--color-success-fg); }
-  .nw-try.miss { background: var(--color-danger-fg); }
+  .nw-try { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 3px; font-family: var(--font-mono); font-size: 11px; font-weight: 700; line-height: 1; color: #0d1117; border: 1px solid transparent; }
+  .nw-try.hit { background: var(--color-success-fg); border-color: var(--color-success-emphasis); }
+  .nw-try.miss { background: var(--color-danger-fg); border-color: var(--color-danger-emphasis); }
   .nw-notes { display: grid; gap: .4rem; margin: .5rem 0; }
   .nw-note { display: grid; grid-template-columns: auto 1fr auto; gap: .6rem; align-items: center; padding: .45rem .7rem; border-radius: 6px; border: 1px solid var(--color-border-muted); background: var(--color-canvas-default); font-size: .85rem; }
   .nw-note .src { font-family: var(--font-mono); font-size: .7rem; color: var(--color-fg-subtle); white-space: nowrap; }
@@ -96,9 +96,9 @@ const { kind, title, caption = '', ...params } = Astro.props;
   .nw-bet-ctl .track i.you { background: var(--color-accent-fg); }
   .nw-bet-ctl .track i.house { background: var(--color-attention-fg); }
   .nw-shelf { display: flex; flex-wrap: wrap; gap: 4px; margin: .6rem 0; min-height: 22px; }
-  .nw-game { width: 22px; height: 22px; border-radius: 4px; background: var(--color-border-default); }
-  .nw-game.mid { background: var(--color-attention-fg); }
-  .nw-game.hit { background: var(--color-success-fg); }
+  .nw-game { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 4px; font-family: var(--font-mono); font-size: 12px; font-weight: 700; line-height: 1; background: var(--color-border-default); color: #e6edf3; border: 1px solid var(--color-border-interactive); }
+  .nw-game.mid { background: var(--color-attention-fg); color: #0d1117; border-color: var(--color-attention-emphasis); }
+  .nw-game.hit { background: var(--color-success-fg); color: #0d1117; border-color: var(--color-success-emphasis); }
   .nw-dream { max-width: 528px; margin: 0 auto; }
   .nw-dream canvas { image-rendering: pixelated; cursor: pointer; outline-offset: 2px; }
   .nw-dream canvas:focus-visible { outline: 2px solid var(--color-accent); }
@@ -107,8 +107,8 @@ const { kind, title, caption = '', ...params } = Astro.props;
   .nw-btn.on { border-color: var(--color-accent); color: var(--color-accent); }
   .nw-rounds { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: .5rem 0; font-family: var(--font-mono); font-size: .75rem; color: var(--color-text-muted); }
   .nw-rounds > span { width: 100%; }
-  .nw-round { min-width: 28px; min-height: 28px; width: 28px; height: 28px; padding: 0; border-radius: 4px; border: 1px solid var(--color-border-interactive); background: var(--color-success-emphasis); cursor: pointer; flex-shrink: 0; }
-  .nw-round.d { background: var(--color-danger-emphasis); }
+  .nw-round { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; min-height: 28px; width: 28px; height: 28px; padding: 0; border-radius: 4px; border: 1px solid var(--color-border-interactive); background: var(--color-success-emphasis); color: #ffffff; font-family: var(--font-mono); font-size: 11px; font-weight: 700; line-height: 1; cursor: pointer; flex-shrink: 0; }
+  .nw-round.d { background: var(--color-danger-emphasis); border-style: dashed; color: #ffffff; }
   .nw-round.slip { outline: 2px solid var(--color-attention-fg); outline-offset: 1px; }
   .nw-round:disabled { cursor: default; }
   .nw-round:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
@@ -178,9 +178,9 @@ const { kind, title, caption = '', ...params } = Astro.props;
       ),
       grid,
       h('div', { class: 'nw-legend' },
-        h('span', {}, h('i', { style: `background:${cssVar('--color-success-emphasis')}` }), 'needed & resident'),
-        h('span', {}, h('i', { style: `background:${cssVar('--color-border-default')}` }), 'junk still resident'),
-        h('span', {}, h('i', { style: `background:${cssVar('--color-danger-emphasis')}` }), 'fault: had to fetch'),
+        h('span', {}, h('i', { style: `background:${cssVar('--color-success-emphasis')}` }, '✓'), 'needed & resident'),
+        h('span', {}, h('i', { style: `background:${cssVar('--color-border-default')};border-style:dashed;color:#e6edf3` }, '·'), 'junk still resident'),
+        h('span', {}, h('i', { style: `background:${cssVar('--color-danger-emphasis')}` }, '!'), 'fault: had to fetch'),
       ),
       h('div', { class: 'nw-row', style: 'margin-top:.75rem' }, status, faults, useful, toggle),
     );
@@ -206,7 +206,9 @@ const { kind, title, caption = '', ...params } = Astro.props;
       for (let i = 0; i < window_; i++) {
         const id = resident[i];
         const cls = !id ? '' : faulted.has(id) ? 'fault' : id.startsWith('f') ? 'hot' : 'junk';
-        cells.push(h('div', { class: `nw-cell ${cls}`, title: id ?? 'empty' }));
+        const glyph = !id ? '' : faulted.has(id) ? '!' : id.startsWith('f') ? '✓' : '·';
+        const stateLabel = !id ? 'empty' : faulted.has(id) ? `fault: ${id}` : id.startsWith('f') ? `resident: ${id}` : `junk: ${id}`;
+        cells.push(h('div', { class: `nw-cell ${cls}`, title: stateLabel, role: 'img', 'aria-label': stateLabel }, glyph));
       }
       grid.replaceChildren(...cells);
     }
@@ -287,15 +289,19 @@ const { kind, title, caption = '', ...params } = Astro.props;
     const ask = h('button', { type: 'button', class: 'nw-btn primary', onclick: () => run(10) }, 'Ask the model ×10');
     const ask100 = h('button', { type: 'button', class: 'nw-btn', onclick: () => run(100) }, '×100');
     root.append(h('p', { class: 'nw-stat', style: 'margin-bottom:.5rem' }, 'Click a document slot to put the one fact that answers the question there. Then ask.'), slots, stat, tries, h('div', { class: 'nw-row' }, ask, ask100));
-    function paint() {
+    function paint(restoreFocus = false) {
+      const hadFocusInSlots = restoreFocus || slots.contains(document.activeElement);
       slots.replaceChildren(...curve.map((c, i) => h('button', {
         type: 'button',
         class: `nw-slot ${i === pos ? 'needle' : ''}`,
         'aria-label': `Document slot ${i + 1} of ${curve.length}: ${pct(c)} expected recall`,
         'aria-pressed': i === pos ? 'true' : 'false',
-        onclick: () => { pos = i; paint(); announceFor(root, `Moved needle to slot ${i + 1}, ${pct(c)} expected recall.`); },
+        onclick: () => { pos = i; paint(true); announceFor(root, `Moved needle to slot ${i + 1}, ${pct(c)} expected recall.`); },
       },
         h('span', { class: 'bar', 'aria-hidden': 'true', style: `height:${Math.round(c * 60)}%` }), String(i + 1))));
+      if (hadFocusInSlots) {
+        (slots.children[pos] as HTMLElement | undefined)?.focus();
+      }
       const t = tally[pos];
       stat.replaceChildren(
         h('span', { class: 'nw-stat' }, 'needle at ', h('b', {}, `#${pos + 1} of ${curve.length}`)),
@@ -307,7 +313,7 @@ const { kind, title, caption = '', ...params } = Astro.props;
     }
     function run(n: number) {
       const out: HTMLElement[] = [];
-      for (let i = 0; i < n; i++) { const hit = Math.random() < curve[pos]; tally[pos].n++; if (hit) tally[pos].hit++; out.push(h('div', { class: `nw-try ${hit ? 'hit' : 'miss'}` })); }
+      for (let i = 0; i < n; i++) { const hit = Math.random() < curve[pos]; tally[pos].n++; if (hit) tally[pos].hit++; out.push(h('div', { class: `nw-try ${hit ? 'hit' : 'miss'}`, role: 'img', 'aria-label': hit ? 'hit' : 'miss', title: hit ? 'hit' : 'miss' }, hit ? '✓' : '×')); }
       tries.replaceChildren(...out); paint();
     }
     paint();
@@ -359,29 +365,36 @@ const { kind, title, caption = '', ...params } = Astro.props;
     const items: { text: string; answer: string; source: string }[] = p.items ?? [];
     const labels: string[] = p.labels ?? ['Before 1995', 'After 2020'];
     let i = 0, score = 0, answered = false;
-    const q = h('div', { class: 'nw-q' });
+    const q = h('div', { class: 'nw-q', tabindex: -1 });
     const reveal = h('div', { class: 'nw-reveal' });
     const prog = h('span', { class: 'nw-stat' });
-    const btns = labels.map(l => h('button', { class: 'nw-btn', onclick: () => pick(l) }, l));
-    const next = h('button', { class: 'nw-btn primary', onclick: () => { i++; answered = false; render(); } }, 'Next');
+    const btns = labels.map(l => h('button', { type: 'button', class: 'nw-btn', onclick: () => pick(l) }, l));
+    const next = h('button', { type: 'button', class: 'nw-btn primary', onclick: () => { i++; answered = false; render(true, 'advance'); } }, 'Next');
     root.append(q, h('div', { class: 'nw-row' }, ...btns, next, prog), reveal);
     function pick(l: string) {
       if (answered || i >= items.length) return; answered = true;
       const it = items[i]; const ok = l === it.answer; if (ok) score++;
       reveal.replaceChildren(h('span', { class: `nw-badge ${ok ? 'ok' : 'bad'}` }, ok ? 'RIGHT' : 'WRONG'), ' ', h('b', {}, it.answer), ' — ', it.source);
-      render(false);
+      announceFor(root, `${ok ? 'Right' : 'Wrong'}. ${it.answer}. ${it.source}`);
+      render(false, 'answered');
     }
-    function render(clear = true) {
+    function render(clear = true, reason: 'init' | 'answered' | 'advance' = 'init') {
       if (i >= items.length) {
         const [perfect, good, low] = p.endings ?? ['You have read Denning. Or you cheated. Either is fine.', 'Solid. The overlap is the point.', 'Which is the point: you cannot tell the decades apart.'];
         q.textContent = `${score} of ${items.length}. ` + (score === items.length ? perfect : score >= items.length * .7 ? good : low);
         btns.forEach(b => (b.hidden = true)); next.hidden = true; prog.textContent = ''; if (clear) reveal.replaceChildren();
+        if (reason === 'advance') {
+          q.focus();
+          announceFor(root, q.textContent);
+        }
         return;
       }
       q.textContent = `“${items[i].text}”`;
       prog.textContent = `${i + 1} / ${items.length} · score ${score}`;
       btns.forEach(b => { b.hidden = false; (b as HTMLButtonElement).disabled = answered; });
       next.hidden = !answered; if (clear) reveal.replaceChildren();
+      if (reason === 'answered') next.focus();
+      else if (reason === 'advance') btns[0]?.focus();
     }
     render();
   }
@@ -408,18 +421,28 @@ const { kind, title, caption = '', ...params } = Astro.props;
         inp.disabled = locked;
         return h('div', { class: 'nw-bet' }, h('div', { class: 'nw-bet-text' }, c.text), h('div', { class: 'nw-bet-ctl' }, h('span', {}, 'your odds'), inp, out));
       });
+      const restoreTo = root.contains(document.activeElement);
+      const lockBtn = h('button', { type: 'button', class: 'nw-btn primary', onclick: () => { save({ first: { ...draft } }); announceFor(root, 'Your bets are locked in.'); } }, 'Lock in my bets');
+      const resetBtn = h('button', { type: 'button', class: 'nw-btn', onclick: () => { save({}); announceFor(root, 'Bets reset.'); } }, 'Start over');
       root.replaceChildren(...rows, h('div', { class: 'nw-row', style: 'margin:.75rem 0 0' },
-        locked ? h('span', { class: 'nw-badge ok' }, 'LOCKED IN') : h('button', { class: 'nw-btn primary', onclick: () => save({ first: { ...draft } }) }, 'Lock in my bets'),
+        locked ? h('span', { class: 'nw-badge ok' }, 'LOCKED IN') : lockBtn,
         locked ? h('span', { class: 'nw-stat' }, 'The house shows its odds at the bottom of the issue.') : null,
-        locked ? h('button', { class: 'nw-btn', onclick: () => save({}) }, 'Start over') : null,
+        locked ? resetBtn : null,
       ));
+      if (restoreTo) {
+        if (locked) resetBtn.focus();
+        else (root.querySelector('input[type="range"]') as HTMLElement | null)?.focus();
+      }
     }
     function reveal() {
+      const restoreTo = root.contains(document.activeElement);
       const s = load(); const first = s.first;
       if (!first && !peek) {
+        const peekBtn = h('button', { type: 'button', class: 'nw-btn', onclick: () => { peek = true; reveal(); } }, 'Show me the house odds anyway');
         root.replaceChildren(
           h('p', { class: 'nw-stat' }, 'You have not placed your bets. The first widget in this issue takes thirty seconds, and the comparison only means something if you commit before you look.'),
-          h('div', { class: 'nw-row', style: 'margin:.75rem 0 0' }, h('button', { class: 'nw-btn', onclick: () => { peek = true; reveal(); } }, 'Show me the house odds anyway')));
+          h('div', { class: 'nw-row', style: 'margin:.75rem 0 0' }, peekBtn));
+        if (restoreTo) peekBtn.focus();
         return;
       }
       const after: Record<string, number> = { ...(first ?? {}), ...(s.after ?? {}) };
@@ -448,6 +471,13 @@ const { kind, title, caption = '', ...params } = Astro.props;
         return h('div', { class: 'nw-bet' }, ...kids);
       });
       root.replaceChildren(...rows, summary); sum();
+      if (restoreTo) {
+        const nextFocus = (root.querySelector('input[type="range"], .nw-bet') as HTMLElement | null);
+        if (nextFocus) {
+          if (nextFocus.tagName !== 'INPUT') nextFocus.setAttribute('tabindex', '-1');
+          nextFocus.focus();
+        }
+      }
     }
     const render = p.mode === 'reveal' ? reveal : place;
     window.addEventListener('nw-bets', (e: Event) => { if ((e as CustomEvent).detail === key) render(); });
@@ -492,16 +522,20 @@ const { kind, title, caption = '', ...params } = Astro.props;
         games.push(tier);
       }
       const found = games.filter(Boolean).length;
-      strip.replaceChildren(...games.map(g => h('div', { class: `nw-game ${g}`, title: tiers.find(t => t.key === g)?.label ?? 'sank without a trace' })));
+      strip.replaceChildren(...games.map(g => {
+        const lbl = tiers.find(t => t.key === g)?.label ?? 'sank without a trace';
+        const glyph = g === 'hit' ? '★' : g === 'mid' ? '•' : '×';
+        return h('div', { class: `nw-game ${g}`, title: lbl, role: 'img', 'aria-label': lbl }, glyph);
+      }));
       story.replaceChildren(`Shipped ${games.length}. `, ...tiers.map(t => `${games.filter(g => g === t.key).length} ${t.label}. `), `${games.length - found} sank. `, h('span', { class: `nw-badge ${found ? 'ok' : 'bad'}` }, found ? 'STILL A STUDIO' : 'OUT OF RUNWAY'));
     }
     root.append(
       h('div', { class: 'nw-row' }, mk('your leverage', you, v => { you = v; }), mk('everyone else’s leverage', field, v => { field = v; })),
       stat, strip, story,
       h('div', { class: 'nw-legend' },
-        h('span', {}, h('i', { style: `background:${cssVar('--color-border-default')}` }), 'sank'),
-        ...tiers.map(t => h('span', {}, h('i', { style: `background:${cssVar(t.key === 'hit' ? '--color-success-fg' : '--color-attention-fg')}` }), t.label))),
-      h('div', { class: 'nw-row', style: 'margin:.75rem 0 0' }, h('button', { class: 'nw-btn primary', onclick: play }, 'Play a decade')),
+        h('span', {}, h('i', { style: `background:${cssVar('--color-border-default')};color:#e6edf3` }, '×'), 'sank'),
+        ...tiers.map(t => h('span', {}, h('i', { style: `background:${cssVar(t.key === 'hit' ? '--color-success-fg' : '--color-attention-fg')};color:#0d1117` }, t.key === 'hit' ? '★' : '•'), t.label))),
+      h('div', { class: 'nw-row', style: 'margin:.75rem 0 0' }, h('button', { type: 'button', class: 'nw-btn primary', onclick: play }, 'Play a decade')),
     );
     paint();
   }
@@ -643,10 +677,10 @@ const { kind, title, caption = '', ...params } = Astro.props;
       const n = neff(k, phi); const cap = phi > 0 ? 1 / phi : Infinity;
       kLab.textContent = `judges: ${k}`;
       pLab.textContent = `how often their mistakes line up: ${phi.toFixed(2)}${Math.abs(phi - phi0) < 0.005 ? ' (measured)' : ''}`;
-      judges.replaceChildren(...Array.from({ length: k }, () => h('div', { class: 'nw-game mid', title: 'one judge' })));
+      judges.replaceChildren(...Array.from({ length: k }, () => h('div', { class: 'nw-game mid', title: 'one judge', role: 'img', 'aria-label': 'one judge' }, 'J')));
       const whole = Math.floor(n + 1e-9); const frac = n - whole;
-      votes.replaceChildren(...Array.from({ length: whole }, () => h('div', { class: 'nw-game hit' })),
-        ...(frac > 0.05 ? [h('div', { class: 'nw-game hit', style: `opacity:${(0.25 + 0.75 * frac).toFixed(2)}` })] : []));
+      votes.replaceChildren(...Array.from({ length: whole }, () => h('div', { class: 'nw-game hit', role: 'img', 'aria-label': 'one independent vote' }, '✓')),
+        ...(frac > 0.05 ? [h('div', { class: 'nw-game hit', role: 'img', 'aria-label': `${Math.round(frac * 100)}% of an independent vote`, style: `opacity:${(0.25 + 0.75 * frac).toFixed(2)}` }, '✓')] : []));
       stat.replaceChildren(
         h('span', { class: 'nw-stat' }, 'effective votes ', h('b', {}, n.toFixed(2))),
         h('span', { class: 'nw-stat' }, 'lost to shared blind spots ', h('b', {}, pct(1 - n / k))),
@@ -816,15 +850,24 @@ const { kind, title, caption = '', ...params } = Astro.props;
       },
     }, r.label));
     chips[0].classList.add('on');
-    function paint() {
+    function paint(focusRound: number | null = null) {
       const g = play(); const peace = N * 6;
       const row = (name: string, moves: Move[], clickable: boolean) => h('div', { class: 'nw-rounds', style: `--n:${N}` },
         h('span', {}, name),
         ...moves.map((m, t) => h('button', {
+          type: 'button',
           class: `nw-round${m === 'D' ? ' d' : ''}${clickable && t === slip ? ' slip' : ''}`,
-          ...(clickable ? { 'aria-label': `Round ${t + 1}: ${m === 'C' ? 'cooperated' : 'defected'}. Make player A slip here.`, onclick: () => { slip = slip === t ? null : t; paint(); } } : { disabled: true, 'aria-label': `Round ${t + 1}: ${m === 'C' ? 'cooperated' : 'defected'}` }),
-        })));
+          ...(clickable ? {
+            'data-round-idx': t,
+            'aria-pressed': t === slip ? 'true' : 'false',
+            'aria-label': `Round ${t + 1}: ${m === 'C' ? 'cooperated' : 'defected'}${t === slip ? ' (slip here)' : ''}. Make player A slip here.`,
+            onclick: () => { slip = slip === t ? null : t; paint(t); announceFor(root, slip === null ? `Cleared accidental slip.` : `Set accidental slip at round ${t + 1}.`); },
+          } : { disabled: true, 'aria-label': `Round ${t + 1}: ${m === 'C' ? 'cooperated' : 'defected'}` }),
+        }, `${m}${clickable && t === slip ? '*' : ''}`)));
       board.replaceChildren(row('Player A', g.a, true), row('Player B', g.b, false));
+      if (focusRound !== null) {
+        (board.querySelector(`button[data-round-idx="${focusRound}"]`) as HTMLElement | null)?.focus();
+      }
       const after = slip === null ? [] : g.a.slice(slip + 1).map((m, i) => m === 'C' && g.b[slip! + 1 + i] === 'C');
       const healed = after.length > 1 && after.slice(-2).every(Boolean);
       const late = slip !== null && N - 1 - slip < 8;             // too few rounds left to judge
@@ -838,7 +881,7 @@ const { kind, title, caption = '', ...params } = Astro.props;
       ].filter((x): x is HTMLElement => x !== null));
     }
     root.append(h('div', { class: 'nw-row' }, ...chips), board, stat,
-      h('div', { class: 'nw-legend' }, h('span', {}, h('i', { style: 'background:var(--color-success-emphasis)' }), 'cooperated'), h('span', {}, h('i', { style: 'background:var(--color-danger-emphasis)' }), 'defected')));
+      h('div', { class: 'nw-legend' }, h('span', {}, h('i', { style: 'background:var(--color-success-emphasis)' }, 'C'), 'cooperated'), h('span', {}, h('i', { style: 'background:var(--color-danger-emphasis);border-style:dashed' }, 'D'), 'defected'), h('span', {}, '* accidental slip')));
     paint();
   }
 

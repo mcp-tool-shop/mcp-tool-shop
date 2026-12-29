@@ -75,7 +75,7 @@ function formatDuration(ms: number) {
 
         {/* Performance details */}
         <h2>Performance</h2>
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0">
           <table>
             <caption class="visually-hidden">Pipeline performance summary</caption>
             <tbody>
@@ -121,7 +121,7 @@ function formatDuration(ms: number) {
         {baseline.adapterStats && Object.keys(baseline.adapterStats).length > 0 && (
           <>
             <h2>Adapter Performance</h2>
-            <div class="table-wrap">
+            <div class="table-wrap" tabindex="0">
               <table>
                 <caption class="visually-hidden">Adapter performance statistics</caption>
                 <thead>
@@ -166,7 +166,7 @@ function formatDuration(ms: number) {
 
         {/* Cost projection */}
         <h2>Cost Projection</h2>
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0">
           <table>
             <caption class="visually-hidden">Monthly cost projection</caption>
             <tbody>
@@ -194,7 +194,7 @@ function formatDuration(ms: number) {
         {baseline.schedulePresets && (
           <>
             <h2>Schedule Presets</h2>
-            <div class="table-wrap">
+            <div class="table-wrap" tabindex="0">
               <table>
                 <caption class="visually-hidden">Schedule presets and estimated monthly costs</caption>
                 <thead>
@@ -237,7 +237,7 @@ function formatDuration(ms: number) {
           <>
             <h2>Minutes Budget Reality Check</h2>
             <p class="section-note">How far can each monthly minutes budget stretch?</p>
-            <div class="table-wrap">
+            <div class="table-wrap" tabindex="0">
               <table>
                 <caption class="visually-hidden">Monthly minutes budget comparison</caption>
                 <thead>

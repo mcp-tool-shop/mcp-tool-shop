@@ -193,7 +193,7 @@ const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/EC
           <p>{cardDesc}</p>
           {project.install && (
             <div class="install-bar">
-              <code class="install-line" tabindex="0" role="region" aria-label={`Install command for ${project.name}`}>{project.install}</code>
+              <code class="install-line" tabindex="0">{project.install}</code>
               <button
                 type="button"
                 class="install-copy-btn"
@@ -398,7 +398,7 @@ const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/EC
           <p>{repo.tagline}</p>
           {repo.install && (
             <div class="install-bar">
-              <code class="install-line" tabindex="0" role="region" aria-label={`Install command for ${repo.name}`}>{repo.install}</code>
+              <code class="install-line" tabindex="0">{repo.install}</code>
               <button
                 type="button"
                 class="install-copy-btn"

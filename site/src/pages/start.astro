@@ -50,7 +50,7 @@ const stacks = ((ecosystem as any).paths || [])
               <a href={`/tools/${tool.repo}/`} class="stack-tool">
                 <span class="stack-tool-name">{tool.name}</span>
                 <span class="stack-tool-why">{tool.why}</span>
-                {tool.install && <code class="stack-tool-install">{tool.install}</code>}
+                {tool.install && <code class="stack-tool-install" tabindex="0">{tool.install}</code>}
               </a>
             ))}
           </div>

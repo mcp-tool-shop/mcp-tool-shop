@@ -115,7 +115,7 @@ const lowPriorityRecs = recs.filter((r: any) => r.priority === "low");
     )}
 
     <h3>Numeric Thresholds</h3>
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0">
       <table>
         <caption class="visually-hidden">Numeric governance thresholds</caption>
         <thead>
@@ -151,7 +151,7 @@ const lowPriorityRecs = recs.filter((r: any) => r.priority === "low");
 
     {/* Promo config */}
     <h2>Spotlight Config</h2>
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0">
       <table>
         <caption class="visually-hidden">Spotlight configuration settings</caption>
         <thead>
@@ -331,6 +331,7 @@ const lowPriorityRecs = recs.filter((r: any) => r.priority === "low");
       <pre id="patch-json" tabindex="0"></pre>
       <button type="button" id="copy-patch">Copy to Clipboard</button>
     </div>
+    <p class="visually-hidden" id="control-copy-status" role="status" aria-live="polite"></p>
 
     {/* Provenance */}
     <div class="provenance">
@@ -352,6 +353,12 @@ const lowPriorityRecs = recs.filter((r: any) => r.priority === "low");
     const copyBtn = document.getElementById("copy-patch");
     const outputDiv = document.getElementById("patch-output");
     const jsonPre = document.getElementById("patch-json");
+    const statusEl = document.getElementById("control-copy-status");
+    const announce = (msg: string) => {
+      if (!statusEl) return;
+      statusEl.textContent = "";
+      requestAnimationFrame(() => { statusEl.textContent = msg; });
+    };
 
     if (!btn || !outputDiv || !jsonPre || !copyBtn) return;
 
@@ -383,11 +390,13 @@ const lowPriorityRecs = recs.filter((r: any) => r.priority === "low");
       if (Object.keys(patches).length === 0) {
         jsonPre.textContent = "// No changes specified";
         outputDiv.style.display = "block";
+        announce("Generated patch preview with no changes specified.");
         return;
       }
 
       jsonPre.textContent = JSON.stringify(patches, null, 2);
       outputDiv.style.display = "block";
+      announce(`Generated patch JSON covering ${Object.keys(patches).length} file(s).`);
     });
 
     copyBtn.addEventListener("click", async () => {
@@ -395,6 +404,7 @@ const lowPriorityRecs = recs.filter((r: any) => r.priority === "low");
       try {
         await navigator.clipboard.writeText(jsonPre.textContent);
         copyBtn.textContent = "Copied!";
+        announce("Copied patch JSON to clipboard.");
         setTimeout(() => { copyBtn.textContent = "Copy to Clipboard"; }, 2000);
       } catch {
         // Fallback
@@ -402,6 +412,7 @@ const lowPriorityRecs = recs.filter((r: any) => r.priority === "low");
         range.selectNodeContents(jsonPre);
         window.getSelection()?.removeAllRanges();
         window.getSelection()?.addRange(range);
+        announce("Could not copy automatically. Patch JSON selected.");
       }
     });
   });
@@ -635,7 +646,7 @@ const lowPriorityRecs = recs.filter((r: any) => r.priority === "low");
   .form-group select,
   .form-group input {
     background: var(--color-bg, #0d1117);
-    border: 1px solid var(--color-border, #30363d);
+    border: 1px solid var(--color-border-interactive, #768390);
     border-radius: 4px;
     color: var(--color-text, #e6edf3);
     padding: 0.35rem 0.5rem;
