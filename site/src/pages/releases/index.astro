@@ -23,6 +23,7 @@ const entries = (releases as any[]).map((rel: any) => ({
   description="Tagged releases across the mcp-tool-shop-org organization, newest first."
   currentPath="/releases/"
 >
+  <div class="releases-page">
   <div class="page-content releases-intro">
     <h1>Releases</h1>
     <p>
@@ -77,45 +78,46 @@ const entries = (releases as any[]).map((rel: any) => ({
   {entries.length === 0 && (
     <p class="empty-state">No releases have been synced yet.</p>
   )}
+  </div>
 </Base>
 
-<style>
-  .releases-intro {
+<style is:global>
+  .releases-page .releases-intro {
     max-width: 720px;
   }
 
-  .release-feed {
+  .releases-page .release-feed {
     margin-top: 1rem;
     max-width: 760px;
   }
 
-  .release-entry {
+  .releases-page .release-entry {
     padding: 1.25rem 0;
     border-bottom: 1px solid var(--color-border);
   }
 
-  .release-entry:first-child {
+  .releases-page .release-entry:first-child {
     padding-top: 0;
   }
 
-  .release-header {
+  .releases-page .release-header {
     display: flex;
     align-items: center;
     gap: 0.75rem;
     flex-wrap: wrap;
   }
 
-  .release-tool {
+  .releases-page .release-tool {
     font-weight: 600;
     font-size: 0.9375rem;
     color: var(--color-accent);
   }
 
-  .release-tool--orphan {
+  .releases-page .release-tool--orphan {
     color: var(--color-text-muted);
   }
 
-  .release-tag {
+  .releases-page .release-tag {
     font-family: var(--font-mono);
     font-size: 0.75rem;
     color: var(--color-text);
@@ -125,12 +127,12 @@ const entries = (releases as any[]).map((rel: any) => ({
     border: 1px solid var(--color-border);
   }
 
-  .release-tag:hover {
+  .releases-page .release-tag:hover {
     border-color: var(--color-accent);
     text-decoration: none;
   }
 
-  .badge-pre {
+  .releases-page .badge-pre {
     font-size: 0.5625rem;
     color: var(--color-attention-fg);
     background: var(--color-attention-subtle);
@@ -141,39 +143,39 @@ const entries = (releases as any[]).map((rel: any) => ({
     vertical-align: middle;
   }
 
-  .release-date {
+  .releases-page .release-date {
     margin-left: auto;
     font-family: var(--font-mono);
     font-size: 0.6875rem;
     color: var(--color-text-muted);
   }
 
-  .release-name {
+  .releases-page .release-name {
     font-size: 0.875rem;
     color: var(--color-text);
     margin-top: 0.5rem;
   }
 
-  .release-bullets {
+  .releases-page .release-bullets {
     margin-top: 0.5rem;
     padding-left: 1.25rem;
     list-style: disc;
   }
 
-  .release-bullets li {
+  .releases-page .release-bullets li {
     font-size: 0.8125rem;
     color: var(--color-text-muted);
     margin-bottom: 0.25rem;
     line-height: 1.55;
   }
 
-  .empty-state {
+  .releases-page .empty-state {
     color: var(--color-text-muted);
     margin-top: 2rem;
   }
 
   @media (max-width: 640px) {
-    .release-date {
+    .releases-page .release-date {
       margin-left: 0;
       width: 100%;
     }

@@ -18,6 +18,8 @@
  *
  * Usage:
  *   node scripts/gen-placeholders.mjs            # generate all missing
+ *   node scripts/gen-placeholders.mjs --check    # exit 0 if none missing, 1 if any missing (no sharp)
+ *   node scripts/gen-placeholders.mjs --count    # print integer count of missing placeholders (no sharp)
  *   node scripts/gen-placeholders.mjs --dry-run  # preview without writing
  *   node scripts/gen-placeholders.mjs --force    # regenerate even if exists
  */
@@ -44,6 +46,8 @@ const SITE_DATA = path.join(ROOT, "site", "src", "data");
 const SCREENSHOTS_DIR = path.join(ROOT, "site", "public", "screenshots");
 const DRY_RUN = process.argv.includes("--dry-run");
 const FORCE = process.argv.includes("--force");
+const CHECK_ONLY = process.argv.includes("--check");
+const COUNT_ONLY = process.argv.includes("--count");
 
 // Image dimensions
 const WIDTH = 1280;
@@ -211,7 +215,7 @@ async function main() {
   const flagships = selectFlagships(projects, collections, ignoreList);
   const projectMap = new Map(projects.map((p) => [p.repo, p]));
 
-  console.log(`Flagships: ${flagships.size} tools`);
+  if (!COUNT_ONLY) console.log(`Flagships: ${flagships.size} tools`);
 
   // Filter to those needing placeholders
   const toGenerate = [];
@@ -219,7 +223,7 @@ async function main() {
     assertSafeSlug(repo, { label: "placeholder repo slug" });
     const project = projectMap.get(repo);
     if (!project) {
-      console.log(`  skip ${repo} — not in projects.json`);
+      if (!COUNT_ONLY) console.log(`  skip ${repo} — not in projects.json`);
       continue;
     }
 
@@ -233,16 +237,27 @@ async function main() {
     const hasReal = override?.screenshotType === "real";
 
     if (hasReal && !FORCE) {
-      console.log(`  skip ${repo} — has real screenshot`);
+      if (!COUNT_ONLY) console.log(`  skip ${repo} — has real screenshot`);
       continue;
     }
 
     if (hasFile && !FORCE) {
-      console.log(`  skip ${repo} — placeholder exists`);
+      if (!COUNT_ONLY) console.log(`  skip ${repo} — placeholder exists`);
       continue;
     }
 
     toGenerate.push({ repo, project });
+  }
+
+  if (COUNT_ONLY) {
+    console.log(toGenerate.length);
+    return;
+  }
+
+  if (CHECK_ONLY) {
+    console.log(`Missing placeholders: ${toGenerate.length}`);
+    if (toGenerate.length > 0) process.exit(1);
+    return;
   }
 
   if (toGenerate.length === 0) {

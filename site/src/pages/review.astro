@@ -217,35 +217,35 @@ function isTaglineOk(t: string) { return t && t.length <= 90; }
   </div>
 </Base>
 
-<style>
+<style is:global>
   .review-page h1 {
     font-size: 2rem;
     margin-bottom: 0.25rem;
   }
-  .review-subtitle {
+  .review-page .review-subtitle {
     color: var(--color-text-muted);
     margin-bottom: 2rem;
   }
-  .review-section {
+  .review-page .review-section {
     margin-bottom: 3rem;
   }
-  .review-section h2 {
+  .review-page .review-section h2 {
     font-size: 1.25rem;
     margin-bottom: 0.5rem;
   }
-  .section-hint {
+  .review-page .section-hint {
     color: var(--color-text-muted);
     font-size: 0.875rem;
     margin-bottom: 1.5rem;
   }
 
   /* Review cards */
-  .review-cards {
+  .review-page .review-cards {
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
   }
-  .review-card {
+  .review-page .review-card {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
@@ -253,21 +253,21 @@ function isTaglineOk(t: string) { return t && t.length <= 90; }
     min-width: 0;
     max-width: 100%;
   }
-  .review-card--draft {
+  .review-page .review-card--draft {
     border-left: 3px solid var(--color-attention-fg);
   }
-  .review-card-header {
+  .review-page .review-card-header {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: 0.75rem;
     margin-bottom: 1rem;
   }
-  .review-card-header h3 {
+  .review-page .review-card-header h3 {
     font-size: 1.125rem;
     margin: 0;
   }
-  .draft-badge {
+  .review-page .draft-badge {
     font-family: var(--font-mono);
     font-size: 0.6875rem;
     background: var(--color-attention-subtle);
@@ -280,13 +280,13 @@ function isTaglineOk(t: string) { return t && t.length <= 90; }
   }
 
   /* Field rows */
-  .review-fields {
+  .review-page .review-fields {
     display: flex;
     flex-direction: column;
     gap: 0.375rem;
     margin-bottom: 1rem;
   }
-  .field-row {
+  .review-page .field-row {
     display: flex;
     align-items: baseline;
     flex-wrap: wrap;
@@ -296,52 +296,52 @@ function isTaglineOk(t: string) { return t && t.length <= 90; }
     border-radius: 3px;
     min-width: 0;
   }
-  .field-label {
+  .review-page .field-label {
     font-family: var(--font-mono);
     font-size: 0.75rem;
     color: var(--color-text-muted);
     min-width: 4.5rem;
     flex-shrink: 0;
   }
-  .field-value {
+  .review-page .field-value {
     flex: 1;
     min-width: 0;
     overflow-wrap: anywhere;
   }
-  .tagline-value {
+  .review-page .tagline-value {
     font-style: italic;
   }
-  .field-hint {
+  .review-page .field-hint {
     font-family: var(--font-mono);
     font-size: 0.6875rem;
     color: var(--color-text-muted);
     flex-shrink: 0;
   }
 
-  .field-ok { background: var(--color-success-subtle); }
-  .field-warn { background: var(--color-attention-subtle); }
-  .field-missing { background: var(--color-danger-subtle); }
-  .field-optional { background: transparent; }
+  .review-page .field-ok { background: var(--color-success-subtle); }
+  .review-page .field-warn { background: var(--color-attention-subtle); }
+  .review-page .field-missing { background: var(--color-danger-subtle); }
+  .review-page .field-optional { background: transparent; }
 
-  .field-ok .field-label { color: var(--color-success-fg); }
-  .field-warn .field-label { color: var(--color-attention-fg); }
-  .field-missing .field-label { color: var(--color-danger-fg); }
+  .review-page .field-ok .field-label { color: var(--color-success-fg); }
+  .review-page .field-warn .field-label { color: var(--color-attention-fg); }
+  .review-page .field-missing .field-label { color: var(--color-danger-fg); }
 
-  .tag-list {
+  .review-page .tag-list {
     display: inline-flex;
     gap: 0.375rem;
     flex-wrap: wrap;
   }
 
   /* Completeness */
-  .completeness {
+  .review-page .completeness {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: 0.75rem;
     margin-bottom: 0.75rem;
   }
-  .completeness-bar {
+  .review-page .completeness-bar {
     flex: 1;
     max-width: 120px;
     height: 4px;
@@ -349,32 +349,32 @@ function isTaglineOk(t: string) { return t && t.length <= 90; }
     border-radius: 2px;
     overflow: hidden;
   }
-  .completeness-fill {
+  .review-page .completeness-fill {
     height: 100%;
     background: var(--color-success);
     border-radius: 2px;
     transition: width 0.3s;
   }
-  .completeness-label {
+  .review-page .completeness-label {
     font-family: var(--font-mono);
     font-size: 0.6875rem;
     color: var(--color-text-muted);
   }
 
-  .release-context {
+  .review-page .release-context {
     font-size: 0.8125rem;
     color: var(--color-text-muted);
     margin-bottom: 0.75rem;
   }
 
   /* Links */
-  .review-links {
+  .review-page .review-links {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem 1rem;
     font-size: 0.8125rem;
   }
-  .review-links a {
+  .review-page .review-links a {
     display: inline-flex;
     align-items: center;
     min-height: 24px;
@@ -383,12 +383,12 @@ function isTaglineOk(t: string) { return t && t.length <= 90; }
   }
 
   /* Graduated grid */
-  .graduated-grid {
+  .review-page .graduated-grid {
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
   }
-  .graduated-row {
+  .review-page .graduated-row {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
@@ -398,10 +398,10 @@ function isTaglineOk(t: string) { return t && t.length <= 90; }
     border-radius: var(--radius);
     min-width: 0;
   }
-  .graduated-row:hover {
+  .review-page .graduated-row:hover {
     background: var(--color-surface);
   }
-  .grad-name {
+  .review-page .grad-name {
     display: inline-flex;
     align-items: center;
     min-height: 24px;
@@ -411,14 +411,14 @@ function isTaglineOk(t: string) { return t && t.length <= 90; }
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  .grad-completeness {
+  .review-page .grad-completeness {
     font-family: var(--font-mono);
     font-size: 0.6875rem;
     color: var(--color-text-muted);
   }
 
   /* Rule box */
-  .rule-box {
+  .review-page .rule-box {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
@@ -427,36 +427,36 @@ function isTaglineOk(t: string) { return t && t.length <= 90; }
     max-width: 100%;
     overflow-wrap: anywhere;
   }
-  .rule-box p {
+  .review-page .rule-box p {
     font-size: 0.875rem;
     color: var(--color-text-muted);
     margin-bottom: 0.75rem;
   }
-  .rule-box p:last-child {
+  .review-page .rule-box p:last-child {
     margin-bottom: 0;
   }
 
   /* Badge styles (mirror existing) */
-  .badge {
+  .review-page .badge {
     font-family: var(--font-mono);
     font-size: 0.6875rem;
     padding: 0.15em 0.5em;
     border-radius: 3px;
     white-space: nowrap;
   }
-  .badge-stable {
+  .review-page .badge-stable {
     background: var(--color-success-subtle);
     color: var(--color-success-fg);
   }
-  .badge-beta {
+  .review-page .badge-beta {
     background: var(--color-attention-subtle);
     color: var(--color-attention-fg);
   }
-  .badge-experimental {
+  .review-page .badge-experimental {
     background: var(--color-danger-subtle);
     color: var(--color-danger-fg);
   }
-  .badge-kind {
+  .review-page .badge-kind {
     background: var(--color-accent-subtle);
     color: var(--color-accent);
   }

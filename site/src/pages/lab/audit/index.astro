@@ -22,7 +22,7 @@ const lastRun = new Date(scoreboardData.generatedAt).toLocaleString();
 ---
 
 <Layout title="Tool Audit Scoreboard">
-  <div class="dashboard">
+  <div class="dashboard audit-page">
     <header class="dashboard-header">
       <div class="title-block">
         <h1>Tool Audit Scoreboard</h1>
@@ -158,8 +158,8 @@ const lastRun = new Date(scoreboardData.generatedAt).toLocaleString();
   });
 </script>
 
-<style>
-  .dashboard {
+<style is:global>
+  .audit-page {
     --c-success: #10b981;
     --c-warning: #f59e0b;
     --c-critical: #f87171;
@@ -182,7 +182,7 @@ const lastRun = new Date(scoreboardData.generatedAt).toLocaleString();
   }
 
   /* Header */
-  .dashboard-header {
+  .audit-page .dashboard-header {
     margin-bottom: 2rem;
     display: flex;
     justify-content: space-between;
@@ -190,26 +190,26 @@ const lastRun = new Date(scoreboardData.generatedAt).toLocaleString();
     flex-wrap: wrap;
     gap: 1rem;
   }
-  h1 { font-size: 1.8rem; font-weight: 700; margin: 0 0 0.5rem 0; }
-  .meta { color: var(--c-text-muted); font-size: 0.9rem; margin: 0; }
+  .audit-page h1 { font-size: 1.8rem; font-weight: 700; margin: 0 0 0.5rem 0; }
+  .audit-page .meta { color: var(--c-text-muted); font-size: 0.9rem; margin: 0; }
 
   /* Stats */
-  .stats-strip { display: flex; flex-wrap: wrap; gap: 0.75rem; max-width: 100%; }
-  .stat-pill {
+  .audit-page .stats-strip { display: flex; flex-wrap: wrap; gap: 0.75rem; max-width: 100%; }
+  .audit-page .stat-pill {
     display: flex; flex-direction: column;
     background: var(--c-card); border: 1px solid var(--c-border);
     padding: 0.5rem 1rem; border-radius: 8px; min-width: 96px; flex: 1 1 96px;
   }
-  .stat-pill .label { font-size: 0.75rem; text-transform: uppercase; font-weight: 600; color: var(--c-text-muted); }
-  .stat-pill .value { font-size: 1.5rem; font-weight: 700; }
-  .stat-pill.success .value { color: var(--c-success); }
-  .stat-pill.warning .value { color: var(--c-warning); }
-  .stat-pill.critical .value { color: var(--c-critical); }
-  .stat-pill.neutral .value { color: var(--c-neutral); }
+  .audit-page .stat-pill .label { font-size: 0.75rem; text-transform: uppercase; font-weight: 600; color: var(--c-text-muted); }
+  .audit-page .stat-pill .value { font-size: 1.5rem; font-weight: 700; }
+  .audit-page .stat-pill.success .value { color: var(--c-success); }
+  .audit-page .stat-pill.warning .value { color: var(--c-warning); }
+  .audit-page .stat-pill.critical .value { color: var(--c-critical); }
+  .audit-page .stat-pill.neutral .value { color: var(--c-neutral); }
 
   /* Controls */
-  .controls { display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
-  .search-input {
+  .audit-page .controls { display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .audit-page .search-input {
     padding: 0.5rem 1rem;
     background: var(--c-input-bg);
     border: 1px solid var(--c-border-interactive);
@@ -220,29 +220,29 @@ const lastRun = new Date(scoreboardData.generatedAt).toLocaleString();
     max-width: 300px;
     min-height: 36px;
   }
-  .filter-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .chip {
+  .audit-page .filter-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .audit-page .chip {
     background: transparent; border: 1px solid var(--c-border-interactive);
     padding: 0.4rem 0.8rem; border-radius: 20px; min-height: 28px;
     font-size: 0.85rem; font-weight: 500; cursor: pointer;
     color: var(--c-text-muted); transition: all 0.2s;
   }
-  .chip:hover { background: var(--c-border); color: var(--c-text); }
-  .chip.active { background: var(--c-text); color: var(--c-bg); border-color: var(--c-text); }
-  .chip.active[data-filter="Stable"] { background: var(--c-success); border-color: var(--c-success); color: #0f172a; }
-  .chip.active[data-filter="Prototype"] { background: var(--c-neutral); border-color: var(--c-neutral); color: #0f172a; }
-  .chip.active[data-filter="Needs Work"] { background: var(--c-warning); border-color: var(--c-warning); color: #0f172a; }
-  .chip.active[data-filter="Deprecated"] { background: #b91c1c; border-color: #b91c1c; color: #ffffff; }
+  .audit-page .chip:hover { background: var(--c-border); color: var(--c-text); }
+  .audit-page .chip.active { background: var(--c-text); color: var(--c-bg); border-color: var(--c-text); }
+  .audit-page .chip.active[data-filter="Stable"] { background: var(--c-success); border-color: var(--c-success); color: #0f172a; }
+  .audit-page .chip.active[data-filter="Prototype"] { background: var(--c-neutral); border-color: var(--c-neutral); color: #0f172a; }
+  .audit-page .chip.active[data-filter="Needs Work"] { background: var(--c-warning); border-color: var(--c-warning); color: #0f172a; }
+  .audit-page .chip.active[data-filter="Deprecated"] { background: #b91c1c; border-color: #b91c1c; color: #ffffff; }
 
   /* Table */
-  .audit-table {
+  .audit-page .audit-table {
     background: var(--c-card);
     border: 1px solid var(--c-border);
     border-radius: 8px;
     overflow-x: auto;
     max-width: 100%;
   }
-  .table-header {
+  .audit-page .table-header {
     display: grid;
     grid-template-columns: 2fr 1fr 1fr 3fr;
     padding: 0.75rem 1.5rem;
@@ -254,7 +254,7 @@ const lastRun = new Date(scoreboardData.generatedAt).toLocaleString();
     font-size: 0.85rem;
     gap: 1rem;
   }
-  .table-row {
+  .audit-page .table-row {
     display: grid;
     grid-template-columns: 2fr 1fr 1fr 3fr;
     padding: 1rem 1.5rem;
@@ -262,32 +262,32 @@ const lastRun = new Date(scoreboardData.generatedAt).toLocaleString();
     align-items: flex-start;
     gap: 1rem;
   }
-  .table-row > * { min-width: 0; overflow-wrap: anywhere; }
-  .table-row:last-child { border-bottom: none; }
-  .table-row:hover { background: rgba(255,255,255,0.03); }
+  .audit-page .table-row > * { min-width: 0; overflow-wrap: anywhere; }
+  .audit-page .table-row:last-child { border-bottom: none; }
+  .audit-page .table-row:hover { background: rgba(255,255,255,0.03); }
 
-  .col-name strong { color: var(--c-text); font-size: 1rem; }
+  .audit-page .col-name strong { color: var(--c-text); font-size: 1rem; }
 
-  .badge {
+  .audit-page .badge {
     display: inline-block; padding: 2px 8px; border-radius: 4px;
     font-size: 0.75rem; font-weight: 700;
   }
-  .badge.stable { color: var(--c-success); border: 1px solid var(--c-success); background: rgba(16, 185, 129, 0.1); }
-  .badge.prototype { color: var(--c-neutral); border: 1px solid var(--c-neutral); background: rgba(148, 163, 184, 0.1); }
-  .badge.needs-work { color: var(--c-warning); border: 1px solid var(--c-warning); background: rgba(245, 158, 11, 0.1); }
-  .badge.deprecated { color: var(--c-critical); border: 1px solid var(--c-critical); background: rgba(239, 68, 68, 0.1); }
+  .audit-page .badge.stable { color: var(--c-success); border: 1px solid var(--c-success); background: rgba(16, 185, 129, 0.1); }
+  .audit-page .badge.prototype { color: var(--c-neutral); border: 1px solid var(--c-neutral); background: rgba(148, 163, 184, 0.1); }
+  .audit-page .badge.needs-work { color: var(--c-warning); border: 1px solid var(--c-warning); background: rgba(245, 158, 11, 0.1); }
+  .audit-page .badge.deprecated { color: var(--c-critical); border: 1px solid var(--c-critical); background: rgba(239, 68, 68, 0.1); }
 
-  .issue-list { margin: 0; padding-left: 1.2rem; font-size: 0.85rem; color: var(--c-text-muted); }
-  .text-muted { color: var(--c-text-muted); font-size: 0.85rem; font-style: italic; }
+  .audit-page .issue-list { margin: 0; padding-left: 1.2rem; font-size: 0.85rem; color: var(--c-text-muted); }
+  .audit-page .text-muted { color: var(--c-text-muted); font-size: 0.85rem; font-style: italic; }
 
-  .empty-state { padding: 3rem; text-align: center; color: var(--c-text-muted); }
-  .hidden { display: none; }
+  .audit-page .empty-state { padding: 3rem; text-align: center; color: var(--c-text-muted); }
+  .audit-page .hidden { display: none; }
 
   @media (max-width: 768px) {
-    .dashboard { padding: 1rem 0; }
-    .table-header { display: none; }
-    .table-row { grid-template-columns: 1fr; gap: 0.5rem; padding: 1rem; }
-    .controls { flex-direction: column; }
-    .search-input { max-width: 100%; }
+    .audit-page { padding: 1rem 0; }
+    .audit-page .table-header { display: none; }
+    .audit-page .table-row { grid-template-columns: 1fr; gap: 0.5rem; padding: 1rem; }
+    .audit-page .controls { flex-direction: column; }
+    .audit-page .search-input { max-width: 100%; }
   }
 </style>
