@@ -248,21 +248,19 @@ describe('SC 1.4.13: GlossaryTerm hoverable, dismissible, unique IDs', () => {
 });
 
 describe('SC 1.1.1, 2.2.2, 4.1.3 & Perf: pulse.astro force graph', () => {
-  it('uses Map / pre-resolved node refs, zero nodes.find in script, Pause/Play, reduced motion, auto-pause, and interactive canvas controls', () => {
+  it('uses O(1) pre-resolved node refs, zero nodes.find in script, Pause/Play, reduced motion, auto-pause, and interactive canvas controls', () => {
     const src = readSrc('pages/pulse.astro');
-    const lower = src.toLowerCase();
-    const openIdx = lower.indexOf('<script');
-    assert.ok(openIdx !== -1, 'expected inline script in pulse.astro');
-    const contentStart = src.indexOf('>', openIdx) + 1;
-    const closeIdx = lower.indexOf('</script', contentStart);
-    assert.ok(closeIdx > contentStart, 'expected closing script tag in pulse.astro');
-    const script = src.slice(contentStart, closeIdx);
+    const scriptBlocks = [...src.matchAll(/<script(\b[^>]*)>([\s\S]*?)<\/script>/gi)];
+    const logicBlock = scriptBlocks.find((m) => !/type\s*=\s*["']application\/json["']/i.test(m[1]));
+    assert.ok(logicBlock, 'expected module script in pulse.astro');
+    const script = logicBlock[2];
 
     assert.doesNotMatch(script, /nodes\.find\s*\(/, 'found O(V) nodes.find() inside pulse.astro animation script');
-    assert.match(script, /new Map\s*\(/);
+    assert.match(script, /nodes\[si\]/);
     assert.match(script, /prefers-reduced-motion:\s*reduce/);
     assert.match(script, /maxDelta\s*<\s*0\.05/);
     assert.match(script, /cancelAnimationFrame/);
+    assert.match(src, /id="pulse-graph-data"/);
     assert.match(src, /id="pulse-toggle-anim"[^>]*aria-pressed="false"/);
     assert.match(src, /<canvas[\s\S]*?tabindex="0"[\s\S]*?role="application"[\s\S]*?aria-label=/);
   });

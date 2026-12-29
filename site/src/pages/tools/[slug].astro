@@ -292,14 +292,14 @@ const notFor: string[] | null = project.notFor ? (Array.isArray(project.notFor) 
   </div>
 </Base>
 
-<style>
+<style is:global>
   .tool-detail {
     max-width: 720px;
     width: 100%;
     min-width: 0;
   }
 
-  .back-link {
+  .tool-detail .back-link {
     display: inline-flex;
     align-items: center;
     min-height: 24px;
@@ -309,11 +309,11 @@ const notFor: string[] | null = project.notFor ? (Array.isArray(project.notFor) 
     margin-bottom: 1.5rem;
   }
 
-  .back-link:hover {
+  .tool-detail .back-link:hover {
     color: var(--color-accent);
   }
 
-  .tool-header {
+  .tool-detail .tool-header {
     display: flex;
     align-items: flex-start;
     gap: 1rem;
@@ -322,13 +322,13 @@ const notFor: string[] | null = project.notFor ? (Array.isArray(project.notFor) 
     min-width: 0;
   }
 
-  .tool-header h1 {
+  .tool-detail .tool-header h1 {
     font-size: 2rem;
     margin: 0;
     overflow-wrap: anywhere;
   }
 
-  .tool-badges {
+  .tool-detail .tool-badges {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -337,14 +337,14 @@ const notFor: string[] | null = project.notFor ? (Array.isArray(project.notFor) 
     max-width: 100%;
   }
 
-  .tool-badges a.badge {
+  .tool-detail .tool-badges a.badge {
     display: inline-flex;
     align-items: center;
     min-height: 24px;
     padding: 0.15em 0.55em;
   }
 
-  .badge {
+  .tool-detail .badge {
     font-family: var(--font-mono);
     font-size: 0.625rem;
     padding: 0.125em 0.5em;
@@ -354,44 +354,44 @@ const notFor: string[] | null = project.notFor ? (Array.isArray(project.notFor) 
     white-space: nowrap;
   }
 
-  .badge-stable {
+  .tool-detail .badge-stable {
     color: var(--color-success);
     background: var(--color-success-subtle);
   }
 
-  .badge-beta {
+  .tool-detail .badge-beta {
     color: var(--color-attention-fg);
     background: var(--color-attention-subtle);
   }
 
-  .badge-experimental {
+  .tool-detail .badge-experimental {
     color: var(--color-danger-fg);
     background: var(--color-danger-subtle);
   }
 
-  .badge-kind {
+  .tool-detail .badge-kind {
     color: var(--color-text-muted);
     background: rgba(139, 148, 158, 0.12);
   }
 
-  .badge-registered {
+  .tool-detail .badge-registered {
     color: var(--color-accent);
     background: var(--color-accent-subtle);
   }
 
-  .badge-orgonly {
+  .tool-detail .badge-orgonly {
     color: var(--color-text-muted);
     background: rgba(139, 148, 158, 0.08);
     border: 1px dashed var(--color-border-interactive);
   }
 
-  .badge-deprecated {
+  .tool-detail .badge-deprecated {
     color: var(--color-danger-fg);
     background: var(--color-danger-subtle);
     border: 1px solid var(--color-danger-muted);
   }
 
-  .deprecated-notice {
+  .tool-detail .deprecated-notice {
     padding: 0.75rem 1rem;
     margin-bottom: 1rem;
     font-size: 0.8125rem;
@@ -402,20 +402,20 @@ const notFor: string[] | null = project.notFor ? (Array.isArray(project.notFor) 
     line-height: 1.5;
   }
 
-  .tool-description {
+  .tool-detail .tool-description {
     font-size: 1.125rem;
     color: var(--color-text-muted);
     margin-bottom: 0.5rem;
     line-height: 1.5;
   }
 
-  .tool-full-desc {
+  .tool-detail .tool-full-desc {
     font-size: 0.875rem;
     color: var(--color-text-muted);
     margin-bottom: 1.5rem;
   }
 
-  .screenshot-block {
+  .tool-detail .screenshot-block {
     position: relative;
     margin: 1.5rem 0;
     border: 1px solid var(--color-border);
@@ -423,13 +423,13 @@ const notFor: string[] | null = project.notFor ? (Array.isArray(project.notFor) 
     overflow: hidden;
   }
 
-  .screenshot-block img {
+  .tool-detail .screenshot-block img {
     display: block;
     width: 100%;
     height: auto;
   }
 
-  .screenshot-label {
+  .tool-detail .screenshot-label {
     position: absolute;
     top: 0.5rem;
     right: 0.5rem;
@@ -443,7 +443,7 @@ const notFor: string[] | null = project.notFor ? (Array.isArray(project.notFor) 
     letter-spacing: 0.05em;
   }
 
-  .install-block {
+  .tool-detail .install-block {
     display: flex;
     align-items: center;
     gap: 0.75rem;
@@ -454,7 +454,7 @@ const notFor: string[] | null = project.notFor ? (Array.isArray(project.notFor) 
     margin: 1.5rem 0;
   }
 
-  .install-label {
+  .tool-detail .install-label {
     font-size: 0.6875rem;
     font-family: var(--font-mono);
     color: var(--color-text-muted);
@@ -463,7 +463,7 @@ const notFor: string[] | null = project.notFor ? (Array.isArray(project.notFor) 
     flex-shrink: 0;
   }
 
-  .install-block code {
+  .tool-detail .install-block code {
     flex: 1;
     background: none;
     padding: 0;
@@ -473,7 +473,7 @@ const notFor: string[] | null = project.notFor ? (Array.isArray(project.notFor) 
     white-space: nowrap;
   }
 
-  .copy-btn {
+  .tool-detail .copy-btn {
     display: inline-flex;
     align-items: center;
     min-height: 24px;
@@ -489,18 +489,18 @@ const notFor: string[] | null = project.notFor ? (Array.isArray(project.notFor) 
     transition: background 0.15s;
   }
 
-  .copy-btn:hover {
+  .tool-detail .copy-btn:hover {
     background: rgba(88, 166, 255, 0.2);
   }
 
-  .tool-links {
+  .tool-detail .tool-links {
     display: flex;
     gap: 0.75rem;
     margin: 1.5rem 0;
     flex-wrap: wrap;
   }
 
-  .fit-section {
+  .tool-detail .fit-section {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 1.5rem;
@@ -513,19 +513,19 @@ const notFor: string[] | null = project.notFor ? (Array.isArray(project.notFor) 
     max-width: 100%;
   }
 
-  .fit-section h2 {
+  .tool-detail .fit-section h2 {
     font-size: 0.875rem;
     font-weight: 600;
     margin-bottom: 0.75rem;
     color: var(--color-text);
   }
 
-  .fit-col ul {
+  .tool-detail .fit-col ul {
     list-style: none;
     padding: 0;
   }
 
-  .fit-col li {
+  .tool-detail .fit-col li {
     font-size: 0.8125rem;
     color: var(--color-text-muted);
     margin-bottom: 0.5rem;
@@ -533,7 +533,7 @@ const notFor: string[] | null = project.notFor ? (Array.isArray(project.notFor) 
     position: relative;
   }
 
-  .fit-col:first-child li::before {
+  .tool-detail .fit-col:first-child li::before {
     content: '+';
     position: absolute;
     left: 0;
@@ -541,7 +541,7 @@ const notFor: string[] | null = project.notFor ? (Array.isArray(project.notFor) 
     font-weight: 700;
   }
 
-  .fit-col:last-child li::before {
+  .tool-detail .fit-col:last-child li::before {
     content: '-';
     position: absolute;
     left: 0;
@@ -549,20 +549,20 @@ const notFor: string[] | null = project.notFor ? (Array.isArray(project.notFor) 
     font-weight: 700;
   }
 
-  .tool-meta-grid {
+  .tool-detail .tool-meta-grid {
     display: flex;
     gap: 2rem;
     margin: 2rem 0 1.5rem;
     flex-wrap: wrap;
   }
 
-  .meta-block {
+  .tool-detail .meta-block {
     display: flex;
     flex-direction: column;
     gap: 0.125rem;
   }
 
-  .meta-label {
+  .tool-detail .meta-label {
     font-size: 0.6875rem;
     font-family: var(--font-mono);
     color: var(--color-text-muted);
@@ -570,12 +570,12 @@ const notFor: string[] | null = project.notFor ? (Array.isArray(project.notFor) 
     letter-spacing: 0.05em;
   }
 
-  .meta-value {
+  .tool-detail .meta-value {
     font-size: 0.875rem;
     color: var(--color-text);
   }
 
-  .tool-tags {
+  .tool-detail .tool-tags {
     display: flex;
     gap: 0.5rem;
     flex-wrap: wrap;
@@ -584,31 +584,31 @@ const notFor: string[] | null = project.notFor ? (Array.isArray(project.notFor) 
     border-top: 1px solid var(--color-border);
   }
 
-  .signal-strip {
+  .tool-detail .signal-strip {
     display: flex;
     gap: 0.75rem;
     margin: 1.5rem 0;
     flex-wrap: wrap;
   }
 
-  .signal {
+  .tool-detail .signal {
     font-family: var(--font-mono);
     font-size: 0.6875rem;
     padding: 0.2em 0.625em;
     border-radius: 3px;
   }
 
-  .signal-yes {
+  .tool-detail .signal-yes {
     color: var(--color-success);
     background: rgba(63, 185, 80, 0.08);
   }
 
-  .signal-no {
+  .tool-detail .signal-no {
     color: var(--color-text-muted);
     background: rgba(139, 148, 158, 0.08);
   }
 
-  .latest-release {
+  .tool-detail .latest-release {
     display: flex;
     align-items: center;
     gap: 0.75rem;
@@ -618,7 +618,7 @@ const notFor: string[] | null = project.notFor ? (Array.isArray(project.notFor) 
     overflow-wrap: anywhere;
   }
 
-  .latest-release a {
+  .tool-detail .latest-release a {
     display: inline-flex;
     align-items: center;
     min-height: 24px;
@@ -627,37 +627,37 @@ const notFor: string[] | null = project.notFor ? (Array.isArray(project.notFor) 
     font-size: 0.875rem;
   }
 
-  .release-name-inline {
+  .tool-detail .release-name-inline {
     font-family: var(--font-sans);
     color: var(--color-text-muted);
     font-size: 0.8125rem;
   }
 
-  .release-date-inline {
+  .tool-detail .release-date-inline {
     font-family: var(--font-mono);
     font-size: 0.6875rem;
     color: var(--color-text-muted);
   }
 
-  .related-section {
+  .tool-detail .related-section {
     margin-top: 2.5rem;
     padding-top: 1.5rem;
     border-top: 1px solid var(--color-border);
   }
 
-  .related-section h2 {
+  .tool-detail .related-section h2 {
     font-size: 1rem;
     font-weight: 600;
     margin-bottom: 0.75rem;
   }
 
-  .related-grid {
+  .tool-detail .related-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr));
     gap: 0.75rem;
   }
 
-  .related-item {
+  .tool-detail .related-item {
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
@@ -671,18 +671,18 @@ const notFor: string[] | null = project.notFor ? (Array.isArray(project.notFor) 
     transition: border-color 0.15s;
   }
 
-  .related-item:hover {
+  .tool-detail .related-item:hover {
     border-color: var(--color-accent);
     text-decoration: none;
   }
 
-  .related-name {
+  .tool-detail .related-name {
     font-size: 0.8125rem;
     font-weight: 600;
     color: var(--color-accent);
   }
 
-  .related-desc {
+  .tool-detail .related-desc {
     font-size: 0.6875rem;
     color: var(--color-text-muted);
     overflow: hidden;
@@ -691,16 +691,16 @@ const notFor: string[] | null = project.notFor ? (Array.isArray(project.notFor) 
   }
 
   @media (max-width: 640px) {
-    .fit-section {
+    .tool-detail .fit-section {
       grid-template-columns: 1fr;
     }
 
-    .tool-header {
+    .tool-detail .tool-header {
       flex-direction: column;
       gap: 0.5rem;
     }
 
-    .tool-badges {
+    .tool-detail .tool-badges {
       padding-top: 0;
     }
   }

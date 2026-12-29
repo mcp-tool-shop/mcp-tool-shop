@@ -39,33 +39,40 @@ const activityLog = (releases as any[]).slice(0, 15).map((r: any) => ({
   url: r.url
 }));
 
-// Client-side Data for Graph
-const graphNodes = (projects as any[]).map((p: any) => ({
-  id: p.repo,
-  label: p.name,
+// Compact client-side data for the force graph: only label + verified flag
+// per node, and integer index pairs [sourceIdx, targetIdx] for links.
+const verifiedRepos = new Set(
+  (proofs as any[]).filter((pr: any) => pr.verified).map((pr: any) => pr.repo),
+);
+const nodeMeta = (projects as any[]).map((p: any) => ({
+  label: String(p.name || p.repo || ''),
   group: p.language || 'Other',
-  verified: proofs.find((pr: any) => pr.repo === p.repo)?.verified || false,
-  val: (p.stars || 0) + 5, // Base size
-  tags: p.tags || []
+  verified: verifiedRepos.has(p.repo) ? 1 : 0,
+  tags: Array.isArray(p.tags) ? p.tags : [],
 }));
-const graphVerifiedCount = graphNodes.filter((n) => n.verified).length;
-const graphConceptCount = graphNodes.length - graphVerifiedCount;
+const graphVerifiedCount = nodeMeta.reduce((acc, n) => acc + n.verified, 0);
+const graphConceptCount = nodeMeta.length - graphVerifiedCount;
 
-// Generate links based on shared tags
-const graphLinks: { source: string; target: string }[] = [];
-for (let i = 0; i < graphNodes.length; i++) {
-  for (let j = i + 1; j < graphNodes.length; j++) {
-    const a = graphNodes[i];
-    const b = graphNodes[j];
-    const sharedTags = a.tags.filter((t: string) => b.tags.includes(t));
-    if (a.group === b.group || sharedTags.length > 0) {
+// Generate compact integer-indexed links based on shared language or tags
+const graphLinks: [number, number][] = [];
+for (let i = 0; i < nodeMeta.length; i++) {
+  for (let j = i + 1; j < nodeMeta.length; j++) {
+    const a = nodeMeta[i];
+    const b = nodeMeta[j];
+    const hasSharedTag = a.tags.some((t: string) => b.tags.includes(t));
+    if (a.group === b.group || hasSharedTag) {
       if (Math.random() > 0.85) {
-        graphLinks.push({ source: a.id, target: b.id });
+        graphLinks.push([i, j]);
       }
     }
   }
 }
-const graphSummary = `Ecosystem connection graph showing ${graphNodes.length} tools (${graphVerifiedCount} verified, ${graphConceptCount} concept) linked by ${graphLinks.length} shared language or tag connections.`;
+const compactGraphData = {
+  n: nodeMeta.map((n) => [n.label, n.verified] as [string, number]),
+  l: graphLinks,
+};
+const graphJson = JSON.stringify(compactGraphData).replace(/</g, '\\u003c');
+const graphSummary = `Ecosystem connection graph showing ${nodeMeta.length} tools (${graphVerifiedCount} verified, ${graphConceptCount} concept) linked by ${graphLinks.length} shared language or tag connections.`;
 ---
 
 <Base
@@ -178,9 +185,26 @@ const graphSummary = `Ecosystem connection graph showing ${graphNodes.length} to
       </div>
     </div>
   </div>
+  <script type="application/json" id="pulse-graph-data" set:html={graphJson}></script>
 </Base>
 
-<script define:vars={{ graphNodes, graphLinks }}>
+<script>
+  interface CompactGraphData {
+    n: [string, number][];
+    l: [number, number][];
+  }
+
+  interface GraphNode {
+    label: string;
+    verified: boolean;
+    x: number;
+    y: number;
+    homeX: number;
+    homeY: number;
+    vx: number;
+    vy: number;
+  }
+
   // Simple Clock (not inside aria-live region)
   const updateClock = () => {
     const clock = document.getElementById('clock');
@@ -189,8 +213,9 @@ const graphSummary = `Ecosystem connection graph showing ${graphNodes.length} to
   updateClock();
   setInterval(updateClock, 1000);
 
-  // Force Graph Implementation (Vanilla JS) — O(1) edge lookups via Map + pre-resolved refs
-  const canvas = document.getElementById('connection-graph');
+  // Force Graph Implementation (Vanilla JS) — O(1) edge lookups via integer node indices
+  const canvas = document.getElementById('connection-graph') as HTMLCanvasElement | null;
+  const dataEl = document.getElementById('pulse-graph-data');
   const toggleBtn = document.getElementById('pulse-toggle-anim');
   const statusEl = document.getElementById('pulse-anim-status');
   const selectedLabelEl = document.getElementById('pulse-selected-node');
@@ -202,6 +227,10 @@ const graphSummary = `Ecosystem connection graph showing ${graphNodes.length} to
   const nudgeRightBtn = document.getElementById('pulse-nudge-right');
   const resetNodesBtn = document.getElementById('pulse-reset-nodes');
   const ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
+
+  const graphData: CompactGraphData = dataEl?.textContent
+    ? JSON.parse(dataEl.textContent)
+    : { n: [], l: [] };
 
   if (canvas && ctx) {
     let width = 0;
@@ -220,13 +249,15 @@ const graphSummary = `Ecosystem connection graph showing ${graphNodes.length} to
     resize();
 
     // Nodes & Links State
-    const nodes = graphNodes.map((n, i) => {
-      const angle = (i / Math.max(graphNodes.length, 1)) * Math.PI * 2;
+    const rawNodes = graphData.n;
+    const nodes: GraphNode[] = rawNodes.map(([label, verified], i) => {
+      const angle = (i / Math.max(rawNodes.length, 1)) * Math.PI * 2;
       const radius = Math.min(width, height) * 0.35;
       const homeX = width / 2 + Math.cos(angle) * radius * (0.4 + ((i * 17) % 10) / 16);
       const homeY = height / 2 + Math.sin(angle) * radius * (0.4 + ((i * 31) % 10) / 16);
       return {
-        ...n,
+        label,
+        verified: Boolean(verified),
         x: homeX,
         y: homeY,
         homeX,
@@ -236,11 +267,10 @@ const graphSummary = `Ecosystem connection graph showing ${graphNodes.length} to
       };
     });
 
-    // O(1) lookup Map — pre-resolve link endpoint node references once at init
-    const nodeById = new Map(nodes.map(n => [n.id, n]));
-    const links = graphLinks
-      .map(l => ({ sourceNode: nodeById.get(l.source), targetNode: nodeById.get(l.target) }))
-      .filter(l => l.sourceNode && l.targetNode);
+    // O(1) index resolution — pre-resolve link endpoint node references once at init
+    const links = graphData.l
+      .map(([si, ti]) => ({ sourceNode: nodes[si], targetNode: nodes[ti] }))
+      .filter((l): l is { sourceNode: GraphNode; targetNode: GraphNode } => Boolean(l.sourceNode && l.targetNode));
 
     const colors = {
       verified: '#3fb950',
@@ -255,7 +285,7 @@ const graphSummary = `Ecosystem connection graph showing ${graphNodes.length} to
     let paused = reducedMotion;
     let rafId = 0;
     let frameCount = 0;
-    let draggingNode = null;
+    let draggingNode: GraphNode | null = null;
     let selectedIndex = nodes.length > 0 ? 0 : -1;
 
     const getSelectedNode = () => (selectedIndex >= 0 && selectedIndex < nodes.length ? nodes[selectedIndex] : null);
@@ -264,7 +294,12 @@ const graphSummary = `Ecosystem connection graph showing ${graphNodes.length} to
       const n = getSelectedNode();
       selectedLabelEl.textContent = n ? `${n.label} (${selectedIndex + 1}/${nodes.length})` : 'Node: none';
     };
-    const selectNodeAt = (idx, shouldAnnounce = true) => {
+    const announce = (msg: string) => {
+      if (!statusEl) return;
+      statusEl.textContent = '';
+      requestAnimationFrame(() => { statusEl.textContent = msg; });
+    };
+    const selectNodeAt = (idx: number, shouldAnnounce = true) => {
       if (nodes.length === 0) return;
       selectedIndex = ((idx % nodes.length) + nodes.length) % nodes.length;
       updateSelectedLabel();
@@ -274,7 +309,7 @@ const graphSummary = `Ecosystem connection graph showing ${graphNodes.length} to
         announce(`Selected ${n.label} (${selectedIndex + 1} of ${nodes.length}), position ${Math.round(n.x)}, ${Math.round(n.y)}.`);
       }
     };
-    const nudgeSelected = (dx, dy) => {
+    const nudgeSelected = (dx: number, dy: number) => {
       const n = getSelectedNode();
       if (!n) return;
       n.x = Math.min(Math.max(n.x + dx, 10), width - 10);
@@ -296,12 +331,6 @@ const graphSummary = `Ecosystem connection graph showing ${graphNodes.length} to
       announce('Reset all connection graph nodes to starting positions.');
     };
     updateSelectedLabel();
-
-    const announce = (msg) => {
-      if (!statusEl) return;
-      statusEl.textContent = '';
-      requestAnimationFrame(() => { statusEl.textContent = msg; });
-    };
 
     const syncToggleUi = () => {
       if (!toggleBtn) return;
@@ -381,33 +410,33 @@ const graphSummary = `Ecosystem connection graph showing ${graphNodes.length} to
     }
 
     function draw() {
-      ctx.clearRect(0, 0, width, height);
+      ctx!.clearRect(0, 0, width, height);
 
       // Draw Links — O(E) using pre-resolved node references
-      ctx.strokeStyle = colors.link;
-      ctx.lineWidth = 1;
-      ctx.beginPath();
+      ctx!.strokeStyle = colors.link;
+      ctx!.lineWidth = 1;
+      ctx!.beginPath();
       for (let i = 0; i < links.length; i++) {
         const s = links[i].sourceNode;
         const t = links[i].targetNode;
-        ctx.moveTo(s.x, s.y);
-        ctx.lineTo(t.x, t.y);
+        ctx!.moveTo(s.x, s.y);
+        ctx!.lineTo(t.x, t.y);
       }
-      ctx.stroke();
+      ctx!.stroke();
 
       // Draw Nodes
       for (let i = 0; i < nodes.length; i++) {
         const n = nodes[i];
-        ctx.fillStyle = n.verified ? colors.verified : colors.concept;
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, n.verified ? 4 : 3, 0, Math.PI * 2);
-        ctx.fill();
+        ctx!.fillStyle = n.verified ? colors.verified : colors.concept;
+        ctx!.beginPath();
+        ctx!.arc(n.x, n.y, n.verified ? 4 : 3, 0, Math.PI * 2);
+        ctx!.fill();
         if (i === selectedIndex) {
-          ctx.strokeStyle = colors.selected;
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.arc(n.x, n.y, (n.verified ? 4 : 3) + 5, 0, Math.PI * 2);
-          ctx.stroke();
+          ctx!.strokeStyle = colors.selected;
+          ctx!.lineWidth = 2;
+          ctx!.beginPath();
+          ctx!.arc(n.x, n.y, (n.verified ? 4 : 3) + 5, 0, Math.PI * 2);
+          ctx!.stroke();
         }
       }
     }
@@ -461,7 +490,7 @@ const graphSummary = `Ecosystem connection graph showing ${graphNodes.length} to
       const rect = canvas.getBoundingClientRect();
       const px = e.clientX - rect.left;
       const py = e.clientY - rect.top;
-      let hit = null;
+      let hit: GraphNode | null = null;
       let hitIdx = -1;
       let best = 144;
       for (let i = 0; i < nodes.length; i++) {

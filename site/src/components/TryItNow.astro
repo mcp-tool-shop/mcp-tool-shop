@@ -112,14 +112,15 @@ const showConcept = concept && !installCmd;
   });
 </script>
 
-<style>
+<style is:global>
   .try-it-now {
     margin: 1.5rem 0;
     min-width: 0;
     max-width: 100%;
   }
 
-  .action-block, .concept-action {
+  .try-it-now .action-block,
+  .try-it-now .concept-action {
     background: var(--color-surface);
     border: 1px solid var(--color-border-interactive);
     border-radius: 8px;
@@ -127,16 +128,17 @@ const showConcept = concept && !installCmd;
     min-width: 0;
     max-width: 100%;
   }
-  
-  .action-block {
+
+  .try-it-now .action-block {
     border-left: 4px solid var(--color-accent-fg);
   }
 
-  .concept-action {
+  .try-it-now .concept-action {
     border-left: 4px solid var(--color-attention-fg);
   }
 
-  .action-header, .concept-header {
+  .try-it-now .action-header,
+  .try-it-now .concept-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -145,20 +147,21 @@ const showConcept = concept && !installCmd;
     margin-bottom: 1rem;
   }
 
-  h2 {
+  .try-it-now h2 {
     margin: 0 !important;
     font-size: 1.1rem;
     color: var(--color-text);
   }
 
-  .action-hint, .concept-status {
+  .try-it-now .action-hint,
+  .try-it-now .concept-status {
     font-size: 0.85rem;
     color: var(--color-text-muted);
     text-transform: uppercase;
     letter-spacing: 0.05em;
   }
 
-  .command-box {
+  .try-it-now .command-box {
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -171,7 +174,7 @@ const showConcept = concept && !installCmd;
     max-width: 100%;
   }
 
-  code {
+  .try-it-now code {
     flex: 1;
     min-width: 0;
     font-family: var(--font-mono);
@@ -182,12 +185,12 @@ const showConcept = concept && !installCmd;
     padding: 0;
   }
 
-  code:focus-visible {
+  .try-it-now code:focus-visible {
     outline: 2px solid var(--color-accent-fg);
     outline-offset: 2px;
   }
 
-  .copy-btn {
+  .try-it-now .copy-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -203,20 +206,20 @@ const showConcept = concept && !installCmd;
     transition: color 0.2s, background-color 0.2s, border-color 0.2s;
   }
 
-  .copy-btn:hover {
+  .try-it-now .copy-btn:hover {
     color: var(--color-text);
     background: var(--color-surface-hover);
     border-color: var(--color-accent-fg);
   }
 
-  .server-note {
+  .try-it-now .server-note {
     font-size: 0.9rem;
     color: var(--color-text-muted);
     margin: 0;
     font-style: italic;
   }
 
-  .checklist {
+  .try-it-now .checklist {
     margin: 1rem 0;
     background: var(--color-bg);
     border: 1px solid var(--color-border);
@@ -224,20 +227,20 @@ const showConcept = concept && !installCmd;
     border-radius: 6px;
   }
 
-  .checklist h3 {
+  .try-it-now .checklist h3 {
     margin-top: 0;
     margin-bottom: 0.5rem;
     font-size: 0.9rem;
     color: var(--color-text);
   }
 
-  .checklist ul {
+  .try-it-now .checklist ul {
     list-style: none;
     padding: 0;
     margin: 0;
   }
 
-  .checklist li {
+  .try-it-now .checklist li {
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -246,22 +249,22 @@ const showConcept = concept && !installCmd;
     color: var(--color-text);
   }
 
-  .checked::before {
+  .try-it-now .checked::before {
     content: "✓";
     color: var(--color-success-fg);
     font-weight: bold;
   }
 
-  .unchecked::before {
+  .try-it-now .unchecked::before {
     content: "○";
     color: var(--color-text-muted);
   }
-  
-  .unchecked {
+
+  .try-it-now .unchecked {
     color: var(--color-text-muted);
   }
 
-  .btn {
+  .try-it-now .btn {
     display: inline-flex;
     align-items: center;
     min-height: 36px;
@@ -272,12 +275,12 @@ const showConcept = concept && !installCmd;
     font-size: 0.95rem;
   }
 
-  .btn-primary {
+  .try-it-now .btn-primary {
     background: var(--color-accent-fg);
     color: var(--color-bg);
   }
 
-  .btn-secondary {
+  .try-it-now .btn-secondary {
     background: var(--color-surface-hover);
     color: var(--color-text);
     border: 1px solid var(--color-border-interactive);

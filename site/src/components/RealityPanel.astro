@@ -59,7 +59,7 @@ const displayProofs = proofs.map(p => ({
   )}
 </div>
 
-<style>
+<style is:global>
   .reality-panel {
     background: var(--color-surface);
     border: 1px solid var(--color-border-interactive);
@@ -70,7 +70,7 @@ const displayProofs = proofs.map(p => ({
     max-width: 100%;
   }
 
-  .status-badge {
+  .reality-panel .status-badge {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
@@ -80,29 +80,29 @@ const displayProofs = proofs.map(p => ({
     color: var(--color-text);
   }
 
-  .status-verified {
+  .reality-panel.status-verified {
     border-color: var(--color-success-fg);
     background: var(--color-success-subtle);
   }
 
-  .status-concept {
+  .reality-panel.status-concept {
     border-color: var(--color-attention-fg);
     background: var(--color-attention-subtle);
   }
 
-  .concept-note {
+  .reality-panel .concept-note {
     font-size: 0.9rem;
     color: var(--color-attention-fg);
     margin: 0;
   }
 
-  .proofs-list {
+  .reality-panel .proofs-list {
     margin-top: 1rem;
     border-top: 1px solid var(--color-border);
     padding-top: 0.5rem;
   }
 
-  .proofs-list h2 {
+  .reality-panel .proofs-list h2 {
     font-size: 0.9rem;
     text-transform: uppercase;
     letter-spacing: 0.04em;
@@ -110,7 +110,7 @@ const displayProofs = proofs.map(p => ({
     margin-bottom: 0.5rem;
   }
 
-  .proofs-list ul {
+  .reality-panel .proofs-list ul {
     list-style: none;
     padding: 0;
     margin: 0;
@@ -119,7 +119,7 @@ const displayProofs = proofs.map(p => ({
     gap: 0.75rem;
   }
 
-  .proof-item {
+  .reality-panel .proof-item {
     display: flex;
     align-items: center;
     gap: 0.4rem;

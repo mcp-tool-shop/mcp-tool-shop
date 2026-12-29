@@ -102,77 +102,77 @@ const syncDate = meta.lastSyncAt
     </main>
     <p class="visually-hidden" id="site-copy-status" role="status" aria-live="polite"></p>
 
-    <script is:inline>
-      (function() {
-        const KEY = "mcptoolshop_admin_nav";
+    <script>
+      const KEY = "mcptoolshop_admin_nav";
+      const copyTimers = new WeakMap<HTMLButtonElement, ReturnType<typeof setTimeout>>();
 
-        if (typeof window !== "undefined") {
-            const url = new URL(window.location.href);
-            if (url.searchParams.get("admin") === "1") {
-                localStorage.setItem(KEY, "1");
-                url.searchParams.delete("admin");
-                window.history.replaceState({}, "", url.toString());
-            }
+      const url = new URL(window.location.href);
+      if (url.searchParams.get("admin") === "1") {
+        localStorage.setItem(KEY, "1");
+        url.searchParams.delete("admin");
+        window.history.replaceState({}, "", url.toString());
+      }
 
-            window.addEventListener("keydown", (e) => {
-                if (e.ctrlKey && e.shiftKey && (e.key === "L" || e.key === "l")) {
-                    const current = localStorage.getItem(KEY);
-                    if (current === "1") {
-                        localStorage.removeItem(KEY);
-                        alert("Lab mode disabled");
-                    } else {
-                        localStorage.setItem(KEY, "1");
-                        alert("Lab mode enabled");
-                    }
-                    window.location.reload();
-                }
-            });
-
-            if (localStorage.getItem(KEY) === "1") {
-                const el = document.getElementById("admin-nav-item");
-                if (el) el.style.display = "block";
-            }
-
-            document.addEventListener("click", (e) => {
-                const btn = e.target && e.target.closest ? e.target.closest("button[data-copy]") : null;
-                if (!btn) return;
-                const text = btn.getAttribute("data-copy") || "";
-                if (!text) return;
-                const original = btn.dataset.originalLabel || btn.textContent || "Copy";
-                btn.dataset.originalLabel = original;
-                const labelHint = btn.getAttribute("aria-label") || "command";
-                const statusEl = document.getElementById("site-copy-status");
-                const showCopied = () => {
-                    btn.textContent = "Copied";
-                    btn.setAttribute("data-copied", "true");
-                    if (statusEl) {
-                        statusEl.textContent = "";
-                        requestAnimationFrame(() => {
-                            statusEl.textContent = "Copied " + labelHint.replace(/^Copy\s+/i, "") + " to clipboard.";
-                        });
-                    }
-                    clearTimeout(btn._copyTimer);
-                    btn._copyTimer = setTimeout(() => {
-                        btn.textContent = original;
-                        btn.removeAttribute("data-copied");
-                    }, 1600);
-                };
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(text).then(showCopied, showCopied);
-                } else {
-                    const ta = document.createElement("textarea");
-                    ta.value = text;
-                    ta.style.position = "fixed";
-                    ta.style.opacity = "0";
-                    document.body.appendChild(ta);
-                    ta.select();
-                    try { document.execCommand("copy"); } catch (_) {}
-                    document.body.removeChild(ta);
-                    showCopied();
-                }
-            });
+      window.addEventListener("keydown", (e) => {
+        if (e.ctrlKey && e.shiftKey && (e.key === "L" || e.key === "l")) {
+          const current = localStorage.getItem(KEY);
+          if (current === "1") {
+            localStorage.removeItem(KEY);
+            alert("Lab mode disabled");
+          } else {
+            localStorage.setItem(KEY, "1");
+            alert("Lab mode enabled");
+          }
+          window.location.reload();
         }
-      })();
+      });
+
+      if (localStorage.getItem(KEY) === "1") {
+        const el = document.getElementById("admin-nav-item");
+        if (el) el.style.display = "block";
+      }
+
+      document.addEventListener("click", (e) => {
+        const target = e.target instanceof Element ? e.target : null;
+        const btn = target?.closest<HTMLButtonElement>("button[data-copy]");
+        if (!btn) return;
+        const text = btn.getAttribute("data-copy") || "";
+        if (!text) return;
+        const original = btn.dataset.originalLabel || btn.textContent || "Copy";
+        btn.dataset.originalLabel = original;
+        const labelHint = btn.getAttribute("aria-label") || "command";
+        const statusEl = document.getElementById("site-copy-status");
+        const showCopied = () => {
+          btn.textContent = "Copied";
+          btn.setAttribute("data-copied", "true");
+          if (statusEl) {
+            statusEl.textContent = "";
+            requestAnimationFrame(() => {
+              statusEl.textContent = "Copied " + labelHint.replace(/^Copy\s+/i, "") + " to clipboard.";
+            });
+          }
+          const prev = copyTimers.get(btn);
+          if (prev) clearTimeout(prev);
+          copyTimers.set(btn, setTimeout(() => {
+            btn.textContent = original;
+            btn.removeAttribute("data-copied");
+            copyTimers.delete(btn);
+          }, 1600));
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(showCopied, showCopied);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); } catch { /* ignore */ }
+          document.body.removeChild(ta);
+          showCopied();
+        }
+      });
     </script>
 
     <footer class="site-footer">

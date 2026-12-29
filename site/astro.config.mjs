@@ -17,4 +17,11 @@ export default defineConfig({
   integrations: [sitemap({
     filter: (page) => !page.includes('/lab/'),
   })],
+  vite: {
+    build: {
+      // Emit Astro <script> chunks (such as Base.astro's shared layout script)
+      // as cacheable external modules instead of inlining them across 152 pages.
+      assetsInlineLimit: (filePath) => (filePath.endsWith('.js') ? false : undefined),
+    },
+  },
 });
