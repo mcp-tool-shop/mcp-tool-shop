@@ -231,6 +231,7 @@ const description = `Tools spotlighted during the week of ${week}.`;
     {generatedAt && (
       <p class="timestamp">Generated: {generatedAt}</p>
     )}
+    <p class="visually-hidden" id="promo-copy-status" role="status" aria-live="polite"></p>
   </div>
 </Base>
 
@@ -239,6 +240,12 @@ const description = `Tools spotlighted during the week of ${week}.`;
 
   document.addEventListener("DOMContentLoaded", () => {
     const week = document.querySelector('[data-telemetry-week]')?.getAttribute('data-telemetry-week') || '';
+    const statusEl = document.getElementById("promo-copy-status");
+    const announce = (msg: string) => {
+      if (!statusEl) return;
+      statusEl.textContent = "";
+      requestAnimationFrame(() => { statusEl.textContent = msg; });
+    };
 
     // Proof link copy buttons
     document.querySelectorAll(".copy-btn").forEach((btn) => {
@@ -251,8 +258,11 @@ const description = `Tools spotlighted during the week of ${week}.`;
           trackEvent('copy_proof_link', { week, slug });
           const original = btn.textContent;
           btn.textContent = "Copied!";
+          announce(`Copied proof link${slug ? ` for ${slug}` : ""} to clipboard.`);
           setTimeout(() => { btn.textContent = original; }, 2000);
-        } catch { /* fail soft */ }
+        } catch {
+          announce("Could not copy proof link.");
+        }
       });
     });
 
@@ -282,8 +292,11 @@ const description = `Tools spotlighted during the week of ${week}.`;
           trackEvent('copy_bundle', { week });
           const original = bundleBtn.textContent;
           bundleBtn.textContent = "Copied!";
+          announce("Copied verification bundle JSON to clipboard.");
           setTimeout(() => { bundleBtn.textContent = original; }, 2000);
-        } catch { /* fail soft */ }
+        } catch {
+          announce("Could not copy verification bundle.");
+        }
       });
     }
 
@@ -307,8 +320,11 @@ const description = `Tools spotlighted during the week of ${week}.`;
           trackEvent('copy_verify_cmd', { week });
           const original = cmdBtn.textContent;
           cmdBtn.textContent = "Copied!";
+          announce("Copied verification command to clipboard.");
           setTimeout(() => { cmdBtn.textContent = original; }, 2000);
-        } catch { /* fail soft */ }
+        } catch {
+          announce("Could not copy verification command.");
+        }
       });
     }
   });
@@ -462,7 +478,8 @@ const description = `Tools spotlighted during the week of ${week}.`;
 
   .verify-meta a {
     color: #388bfd;
-    text-decoration: none;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
   }
 
   .verify-meta a:hover { text-decoration: underline; }

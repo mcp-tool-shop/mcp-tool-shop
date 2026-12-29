@@ -106,7 +106,7 @@ const lastRun = new Date(meta.generatedAt).toLocaleString('en-US', {
       </div>
     </div>
 
-    <div class="fix-queue">
+    <div class="fix-queue" tabindex="0">
       <div class="queue-header">
         <span>Repository</span>
         <span>Issue</span>
@@ -126,7 +126,9 @@ const lastRun = new Date(meta.generatedAt).toLocaleString('en-US', {
             </div>
             
             <div class="col-issue">
-              <span class={`badge ${row.ui.severity}`}>{row.ui.badge}</span>
+              <span class={`badge ${row.ui.severity}`}>
+                <span aria-hidden="true">{row.ui.severity === 'success' ? '✓ ' : row.ui.severity === 'warning' ? '▲ ' : row.ui.severity === 'critical' ? '! ' : '? '}</span>{row.ui.badge}
+              </span>
               {row.missing?.length > 0 && row.ui.status === 'needs-work' && (
                  <span class="missing-list">{row.missing[0]} + {row.missing.length - 1} more</span>
               )}
@@ -138,10 +140,10 @@ const lastRun = new Date(meta.generatedAt).toLocaleString('en-US', {
 
             <div class="col-stats">
                  <div class="micro-checks">
-                    <span role="img" title={`Install: ${row.evidence?.hasInstall ? 'present' : 'missing'}`} aria-label={`Install: ${row.evidence?.hasInstall ? 'present' : 'missing'}`} class={row.evidence?.hasInstall ? 'chk yes' : 'chk no'}>I</span>
-                    <span role="img" title={`Usage: ${row.evidence?.hasUsage ? 'present' : 'missing'}`} aria-label={`Usage: ${row.evidence?.hasUsage ? 'present' : 'missing'}`} class={row.evidence?.hasUsage ? 'chk yes' : 'chk no'}>U</span>
-                    <span role="img" title={`Docs: ${row.evidence?.hasDocsLink ? 'present' : 'missing'}`} aria-label={`Docs: ${row.evidence?.hasDocsLink ? 'present' : 'missing'}`} class={row.evidence?.hasDocsLink ? 'chk yes' : 'chk no'}>D</span>
-                    <span role="img" title={`License: ${row.evidence?.hasLicense ? 'present' : 'missing'}`} aria-label={`License: ${row.evidence?.hasLicense ? 'present' : 'missing'}`} class={row.evidence?.hasLicense ? 'chk yes' : 'chk no'}>L</span>
+                    <span role="img" title={`Install: ${row.evidence?.hasInstall ? 'present' : 'missing'}`} aria-label={`Install: ${row.evidence?.hasInstall ? 'present' : 'missing'}`} class={row.evidence?.hasInstall ? 'chk yes' : 'chk no'}>I<span aria-hidden="true">{row.evidence?.hasInstall ? '✓' : '–'}</span></span>
+                    <span role="img" title={`Usage: ${row.evidence?.hasUsage ? 'present' : 'missing'}`} aria-label={`Usage: ${row.evidence?.hasUsage ? 'present' : 'missing'}`} class={row.evidence?.hasUsage ? 'chk yes' : 'chk no'}>U<span aria-hidden="true">{row.evidence?.hasUsage ? '✓' : '–'}</span></span>
+                    <span role="img" title={`Docs: ${row.evidence?.hasDocsLink ? 'present' : 'missing'}`} aria-label={`Docs: ${row.evidence?.hasDocsLink ? 'present' : 'missing'}`} class={row.evidence?.hasDocsLink ? 'chk yes' : 'chk no'}>D<span aria-hidden="true">{row.evidence?.hasDocsLink ? '✓' : '–'}</span></span>
+                    <span role="img" title={`License: ${row.evidence?.hasLicense ? 'present' : 'missing'}`} aria-label={`License: ${row.evidence?.hasLicense ? 'present' : 'missing'}`} class={row.evidence?.hasLicense ? 'chk yes' : 'chk no'}>L<span aria-hidden="true">{row.evidence?.hasLicense ? '✓' : '–'}</span></span>
                  </div>
             </div>
             
@@ -224,7 +226,8 @@ const lastRun = new Date(meta.generatedAt).toLocaleString('en-US', {
     --c-card: #1e293b;    /* Slate 800 - distinct dark card */
     --c-text: #f8fafc;    /* Slate 50 text */
     --c-text-muted: #94a3b8;
-    --c-border: #334155;  /* Slate 700 border */
+    --c-border: #334155;  /* Slate 700 decorative border */
+    --c-border-interactive: var(--color-border-interactive, #768390);
 
     /* Input backgrounds */
     --c-input-bg: #0f172a;
@@ -268,7 +271,7 @@ const lastRun = new Date(meta.generatedAt).toLocaleString('en-US', {
   .search-input {
     padding: 0.5rem 1rem;
     background: var(--c-input-bg);
-    border: 1px solid var(--c-border);
+    border: 1px solid var(--c-border-interactive);
     color: var(--c-text);
     border-radius: 6px;
     font-size: 0.95rem;
@@ -280,7 +283,7 @@ const lastRun = new Date(meta.generatedAt).toLocaleString('en-US', {
 
   .filter-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .chip {
-    background: transparent; border: 1px solid var(--c-border);
+    background: transparent; border: 1px solid var(--c-border-interactive);
     padding: 0.4rem 0.8rem; border-radius: 20px; min-height: 28px;
     font-size: 0.85rem; font-weight: 500; cursor: pointer;
     color: var(--c-text-muted); transition: all 0.2s;
@@ -305,7 +308,7 @@ const lastRun = new Date(meta.generatedAt).toLocaleString('en-US', {
 
   .queue-header {
     display: grid;
-    grid-template-columns: 2fr 1.5fr 2fr 1fr 100px;
+    grid-template-columns: 2fr 1.5fr 2fr minmax(132px, 1.2fr) 100px;
     padding: 0.75rem 1.5rem;
     background: rgba(0,0,0,0.2);
     border-bottom: 1px solid var(--c-border);
@@ -317,7 +320,7 @@ const lastRun = new Date(meta.generatedAt).toLocaleString('en-US', {
 
   .queue-row {
     display: grid;
-    grid-template-columns: 2fr 1.5fr 2fr 1fr 100px;
+    grid-template-columns: 2fr 1.5fr 2fr minmax(132px, 1.2fr) 100px;
     padding: 1rem 1.5rem;
     border-bottom: 1px solid var(--c-border);
     align-items: center;
@@ -342,11 +345,11 @@ const lastRun = new Date(meta.generatedAt).toLocaleString('en-US', {
   /* Adjusted for dark mode contrast */
   .badge.critical { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
   .badge.warning { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
-  .badge.success { background: transparent; color: var(--c-success); border: 1px solid transparent; padding-left: 0; }
+  .badge.success { background: rgba(16, 185, 129, 0.12); color: var(--c-success); border: 1px solid rgba(52, 211, 153, 0.45); }
   .btn-action {
     display: inline-block; padding: 0.4rem 0.8rem;
     background: rgba(30, 41, 59, 1); /* Ensure it's not transparent/white. Using Slate 800 */
-    border: 1px solid var(--c-border);
+    border: 1px solid var(--c-border-interactive);
     border-radius: 4px; color: var(--c-text);
     text-decoration: none; font-size: 0.85rem; font-weight: 500;
     text-align: center;
@@ -355,15 +358,16 @@ const lastRun = new Date(meta.generatedAt).toLocaleString('en-US', {
   .btn-action:hover { border-color: var(--c-text-muted); background: rgba(51, 65, 85, 1); /* Slate 700 */ }
 
   /* Micro checks */
-  .micro-checks { display: flex; gap: 4px; }
+  .micro-checks { display: flex; flex-wrap: wrap; gap: 4px; }
   .chk { 
-      font-size: 0.7rem; width: 16px; height: 16px; 
-      display: flex; align-items: center; justify-content: center;
-      border-radius: 3px; font-weight: bold; cursor: help;
+      font-size: 0.7rem; min-width: 28px; height: 20px; padding: 0 4px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 1px;
+      border-radius: 3px; font-weight: 700; cursor: help;
+      border: 1px solid transparent;
   }
-  .chk.yes { background: rgba(16, 185, 129, 0.2); color: var(--c-success); }
-  .chk.no { background: rgba(255,255,255,0.05); color: var(--c-text-muted); } 
-  .critical .chk.no { color: var(--c-critical); }
+  .chk.yes { background: rgba(16, 185, 129, 0.2); color: var(--c-success); border-color: var(--c-success); }
+  .chk.no { background: rgba(255,255,255,0.05); color: var(--c-text-muted); border-style: dashed; border-color: var(--c-border-interactive); } 
+  .critical .chk.no { color: var(--c-critical); border-color: var(--c-critical); }
   
   .empty-state { padding: 3rem; text-align: center; color: var(--c-text-muted); }
   .hidden { display: none; }

@@ -142,7 +142,7 @@ function statusIcon(run: any) {
       <>
         {/* Recent runs table */}
         <h2>Recent Runs</h2>
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0">
           <table>
             <caption class="visually-hidden">Recent NameOps pipeline runs</caption>
             <thead>
@@ -174,7 +174,7 @@ function statusIcon(run: any) {
         {Object.keys(adapterTotals).length > 0 && (
           <>
             <h2>Adapter Breakdown <span class="period-label">(last {recentRuns.length} runs)</span></h2>
-            <div class="table-wrap">
+            <div class="table-wrap" tabindex="0">
               <table>
                 <caption class="visually-hidden">Adapter call breakdown for recent runs</caption>
                 <thead>
@@ -206,7 +206,7 @@ function statusIcon(run: any) {
         {Object.keys(errorTotals).length > 0 && (
           <>
             <h2>Error Codes <span class="period-label">(last {recentRuns.length} runs)</span></h2>
-            <div class="table-wrap">
+            <div class="table-wrap" tabindex="0">
               <table>
                 <caption class="visually-hidden">Error codes from recent runs</caption>
                 <thead>
@@ -270,7 +270,7 @@ function statusIcon(run: any) {
     {Object.keys(capsDiff).length > 0 && (
       <>
         <h2>Safety Caps <span class="period-label">(current)</span></h2>
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0">
           <table>
             <caption class="visually-hidden">Current safety caps</caption>
             <thead>

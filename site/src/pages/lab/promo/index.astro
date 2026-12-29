@@ -96,7 +96,7 @@ function slugLabel(entry: any): string {
 
         {/* Current queue */}
         <h2>Current Queue</h2>
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0">
           <table>
             <caption class="visually-hidden">Current spotlight queue details</caption>
             <tbody>
@@ -127,7 +127,7 @@ function slugLabel(entry: any): string {
         {calendar.currentWeek?.campaign && (
           <>
             <h3>Campaign</h3>
-            <div class="table-wrap">
+            <div class="table-wrap" tabindex="0">
               <table>
                 <caption class="visually-hidden">Active campaign details</caption>
                 <tbody>
@@ -159,7 +159,7 @@ function slugLabel(entry: any): string {
         {calendar.lastRun && (
           <>
             <h2>Last Run</h2>
-            <div class="table-wrap">
+            <div class="table-wrap" tabindex="0">
               <table>
                 <caption class="visually-hidden">Last promotion pipeline run summary</caption>
                 <tbody>
@@ -193,7 +193,7 @@ function slugLabel(entry: any): string {
 
         {/* Stats */}
         <h2>Stats</h2>
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0">
           <table>
             <caption class="visually-hidden">Promotion pipeline lifetime statistics</caption>
             <tbody>

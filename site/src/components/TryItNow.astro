@@ -31,7 +31,7 @@ const showConcept = concept && !installCmd;
         <span class="action-hint">Run in terminal</span>
       </div>
       <div class="command-box">
-        <code tabindex="0" role="region" aria-label={`Install command for ${project.name}`}>{installCmd}</code>
+        <code tabindex="0">{installCmd}</code>
         <button type="button" class="copy-btn" data-clipboard-text={installCmd} aria-label={`Copy install command for ${project.name}`}>
           <span class="copy-icon" aria-hidden="true">📋</span>
         </button>

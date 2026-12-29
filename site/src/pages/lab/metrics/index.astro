@@ -117,7 +117,7 @@ const frictionEntries: Array<{slug: string; score: number}> = Object.entries(rec
         {/* Verification Funnel */}
         <section class="section">
           <h2>Verification Funnel</h2>
-          <div class="table-wrap">
+          <div class="table-wrap" tabindex="0">
             <table>
               <caption class="visually-hidden">Verification funnel events by week</caption>
               <thead>
@@ -148,7 +148,7 @@ const frictionEntries: Array<{slug: string; score: number}> = Object.entries(rec
         {proofEngagement.length > 0 && (
           <section class="section">
             <h2>Proof Engagement (Top 10)</h2>
-            <div class="table-wrap">
+            <div class="table-wrap" tabindex="0">
               <table>
                 <caption class="visually-hidden">Top 10 tools by proof engagement</caption>
                 <thead>
@@ -239,7 +239,7 @@ const frictionEntries: Array<{slug: string; score: number}> = Object.entries(rec
           <section class="section">
             <h2>Trust Interaction Score</h2>
             <p class="section-desc">copy_bundle + copy_verify_cmd + click_receipt_link per week.</p>
-            <div class="table-wrap">
+            <div class="table-wrap" tabindex="0">
               <table>
                 <caption class="visually-hidden">Trust interaction score by week</caption>
                 <thead>
@@ -266,7 +266,7 @@ const frictionEntries: Array<{slug: string; score: number}> = Object.entries(rec
           <section class="section">
             <h2>Proof Engagement by Tool</h2>
             <p class="section-desc">click_evidence_link + copy_proof_bullets per tool.</p>
-            <div class="table-wrap">
+            <div class="table-wrap" tabindex="0">
               <table>
                 <caption class="visually-hidden">Proof engagement score by tool</caption>
                 <thead>
@@ -292,7 +292,7 @@ const frictionEntries: Array<{slug: string; score: number}> = Object.entries(rec
           <section class="section">
             <h2>Submission Friction by Tool</h2>
             <p class="section-desc">Lint warnings + needs-info penalty + stuck penalty per submission.</p>
-            <div class="table-wrap">
+            <div class="table-wrap" tabindex="0">
               <table>
                 <caption class="visually-hidden">Submission friction score by tool</caption>
                 <thead>

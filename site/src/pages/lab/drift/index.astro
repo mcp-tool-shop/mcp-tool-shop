@@ -104,7 +104,7 @@ const meaningfulDeltas = scoreDeltas.filter((d: any) => d.delta !== 0);
         {meaningfulDeltas.length > 0 && (
           <>
             <h2>Score Changes</h2>
-            <div class="table-wrap">
+            <div class="table-wrap" tabindex="0">
               <table>
                 <caption class="visually-hidden">Score changes since previous run</caption>
                 <thead>
@@ -136,7 +136,7 @@ const meaningfulDeltas = scoreDeltas.filter((d: any) => d.delta !== 0);
         {reasonChanges.length > 0 && (
           <>
             <h2>Action Changes</h2>
-            <div class="table-wrap">
+            <div class="table-wrap" tabindex="0">
               <table>
                 <caption class="visually-hidden">Promotion action changes since previous run</caption>
                 <thead>

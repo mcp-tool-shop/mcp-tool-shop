@@ -711,6 +711,12 @@ const notFor: string[] | null = project.notFor ? (Array.isArray(project.notFor) 
 
   const copyBtn = document.getElementById('copy-install');
   const installCmd = document.getElementById('install-cmd');
+  const announceCopy = (msg: string) => {
+    const status = document.getElementById('site-copy-status');
+    if (!status) return;
+    status.textContent = '';
+    requestAnimationFrame(() => { status.textContent = msg; });
+  };
   if (copyBtn && installCmd) {
     copyBtn.addEventListener('click', async () => {
       try {
@@ -718,9 +724,11 @@ const notFor: string[] | null = project.notFor ? (Array.isArray(project.notFor) 
         const slug = window.location.pathname.split('/tools/')[1]?.replace(/\/$/, '') || '';
         trackEvent('copy_install', { slug });
         copyBtn.textContent = 'Copied!';
+        announceCopy('Copied install command to clipboard.');
         setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1500);
       } catch {
         copyBtn.textContent = 'Failed';
+        announceCopy('Could not copy install command.');
         setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1500);
       }
     });
