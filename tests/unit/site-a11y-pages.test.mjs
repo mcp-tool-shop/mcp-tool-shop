@@ -44,23 +44,41 @@ function getOwnedAstroFiles() {
   return [...pages, ...comps];
 }
 
+function stripDelimitedRanges(input, openMarker, closeMarker) {
+  const lower = input.toLowerCase();
+  const openLow = openMarker.toLowerCase();
+  const closeLow = closeMarker.toLowerCase();
+  let out = '';
+  let cursor = 0;
+  while (cursor < input.length) {
+    const start = lower.indexOf(openLow, cursor);
+    if (start === -1) {
+      out += input.slice(cursor);
+      break;
+    }
+    out += input.slice(cursor, start);
+    const closeIdx = lower.indexOf(closeLow, start + openLow.length);
+    if (closeIdx === -1) break;
+    const endTagClose = closeMarker.endsWith('>') ? closeIdx + closeLow.length : lower.indexOf('>', closeIdx + closeLow.length) + 1;
+    cursor = endTagClose > 0 ? endTagClose : input.length;
+  }
+  return out;
+}
+
+function stripNonContentHtml(html) {
+  let out = stripDelimitedRanges(html, '<script', '</script');
+  out = stripDelimitedRanges(out, '<style', '</style');
+  out = stripDelimitedRanges(out, '<!--', '-->');
+  return out;
+}
+
 function stripAstroFrontmatterAndCode(src) {
   let body = src;
   if (body.startsWith('---')) {
     const end = body.indexOf('---', 3);
     if (end !== -1) body = body.slice(end + 3);
   }
-  return body
-    .replace(/<script[\s\S]*?<\/script>/gi, '')
-    .replace(/<style[\s\S]*?<\/style>/gi, '')
-    .replace(/<!--[\s\S]*?-->/g, '');
-}
-
-function stripNonContentHtml(html) {
-  return html
-    .replace(/<script[\s\S]*?<\/script>/gi, '')
-    .replace(/<style[\s\S]*?<\/style>/gi, '')
-    .replace(/<!--[\s\S]*?-->/g, '');
+  return stripNonContentHtml(body);
 }
 
 function isOwnedDistHtml(relPosix) {
