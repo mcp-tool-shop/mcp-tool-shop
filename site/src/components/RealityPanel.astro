@@ -13,11 +13,6 @@ const statusLabels = {
   concept: "Concept / Experimental",
   unknown: "Unverified Status"
 };
-const statusColors = {
-  verified: "var(--sl-color-green-400)",
-  concept: "var(--sl-color-orange-400)",
-  unknown: "var(--sl-color-gray-400)"
-};
 
 const proofLabels: Record<string, string> = {
   ci: "CI Workflow Detected",
@@ -39,7 +34,7 @@ const displayProofs = proofs.map(p => ({
 <div class={`reality-panel status-${status}`}>
   <div class="panel-header">
     <div class="status-badge">
-      <span class="status-icon">
+      <span class="status-icon" aria-hidden="true">
         {status === 'verified' ? '✅' : status === 'concept' ? '🚧' : '❓'}
       </span>
       <span class="status-label">{statusLabels[status]}</span>
@@ -51,11 +46,11 @@ const displayProofs = proofs.map(p => ({
   
   {displayProofs.length > 0 && (
     <div class="proofs-list">
-      <h4>Detected Signals</h4>
+      <h2>Detected Signals</h2>
       <ul>
         {displayProofs.map(proof => (
           <li class="proof-item">
-            <span class="proof-icon">{proof.icon}</span>
+            <span class="proof-icon" aria-hidden="true">{proof.icon}</span>
             <span class="proof-label">{proof.label}</span>
           </li>
         ))}
@@ -66,11 +61,13 @@ const displayProofs = proofs.map(p => ({
 
 <style>
   .reality-panel {
-    background: var(--sl-color-gray-6);
-    border: 1px solid var(--sl-color-gray-5);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-interactive);
     border-radius: 8px;
     padding: 1rem;
     margin: 1.5rem 0;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .status-badge {
@@ -80,27 +77,36 @@ const displayProofs = proofs.map(p => ({
     font-weight: bold;
     font-size: 1.1rem;
     margin-bottom: 0.5rem;
+    color: var(--color-text);
   }
 
-  .status-verified { border-color: var(--sl-color-green-800); background: rgba(0, 255, 0, 0.05); }
-  .status-concept { border-color: var(--sl-color-orange-800); background: rgba(255, 165, 0, 0.05); }
+  .status-verified {
+    border-color: var(--color-success-fg);
+    background: var(--color-success-subtle);
+  }
+
+  .status-concept {
+    border-color: var(--color-attention-fg);
+    background: var(--color-attention-subtle);
+  }
 
   .concept-note {
     font-size: 0.9rem;
-    color: var(--sl-color-orange-300);
+    color: var(--color-attention-fg);
     margin: 0;
   }
 
   .proofs-list {
     margin-top: 1rem;
-    border-top: 1px solid var(--sl-color-gray-5);
+    border-top: 1px solid var(--color-border);
     padding-top: 0.5rem;
   }
 
-  .proofs-list h4 {
+  .proofs-list h2 {
     font-size: 0.9rem;
     text-transform: uppercase;
-    color: var(--sl-color-gray-3);
+    letter-spacing: 0.04em;
+    color: var(--color-text-muted);
     margin-bottom: 0.5rem;
   }
 
@@ -110,7 +116,7 @@ const displayProofs = proofs.map(p => ({
     margin: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
+    gap: 0.75rem;
   }
 
   .proof-item {
@@ -118,9 +124,12 @@ const displayProofs = proofs.map(p => ({
     align-items: center;
     gap: 0.4rem;
     font-size: 0.95rem;
-    background: var(--sl-color-black);
+    color: var(--color-text);
+    background: var(--color-bg);
     padding: 0.25rem 0.5rem;
     border-radius: 4px;
-    border: 1px solid var(--sl-color-gray-5);
+    border: 1px solid var(--color-border);
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 </style>

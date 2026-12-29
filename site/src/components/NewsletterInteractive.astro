@@ -23,9 +23,10 @@ const { kind, title, caption = '', ...params } = Astro.props;
     <span class="nw-kicker">Try it</span>
     <span class="nw-title">{title}</span>
   </figcaption>
-  <div class="nw-body" aria-live="polite">
+  <div class="nw-body">
     <noscript>This demo needs JavaScript.</noscript>
   </div>
+  <p class="visually-hidden nw-status" role="status" aria-live="polite"></p>
   {caption && <p class="nw-caption">{caption}</p>}
 </figure>
 
@@ -37,10 +38,10 @@ const { kind, title, caption = '', ...params } = Astro.props;
   .nw-body { padding: 1rem; }
   .nw-caption { padding: 0 1rem 1rem; margin: 0; font-size: .9rem; color: var(--color-fg-subtle); line-height: 1.5; }
   .nw-row { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center; margin-bottom: .75rem; }
-  .nw-ctl { display: flex; flex-direction: column; gap: .25rem; min-width: 160px; flex: 1; }
+  .nw-ctl { display: flex; flex-direction: column; gap: .25rem; min-width: min(160px, 100%); flex: 1; }
   .nw-ctl label { font-size: .8rem; color: var(--color-text-muted); font-family: var(--font-mono); }
   .nw-ctl input[type=range] { width: 100%; accent-color: var(--color-accent); }
-  .nw-btn { font: inherit; font-size: .85rem; padding: .4rem .8rem; border-radius: 6px; border: 1px solid var(--color-border); background: var(--color-canvas-overlay); color: var(--color-text); cursor: pointer; }
+  .nw-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 28px; font: inherit; font-size: .85rem; padding: .4rem .8rem; border-radius: 6px; border: 1px solid var(--color-border-interactive); background: var(--color-canvas-overlay); color: var(--color-text); cursor: pointer; }
   .nw-btn:hover { border-color: var(--color-accent); color: var(--color-accent); }
   .nw-btn.primary { background: var(--color-accent-emphasis); border-color: var(--color-accent-emphasis); color: #fff; }
   .nw-btn.primary:hover { color: #fff; filter: brightness(1.1); }
@@ -59,11 +60,12 @@ const { kind, title, caption = '', ...params } = Astro.props;
   .nw-legend { display: flex; gap: 1rem; flex-wrap: wrap; font-size: .75rem; color: var(--color-fg-subtle); font-family: var(--font-mono); }
   .nw-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: .35rem; vertical-align: middle; }
   .nw canvas { width: 100%; height: auto; display: block; border-radius: 6px; background: var(--color-canvas-default); }
-  .nw-slots { display: grid; grid-template-columns: repeat(20, 1fr); gap: 4px; margin: .5rem 0; }
-  .nw-slot { aspect-ratio: 1 / 1.4; border-radius: 4px; border: 1px solid var(--color-border); background: var(--color-canvas-default); cursor: pointer; position: relative; font-family: var(--font-mono); font-size: .65rem; color: var(--color-fg-subtle); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 2px; }
-  .nw-slot:hover { border-color: var(--color-accent); }
-  .nw-slot.needle { background: var(--color-accent-subtle); border-color: var(--color-accent-fg); color: var(--color-accent-fg); }
-  .nw-slot .bar { position: absolute; left: 3px; right: 3px; bottom: 16px; background: var(--color-accent-muted); border-radius: 2px; }
+  .nw-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(28px, 1fr)); gap: 6px; margin: .5rem 0; }
+  .nw-slot { appearance: none; min-width: 28px; min-height: 44px; padding: 0 0 3px; border-radius: 4px; border: 1px solid var(--color-border-interactive); background: var(--color-canvas-default); cursor: pointer; position: relative; font-family: var(--font-mono); font-size: .7rem; color: var(--color-text-muted); display: flex; align-items: flex-end; justify-content: center; }
+  .nw-slot:hover { border-color: var(--color-accent); color: var(--color-text); }
+  .nw-slot:focus-visible { outline: 2px solid var(--color-accent-fg); outline-offset: 2px; }
+  .nw-slot.needle { background: var(--color-accent-subtle); border-color: var(--color-accent-fg); color: var(--color-accent-hover); }
+  .nw-slot .bar { position: absolute; left: 3px; right: 3px; bottom: 18px; background: var(--color-accent-muted); border-radius: 2px; pointer-events: none; }
   .nw-tries { display: flex; gap: 3px; flex-wrap: wrap; margin: .5rem 0; }
   .nw-try { width: 14px; height: 14px; border-radius: 3px; }
   .nw-try.hit { background: var(--color-success-fg); }
@@ -80,9 +82,9 @@ const { kind, title, caption = '', ...params } = Astro.props;
   .nw-q { font-size: 1.05rem; line-height: 1.5; color: var(--color-text); min-height: 3.2em; margin-bottom: .75rem; }
   .nw-reveal { margin-top: .6rem; font-size: .85rem; color: var(--color-text-muted); }
   .nw-reveal b { color: var(--color-text); }
-  .nw-check { display: flex; align-items: center; gap: .5rem; font-size: .85rem; color: var(--color-text-muted); cursor: pointer; }
-  .nw-check input { accent-color: var(--color-accent); }
-  .nw-select { font: inherit; font-size: .85rem; padding: .4rem .6rem; border-radius: 6px; border: 1px solid var(--color-border); background: var(--color-canvas-overlay); color: var(--color-text); max-width: 100%; }
+  .nw-check { display: flex; align-items: center; min-height: 24px; gap: .5rem; font-size: .85rem; color: var(--color-text-muted); cursor: pointer; }
+  .nw-check input { accent-color: var(--color-accent); min-width: 18px; min-height: 18px; }
+  .nw-select { font: inherit; font-size: .85rem; min-height: 32px; padding: .4rem .6rem; border-radius: 6px; border: 1px solid var(--color-border-interactive); background: var(--color-canvas-overlay); color: var(--color-text); max-width: 100%; }
   .nw-bet { padding: .7rem 0; border-top: 1px solid var(--color-border-muted); }
   .nw-bet:first-of-type { border-top: 0; padding-top: 0; }
   .nw-bet-text { color: var(--color-text); line-height: 1.45; margin-bottom: .4rem; }
@@ -100,17 +102,17 @@ const { kind, title, caption = '', ...params } = Astro.props;
   .nw-dream { max-width: 528px; margin: 0 auto; }
   .nw-dream canvas { image-rendering: pixelated; cursor: pointer; outline-offset: 2px; }
   .nw-dream canvas:focus-visible { outline: 2px solid var(--color-accent); }
-  .nw-pad { display: grid; grid-template-columns: repeat(3, 2.4rem); grid-template-rows: repeat(2, 2.2rem); gap: 4px; }
-  .nw-pad .nw-btn { padding: 0; font-size: 1rem; }
+  .nw-pad { display: grid; grid-template-columns: repeat(3, 2.5rem); grid-template-rows: repeat(2, 2.5rem); gap: 6px; }
+  .nw-pad .nw-btn { padding: 0; font-size: 1rem; min-width: 2.5rem; min-height: 2.5rem; }
   .nw-btn.on { border-color: var(--color-accent); color: var(--color-accent); }
-  .nw-rounds { display: grid; grid-template-columns: 4.5rem repeat(var(--n, 24), 1fr); gap: 3px; align-items: center; margin: .35rem 0; font-family: var(--font-mono); font-size: .7rem; color: var(--color-fg-subtle); }
-  .nw-round { aspect-ratio: 1; min-width: 0; padding: 0; border-radius: 3px; border: 1px solid var(--color-border-muted); background: var(--color-success-emphasis); cursor: pointer; }
+  .nw-rounds { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: .5rem 0; font-family: var(--font-mono); font-size: .75rem; color: var(--color-text-muted); }
+  .nw-rounds > span { width: 100%; }
+  .nw-round { min-width: 28px; min-height: 28px; width: 28px; height: 28px; padding: 0; border-radius: 4px; border: 1px solid var(--color-border-interactive); background: var(--color-success-emphasis); cursor: pointer; flex-shrink: 0; }
   .nw-round.d { background: var(--color-danger-emphasis); }
   .nw-round.slip { outline: 2px solid var(--color-attention-fg); outline-offset: 1px; }
   .nw-round:disabled { cursor: default; }
-  .nw-round:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 1px; }
-  @media (max-width: 600px) { .nw-slots { grid-template-columns: repeat(10, 1fr); } .nw-note { grid-template-columns: 1fr; } .nw-bet-ctl { grid-template-columns: 5.5rem 1fr 2.6rem; } }
-  @media (max-width: 600px) { .nw-rounds { grid-template-columns: repeat(12, 1fr); } .nw-rounds > span { grid-column: 1 / -1; } }
+  .nw-round:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  @media (max-width: 600px) { .nw-note { grid-template-columns: 1fr; } .nw-bet-ctl { grid-template-columns: 5.5rem 1fr 2.6rem; } }
 </style>
 
 <script>
@@ -124,14 +126,26 @@ const { kind, title, caption = '', ...params } = Astro.props;
     for (const kid of kids.flat()) if (kid != null) el.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
     return el;
   };
-  const cssVar = (n: string) => getComputedStyle(document.documentElement).getPropertyValue(n).trim() || '#888';
+  const cssVar = (n: string) => getComputedStyle(document.documentElement).getPropertyValue(n).trim() || '#8b949e';
   const pct = (x: number) => `${Math.round(x * 100)}%`;
+  const prefersReducedMotion = () =>
+    typeof window !== 'undefined' && Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+  let ctlSeq = 0;
+  const nextId = (prefix: string) => `nw-${prefix}-${++ctlSeq}`;
+  const announceFor = (root: HTMLElement, msg: string) => {
+    const status = root.closest('.nw')?.querySelector<HTMLElement>('.nw-status');
+    if (!status) return;
+    status.textContent = '';
+    requestAnimationFrame(() => {
+      status.textContent = msg;
+    });
+  };
 
   /* ------------------------------------------------------------------ */
   /* 1. Working set / thrashing — Denning 1968                            */
   /* ------------------------------------------------------------------ */
   function workingSet(root: HTMLElement) {
-    let window_ = 24, ws = 12, junk = 2, running = true;
+    let window_ = 24, ws = 12, junk = 2, running = !prefersReducedMotion();
     let resident: string[] = [];         // LRU order: index 0 = least recent
     let junkSeq = 0;
     const history: number[] = [];
@@ -140,11 +154,22 @@ const { kind, title, caption = '', ...params } = Astro.props;
     const faults = h('span', { class: 'nw-stat' });
     const useful = h('span', { class: 'nw-stat' });
     const mk = (label: string, min: number, max: number, val: number, on: (v: number) => void) => {
+      const id = nextId('ws');
       const out = h('span', {}, String(val));
-      const inp = h('input', { type: 'range', min, max, value: val, oninput: (e: Event) => { const v = +(e.target as HTMLInputElement).value; out.textContent = String(v); on(v); } });
-      return h('div', { class: 'nw-ctl' }, h('label', {}, label, ' ', out), inp);
+      const inp = h('input', { id, type: 'range', min, max, value: val, oninput: (e: Event) => { const v = +(e.target as HTMLInputElement).value; out.textContent = String(v); on(v); } });
+      return h('div', { class: 'nw-ctl' }, h('label', { for: id }, label, ' ', out), inp);
     };
-    const toggle = h('button', { class: 'nw-btn', onclick: () => { running = !running; toggle.textContent = running ? 'Pause' : 'Run'; } }, 'Pause');
+    const toggle = h('button', {
+      type: 'button',
+      class: 'nw-btn',
+      'aria-pressed': running ? 'false' : 'true',
+      onclick: () => {
+        running = !running;
+        toggle.textContent = running ? 'Pause' : 'Play';
+        toggle.setAttribute('aria-pressed', running ? 'false' : 'true');
+        announceFor(root, running ? 'Working set simulation running.' : 'Working set simulation paused.');
+      },
+    }, running ? 'Pause' : 'Play');
     root.append(
       h('div', { class: 'nw-row' },
         mk('context window (slots)', 8, 64, window_, v => { window_ = v; }),
@@ -159,9 +184,7 @@ const { kind, title, caption = '', ...params } = Astro.props;
       ),
       h('div', { class: 'nw-row', style: 'margin-top:.75rem' }, status, faults, useful, toggle),
     );
-    function step() {
-      if (!running) return;
-      // Each step touches every fact in the working set plus fresh junk (never reused).
+    function runStep() {
       const needed = Array.from({ length: ws }, (_, i) => `f${i}`);
       const touched = [...needed, ...Array.from({ length: junk }, () => `j${junkSeq++}`)];
       let f = 0; const faulted = new Set<string>();
@@ -173,13 +196,12 @@ const { kind, title, caption = '', ...params } = Astro.props;
       while (resident.length > window_) resident.shift();
       history.push(f); if (history.length > 12) history.shift();
       const avg = history.reduce((a, b) => a + b, 0) / history.length;
-      const factFaults = Math.max(0, avg - junk);          // faults on facts we actually needed (junk always faults)
+      const factFaults = Math.max(0, avg - junk);
       const ratio = ws ? factFaults / ws : 0;
       faults.replaceChildren('faults/step ', h('b', {}, avg.toFixed(1)));
       useful.replaceChildren('useful work ', h('b', {}, pct(Math.max(0, 1 - (avg * 2) / (ws + avg * 2)))));
       const s = ratio < 0.05 ? ['ok', 'COMFORTABLE'] : ratio < 0.5 ? ['warn', 'TIGHT'] : ['bad', 'THRASHING'];
       status.className = `nw-badge ${s[0]}`; status.textContent = s[1];
-      // paint
       const cells: HTMLElement[] = [];
       for (let i = 0; i < window_; i++) {
         const id = resident[i];
@@ -188,7 +210,11 @@ const { kind, title, caption = '', ...params } = Astro.props;
       }
       grid.replaceChildren(...cells);
     }
-    setInterval(step, 350);
+    runStep();
+    const timer = setInterval(() => {
+      if (!root.isConnected) { clearInterval(timer); return; }
+      if (running) runStep();
+    }, 350);
   }
 
   /* ------------------------------------------------------------------ */
@@ -198,7 +224,7 @@ const { kind, title, caption = '', ...params } = Astro.props;
     const ref: [number, number][] = p.points ?? [[0.0139, .58], [0.0417, .41], [0.375, .26], [1, .25], [2, .17], [6, .13], [31, .08]];
     let S = 0.72, t = 0, abs = 0, rehearsals = 0;
     const trace: [number, number][] = [[0, 1]];
-    const cv = h('canvas', { width: 720, height: 260 }) as HTMLCanvasElement;
+    const cv = h('canvas', { width: 720, height: 260, role: 'img', 'aria-label': 'Interactive forgetting curve comparing current retention against Ebbinghaus 1885 savings data.' }) as HTMLCanvasElement;
     const stat = h('div', { class: 'nw-row' });
     root.append(cv, stat, h('div', { class: 'nw-row' },
       h('button', { class: 'nw-btn', onclick: () => { advance(1); } }, 'Wait a day'),
@@ -258,12 +284,18 @@ const { kind, title, caption = '', ...params } = Astro.props;
     const slots = h('div', { class: 'nw-slots' });
     const tries = h('div', { class: 'nw-tries' });
     const stat = h('div', { class: 'nw-row' });
-    const ask = h('button', { class: 'nw-btn primary', onclick: () => run(10) }, 'Ask the model ×10');
-    const ask100 = h('button', { class: 'nw-btn', onclick: () => run(100) }, '×100');
+    const ask = h('button', { type: 'button', class: 'nw-btn primary', onclick: () => run(10) }, 'Ask the model ×10');
+    const ask100 = h('button', { type: 'button', class: 'nw-btn', onclick: () => run(100) }, '×100');
     root.append(h('p', { class: 'nw-stat', style: 'margin-bottom:.5rem' }, 'Click a document slot to put the one fact that answers the question there. Then ask.'), slots, stat, tries, h('div', { class: 'nw-row' }, ask, ask100));
     function paint() {
-      slots.replaceChildren(...curve.map((c, i) => h('div', { class: `nw-slot ${i === pos ? 'needle' : ''}`, title: `position ${i + 1}: ${pct(c)} recall`, onclick: () => { pos = i; paint(); } },
-        h('div', { class: 'bar', style: `height:${Math.round(c * 60)}%` }), String(i + 1))));
+      slots.replaceChildren(...curve.map((c, i) => h('button', {
+        type: 'button',
+        class: `nw-slot ${i === pos ? 'needle' : ''}`,
+        'aria-label': `Document slot ${i + 1} of ${curve.length}: ${pct(c)} expected recall`,
+        'aria-pressed': i === pos ? 'true' : 'false',
+        onclick: () => { pos = i; paint(); announceFor(root, `Moved needle to slot ${i + 1}, ${pct(c)} expected recall.`); },
+      },
+        h('span', { class: 'bar', 'aria-hidden': 'true', style: `height:${Math.round(c * 60)}%` }), String(i + 1))));
       const t = tally[pos];
       stat.replaceChildren(
         h('span', { class: 'nw-stat' }, 'needle at ', h('b', {}, `#${pos + 1} of ${curve.length}`)),
@@ -292,7 +324,7 @@ const { kind, title, caption = '', ...params } = Astro.props;
     let notes = [...base]; let gate = false;
     const list = h('div', { class: 'nw-notes' });
     const answer = h('div', { class: 'nw-answer' });
-    const sel = h('select', { class: 'nw-select' }, h('option', { value: '' }, 'Pick something the agent reads…'), ...injections.map((inj, i) => h('option', { value: i }, inj.label))) as HTMLSelectElement;
+    const sel = h('select', { class: 'nw-select', 'aria-label': 'Choose a note for the agent to read' }, h('option', { value: '' }, 'Pick something the agent reads…'), ...injections.map((inj, i) => h('option', { value: i }, inj.label))) as HTMLSelectElement;
     const inject = h('button', { class: 'nw-btn', onclick: () => { const i = sel.value; if (i === '') return; notes = [...notes, { ...injections[+i].note, poison: true }]; sel.value = ''; render(); } }, 'Let the agent read it');
     const gateBox = h('input', { type: 'checkbox', onchange: (e: Event) => { gate = (e.target as HTMLInputElement).checked; render(); } });
     root.append(
@@ -438,8 +470,9 @@ const { kind, title, caption = '', ...params } = Astro.props;
     const strip = h('div', { class: 'nw-shelf' });
     const story = h('div', { class: 'nw-reveal', style: 'min-height:2.6em' }, 'Set the two sliders, then play a decade.');
     const mk = (label: string, val: number, on: (v: number) => void) => {
+      const id = nextId('ship');
       const out = h('span', {}, val + '×');
-      return h('div', { class: 'nw-ctl' }, h('label', {}, label, ' ', out), h('input', { type: 'range', min: 1, max: 10, step: 1, value: val, 'aria-label': label, oninput: (e: Event) => { const v = +(e.target as HTMLInputElement).value; out.textContent = v + '×'; on(v); paint(); } }));
+      return h('div', { class: 'nw-ctl' }, h('label', { for: id }, label, ' ', out), h('input', { id, type: 'range', min: 1, max: 10, step: 1, value: val, 'aria-label': label, oninput: (e: Event) => { const v = +(e.target as HTMLInputElement).value; out.textContent = v + '×'; on(v); paint(); } }));
     };
     function paint() {
       const o = odds(you, field); const d = o - baseline;
@@ -480,6 +513,7 @@ const { kind, title, caption = '', ...params } = Astro.props;
     const presets: { label: string; seconds: number | null }[] = p.horizons ?? [{ label: 'short memory', seconds: 3 }, { label: 'game engine', seconds: null }];
     const COLS = 11, ROWS = 7, T = 48, CX = (COLS - 1) / 2, CY = (ROWS - 1) / 2;
     let px = 0, py = 0, clock = 0, redreamed = 0, horizon: number | null = presets[0].seconds;
+    let running = !prefersReducedMotion();
     let flag: { x: number; y: number } | null = null, lost = false;
     const seen = new Map<string, { seed: number; last: number; flash: number }>();
     const cv = h('canvas', { width: COLS * T, height: ROWS * T, tabindex: 0, role: 'img', 'aria-label': 'A small generated world. Use the arrow keys or the buttons to walk.' }) as HTMLCanvasElement;
@@ -530,24 +564,54 @@ const { kind, title, caption = '', ...params } = Astro.props;
       const d: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1], a: [-1, 0], d: [1, 0], w: [0, -1], s: [0, 1] };
       const m = d[e.key]; if (m) { e.preventDefault(); move(m[0], m[1]); }
     });
-    const pad = (label: string, name: string, dx: number, dy: number, col: number, row: number) => h('button', { class: 'nw-btn', 'aria-label': `Walk ${name}`, style: `grid-column:${col};grid-row:${row}`, onclick: () => move(dx, dy) }, label);
-    const chips = presets.map(pr => h('button', { class: 'nw-btn', onclick: () => { horizon = pr.seconds; chips.forEach(c => c.classList.remove('on')); chip(pr).classList.add('on'); paint(); } }, pr.label));
-    const chip = (pr: { label: string }) => chips[presets.findIndex(x => x.label === pr.label)];
+    const pad = (label: string, name: string, dx: number, dy: number, col: number, row: number) => h('button', { type: 'button', class: 'nw-btn', 'aria-label': `Walk ${name}`, style: `grid-column:${col};grid-row:${row}`, onclick: () => move(dx, dy) }, label);
+    const chips = presets.map((pr, idx) => h('button', {
+      type: 'button',
+      class: 'nw-btn',
+      'aria-pressed': idx === 0 ? 'true' : 'false',
+      onclick: () => {
+        horizon = pr.seconds;
+        chips.forEach((c, ci) => {
+          const active = ci === idx;
+          c.classList.toggle('on', active);
+          c.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        paint();
+        announceFor(root, `Memory horizon set to ${pr.label}.`);
+      },
+    }, pr.label));
     chips[0].classList.add('on');
+    const toggle = h('button', {
+      type: 'button',
+      class: 'nw-btn',
+      'aria-pressed': running ? 'false' : 'true',
+      onclick: () => {
+        running = !running;
+        toggle.textContent = running ? 'Pause clock' : 'Play clock';
+        toggle.setAttribute('aria-pressed', running ? 'false' : 'true');
+        announceFor(root, running ? 'World clock running.' : 'World clock paused.');
+      },
+    }, running ? 'Pause clock' : 'Play clock');
     root.append(
-      h('div', { class: 'nw-row' }, ...chips),
+      h('div', { class: 'nw-row' }, ...chips, toggle),
       h('div', { class: 'nw-dream' }, cv),
       stat,
       h('div', { class: 'nw-row' },
         h('div', { class: 'nw-pad' }, pad('↑', 'up', 0, -1, 2, 1), pad('←', 'left', -1, 0, 1, 2), pad('↓', 'down', 0, 1, 2, 2), pad('→', 'right', 1, 0, 3, 2)),
-        h('button', { class: 'nw-btn primary', onclick: () => { flag = { x: px, y: py }; lost = false; paint(); } }, 'Plant a flag here'),
-        h('button', { class: 'nw-btn', onclick: () => wait(10) }, 'Wait 10 s'),
-        h('button', { class: 'nw-btn', onclick: () => wait(60) }, 'Wait 1 min'),
-        h('button', { class: 'nw-btn', onclick: () => wait(600) }, 'Wait 10 min'),
+        h('button', { type: 'button', class: 'nw-btn primary', onclick: () => { flag = { x: px, y: py }; lost = false; paint(); announceFor(root, 'Flag planted here.'); } }, 'Plant a flag here'),
+        h('button', { type: 'button', class: 'nw-btn', onclick: () => wait(10) }, 'Wait 10 s'),
+        h('button', { type: 'button', class: 'nw-btn', onclick: () => wait(60) }, 'Wait 1 min'),
+        h('button', { type: 'button', class: 'nw-btn', onclick: () => wait(600) }, 'Wait 10 min'),
       ),
     );
     observe(); paint();
-    setInterval(() => { clock += .25; observe(); paint(); }, 250);
+    const timer = setInterval(() => {
+      if (!root.isConnected) { clearInterval(timer); return; }
+      if (!running) return;
+      clock += .25;
+      observe();
+      paint();
+    }, 250);
   }
 
   /* ------------------------------------------------------------------ */
@@ -558,9 +622,11 @@ const { kind, title, caption = '', ...params } = Astro.props;
     const phi0: number = p.phi ?? 0.391;
     let k: number = p.k ?? 9; let phi = phi0;
     const neff = (kk: number, ph: number) => kk / (1 + (kk - 1) * ph);
-    const kIn = h('input', { type: 'range', min: 1, max: 20, step: 1, value: k, 'aria-label': 'number of judges' }) as HTMLInputElement;
-    const pIn = h('input', { type: 'range', min: 0, max: 80, step: 1, value: Math.round(phi * 100), 'aria-label': 'how often their mistakes line up' }) as HTMLInputElement;
-    const kLab = h('label', {}); const pLab = h('label', {});
+    const kId = nextId('jury-k');
+    const pId = nextId('jury-p');
+    const kIn = h('input', { id: kId, type: 'range', min: 1, max: 20, step: 1, value: k, 'aria-label': 'number of judges' }) as HTMLInputElement;
+    const pIn = h('input', { id: pId, type: 'range', min: 0, max: 80, step: 1, value: Math.round(phi * 100), 'aria-label': 'how often their mistakes line up' }) as HTMLInputElement;
+    const kLab = h('label', { for: kId }); const pLab = h('label', { for: pId });
     const judges = h('div', { class: 'nw-shelf' });
     const votes = h('div', { class: 'nw-shelf' });
     const stat = h('div', { class: 'nw-row' });
@@ -661,7 +727,22 @@ const { kind, title, caption = '', ...params } = Astro.props;
     }
     const cv = h('canvas', { width: 640, height: 200, role: 'img', 'aria-label': 'Trade prices over one trading day, against the price a textbook market would settle at.' }) as HTMLCanvasElement;
     const stat = h('div', { class: 'nw-row', style: 'margin-top:.75rem' });
-    const chips = kinds.map((k) => h('button', { class: 'nw-btn', onclick: () => { kind = k.key; last = null; avg = null; chips.forEach((c) => c.classList.remove('on')); chips[kinds.indexOf(k)].classList.add('on'); paint(); } }, k.label));
+    const chips = kinds.map((k, idx) => h('button', {
+      type: 'button',
+      class: 'nw-btn',
+      'aria-pressed': idx === 0 ? 'true' : 'false',
+      onclick: () => {
+        kind = k.key;
+        last = null;
+        avg = null;
+        chips.forEach((c, ci) => {
+          const active = ci === idx;
+          c.classList.toggle('on', active);
+          c.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        paint();
+      },
+    }, k.label));
     chips[0].classList.add('on');
     function paint() {
       const ctx = cv.getContext('2d')!; const css = getComputedStyle(root);
@@ -720,7 +801,20 @@ const { kind, title, caption = '', ...params } = Astro.props;
       return { a, b, total };
     }
     const board = h('div', {}); const stat = h('div', { class: 'nw-row' });
-    const chips = rules.map((r) => h('button', { class: 'nw-btn', onclick: () => { rule = r; chips.forEach((c) => c.classList.remove('on')); chips[rules.indexOf(r)].classList.add('on'); paint(); } }, r.label));
+    const chips = rules.map((r, idx) => h('button', {
+      type: 'button',
+      class: 'nw-btn',
+      'aria-pressed': idx === 0 ? 'true' : 'false',
+      onclick: () => {
+        rule = r;
+        chips.forEach((c, ci) => {
+          const active = ci === idx;
+          c.classList.toggle('on', active);
+          c.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        paint();
+      },
+    }, r.label));
     chips[0].classList.add('on');
     function paint() {
       const g = play(); const peace = N * 6;

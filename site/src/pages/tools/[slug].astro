@@ -295,10 +295,15 @@ const notFor: string[] | null = project.notFor ? (Array.isArray(project.notFor) 
 <style>
   .tool-detail {
     max-width: 720px;
+    width: 100%;
+    min-width: 0;
   }
 
   .back-link {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding-block: 4px;
     font-size: 0.8125rem;
     color: var(--color-text-muted);
     margin-bottom: 1.5rem;
@@ -314,17 +319,29 @@ const notFor: string[] | null = project.notFor ? (Array.isArray(project.notFor) 
     gap: 1rem;
     flex-wrap: wrap;
     margin-bottom: 1rem;
+    min-width: 0;
   }
 
   .tool-header h1 {
     font-size: 2rem;
     margin: 0;
+    overflow-wrap: anywhere;
   }
 
   .tool-badges {
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     gap: 0.375rem;
     padding-top: 0.5rem;
+    max-width: 100%;
+  }
+
+  .tool-badges a.badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 0.15em 0.55em;
   }
 
   .badge {
@@ -339,48 +356,48 @@ const notFor: string[] | null = project.notFor ? (Array.isArray(project.notFor) 
 
   .badge-stable {
     color: var(--color-success);
-    background: rgba(63, 185, 80, 0.1);
+    background: var(--color-success-subtle);
   }
 
   .badge-beta {
-    color: #d29922;
-    background: rgba(210, 153, 34, 0.1);
+    color: var(--color-attention-fg);
+    background: var(--color-attention-subtle);
   }
 
   .badge-experimental {
-    color: #f85149;
-    background: rgba(248, 81, 73, 0.1);
+    color: var(--color-danger-fg);
+    background: var(--color-danger-subtle);
   }
 
   .badge-kind {
     color: var(--color-text-muted);
-    background: rgba(139, 148, 158, 0.1);
+    background: rgba(139, 148, 158, 0.12);
   }
 
   .badge-registered {
     color: var(--color-accent);
-    background: rgba(88, 166, 255, 0.1);
+    background: var(--color-accent-subtle);
   }
 
   .badge-orgonly {
     color: var(--color-text-muted);
-    background: rgba(139, 148, 158, 0.06);
-    border: 1px dashed rgba(139, 148, 158, 0.2);
+    background: rgba(139, 148, 158, 0.08);
+    border: 1px dashed var(--color-border-interactive);
   }
 
   .badge-deprecated {
-    color: #f85149;
-    background: rgba(248, 81, 73, 0.1);
-    border: 1px solid rgba(248, 81, 73, 0.2);
+    color: var(--color-danger-fg);
+    background: var(--color-danger-subtle);
+    border: 1px solid var(--color-danger-muted);
   }
 
   .deprecated-notice {
     padding: 0.75rem 1rem;
     margin-bottom: 1rem;
     font-size: 0.8125rem;
-    color: #f85149;
-    background: rgba(248, 81, 73, 0.06);
-    border: 1px solid rgba(248, 81, 73, 0.15);
+    color: var(--color-danger-fg);
+    background: var(--color-danger-subtle);
+    border: 1px solid var(--color-danger-muted);
     border-radius: var(--radius);
     line-height: 1.5;
   }
@@ -457,6 +474,9 @@ const notFor: string[] | null = project.notFor ? (Array.isArray(project.notFor) 
   }
 
   .copy-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
     font-family: var(--font-mono);
     font-size: 0.6875rem;
     color: var(--color-accent);
@@ -489,6 +509,8 @@ const notFor: string[] | null = project.notFor ? (Array.isArray(project.notFor) 
     background: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
+    min-width: 0;
+    max-width: 100%;
   }
 
   .fit-section h2 {
@@ -592,9 +614,15 @@ const notFor: string[] | null = project.notFor ? (Array.isArray(project.notFor) 
     gap: 0.75rem;
     margin-bottom: 1.5rem;
     flex-wrap: wrap;
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 
   .latest-release a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding-block: 2px;
     font-family: var(--font-mono);
     font-size: 0.875rem;
   }
@@ -625,7 +653,7 @@ const notFor: string[] | null = project.notFor ? (Array.isArray(project.notFor) 
 
   .related-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr));
     gap: 0.75rem;
   }
 
@@ -633,6 +661,8 @@ const notFor: string[] | null = project.notFor ? (Array.isArray(project.notFor) 
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
+    min-width: 0;
+    max-width: 100%;
     padding: 0.75rem;
     background: var(--color-surface);
     border: 1px solid var(--color-border);
