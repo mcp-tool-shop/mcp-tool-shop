@@ -23,6 +23,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { assertContainedPath, assertSafeSlug } from "./lib/sanitize.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -70,8 +71,8 @@ if (linksData?.links) {
 // ─── Find enabled tools ───────────────────────────────────────────────────────
 
 const enabledSlugs = Object.entries(overrides)
-  .filter(([, v]) => v.publicProof === true)
-  .map(([k]) => k);
+  .filter(([, v]) => v?.publicProof === true)
+  .map(([k]) => assertSafeSlug(k, { label: "overrides.json key" }));
 
 if (enabledSlugs.length === 0) {
   console.log("No tools with publicProof enabled. Nothing to generate.");
@@ -82,8 +83,12 @@ console.log(`Generating outreach packs for: ${enabledSlugs.join(", ")}\n`);
 
 // ─── Generate ─────────────────────────────────────────────────────────────────
 
+const toolsDir = path.join(DATA_DIR, "data", "tools");
 for (const slug of enabledSlugs) {
-  const tool = readJson(path.join(DATA_DIR, "data", "tools", `${slug}.json`));
+  const toolPath = assertContainedPath(toolsDir, path.join(toolsDir, `${slug}.json`), {
+    label: `MarketIR tool path for "${slug}"`,
+  });
+  const tool = readJson(toolPath);
   if (!tool) {
     console.warn(`  ⚠ No MarketIR data for ${slug}, skipping.`);
     continue;
@@ -96,8 +101,13 @@ for (const slug of enabledSlugs) {
   }
 
   const override = overrides[slug] || {};
-  const facts = readJson(path.join(FACTS_DIR, `${slug}.json`));
-  const outDir = path.join(OUTPUT_BASE, slug);
+  const factsPath = assertContainedPath(FACTS_DIR, path.join(FACTS_DIR, `${slug}.json`), {
+    label: `github-facts path for "${slug}"`,
+  });
+  const facts = readJson(factsPath);
+  const outDir = assertContainedPath(OUTPUT_BASE, path.join(OUTPUT_BASE, slug), {
+    label: `outreach output dir for "${slug}"`,
+  });
   fs.mkdirSync(outDir, { recursive: true });
 
   const proven = (tool.claims || []).filter((c) => c.status === "proven");

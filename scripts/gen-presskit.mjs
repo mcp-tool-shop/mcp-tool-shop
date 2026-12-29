@@ -18,7 +18,13 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { htmlEsc } from "./lib/sanitize.mjs";
+import {
+  assertContainedPath,
+  assertSafeSlug,
+  htmlEsc,
+  isSafeSlug,
+  sanitizeExternalUrl,
+} from "./lib/sanitize.mjs";
 import { fail, warn } from "./lib/errors.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -30,6 +36,54 @@ const FACTS_DIR = path.join(SITE, "src", "data", "github-facts");
 const LINKS_PATH = path.join(SITE, "src", "data", "links.json");
 const OUTPUT_BASE = path.join(SITE, "public", "presskit");
 
+/**
+ * Safely extract a local evidence artifact filename (rejecting traversal/unsafe names).
+ * @param {string | null | undefined} evPath
+ * @returns {string | null}
+ */
+export function safeEvidenceFilename(evPath) {
+  if (typeof evPath !== "string" || !evPath) return null;
+  if (evPath.includes("\0") || evPath.includes("..") || /^[a-zA-Z]:/.test(evPath)) return null;
+  const filename = path.posix.basename(evPath.replace(/\\/g, "/"));
+  return isSafeSlug(filename) ? filename : null;
+}
+
+/**
+ * Render an evidence entry as a safe HTML link (only http/https URLs or safe local artifacts).
+ * Exported for regression testing.
+ * @param {{ id: string, url?: string, path?: string }} e
+ * @returns {string}
+ */
+export function renderEvidenceLinkHtml(e) {
+  if (e.url) {
+    const safeUrl = sanitizeExternalUrl(e.url);
+    if (safeUrl) {
+      return `<a href="${htmlEsc(safeUrl)}" target="_blank" rel="noopener">${htmlEsc(e.id)}</a>`;
+    }
+    return `<span>${htmlEsc(e.id)}</span>`;
+  }
+  if (e.path) {
+    const filename = safeEvidenceFilename(e.path);
+    if (filename) {
+      const local = `/marketir/evidence/${filename}`;
+      return `<a href="${htmlEsc(local)}" target="_blank">${htmlEsc(e.id)}</a>`;
+    }
+  }
+  return `<span>${htmlEsc(e.id)}</span>`;
+}
+
+/**
+ * Render a press contact entry as safe HTML (only http/https values become links).
+ * Exported for regression testing.
+ * @param {{ method: string, value: string, label?: string }} c
+ * @returns {string}
+ */
+export function renderContactHtml(c) {
+  const safeUrl = sanitizeExternalUrl(c.value);
+  const label = htmlEsc(c.label || c.value);
+  return `<li>${htmlEsc(c.method)}: ${safeUrl ? `<a href="${htmlEsc(safeUrl)}">${label}</a>` : label}</li>`;
+}
+
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
 function readJson(filePath) {
@@ -40,72 +94,83 @@ function readJson(filePath) {
   }
 }
 
-// ─── Load data ────────────────────────────────────────────────────────────────
+function main() {
+  // ─── Load data ────────────────────────────────────────────────────────────────
 
-const overrides = readJson(OVERRIDES_PATH);
-if (!overrides) {
-  fail("MKT.DATA.MISSING", "overrides.json not found or invalid JSON", {
-    fix: "Run `node scripts/sync-org-metadata.mjs` to generate it.",
-    path: OVERRIDES_PATH,
-  });
-}
-
-const snapshot = readJson(path.join(DATA_DIR, "marketir.snapshot.json"));
-const evidenceManifest = readJson(path.join(DATA_DIR, "manifests", "evidence.manifest.json"));
-const evidenceMap = new Map();
-if (evidenceManifest?.entries) {
-  for (const entry of evidenceManifest.entries) {
-    evidenceMap.set(entry.id, entry);
-  }
-}
-
-// Load link registry for tracked links (fail-soft)
-const linksData = readJson(LINKS_PATH);
-const linksBySlug = new Map();
-if (linksData?.links) {
-  for (const link of linksData.links) {
-    if (!linksBySlug.has(link.slug)) linksBySlug.set(link.slug, []);
-    linksBySlug.get(link.slug).push(link);
-  }
-}
-
-// ─── Find tools with publicProof ──────────────────────────────────────────────
-
-// Parse --slugs filter (comma-separated)
-const SLUG_FILTER = (() => {
-  const idx = process.argv.indexOf("--slugs");
-  if (idx === -1 || !process.argv[idx + 1]) return null;
-  return new Set(process.argv[idx + 1].split(","));
-})();
-
-const enabledSlugs = Object.entries(overrides)
-  .filter(([, v]) => v.publicProof === true)
-  .filter(([k]) => !SLUG_FILTER || SLUG_FILTER.has(k))
-  .map(([k]) => k);
-
-if (enabledSlugs.length === 0) {
-  console.log("No tools with publicProof enabled. Nothing to generate.");
-  process.exit(0);
-}
-
-console.log(`Generating press kits for: ${enabledSlugs.join(", ")}\n`);
-
-// ─── Generate ─────────────────────────────────────────────────────────────────
-
-for (const slug of enabledSlugs) {
-  const tool = readJson(path.join(DATA_DIR, "data", "tools", `${slug}.json`));
-  if (!tool) {
-    warn("MKT.DATA.MISSING", `No MarketIR data for "${slug}", skipping press kit`, {
-      fix: "Run `node scripts/fetch-marketir.mjs` to pull upstream data.",
-      path: path.join(DATA_DIR, "data", "tools", `${slug}.json`),
+  const overrides = readJson(OVERRIDES_PATH);
+  if (!overrides) {
+    fail("MKT.DATA.MISSING", "overrides.json not found or invalid JSON", {
+      fix: "Run `node scripts/sync-org-metadata.mjs` to generate it.",
+      path: OVERRIDES_PATH,
     });
-    continue;
   }
 
-  const override = overrides[slug];
-  const facts = readJson(path.join(FACTS_DIR, `${slug}.json`));
-  const outDir = path.join(OUTPUT_BASE, slug);
-  fs.mkdirSync(outDir, { recursive: true });
+  const snapshot = readJson(path.join(DATA_DIR, "marketir.snapshot.json"));
+  const evidenceManifest = readJson(path.join(DATA_DIR, "manifests", "evidence.manifest.json"));
+  const evidenceMap = new Map();
+  if (evidenceManifest?.entries) {
+    for (const entry of evidenceManifest.entries) {
+      evidenceMap.set(entry.id, entry);
+    }
+  }
+
+  // Load link registry for tracked links (fail-soft)
+  const linksData = readJson(LINKS_PATH);
+  const linksBySlug = new Map();
+  if (linksData?.links) {
+    for (const link of linksData.links) {
+      if (!linksBySlug.has(link.slug)) linksBySlug.set(link.slug, []);
+      linksBySlug.get(link.slug).push(link);
+    }
+  }
+
+  // ─── Find tools with publicProof ──────────────────────────────────────────────
+
+  // Parse --slugs filter (comma-separated)
+  const SLUG_FILTER = (() => {
+    const idx = process.argv.indexOf("--slugs");
+    if (idx === -1 || !process.argv[idx + 1]) return null;
+    return new Set(process.argv[idx + 1].split(","));
+  })();
+
+  const enabledSlugs = Object.entries(overrides)
+    .filter(([, v]) => v?.publicProof === true)
+    .filter(([k]) => !SLUG_FILTER || SLUG_FILTER.has(k))
+    .map(([k]) => assertSafeSlug(k, { label: "overrides.json key" }));
+
+  if (enabledSlugs.length === 0) {
+    console.log("No tools with publicProof enabled. Nothing to generate.");
+    return;
+  }
+
+  console.log(`Generating press kits for: ${enabledSlugs.join(", ")}\n`);
+
+  const toolsDir = path.join(DATA_DIR, "data", "tools");
+
+  // ─── Generate ─────────────────────────────────────────────────────────────────
+
+  for (const slug of enabledSlugs) {
+    const toolPath = assertContainedPath(toolsDir, path.join(toolsDir, `${slug}.json`), {
+      label: `MarketIR tool path for "${slug}"`,
+    });
+    const tool = readJson(toolPath);
+    if (!tool) {
+      warn("MKT.DATA.MISSING", `No MarketIR data for "${slug}", skipping press kit`, {
+        fix: "Run `node scripts/fetch-marketir.mjs` to pull upstream data.",
+        path: toolPath,
+      });
+      continue;
+    }
+
+    const override = overrides[slug];
+    const factsPath = assertContainedPath(FACTS_DIR, path.join(FACTS_DIR, `${slug}.json`), {
+      label: `github-facts path for "${slug}"`,
+    });
+    const facts = readJson(factsPath);
+    const outDir = assertContainedPath(OUTPUT_BASE, path.join(OUTPUT_BASE, slug), {
+      label: `presskit output dir for "${slug}"`,
+    });
+    fs.mkdirSync(outDir, { recursive: true });
 
   const proven = (tool.claims || []).filter((c) => c.status === "proven");
   const aspirational = (tool.claims || []).filter((c) => c.status === "aspirational");
@@ -137,12 +202,16 @@ for (const slug of enabledSlugs) {
     provenClaims: resolvedClaims.map((c) => ({
       id: c.id,
       statement: c.statement,
-      evidence: c.evidence.map((e) => ({
-        id: e.id,
-        type: e.type,
-        url: e.url || null,
-        path: e.path ? `/marketir/evidence/${e.path.split("/").pop()}` : null,
-      })),
+      evidence: c.evidence.map((e) => {
+        const safeUrl = sanitizeExternalUrl(e.url);
+        const safeFile = safeEvidenceFilename(e.path);
+        return {
+          id: e.id,
+          type: e.type,
+          url: safeUrl,
+          path: safeFile ? `/marketir/evidence/${safeFile}` : null,
+        };
+      }),
     })),
     aspirationalClaims: aspirational.map((c) => ({
       id: c.id,
@@ -238,7 +307,12 @@ for (const slug of enabledSlugs) {
     readmeLines.push(`- **${claim.statement}**`);
     for (const ev of claim.evidence) {
       if (ev.url) {
-        readmeLines.push(`  - Evidence: [${ev.id}](${ev.url})`);
+        const safeEvUrl = sanitizeExternalUrl(ev.url);
+        if (safeEvUrl) {
+          readmeLines.push(`  - Evidence: [${ev.id}](${safeEvUrl})`);
+        } else {
+          readmeLines.push(`  - Evidence: ${ev.id}`);
+        }
       } else if (ev.path) {
         readmeLines.push(`  - Evidence: ${ev.id} (local artifact)`);
       }
@@ -301,8 +375,9 @@ for (const slug of enabledSlugs) {
       readmeLines.push("## Contact");
       readmeLines.push("");
       for (const c of tool.press.contacts) {
-        if (c.value.startsWith("http")) {
-          readmeLines.push(`- ${c.method}: [${c.label || c.value}](${c.value})`);
+        const safeContactUrl = sanitizeExternalUrl(c.value);
+        if (safeContactUrl) {
+          readmeLines.push(`- ${c.method}: [${c.label || c.value}](${safeContactUrl})`);
         } else {
           readmeLines.push(`- ${c.method}: ${c.label || c.value}`);
         }
@@ -346,16 +421,7 @@ for (const slug of enabledSlugs) {
 
   const claimsHtml = resolvedClaims
     .map((c) => {
-      const evLinks = c.evidence
-        .map((e) => {
-          if (e.url) return `<a href="${htmlEsc(e.url)}" target="_blank" rel="noopener">${htmlEsc(e.id)}</a>`;
-          if (e.path) {
-            const local = `/marketir/evidence/${e.path.split("/").pop()}`;
-            return `<a href="${htmlEsc(local)}" target="_blank">${htmlEsc(e.id)}</a>`;
-          }
-          return `<span>${htmlEsc(e.id)}</span>`;
-        })
-        .join(" &middot; ");
+      const evLinks = c.evidence.map((e) => renderEvidenceLinkHtml(e)).join(" &middot; ");
       return `<li><strong>${htmlEsc(c.statement)}</strong>${evLinks ? `<br><small>${evLinks}</small>` : ""}</li>`;
     })
     .join("\n          ");
@@ -487,7 +553,7 @@ for (const slug of enabledSlugs) {
 
     ${tool.press?.contacts?.length > 0 ? `<h2>Contact</h2>
     <ul>
-      ${tool.press.contacts.map((c) => `<li>${htmlEsc(c.method)}: ${c.value.startsWith("http") ? `<a href="${htmlEsc(c.value)}">${htmlEsc(c.label || c.value)}</a>` : htmlEsc(c.label || c.value)}</li>`).join("\n      ")}
+      ${tool.press.contacts.map((c) => renderContactHtml(c)).join("\n      ")}
     </ul>` : ""}
 
     <div class="links">
@@ -536,7 +602,10 @@ for (const slug of enabledSlugs) {
     raLines.push("");
     raLines.push("## Links");
     raLines.push("");
-    raLines.push(`- [Release notes](${rel.url})`);
+    const safeRelUrl = sanitizeExternalUrl(rel.url);
+    if (safeRelUrl) {
+      raLines.push(`- [Release notes](${safeRelUrl})`);
+    }
     raLines.push(`- [GitHub](${presskitJson.repo})`);
     raLines.push(`- [Tool page](${presskitJson.site})`);
     if (tool.press) {
@@ -553,3 +622,12 @@ for (const slug of enabledSlugs) {
 }
 
 console.log(`\nDone. ${enabledSlugs.length} press kit(s) generated.`);
+}
+
+const isMain =
+  process.argv[1] &&
+  path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
+
+if (isMain) {
+  main();
+}

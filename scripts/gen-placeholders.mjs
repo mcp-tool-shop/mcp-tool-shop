@@ -25,7 +25,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { escapeXml } from "./lib/sanitize.mjs";
+import { assertContainedPath, assertSafeSlug, escapeXml } from "./lib/sanitize.mjs";
 import { getConfig } from "./lib/config.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -216,13 +216,18 @@ async function main() {
   // Filter to those needing placeholders
   const toGenerate = [];
   for (const repo of flagships) {
+    assertSafeSlug(repo, { label: "placeholder repo slug" });
     const project = projectMap.get(repo);
     if (!project) {
       console.log(`  skip ${repo} — not in projects.json`);
       continue;
     }
 
-    const screenshotPath = path.join(SCREENSHOTS_DIR, `${repo}.png`);
+    const screenshotPath = assertContainedPath(
+      SCREENSHOTS_DIR,
+      path.join(SCREENSHOTS_DIR, `${repo}.png`),
+      { label: `placeholder screenshot path for "${repo}"` }
+    );
     const hasFile = fs.existsSync(screenshotPath);
     const override = overrides[repo];
     const hasReal = override?.screenshotType === "real";
@@ -274,7 +279,11 @@ async function main() {
 
   for (const { repo, project } of toGenerate) {
     const svg = generateSvg(project);
-    const outPath = path.join(SCREENSHOTS_DIR, `${repo}.png`);
+    const outPath = assertContainedPath(
+      SCREENSHOTS_DIR,
+      path.join(SCREENSHOTS_DIR, `${repo}.png`),
+      { label: `placeholder screenshot path for "${repo}"` }
+    );
 
     if (DRY_RUN) {
       console.log(`  [dry-run] would generate ${repo}.png`);

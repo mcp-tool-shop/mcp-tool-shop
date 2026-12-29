@@ -189,6 +189,24 @@ describe("validateSubmission", () => {
     assert.ok(result.errors.some((e) => e.includes("proof[0].url")));
   });
 
+  it("proof entry with javascript:void(0) URL fails", () => {
+    const data = makeValid();
+    data.proof = [{ label: "Test", url: "javascript:void(0)", whatItProves: "Nothing" }];
+    const result = validateSubmission(data);
+    assert.equal(result.valid, false);
+    assert.ok(result.errors.some((e) => e.includes("proof[0].url")));
+  });
+
+  it("tool.repo with javascript:void(0) or data: URL fails", () => {
+    for (const bad of ["javascript:void(0)", "data:text/html,<script>alert(1)</script>", "vbscript:msgbox(1)"]) {
+      const data = makeValid();
+      data.tool.repo = bad;
+      const result = validateSubmission(data);
+      assert.equal(result.valid, false);
+      assert.ok(result.errors.some((e) => e.includes("tool.repo")));
+    }
+  });
+
   it("missing maintainer.handle fails", () => {
     const data = makeValid();
     data.maintainer = {};

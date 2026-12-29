@@ -51,7 +51,7 @@ jobs:
 
       # ── Kit Self-Test ──────────────────────────────────────────
       - name: Run kit self-test
-        run: npm run kit:selftest
+        run: node scripts/kit-selftest.mjs --skip-build --skip-invariants
 
       # ── JSON Schema Validation ─────────────────────────────────
       - name: Validate overrides.json

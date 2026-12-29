@@ -9,6 +9,22 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { isSafeSlug, resolveScreenshotPath, validateUrl } from "./lib/sanitize.mjs";
+
+const URL_FIELDS = [
+  "flyio",
+  "smithery",
+  "url",
+  "repoUrl",
+  "docs",
+  "homepage",
+  "website",
+  "demo",
+  "video",
+  "glama",
+  "npmUrl",
+  "pypiUrl",
+];
 
 export const VALID_KINDS = [
   "mcp-server",
@@ -37,9 +53,11 @@ export const VALID_CATEGORIES = [
 /**
  * Validate an overrides.json map without throwing on malformed entries.
  * @param {unknown} overrides
+ * @param {{ publicDir?: string }} opts
  * @returns {{ valid: boolean, errors: string[], count: number }}
  */
-export function validateOverrides(overrides) {
+export function validateOverrides(overrides, opts = {}) {
+  const publicDir = opts.publicDir || path.join(process.cwd(), "site", "public");
   const errors = [];
   if (!overrides || typeof overrides !== "object" || Array.isArray(overrides)) {
     return { valid: false, errors: ["overrides must be a non-null object"], count: 0 };
@@ -47,6 +65,10 @@ export function validateOverrides(overrides) {
 
   const entries = Object.entries(overrides);
   for (const [repo, entry] of entries) {
+    if (!isSafeSlug(repo)) {
+      errors.push(`invalid override key ${JSON.stringify(repo)} (unsafe slug)`);
+      continue;
+    }
     if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
       errors.push(`${repo} must be a non-null object`);
       continue;
@@ -92,8 +114,23 @@ export function validateOverrides(overrides) {
       errors.push(`${repo}.screenshotType = ${JSON.stringify(entry.screenshotType)} (must be real|placeholder)`);
     }
     if (entry.screenshot !== undefined) {
-      if (typeof entry.screenshot !== "string" || !entry.screenshot.startsWith("/screenshots/")) {
-        errors.push(`${repo}.screenshot must start with /screenshots/`);
+      try {
+        resolveScreenshotPath(publicDir, entry.screenshot, { label: `${repo}.screenshot` });
+      } catch (err) {
+        errors.push(err.message);
+      }
+    }
+    for (const field of URL_FIELDS) {
+      if (entry[field] !== undefined) {
+        if (typeof entry[field] !== "string") {
+          errors.push(`${repo}.${field} must be a string URL`);
+        } else {
+          try {
+            validateUrl(entry[field], { label: `${repo}.${field}` });
+          } catch (err) {
+            errors.push(err.message);
+          }
+        }
       }
     }
   }

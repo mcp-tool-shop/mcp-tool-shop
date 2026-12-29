@@ -28,6 +28,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { fail } from "./lib/errors.mjs";
+import {
+  assertContainedPath,
+  isSafeSlug,
+  resolveContainedRelativePath,
+  validateUrl,
+} from "./lib/sanitize.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -80,6 +86,86 @@ function sha256Buf(buf) {
   return createHash("sha256").update(buf).digest("hex");
 }
 
+/**
+ * Validate and normalize an upstream MarketIR lockfile path to a relative path
+ * inside the vendor output directory. Rejects `..`, leading slashes, Windows
+ * drive letters, backslashes, null bytes, and empty segments.
+ *
+ * @param {string} remotePath
+ * @returns {string} safe relative POSIX path
+ */
+export function normalizeMarketirPath(remotePath) {
+  if (typeof remotePath !== "string" || !remotePath) {
+    throw new Error(`Invalid MarketIR path: ${JSON.stringify(remotePath)}`);
+  }
+  if (remotePath.includes("\0")) {
+    throw new Error(`Null byte in MarketIR path: ${JSON.stringify(remotePath)}`);
+  }
+  if (remotePath.includes("\\")) {
+    throw new Error(`Backslash in MarketIR path: ${JSON.stringify(remotePath)}`);
+  }
+  if (remotePath.startsWith("/") || /^[a-zA-Z]:/.test(remotePath)) {
+    throw new Error(`Absolute MarketIR path rejected: ${JSON.stringify(remotePath)}`);
+  }
+  const localRel = remotePath.replace(/^marketing\//, "");
+  if (!localRel || localRel.startsWith("/") || /^[a-zA-Z]:/.test(localRel)) {
+    throw new Error(`Invalid normalized MarketIR path: ${JSON.stringify(remotePath)}`);
+  }
+  const parts = localRel.split("/");
+  for (const part of parts) {
+    if (!part || part === "." || part === ".." || part.includes("..")) {
+      throw new Error(`Path traversal segment in MarketIR path: ${JSON.stringify(remotePath)}`);
+    }
+  }
+  return localRel;
+}
+
+/**
+ * Resolve a MarketIR lockfile path strictly inside `outputDir` (rejecting
+ * traversal and symlink escapes).
+ *
+ * @param {string} outputDir
+ * @param {string} remotePath
+ * @returns {{ localRel: string, outPath: string }}
+ */
+export function resolveMarketirOutputPath(outputDir, remotePath) {
+  const localRel = normalizeMarketirPath(remotePath);
+  const outPath = resolveContainedRelativePath(outputDir, localRel, {
+    label: `MarketIR output path "${remotePath}"`,
+  });
+  return { localRel, outPath };
+}
+
+/**
+ * Resolve an evidence manifest artifact entry strictly inside `evidenceDir`,
+ * and validate any external `url` against the http/https allowlist.
+ *
+ * @param {string} evidenceDir
+ * @param {{ id?: string, path?: string, url?: string }} entry
+ * @returns {{ outPath: string | null, url: string | null }}
+ */
+export function validateEvidenceEntry(evidenceDir, entry) {
+  if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
+    throw new Error("Evidence entry must be a non-null object");
+  }
+  let safeUrl = null;
+  if (entry.url !== undefined && entry.url !== null) {
+    safeUrl = validateUrl(entry.url, { label: `evidence "${entry.id || "unknown"}" url` });
+  }
+  let outPath = null;
+  if (entry.path) {
+    const localRel = normalizeMarketirPath(entry.path);
+    const filename = path.posix.basename(localRel);
+    if (!isSafeSlug(filename)) {
+      throw new Error(`Unsafe evidence filename: ${JSON.stringify(entry.path)}`);
+    }
+    outPath = assertContainedPath(evidenceDir, path.resolve(evidenceDir, filename), {
+      label: `evidence artifact "${entry.id || filename}"`,
+    });
+  }
+  return { outPath, url: safeUrl };
+}
+
 // ─── Main ────────────────────────────────────────────────────────────────────
 
 async function main() {
@@ -93,27 +179,24 @@ async function main() {
   const lockMeta = lock.generatedAt ? `generated ${lock.generatedAt}` : `schema v${lock.schemaVersion || "unknown"}`;
   console.log(`   lock: ${lock.files.length} files, ${lockMeta}`);
 
-  // Build a map of expected hashes from the lockfile
+  // Build a map of expected hashes from the lockfile and validate every path up front
   const expectedHashes = new Map();
+  const validatedEntries = [];
   for (const entry of lock.files) {
+    const { localRel } = resolveMarketirOutputPath(OUTPUT_DIR, entry.path);
     expectedHashes.set(entry.path, { sha256: entry.sha256, bytes: entry.bytes });
+    validatedEntries.push({ entry, localRel });
   }
 
   // Step 2: Fetch all files referenced in the lockfile
   console.log("\n2. Fetching data files...");
-  const fetched = new Map(); // remotePath → { text, localPath }
+  const fetched = new Map(); // remotePath → { text, localRel }
 
-  for (const entry of lock.files) {
+  for (const { entry, localRel } of validatedEntries) {
     const remotePath = entry.path;
     console.log(`   fetching ${remotePath}...`);
     const text = await fetchRaw(remotePath);
     JSON.parse(text); // validate JSON
-
-    // Determine local path: strip "marketing/" prefix
-    // marketing/data/tools/zip-meta-map.json → data/tools/zip-meta-map.json
-    // marketing/schema/marketing.schema.json → schema/marketing.schema.json
-    // marketing/manifests/evidence.manifest.json → manifests/evidence.manifest.json
-    const localRel = remotePath.replace(/^marketing\//, "");
     fetched.set(remotePath, { text, localRel });
   }
 
@@ -156,6 +239,16 @@ async function main() {
   }
   console.log("   All hashes verified.");
 
+  // Validate evidence manifest entries (URLs and artifact paths) before writing anything
+  const manifestText = fetched.get("marketing/manifests/evidence.manifest.json")?.text;
+  const parsedManifest = manifestText ? JSON.parse(manifestText) : null;
+  const validatedEvidence = [];
+  if (parsedManifest?.entries) {
+    for (const entry of parsedManifest.entries) {
+      validatedEvidence.push({ entry, ...validateEvidenceEntry(EVIDENCE_DIR, entry) });
+    }
+  }
+
   if (DRY_RUN) {
     console.log(`\n[dry-run] Would write ${fetched.size} files to: ${OUTPUT_DIR}`);
     return;
@@ -163,23 +256,26 @@ async function main() {
 
   // Step 4: Write files
   console.log("\n4. Writing files...");
-  for (const [, { text, localRel }] of fetched) {
-    const outPath = path.join(OUTPUT_DIR, localRel);
+  for (const [remotePath, { text, localRel }] of fetched) {
+    const outPath = resolveContainedRelativePath(OUTPUT_DIR, localRel, {
+      label: `MarketIR output path "${remotePath}"`,
+    });
     fs.mkdirSync(path.dirname(outPath), { recursive: true });
+    assertContainedPath(OUTPUT_DIR, outPath, {
+      label: `MarketIR output path "${remotePath}"`,
+    });
     fs.writeFileSync(outPath, text, "utf8");
     console.log(`   wrote ${localRel} (${Buffer.byteLength(text)} bytes)`);
   }
 
   // Step 4b: Fetch local evidence files
   console.log("\n4b. Fetching evidence artifacts...");
-  const manifestText = fetched.get("marketing/manifests/evidence.manifest.json")?.text;
   let evidenceCount = 0;
-  if (manifestText) {
-    const manifest = JSON.parse(manifestText);
+  if (parsedManifest?.entries) {
     fs.mkdirSync(EVIDENCE_DIR, { recursive: true });
-    for (const entry of manifest.entries) {
-      if (!entry.path) continue; // link-only evidence, skip
-      const remotePath = `marketing/${entry.path}`;
+    for (const { entry, outPath } of validatedEvidence) {
+      if (!entry.path || !outPath) continue; // link-only evidence, skip
+      const remotePath = `marketing/${normalizeMarketirPath(entry.path)}`;
       console.log(`   fetching ${remotePath}...`);
       const buf = await fetchBinary(remotePath);
       const actualHash = sha256Buf(buf);
@@ -189,7 +285,9 @@ async function main() {
           nerd: `expected ${entry.sha256}, got ${actualHash}`,
         });
       }
-      const outPath = path.join(EVIDENCE_DIR, path.basename(entry.path));
+      assertContainedPath(EVIDENCE_DIR, outPath, {
+        label: `evidence artifact "${entry.id || entry.path}"`,
+      });
       fs.writeFileSync(outPath, buf);
       console.log(`   OK: ${entry.id} (${buf.length} bytes)`);
       evidenceCount++;
@@ -207,6 +305,7 @@ async function main() {
     fetchedAt: new Date().toISOString(),
   };
   const snapshotJson = JSON.stringify(snapshot, null, 2) + "\n";
+  assertContainedPath(OUTPUT_DIR, SNAPSHOT_PATH, { label: "marketir.snapshot.json" });
   fs.writeFileSync(SNAPSHOT_PATH, snapshotJson, "utf8");
   console.log(`   wrote marketir.snapshot.json`);
 
@@ -223,9 +322,15 @@ async function main() {
   console.log("Done.");
 }
 
-main().catch((err) => {
-  fail("MKT.FETCH.NETWORK", `MarketIR fetch failed: ${err.message}`, {
-    fix: "Check your network connection and GITHUB_TOKEN. Run with --dry-run to test.",
-    nerd: `Source: ${REPO}@${BRANCH}`,
+const isMain =
+  process.argv[1] &&
+  path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
+
+if (isMain) {
+  main().catch((err) => {
+    fail("MKT.FETCH.NETWORK", `MarketIR fetch failed: ${err.message}`, {
+      fix: "Check your network connection and GITHUB_TOKEN. Run with --dry-run to test.",
+      nerd: `Source: ${REPO}@${BRANCH}`,
+    });
   });
-});
+}

@@ -18,9 +18,34 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import { applyEcosystem, loadEcosystem } from "./lib/ecosystem.mjs";
 import { attachLatestReleases } from "./lib/project-releases.mjs";
 import { describePrune, pruneLeftovers, retiredRepos } from "./lib/prune-leftovers.mjs";
+
+export const RELEASE_FETCH_CONCURRENCY = 6;
+
+/**
+ * Run an async worker over `items` with bounded concurrency while preserving output order.
+ * Stops scheduling new items once `shouldStop()` returns true.
+ */
+export async function mapWithConcurrency(items, concurrency, fn, { shouldStop } = {}) {
+  const limit = Math.max(1, Math.min(concurrency, items.length || 1));
+  const results = new Array(items.length);
+  let nextIdx = 0;
+
+  async function worker() {
+    while (true) {
+      if (shouldStop && shouldStop()) return;
+      const idx = nextIdx++;
+      if (idx >= items.length) return;
+      results[idx] = await fn(items[idx], idx);
+    }
+  }
+
+  await Promise.all(Array.from({ length: limit }, () => worker()));
+  return results;
+}
 
 const ORG = process.env.ORG || "mcp-tool-shop-org";
 const TOKEN = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || "";
@@ -540,15 +565,20 @@ async function main() {
   cutoff.setDate(cutoff.getDate() - 90);
   const recentRepos = active.filter((r) => new Date(r.pushed_at || 0) > cutoff);
 
-  console.log(`\nFetching releases for ${recentRepos.length} recently active repos...`);
-  const allReleases = [];
-  for (const repo of recentRepos) {
-    if (rateLimited) break;
-    const releases = await fetchRepoReleases(repo.full_name);
-    for (const rel of releases) {
-      allReleases.push(toRelease(rel, repo.name));
-    }
-  }
+  console.log(
+    `\nFetching releases for ${recentRepos.length} recently active repos (concurrency ${RELEASE_FETCH_CONCURRENCY})...`
+  );
+  const perRepoReleases = await mapWithConcurrency(
+    recentRepos,
+    RELEASE_FETCH_CONCURRENCY,
+    async (repo) => {
+      if (rateLimited) return [];
+      const releases = await fetchRepoReleases(repo.full_name);
+      return releases.map((rel) => toRelease(rel, repo.name));
+    },
+    { shouldStop: () => rateLimited }
+  );
+  const allReleases = perRepoReleases.flat().filter(Boolean);
 
   allReleases.sort((a, b) => (b.publishedAt || "").localeCompare(a.publishedAt || ""));
   const capped = allReleases.slice(0, MAX_RELEASES);
@@ -673,7 +703,13 @@ async function main() {
   console.log(`  Total API calls:     ${apiCalls}`);
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+const isMain =
+  process.argv[1] &&
+  path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
+
+if (isMain) {
+  main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}

@@ -19,6 +19,7 @@
 import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { resolve, join, basename } from "node:path";
 import { validateSubmission } from "./validate-submissions.mjs";
+import { sanitizeExternalUrl } from "./lib/sanitize.mjs";
 
 const ROOT = resolve(import.meta.dirname, "..");
 
@@ -34,7 +35,9 @@ const CI_URL_PATTERNS = [
 ];
 
 function looksLikeCiUrl(url) {
-  return CI_URL_PATTERNS.some((re) => re.test(url));
+  const safe = sanitizeExternalUrl(url);
+  if (!safe) return false;
+  return CI_URL_PATTERNS.some((re) => re.test(safe));
 }
 
 /**

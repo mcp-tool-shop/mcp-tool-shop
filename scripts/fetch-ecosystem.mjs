@@ -8,43 +8,67 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import { load as yamlLoad, JSON_SCHEMA } from "js-yaml";
 
-const RAW_URL =
+export const RAW_URL =
   "https://raw.githubusercontent.com/mcp-tool-shop-org/.github/main/docs/catalog.yaml";
-const OUT = path.join(process.cwd(), "site", "src", "data", "ecosystem.json");
+const DEFAULT_OUT = path.join(process.cwd(), "site", "src", "data", "ecosystem.json");
 
-async function main() {
-  const res = await fetch(RAW_URL, {
+/**
+ * Parse ecosystem catalog YAML in-process using js-yaml's strict JSON_SCHEMA.
+ * @param {string} yamlText
+ * @returns {object}
+ */
+export function parseCatalogYaml(yamlText) {
+  const data = yamlLoad(yamlText, { schema: JSON_SCHEMA });
+  if (!data || typeof data !== "object" || Array.isArray(data)) {
+    throw new Error("catalog.yaml parsed to non-object value");
+  }
+  if (!Array.isArray(data.repos) || data.repos.length === 0) {
+    throw new Error("catalog.yaml parsed but repos[] is empty");
+  }
+  return data;
+}
+
+/**
+ * Fetch catalog.yaml, parse in-process, and write ecosystem.json.
+ * @param {{ url?: string, outPath?: string, fetchImpl?: typeof fetch }} opts
+ * @returns {Promise<object>}
+ */
+export async function fetchEcosystem({
+  url = RAW_URL,
+  outPath = DEFAULT_OUT,
+  fetchImpl = fetch,
+} = {}) {
+  const res = await fetchImpl(url, {
     headers: { "user-agent": "mcp-tool-shop-catalog" },
   });
   if (!res.ok) {
     throw new Error(`fetch catalog.yaml: HTTP ${res.status}`);
   }
   const yamlText = await res.text();
-  const tmp = path.join(process.cwd(), ".ecosystem-catalog.yaml");
-  fs.writeFileSync(tmp, yamlText);
-  try {
-    const jsonText = execFileSync("npx", ["--yes", "js-yaml", tmp], {
-      encoding: "utf8",
-      shell: true,
-    });
-    const data = JSON.parse(jsonText);
-    if (!Array.isArray(data.repos) || data.repos.length === 0) {
-      throw new Error("catalog.yaml parsed but repos[] is empty");
-    }
-    fs.mkdirSync(path.dirname(OUT), { recursive: true });
-    fs.writeFileSync(OUT, JSON.stringify(data, null, 2) + "\n");
-    const installable = data.repos.filter((r) => r.install).length;
-    console.log(
-      `Wrote ${data.repos.length} catalog entries to ${OUT} (${installable} installable, generated ${data.generated})`
-    );
-  } finally {
-    fs.rmSync(tmp, { force: true });
-  }
+  const data = parseCatalogYaml(yamlText);
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
+  fs.writeFileSync(outPath, JSON.stringify(data, null, 2) + "\n");
+  return data;
 }
 
-main().catch((err) => {
-  console.error(err.message || err);
-  process.exit(1);
-});
+async function main() {
+  const data = await fetchEcosystem();
+  const installable = data.repos.filter((r) => r.install).length;
+  console.log(
+    `Wrote ${data.repos.length} catalog entries to ${DEFAULT_OUT} (${installable} installable, generated ${data.generated})`
+  );
+}
+
+const isMain =
+  process.argv[1] &&
+  path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
+
+if (isMain) {
+  main().catch((err) => {
+    console.error(err.message || err);
+    process.exit(1);
+  });
+}

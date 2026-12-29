@@ -77,6 +77,9 @@ describe("validateUrl", () => {
     assert.throws(() => validateUrl("javascript:alert(1)"), {
       message: /disallowed protocol/,
     });
+    assert.throws(() => validateUrl("javascript:void(0)"), {
+      message: /disallowed protocol/,
+    });
   });
 
   it("rejects data: protocol", () => {
