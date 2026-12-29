@@ -961,6 +961,14 @@
     "lane": "shipped"
   },
   "readouts": {
+    "tags": [
+      "ai-agents",
+      "blender",
+      "dataset",
+      "fts5",
+      "game-development",
+      "godot"
+    ],
     "category": "infrastructure",
     "stability": "experimental",
     "kind": "library",
