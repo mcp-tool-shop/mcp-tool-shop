@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { safeHttpUrl } from '../lib/safe-url.mjs';
 import projects from '../data/projects.json';
 import releases from '../data/releases.json';
 import proofs from '../data/audit/proofs.json';
@@ -141,14 +142,21 @@ const graphSummary = `Ecosystem connection graph showing ${graphNodes.length} to
       <div class="panel log-panel">
         <h2>DRIFT LOG</h2>
         <div class="terminal-feed">
-          {activityLog.map((log: any) => (
+          {activityLog.map((log: any) => {
+            const logHref = safeHttpUrl(log.url);
+            return (
             <div class="log-entry">
               <span class="log-time">[{log.time}]</span>
               <span class="log-action">RELEASE</span>
               <span class="log-repo">{log.repo}</span>
-              <a href={log.url} target="_blank" rel="noopener noreferrer" class="log-tag">{log.tag}</a>
+              {logHref ? (
+                <a href={logHref} target="_blank" rel="noopener noreferrer" class="log-tag">{log.tag}</a>
+              ) : (
+                <span class="log-tag">{log.tag}</span>
+              )}
             </div>
-          ))}
+            );
+          })}
           <div class="log-entry system">
             <span class="log-time">[SYSTEM]</span>
             <span class="log-info">Monitoring active...</span>

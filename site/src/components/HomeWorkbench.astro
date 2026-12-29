@@ -1,5 +1,6 @@
 ---
 import { buildMcpConfig, buildInstallScript } from '../lib/stack-builder.mjs';
+import { safeHref } from '../lib/safe-url.mjs';
 
 export interface WorkbenchTool {
   repo: string;
@@ -152,9 +153,14 @@ const payload = JSON.stringify({
 
                 <div class="wb-card-actions">
                   <div class="wb-card-links">
-                    <a href={tool.docsUrl} rel={tool.docsUrl.startsWith('http') ? 'noopener' : undefined} class="wb-docs-link">
-                      Docs &rarr;
-                    </a>
+                    {(() => {
+                      const docsHref = safeHref(tool.docsUrl, { allowRelative: true });
+                      return docsHref ? (
+                        <a href={docsHref} rel={docsHref.startsWith('http') ? 'noopener' : undefined} class="wb-docs-link">
+                          Docs &rarr;
+                        </a>
+                      ) : null;
+                    })()}
                     {tool.kindText && <span class="wb-kind-tag">{tool.kindText}</span>}
                   </div>
                   <button
@@ -306,6 +312,7 @@ const payload = JSON.stringify({
     encodeStackHash,
     decodeStackHash,
   } from '../lib/stack-builder.mjs';
+  import { safeHref } from '../lib/safe-url.mjs';
 
   (function initHomeWorkbench() {
     const dataEl = document.getElementById('mcpt-workbench-data');
@@ -457,10 +464,13 @@ const payload = JSON.stringify({
 
       const actions = makeEl('div', 'wb-card-actions');
       const links = makeEl('div', 'wb-card-links');
-      const docs = makeEl('a', 'wb-docs-link', 'Docs \u2192');
-      docs.href = tool.docsUrl;
-      if (tool.docsUrl.startsWith('http')) docs.rel = 'noopener';
-      links.appendChild(docs);
+      const docsHref = safeHref(tool.docsUrl, { allowRelative: true });
+      if (docsHref) {
+        const docs = makeEl('a', 'wb-docs-link', 'Docs \u2192');
+        docs.href = docsHref;
+        if (docsHref.startsWith('http')) docs.rel = 'noopener';
+        links.appendChild(docs);
+      }
       if (tool.kindText) {
         links.appendChild(makeEl('span', 'wb-kind-tag', tool.kindText));
       }

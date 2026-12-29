@@ -18,6 +18,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  assertContainedPath,
+  assertSafeSlug,
+  resolveContainedRelativePath,
+} from "./lib/sanitize.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -47,24 +52,92 @@ const CHANNEL_LABELS = {
   presskit: "Press kit",
 };
 
+/**
+ * Validate and resolve a MarketIR campaign ref strictly under `<dataRoot>`.
+ */
+export function resolveCampaignRefPath(dataRoot, ref) {
+  return resolveContainedRelativePath(dataRoot, ref, { label: "campaign ref" });
+}
+
+/**
+ * Validate and resolve a MarketIR toolRef (`tool.<slug>`) strictly under `<toolsDir>`.
+ */
+export function resolveToolRefPath(toolsDir, toolRef) {
+  if (typeof toolRef !== "string" || !toolRef.startsWith("tool.")) {
+    throw new Error(`Invalid toolRef: ${JSON.stringify(toolRef)}`);
+  }
+  const slug = assertSafeSlug(toolRef.slice("tool.".length), { label: "toolRef slug" });
+  return {
+    slug,
+    toolPath: assertContainedPath(toolsDir, path.join(toolsDir, `${slug}.json`), {
+      label: `toolRef "${toolRef}"`,
+    }),
+  };
+}
+
+/**
+ * Validate and resolve a MarketIR audienceRef (`aud.<name>`) strictly under `<audiencesDir>`.
+ */
+export function resolveAudienceRefPath(audiencesDir, audRef) {
+  if (typeof audRef !== "string" || !audRef.startsWith("aud.")) {
+    throw new Error(`Invalid audienceRef: ${JSON.stringify(audRef)}`);
+  }
+  const name = assertSafeSlug(audRef.slice("aud.".length), { label: "audienceRef" });
+  return assertContainedPath(audiencesDir, path.join(audiencesDir, `${name}.json`), {
+    label: `audienceRef "${audRef}"`,
+  });
+}
+
+/**
+ * Validate and resolve a campaign bundle output directory strictly under `<outputBase>`.
+ */
+export function resolveCampaignOutDir(outputBase, campaignId) {
+  if (
+    typeof campaignId !== "string" ||
+    !campaignId ||
+    campaignId.includes("..") ||
+    campaignId.includes("/") ||
+    campaignId.includes("\\") ||
+    campaignId.includes("\0") ||
+    campaignId.includes(":")
+  ) {
+    throw new Error(`Invalid campaign id: ${JSON.stringify(campaignId)}`);
+  }
+  const withoutPrefix = campaignId.replace(/^camp\./, "");
+  if (!withoutPrefix || !/^[a-z0-9][a-z0-9._-]*$/i.test(withoutPrefix)) {
+    throw new Error(`Invalid campaign id: ${JSON.stringify(campaignId)}`);
+  }
+  const campaignSlug = assertSafeSlug(withoutPrefix.replace(/\./g, "-"), {
+    label: "campaign slug",
+  });
+  return {
+    campaignSlug,
+    outDir: assertContainedPath(outputBase, path.join(outputBase, campaignSlug), {
+      label: `campaign output dir for "${campaignId}"`,
+    }),
+  };
+}
+
 // ─── Load data ────────────────────────────────────────────────────────────────
 
-const index = readJson(path.join(DATA_DIR, "data", "marketing.index.json"));
+function main() {
+const marketirDataRoot = path.join(DATA_DIR, "data");
+const index = readJson(path.join(marketirDataRoot, "marketing.index.json"));
 if (!index) {
   console.log("No marketing.index.json found. Nothing to generate.");
-  process.exit(0);
+  return;
 }
 
 const snapshot = readJson(path.join(DATA_DIR, "marketir.snapshot.json"));
 const lockShort = snapshot?.lockSha256?.slice(0, 12) || "unknown";
 
 const campaigns = (index.campaigns || [])
-  .map((c) => readJson(path.join(DATA_DIR, "data", c.ref)))
+  .map((c) => readJson(resolveCampaignRefPath(marketirDataRoot, c.ref)))
   .filter(Boolean);
 
 if (campaigns.length === 0) {
   console.log("No campaigns found. Nothing to generate.");
-  process.exit(0);
+  return;
 }
 
 // Load link registry for go-link references (fail-soft)
@@ -91,16 +164,17 @@ console.log(`Generating campaign bundles for: ${filteredCampaigns.map((c) => c.i
 
 // ─── Resolve helpers ─────────────────────────────────────────────────────────
 
+const toolsDir = path.join(marketirDataRoot, "tools");
+const audiencesDir = path.join(marketirDataRoot, "audiences");
+
 function loadTool(toolRef) {
-  // toolRef is like "tool.zip-meta-map" — extract slug
-  const slug = toolRef.replace(/^tool\./, "");
-  return { slug, data: readJson(path.join(DATA_DIR, "data", "tools", `${slug}.json`)) };
+  const { slug, toolPath } = resolveToolRefPath(toolsDir, toolRef);
+  return { slug, data: readJson(toolPath) };
 }
 
 function loadAudience(audRef) {
-  // audRef is like "aud.ci-maintainers" — extract filename
-  const name = audRef.replace(/^aud\./, "");
-  return readJson(path.join(DATA_DIR, "data", "audiences", `${name}.json`));
+  const audPath = resolveAudienceRefPath(audiencesDir, audRef);
+  return readJson(audPath);
 }
 
 // ─── Generate ─────────────────────────────────────────────────────────────────
@@ -112,7 +186,10 @@ for (const campaign of filteredCampaigns) {
     continue;
   }
 
-  const facts = readJson(path.join(FACTS_DIR, `${slug}.json`));
+  const factsPath = assertContainedPath(FACTS_DIR, path.join(FACTS_DIR, `${slug}.json`), {
+    label: `github-facts path for "${slug}"`,
+  });
+  const facts = readJson(factsPath);
 
   // Build claim lookup
   const claimMap = new Map();
@@ -170,8 +247,7 @@ for (const campaign of filteredCampaigns) {
   // ── Campaign output directory ────────────────────────────────────────────
 
   // Use campaign slug (e.g. "zmm-launch" from "camp.zip-meta-map.launch" → file was zmm-launch.json)
-  const campaignSlug = campaign.id.replace(/^camp\./, "").replace(/\./g, "-");
-  const outDir = path.join(OUTPUT_BASE, campaignSlug);
+  const { campaignSlug, outDir } = resolveCampaignOutDir(OUTPUT_BASE, campaign.id);
   fs.mkdirSync(outDir, { recursive: true });
 
   // ── bundle.json ──────────────────────────────────────────────────────────
@@ -207,7 +283,10 @@ for (const campaign of filteredCampaigns) {
   };
 
   const bundleText = JSON.stringify(bundle, null, 2) + "\n";
-  fs.writeFileSync(path.join(outDir, "bundle.json"), bundleText, "utf8");
+  const bundlePath = assertContainedPath(outDir, path.join(outDir, "bundle.json"), {
+    label: `campaign bundle.json for "${campaignSlug}"`,
+  });
+  fs.writeFileSync(bundlePath, bundleText, "utf8");
   console.log(`  wrote ${campaignSlug}/bundle.json`);
 
   // ── README.md ────────────────────────────────────────────────────────────
@@ -323,8 +402,20 @@ for (const campaign of filteredCampaigns) {
   lines.push("");
 
   const readmeText = lines.join("\n");
-  fs.writeFileSync(path.join(outDir, "README.md"), readmeText, "utf8");
+  const readmePath = assertContainedPath(outDir, path.join(outDir, "README.md"), {
+    label: `campaign README.md for "${campaignSlug}"`,
+  });
+  fs.writeFileSync(readmePath, readmeText, "utf8");
   console.log(`  wrote ${campaignSlug}/README.md`);
 }
 
 console.log(`\nDone. ${campaigns.length} campaign bundle(s) generated.`);
+}
+
+const isMain =
+  process.argv[1] &&
+  path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
+
+if (isMain) {
+  main();
+}

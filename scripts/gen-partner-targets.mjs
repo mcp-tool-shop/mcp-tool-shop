@@ -20,6 +20,7 @@
 
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { resolve, join } from "node:path";
+import { assertContainedPath, assertSafeSlug } from "./lib/sanitize.mjs";
 
 const ROOT = resolve(import.meta.dirname, "..");
 
@@ -146,13 +147,20 @@ export function matchPartnersToOutreach(items, partnersData, opts = {}) {
  * @returns {{ matchCount: number, outputPath: string|null }}
  */
 export function generatePartnerTargets(opts = {}) {
-  const date = opts.date || new Date().toISOString().slice(0, 10);
+  const date = assertSafeSlug(opts.date || new Date().toISOString().slice(0, 10), {
+    label: "partner targets date",
+  });
   const dataDir = opts.dataDir || join(ROOT, "site", "src", "data");
   const outDir = opts.outDir || join(ROOT, "site", "public", "outreach-run");
   const dryRun = opts.dryRun || false;
+  const dateDir = assertContainedPath(outDir, join(outDir, date), {
+    label: `partner targets output dir for "${date}"`,
+  });
 
   // 1. Load outreach-run.json
-  const runPath = join(outDir, date, "outreach-run.json");
+  const runPath = assertContainedPath(dateDir, join(dateDir, "outreach-run.json"), {
+    label: "outreach-run.json",
+  });
   const outreachRun = safeParseJson(runPath, null);
   if (!outreachRun) {
     console.log(`  No outreach-run.json found at ${runPath}`);

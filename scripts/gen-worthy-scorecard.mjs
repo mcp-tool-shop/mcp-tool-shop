@@ -17,6 +17,7 @@
 
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { resolve, join } from "node:path";
+import { assertContainedPath, assertSafeSlug } from "./lib/sanitize.mjs";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const DATA_DIR = join(ROOT, "site", "src", "data");
@@ -99,8 +100,14 @@ export function generateScorecards(worthyPath, outDir, opts = {}) {
   let skipped = 0;
 
   for (const [slug, entry] of Object.entries(repos)) {
+    assertSafeSlug(slug, { label: "worthy.json repo slug" });
+    const slugDir = assertContainedPath(oDir, join(oDir, slug), {
+      label: `scorecard output dir for "${slug}"`,
+    });
+    const scorecardPath = assertContainedPath(slugDir, join(slugDir, "scorecard.md"), {
+      label: `scorecard file for "${slug}"`,
+    });
     const scorecard = buildScorecard(slug, entry, rubric);
-    const slugDir = join(oDir, slug);
 
     if (dryRun) {
       console.log(`  [dry-run] Would write scorecard for ${slug}`);
@@ -109,7 +116,7 @@ export function generateScorecards(worthyPath, outDir, opts = {}) {
     }
 
     mkdirSync(slugDir, { recursive: true });
-    writeFileSync(join(slugDir, "scorecard.md"), scorecard, "utf8");
+    writeFileSync(scorecardPath, scorecard, "utf8");
     console.log(`  Scorecard: ${slug} (${entry.worthy ? "worthy" : "not worthy"}, ${entry.score}/${rubric.criteria.length})`);
     generated++;
   }

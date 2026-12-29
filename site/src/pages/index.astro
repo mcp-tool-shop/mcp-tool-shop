@@ -10,6 +10,7 @@ import ecosystem from '../data/ecosystem.json';
 import { kindLabel, relativeDate, ecosystemOf, PATH_QUESTIONS } from '../lib/labels';
 import { releaseEcosystem } from '../lib/stack-builder.mjs';
 import { getPositioningData } from '../lib/marketir/loader.mjs';
+import { safeHref, safeHttpUrl } from '../lib/safe-url.mjs';
 
 const all = projects as any[];
 const byRepo = new Map(all.map((p: any) => [p.repo, p]));
@@ -44,10 +45,11 @@ const releases90 = recentCount === allReleases.length && allReleases.length >= 5
 
 const enrichedReleases = allReleases.map((rel: any) => {
   const proj = byRepo.get(rel.repo);
+  const safeExternalRel = safeHttpUrl(rel.url);
   return {
     ...rel,
     eco: releaseEcosystem(proj),
-    href: byRepo.has(rel.repo) ? `/tools/${rel.repo}/` : rel.url,
+    href: byRepo.has(rel.repo) ? `/tools/${rel.repo}/` : safeExternalRel,
     isExternal: !byRepo.has(rel.repo),
   };
 });
@@ -104,7 +106,7 @@ function registerTool(proj: any) {
     install: proj.install || null,
     ecosystem: ecosystemOf(proj.install),
     latestTag: proj.latestRelease?.tag || null,
-    docsUrl: proj.docs || `/tools/${proj.repo}/`,
+    docsUrl: safeHref(proj.docs, { allowRelative: true }) || `/tools/${proj.repo}/`,
     goodFor: Array.isArray(proj.goodFor) ? proj.goodFor : [],
     notFor: Array.isArray(proj.notFor) ? proj.notFor : [],
     package: proj.package,
@@ -379,14 +381,17 @@ const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/EC
         <h2 class="section-heading">Testing, from {dogfoodLab.org}</h2>
         <p class="section-subheading">{dogfoodLab.description}</p>
       </div>
-      <a href={dogfoodLab.url} class="see-all" rel="noopener">All {dogfoodLab.org} repositories</a>
+      <a href={safeHttpUrl(dogfoodLab.url)} class="see-all" rel="noopener">All {dogfoodLab.org} repositories</a>
     </div>
     <div class="project-grid sister-grid">
-      {dogfoodLab.repos.map((repo: any) => (
+      {dogfoodLab.repos.map((repo: any) => {
+        const repoHref = safeHttpUrl(repo.url);
+        const handbookHref = safeHttpUrl(repo.handbook);
+        return (
         <article class="project-card">
           <div class="card-header-home">
             <h3>
-              <a href={repo.url} rel="noopener">{repo.name}</a>
+              {repoHref ? <a href={repoHref} rel="noopener">{repo.name}</a> : repo.name}
             </h3>
             <span class="badge badge-version">{repo.version}</span>
           </div>
@@ -406,10 +411,11 @@ const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/EC
           )}
           <div class="card-meta">
             {repo.language && <span class="meta-item">{repo.language}</span>}
-            {repo.handbook && <a class="meta-item" href={repo.handbook} rel="noopener">Handbook</a>}
+            {handbookHref && <a class="meta-item" href={handbookHref} rel="noopener">Handbook</a>}
           </div>
         </article>
-      ))}
+        );
+      })}
     </div>
   </section>
 

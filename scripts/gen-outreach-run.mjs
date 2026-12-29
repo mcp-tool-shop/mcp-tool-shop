@@ -24,6 +24,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { resolve, join } from "node:path";
 import { buildPromoWeekReceipt } from "./gen-promo-week-receipt.mjs";
+import { assertContainedPath, assertSafeSlug } from "./lib/sanitize.mjs";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const DATA_DIR = join(ROOT, "site", "src", "data");
@@ -102,8 +103,9 @@ export function buildOutreachRun(queue, promo, opts = {}) {
 
   // 6. Build items
   const items = [];
+  const toolsDir = join(marketirDir, "data", "tools");
   for (const entry of capped) {
-    const slug = entry.slug;
+    const slug = assertSafeSlug(entry.slug, { label: "promo-queue slug" });
 
     // Build links
     const links = {
@@ -115,7 +117,10 @@ export function buildOutreachRun(queue, promo, opts = {}) {
     };
 
     // Load MarketIR tool data
-    const tool = safeParseJson(join(marketirDir, "data", "tools", `${slug}.json`), null);
+    const toolPath = assertContainedPath(toolsDir, join(toolsDir, `${slug}.json`), {
+      label: `MarketIR tool path for "${slug}"`,
+    });
+    const tool = safeParseJson(toolPath, null);
     const messages = tool?.messages || [];
 
     // Find channel text by channel field
@@ -346,10 +351,14 @@ function renderMarkdown(run) {
  * @param {{ root?: string, overrides?: object, siteBase?: string }} opts
  */
 export function writeSpotlightKit(run, dateStr, opts = {}) {
+  const safeDate = assertSafeSlug(dateStr, { label: "spotlight date" });
   const root = opts.root || ROOT;
   const siteBase = opts.siteBase || "https://mcptoolshop.com";
   const overrides = opts.overrides || {};
-  const kitDir = join(root, "docs", "spotlight", dateStr);
+  const spotlightBase = join(root, "docs", "spotlight");
+  const kitDir = assertContainedPath(spotlightBase, join(spotlightBase, safeDate), {
+    label: `spotlight kit dir for "${safeDate}"`,
+  });
 
   mkdirSync(kitDir, { recursive: true });
 

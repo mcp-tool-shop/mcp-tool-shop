@@ -15,7 +15,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { htmlEsc, validateUrl } from "./lib/sanitize.mjs";
+import { assertContainedPath, assertSafeSlug, htmlEsc, validateUrl } from "./lib/sanitize.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -42,12 +42,26 @@ function buildTargetUrl(link) {
   return url.toString();
 }
 
+/**
+ * Validate and resolve a go-link output directory strictly inside `outputBase`.
+ * @param {string} outputBase
+ * @param {unknown} linkId
+ * @returns {string}
+ */
+export function resolveGoLinkOutDir(outputBase, linkId) {
+  const safeId = assertSafeSlug(linkId, { label: "go-link id" });
+  return assertContainedPath(outputBase, path.join(outputBase, safeId), {
+    label: `go-link output dir for "${safeId}"`,
+  });
+}
+
 // ─── Load links ───────────────────────────────────────────────────────────────
 
+function main() {
 const registry = readJson(LINKS_PATH);
 if (!registry?.links?.length) {
   console.log("No links.json found or empty. Nothing to generate.");
-  process.exit(0);
+  return;
 }
 
 console.log(`Generating go-link redirect pages for ${registry.links.length} links\n`);
@@ -56,7 +70,10 @@ console.log(`Generating go-link redirect pages for ${registry.links.length} link
 
 for (const link of registry.links) {
   const targetUrl = buildTargetUrl(link);
-  const outDir = path.join(OUTPUT_BASE, link.id);
+  const outDir = resolveGoLinkOutDir(OUTPUT_BASE, link.id);
+  const indexPath = assertContainedPath(outDir, path.join(outDir, "index.html"), {
+    label: `go-link index.html for "${link.id}"`,
+  });
   fs.mkdirSync(outDir, { recursive: true });
 
   const html = `<!DOCTYPE html>
@@ -73,8 +90,17 @@ for (const link of registry.links) {
 </html>
 `;
 
-  fs.writeFileSync(path.join(outDir, "index.html"), html, "utf8");
+  fs.writeFileSync(indexPath, html, "utf8");
   console.log(`  /go/${link.id}/ -> ${link.target}`);
 }
 
 console.log(`\nDone. ${registry.links.length} go-link page(s) generated.`);
+}
+
+const isMain =
+  process.argv[1] &&
+  path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
+
+if (isMain) {
+  main();
+}

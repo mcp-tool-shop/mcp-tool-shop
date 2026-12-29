@@ -26,6 +26,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { assertContainedPath, assertSafeSlug } from "./lib/sanitize.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -119,10 +120,44 @@ function getCacheKey(query) {
     .slice(0, 120);
 }
 
+/**
+ * Validate and resolve a per-tool targets output directory strictly inside `outputBase`.
+ */
+export function resolveTargetOutDir(outputBase, slug) {
+  const safeSlug = assertSafeSlug(slug, { label: "target tool slug" });
+  return assertContainedPath(outputBase, path.join(outputBase, safeSlug), {
+    label: `target output dir for "${safeSlug}"`,
+  });
+}
+
+/**
+ * Validate and resolve a per-candidate outreach draft path strictly inside `draftsDir`.
+ */
+export function resolveTargetDraftPath(draftsDir, owner, repo) {
+  const safeOwner = assertSafeSlug(owner, { label: "candidate owner" });
+  const safeRepo = assertSafeSlug(repo, { label: "candidate repo" });
+  const draftFile = `${safeOwner}--${safeRepo}.md`;
+  return assertContainedPath(draftsDir, path.join(draftsDir, draftFile), {
+    label: `target draft "${draftFile}"`,
+  });
+}
+
+/**
+ * Validate and resolve a MarketIR tool JSON path strictly inside `toolsDir`.
+ */
+export function resolveTargetToolPath(toolsDir, slug) {
+  const safeSlug = assertSafeSlug(slug, { label: "target tool slug" });
+  return assertContainedPath(toolsDir, path.join(toolsDir, `${safeSlug}.json`), {
+    label: `MarketIR tool path for "${safeSlug}"`,
+  });
+}
+
 async function ghSearchCached(queryStr, label) {
   const today = new Date().toISOString().slice(0, 10);
   const key = getCacheKey(queryStr);
-  const cacheFile = path.join(CACHE_DIR, `${key}-${today}.json`);
+  const cacheFile = assertContainedPath(CACHE_DIR, path.join(CACHE_DIR, `${key}-${today}.json`), {
+    label: "target cache file",
+  });
 
   // Check cache
   const cached = readJson(cacheFile);
@@ -150,6 +185,7 @@ async function ghSearchCached(queryStr, label) {
 
 // ─── Load data ───────────────────────────────────────────────────────────────
 
+async function main() {
 const overrides = readJson(OVERRIDES_PATH);
 if (!overrides) {
   console.error("Failed to load overrides.json");
@@ -162,7 +198,7 @@ const lockShort = snapshot?.lockSha256?.slice(0, 12) || "unknown";
 // Find enabled tools with targeting
 let enabledSlugs = Object.entries(overrides)
   .filter(([, v]) => v.publicProof === true)
-  .map(([k]) => k);
+  .map(([k]) => assertSafeSlug(k, { label: "overrides.json key" }));
 
 // Worthy-only filter: intersect with worthy.json repos where worthy === true
 if (WORTHY_ONLY) {
@@ -184,7 +220,7 @@ if (WORTHY_ONLY) {
 
 if (enabledSlugs.length === 0) {
   console.log("No tools with publicProof enabled. Nothing to generate.");
-  process.exit(0);
+  return;
 }
 
 if (!TOKEN && !DRY_RUN) {
@@ -247,8 +283,9 @@ try {
 
 // ─── Generate per-tool ──────────────────────────────────────────────────────
 
+const toolsDir = path.join(DATA_DIR, "data", "tools");
 for (const slug of enabledSlugs) {
-  const tool = readJson(path.join(DATA_DIR, "data", "tools", `${slug}.json`));
+  const tool = readJson(resolveTargetToolPath(toolsDir, slug));
   if (!tool) {
     console.warn(`  No MarketIR data for ${slug}, skipping.`);
     continue;
@@ -260,7 +297,10 @@ for (const slug of enabledSlugs) {
     continue;
   }
 
-  const facts = readJson(path.join(FACTS_DIR, `${slug}.json`));
+  const factsPath = assertContainedPath(FACTS_DIR, path.join(FACTS_DIR, `${slug}.json`), {
+    label: `github-facts path for "${slug}"`,
+  });
+  const facts = readJson(factsPath);
   const press = tool.press;
   const proven = (tool.claims || []).filter((c) => c.status === "proven");
 
@@ -545,7 +585,7 @@ for (const slug of enabledSlugs) {
 
   // ── Output ────────────────────────────────────────────────────────────
 
-  const outDir = path.join(OUTPUT_BASE, slug);
+  const outDir = resolveTargetOutDir(OUTPUT_BASE, slug);
   fs.mkdirSync(outDir, { recursive: true });
 
   const generatedAt = new Date().toISOString();
@@ -758,8 +798,8 @@ for (const slug of enabledSlugs) {
     lines.push(`_Source lock: ${lockShort} | ${generatedAt}_`);
     lines.push("");
 
-    const draftFile = `${cand.owner}--${cand.repo}.md`;
-    fs.writeFileSync(path.join(draftsDir, draftFile), lines.join("\n"), "utf8");
+    const draftPath = resolveTargetDraftPath(draftsDir, cand.owner, cand.repo);
+    fs.writeFileSync(draftPath, lines.join("\n"), "utf8");
   }
 
   console.log(`  wrote ${draftCandidates.length} draft outreach files`);
@@ -767,3 +807,15 @@ for (const slug of enabledSlugs) {
 }
 
 console.log("\nDone.");
+}
+
+const isMain =
+  process.argv[1] &&
+  path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
+
+if (isMain) {
+  main().catch((err) => {
+    console.error(err.message || err);
+    process.exit(1);
+  });
+}
