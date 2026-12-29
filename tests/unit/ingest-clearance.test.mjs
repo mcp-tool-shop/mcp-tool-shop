@@ -163,9 +163,11 @@ describe("ingestClearance", () => {
     assert.ok(existsSync(join(destSlugDir, "clearance-index.json")));
     assert.ok(existsSync(join(destSlugDir, "run.json")));
 
-    // Verify content
+    // Verify content is sanitized with strict script-blocking CSP meta tag
     const html = readFileSync(join(destSlugDir, "report.html"), "utf8");
-    assert.equal(html, "<html>test report</html>");
+    assert.match(html, /Content-Security-Policy/i);
+    assert.match(html, /default-src 'none'/i);
+    assert.match(html, /test report/);
   });
 
   it("dry-run does not write files", () => {

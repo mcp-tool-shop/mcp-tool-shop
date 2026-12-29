@@ -28,6 +28,275 @@ import { assertSafeSlug, assertContainedPath } from "./lib/sanitize.mjs";
 
 // ── Helpers ─────────────────────────────────────────────────
 
+export const CLEARANCE_CSP_META =
+  `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none';">`;
+
+const UNSAFE_SCHEME_RE = /^(?:javascript|vbscript|data):/i;
+
+function decodeHtmlEntities(str) {
+  return String(str)
+    .replace(/&#x([0-9a-f]+);?/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16) || 0))
+    .replace(/&#([0-9]+);?/g, (_, dec) => String.fromCodePoint(parseInt(dec, 10) || 0))
+    .replace(/&colon;/gi, ":")
+    .replace(/&tab;/gi, "\t")
+    .replace(/&newline;/gi, "\n");
+}
+
+function isUnsafeAttrUrl(rawValue) {
+  const normalized = decodeHtmlEntities(String(rawValue || "")).replace(/[\u0000-\u0020\u007f]+/g, "");
+  return UNSAFE_SCHEME_RE.test(normalized);
+}
+
+const BLOCK_TAGS = new Set(["script", "iframe", "object", "applet", "form"]);
+const VOID_TAGS = new Set(["embed", "base"]);
+const URL_ATTRS = new Set(["href", "src", "xlink:href", "formaction", "action"]);
+
+function isTagNameStart(code) {
+  return (code >= 65 && code <= 90) || (code >= 97 && code <= 122);
+}
+
+function isTagNameChar(code) {
+  return (
+    isTagNameStart(code) ||
+    (code >= 48 && code <= 57) ||
+    code === 58 || // :
+    code === 95 || // _
+    code === 45    // -
+  );
+}
+
+function isSpace(code) {
+  return code === 32 || code === 9 || code === 10 || code === 12 || code === 13;
+}
+
+/**
+ * Single linear-time pass of a character-by-character HTML tokenizer that
+ * drops forbidden active elements/bodies, comments, meta refresh/CSP tags,
+ * inline event handlers, srcdoc attributes, and unsafe URL schemes.
+ *
+ * @param {string} html
+ * @returns {string}
+ */
+function stripUnsafeHtmlOnce(html) {
+  const len = html.length;
+  const parts = [];
+  let skipTag = null;
+  let i = 0;
+
+  while (i < len) {
+    if (html.charCodeAt(i) !== 60) { // '<'
+      const nextLt = html.indexOf("<", i);
+      const end = nextLt === -1 ? len : nextLt;
+      if (!skipTag) parts.push(html.slice(i, end));
+      i = end;
+      continue;
+    }
+
+    // HTML comment <!-- ... -->
+    if (html.startsWith("<!--", i)) {
+      const end = html.indexOf("-->", i + 4);
+      i = end === -1 ? len : end + 3;
+      continue;
+    }
+
+    // Declaration / doctype / CDATA (<!...) or processing instruction (<?...)
+    const second = html.charCodeAt(i + 1);
+    if (second === 33 || second === 63) { // '!' or '?'
+      const end = html.indexOf(">", i + 2);
+      const tokenEnd = end === -1 ? len : end + 1;
+      const token = html.slice(i, tokenEnd);
+      if (!skipTag && /^<!doctype\b/i.test(token)) {
+        parts.push(token);
+      }
+      i = tokenEnd;
+      continue;
+    }
+
+    // Closing tag </tagName ...>
+    if (second === 47) { // '/'
+      let p = i + 2;
+      while (p < len && isSpace(html.charCodeAt(p))) p++;
+      const nameStart = p;
+      while (p < len && isTagNameChar(html.charCodeAt(p))) p++;
+      const rawName = html.slice(nameStart, p);
+      const tag = rawName.toLowerCase();
+      const end = html.indexOf(">", p);
+      i = end === -1 ? len : end + 1;
+
+      if (skipTag) {
+        if (tag === skipTag) skipTag = null;
+        continue;
+      }
+      if (!rawName || BLOCK_TAGS.has(tag) || VOID_TAGS.has(tag)) {
+        continue;
+      }
+      parts.push(`</${rawName}>`);
+      continue;
+    }
+
+    // Opening tag <tagName ...>
+    if (i + 1 < len && isTagNameStart(second)) {
+      let p = i + 1;
+      while (p < len && isTagNameChar(html.charCodeAt(p))) p++;
+      const rawName = html.slice(i + 1, p);
+      const tag = rawName.toLowerCase();
+
+      const attrs = [];
+      let selfClosing = false;
+      let abortedOnNestedLt = false;
+
+      while (p < len) {
+        while (p < len && isSpace(html.charCodeAt(p))) p++;
+        if (p >= len) break;
+
+        const ch = html.charCodeAt(p);
+        if (ch === 62) { // '>'
+          p++;
+          break;
+        }
+        if (ch === 47) { // '/'
+          if (p + 1 < len && html.charCodeAt(p + 1) === 62) {
+            selfClosing = true;
+            p += 2;
+            break;
+          }
+          p++;
+          continue;
+        }
+        if (ch === 60) { // nested '<' before '>' (e.g. <scr<script>ipt>)
+          abortedOnNestedLt = true;
+          break;
+        }
+
+        // Parse attribute name
+        const attrStart = p;
+        while (p < len) {
+          const c = html.charCodeAt(p);
+          if (isSpace(c) || c === 61 || c === 62 || c === 47 || c === 60) break;
+          p++;
+        }
+        const attrName = html.slice(attrStart, p);
+        if (!attrName) {
+          p++;
+          continue;
+        }
+
+        while (p < len && isSpace(html.charCodeAt(p))) p++;
+        let hasValue = false;
+        let quote = "";
+        let value = "";
+        if (p < len && html.charCodeAt(p) === 61) { // '='
+          hasValue = true;
+          p++;
+          while (p < len && isSpace(html.charCodeAt(p))) p++;
+          if (p < len && (html.charCodeAt(p) === 34 || html.charCodeAt(p) === 39)) {
+            quote = html[p];
+            p++;
+            const valStart = p;
+            const closeQuote = html.indexOf(quote, p);
+            if (closeQuote === -1) {
+              value = html.slice(valStart);
+              p = len;
+            } else {
+              value = html.slice(valStart, closeQuote);
+              p = closeQuote + 1;
+            }
+          } else {
+            const valStart = p;
+            while (p < len) {
+              const c = html.charCodeAt(p);
+              if (isSpace(c) || c === 62 || c === 60) break;
+              p++;
+            }
+            value = html.slice(valStart, p);
+          }
+        }
+        attrs.push({ name: attrName, lower: attrName.toLowerCase(), hasValue, quote, value });
+      }
+
+      if (abortedOnNestedLt) {
+        if (!skipTag) parts.push(html.slice(i, p));
+        i = p;
+        continue;
+      }
+
+      i = p;
+
+      if (skipTag) continue;
+      if (BLOCK_TAGS.has(tag)) {
+        if (!selfClosing) skipTag = tag;
+        continue;
+      }
+      if (VOID_TAGS.has(tag)) continue;
+
+      if (tag === "meta") {
+        const equiv = attrs.find((a) => a.lower === "http-equiv");
+        if (equiv) {
+          const normEquiv = decodeHtmlEntities(equiv.value).trim().toLowerCase();
+          if (normEquiv === "refresh" || normEquiv === "content-security-policy") {
+            continue;
+          }
+        }
+      }
+
+      const safeAttrs = [];
+      for (const a of attrs) {
+        if (a.lower.startsWith("on") || a.lower === "srcdoc") continue;
+        if (URL_ATTRS.has(a.lower) && isUnsafeAttrUrl(a.value)) continue;
+        if (!a.hasValue) {
+          safeAttrs.push(` ${a.name}`);
+        } else if (a.quote) {
+          safeAttrs.push(` ${a.name}=${a.quote}${a.value}${a.quote}`);
+        } else {
+          safeAttrs.push(` ${a.name}="${a.value.replace(/"/g, "&quot;")}"`);
+        }
+      }
+
+      parts.push(`<${rawName}${safeAttrs.join("")}${selfClosing ? " />" : ">"}`);
+      continue;
+    }
+
+    // Bare '<' not starting a tag
+    if (!skipTag) parts.push("<");
+    i++;
+  }
+
+  return parts.join("");
+}
+
+/**
+ * Sanitize an ingested clearance HTML report so direct same-origin navigation
+ * cannot execute scripts, load active content, redirect, or run event handlers.
+ * Uses a character-by-character HTML tokenizer run to fixpoint to strip active
+ * elements, inline event handlers, unsafe URL schemes, and existing CSP/refresh
+ * meta tags, then injects a strict script-blocking CSP meta tag.
+ *
+ * @param {string} rawHtml
+ * @returns {string}
+ */
+export function sanitizeClearanceHtml(rawHtml) {
+  let out = String(rawHtml ?? "");
+
+  // Run tokenizer to fixpoint to defeat nested/reconstructed tags
+  // such as <scr<script></script>ipt>.
+  for (let pass = 0; pass < 10; pass++) {
+    const next = stripUnsafeHtmlOnce(out);
+    if (next === out) break;
+    out = next;
+  }
+
+  // Inject strict script-blocking CSP meta tag inside <head> (or prepend one)
+  if (/<head\b[^>]*>/i.test(out)) {
+    out = out.replace(/<head\b[^>]*>/i, (headTag) => `${headTag}\n${CLEARANCE_CSP_META}`);
+  } else if (/<html\b[^>]*>/i.test(out)) {
+    out = out.replace(/<html\b[^>]*>/i, (htmlTag) => `${htmlTag}\n<head>${CLEARANCE_CSP_META}</head>`);
+  } else {
+    out = `<head>${CLEARANCE_CSP_META}</head>\n${out}`;
+  }
+
+  return out;
+}
+
 /**
  * Safely parse a JSON file. Returns fallback on error.
  * @param {string} filePath
@@ -158,6 +427,9 @@ export function ingestClearance(sourceDir, destDir, opts = {}) {
       if (existsSync(srcFile)) {
         if (dryRun) {
           console.log(`  [dry-run] Would copy ${slug}/${file}`);
+        } else if (file === "report.html") {
+          const sanitized = sanitizeClearanceHtml(readFileSync(srcFile, "utf8"));
+          writeFileSync(destFile, sanitized, "utf8");
         } else {
           copyFileSync(srcFile, destFile);
         }

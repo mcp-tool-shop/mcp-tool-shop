@@ -1,7 +1,15 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { safeHref, safeHttpUrl } from '../../lib/safe-url';
 import fs from 'node:fs';
 import path from 'node:path';
+
+function safeGithubRepoUrl(fullName: unknown): string | undefined {
+  if (typeof fullName !== 'string') return undefined;
+  const parts = fullName.split('/');
+  if (parts.length !== 2 || !parts[0] || !parts[1]) return undefined;
+  return safeHttpUrl(`https://github.com/${encodeURIComponent(parts[0])}/${encodeURIComponent(parts[1])}`);
+}
 
 function loadJson(filePath: string) {
   try {
@@ -136,14 +144,21 @@ function catBadge(category: string) {
                     <span class="field-label">Template</span>
                     <span class="field-value"><code>{item.suggestedTemplate}</code></span>
                   </div>
-                  {item.goLink && (
+                  {item.goLink && (() => {
+                    const goHref = safeHref(item.goLinkUrl, { allowRelative: true });
+                    return (
                     <div class="card-field">
                       <span class="field-label">CTA</span>
                       <span class="field-value">
-                        <a href={item.goLinkUrl} target="_blank" rel="noopener">{item.goLink}</a>
+                        {goHref ? (
+                          <a href={goHref} target="_blank" rel="noopener">{item.goLink}</a>
+                        ) : (
+                          <span>{item.goLink}</span>
+                        )}
                       </span>
                     </div>
-                  )}
+                    );
+                  })()}
                 </div>
 
                 {item.suggestedSubjectLines.length > 0 && (
@@ -170,10 +185,16 @@ function catBadge(category: string) {
                           </tr>
                         </thead>
                         <tbody>
-                          {item.targets.map((t: any) => (
+                          {item.targets.map((t: any) => {
+                            const repoHref = safeGithubRepoUrl(t.fullName);
+                            return (
                             <tr>
                               <td>
-                                <a href={`https://github.com/${t.fullName}`} target="_blank" rel="noopener">{t.fullName}</a>
+                                {repoHref ? (
+                                  <a href={repoHref} target="_blank" rel="noopener">{t.fullName}</a>
+                                ) : (
+                                  <span>{t.fullName}</span>
+                                )}
                               </td>
                               <td class="num">{t.score}</td>
                               <td>
@@ -185,7 +206,8 @@ function catBadge(category: string) {
                                 ))}
                               </td>
                             </tr>
-                          ))}
+                            );
+                          })}
                         </tbody>
                       </table>
                     </div>
@@ -205,12 +227,18 @@ function catBadge(category: string) {
                 )}
 
                 <div class="resource-links">
-                  {item.resourceLinks.presskit && (
-                    <a href={item.resourceLinks.presskit} target="_blank" rel="noopener" class="resource-link">Press Kit</a>
-                  )}
-                  {item.resourceLinks.outreachPack && (
-                    <a href={item.resourceLinks.outreachPack} target="_blank" rel="noopener" class="resource-link">Tool Page</a>
-                  )}
+                  {(() => {
+                    const presskitHref = safeHref(item.resourceLinks?.presskit, { allowRelative: true });
+                    return presskitHref ? (
+                      <a href={presskitHref} target="_blank" rel="noopener" class="resource-link">Press Kit</a>
+                    ) : null;
+                  })()}
+                  {(() => {
+                    const outreachHref = safeHref(item.resourceLinks?.outreachPack, { allowRelative: true });
+                    return outreachHref ? (
+                      <a href={outreachHref} target="_blank" rel="noopener" class="resource-link">Tool Page</a>
+                    ) : null;
+                  })()}
                 </div>
               </div>
             </div>

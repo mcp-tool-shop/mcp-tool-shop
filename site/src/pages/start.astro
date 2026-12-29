@@ -47,11 +47,13 @@ const stacks = ((ecosystem as any).paths || [])
           <summary class="stack-question">{stack.question}</summary>
           <div class="stack-tools">
             {stack.tools.map((tool: any) => (
-              <a href={`/tools/${tool.repo}/`} class="stack-tool">
-                <span class="stack-tool-name">{tool.name}</span>
-                <span class="stack-tool-why">{tool.why}</span>
+              <div class="stack-tool">
+                <a href={`/tools/${tool.repo}/`} class="stack-tool-link">
+                  <span class="stack-tool-name">{tool.name}</span>
+                  <span class="stack-tool-why">{tool.why}</span>
+                </a>
                 {tool.install && <code class="stack-tool-install" tabindex="0">{tool.install}</code>}
-              </a>
+              </div>
             ))}
           </div>
         </details>
@@ -147,18 +149,38 @@ const stacks = ((ecosystem as any).paths || [])
   .stack-tool {
     display: flex;
     flex-direction: column;
-    gap: 0.125rem;
+    gap: 0.25rem;
     padding: 0.625rem 0.875rem;
     background: var(--color-bg);
-    border: 1px solid var(--color-border);
+    border: 1px solid var(--color-border-interactive);
     border-radius: var(--radius);
-    text-decoration: none;
     transition: border-color 0.15s;
   }
 
   .stack-tool:hover {
     border-color: var(--color-accent);
+  }
+
+  .stack-tool-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
     text-decoration: none;
+  }
+
+  .stack-tool-link:hover {
+    text-decoration: none;
+  }
+
+  .stack-tool-link:hover .stack-tool-name {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  .stack-tool-link:focus-visible {
+    outline: 2px solid var(--color-accent-fg);
+    outline-offset: 2px;
+    border-radius: 3px;
   }
 
   .stack-tool-name {

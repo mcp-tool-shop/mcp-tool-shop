@@ -145,7 +145,7 @@ function formatDate(dateStr: string | null) {
         <iframe
           srcdoc={reportHtml}
           title={`Clearance report for ${candidateName}`}
-          sandbox="allow-same-origin"
+          sandbox=""
         />
       </div>
     ) : (
@@ -310,7 +310,7 @@ function formatDate(dateStr: string | null) {
     color: var(--color-link, #58a6ff);
     text-decoration: none;
     padding: 0.4rem 0.75rem;
-    border: 1px solid var(--color-border, #30363d);
+    border: 1px solid var(--color-border-interactive, #768390);
     border-radius: 4px;
   }
 
