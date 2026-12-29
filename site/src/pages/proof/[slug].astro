@@ -5,21 +5,39 @@ import overrides from '../../data/overrides.json';
 import fs from 'node:fs';
 import path from 'node:path';
 import { getToolsWithPress, getProofData, loadSnapshot } from '../../lib/marketir/loader.mjs';
+import { safeHref, safeEvidencePath } from '../../lib/safe-url';
 
 const ovr = overrides as Record<string, any>;
 
 export function getStaticPaths() {
   const _ovr = overrides as Record<string, any>;
   const toolsWithPress = getToolsWithPress();
+
+  // Read and index tracked links once across all generated proof pages
+  const linksBySlug = new Map<string, any[]>();
+  try {
+    const linksPath = path.join(process.cwd(), 'src/data/links.json');
+    const linksData = JSON.parse(fs.readFileSync(linksPath, 'utf8'));
+    for (const l of linksData.links || []) {
+      if (!l?.slug) continue;
+      let list = linksBySlug.get(l.slug);
+      if (!list) {
+        list = [];
+        linksBySlug.set(l.slug, list);
+      }
+      list.push(l);
+    }
+  } catch {}
+
   return toolsWithPress
     .filter(({ slug }) => _ovr[slug]?.publicProof === true)
     .map(({ slug, tool }) => ({
       params: { slug },
-      props: { slug, tool },
+      props: { slug, tool, toolLinks: linksBySlug.get(slug) || [] },
     }));
 }
 
-const { slug, tool } = Astro.props;
+const { slug, tool, toolLinks } = Astro.props;
 const override = ovr[slug] || {};
 const proofData = getProofData(slug);
 const snapshot = loadSnapshot();
@@ -31,14 +49,6 @@ try {
   facts = JSON.parse(fs.readFileSync(factsPath, 'utf8'));
 } catch {}
 
-// Tracked links (fail-soft)
-let toolLinks: any[] = [];
-try {
-  const linksPath = path.join(process.cwd(), 'src/data/links.json');
-  const linksData = JSON.parse(fs.readFileSync(linksPath, 'utf8'));
-  toolLinks = (linksData.links || []).filter((l: any) => l.slug === slug);
-} catch {}
-
 // Clearance data (fail-soft)
 let clearance: any = null;
 try {
@@ -46,8 +56,8 @@ try {
   clearance = JSON.parse(fs.readFileSync(clearancePath, 'utf8'));
 } catch {}
 
-const orgUrl = `${kit.org.url || 'https://github.com/mcp-tool-shop-org'}/${slug}`;
-const siteUrl = kit.site.url || 'https://mcptoolshop.com';
+const orgBase = safeHref(kit.org.url) || 'https://github.com/mcp-tool-shop-org';
+const orgUrl = safeHref(`${orgBase.replace(/\/+$/, '')}/${encodeURIComponent(slug)}`);
 
 // Determine "last updated" dates
 const factsFetchedAt = facts?.fetchedAt ? new Date(facts.fetchedAt).toLocaleDateString('en-US', { dateStyle: 'medium' }) : null;
@@ -94,17 +104,21 @@ function getTierLabel(score: number): string {
               <div class="claim-statement">{claim.statement}</div>
               {claim.evidence?.length > 0 && (
                 <div class="claim-evidence">
-                  {claim.evidence.map((ev: any) => (
-                    <span class="ev-badge">
-                      {ev.url ? (
-                        <a href={ev.url} target="_blank" rel="noopener">{ev.type}: {ev.id.split('.').pop()}</a>
-                      ) : ev.path ? (
-                        <a href={`/marketir/evidence/${ev.path.split('/').pop()}`} target="_blank" rel="noopener">{ev.type}: {ev.id.split('.').pop()}</a>
-                      ) : (
-                        <span>{ev.type}: {ev.id.split('.').pop()}</span>
-                      )}
-                    </span>
-                  ))}
+                  {claim.evidence.map((ev: any) => {
+                    const evHref = safeHref(ev.url);
+                    const evLocal = safeEvidencePath(ev.path);
+                    return (
+                      <span class="ev-badge">
+                        {evHref ? (
+                          <a href={evHref} target="_blank" rel="noopener">{ev.type}: {ev.id.split('.').pop()}</a>
+                        ) : evLocal ? (
+                          <a href={evLocal} target="_blank" rel="noopener">{ev.type}: {ev.id.split('.').pop()}</a>
+                        ) : (
+                          <span>{ev.type}: {ev.id.split('.').pop()}</span>
+                        )}
+                      </span>
+                    );
+                  })}
                 </div>
               )}
             </div>
@@ -187,7 +201,7 @@ function getTierLabel(score: number): string {
             <div class="fact"><span class="fact-value">{facts.license}</span><span class="fact-label">License</span></div>
           )}
         </div>
-        <p class="observed">Observed: {factsFetchedAt}. Non-authoritative — <a href={orgUrl} target="_blank" rel="noopener">verify at source</a>.</p>
+        <p class="observed">Observed: {factsFetchedAt}. Non-authoritative — {orgUrl ? <a href={orgUrl} target="_blank" rel="noopener">verify at source</a> : <span>verify at source</span>}.</p>
       </section>
     )}
 
@@ -220,14 +234,24 @@ function getTierLabel(score: number): string {
               </tr>
             </thead>
             <tbody>
-              {toolLinks.map((link: any) => (
-                <tr>
-                  <td class="mono">{link.id}</td>
-                  <td>{link.channel}</td>
-                  <td><a href={link.target} target="_blank" rel="noopener">{link.target.replace('https://', '').slice(0, 40)}{link.target.length > 48 ? '...' : ''}</a></td>
-                  <td class="mono">{link.utm?.campaign || '--'}</td>
-                </tr>
-              ))}
+              {toolLinks.map((link: any) => {
+                const targetHref = safeHref(link.target);
+                const targetLabel = `${String(link.target || '').replace('https://', '').slice(0, 40)}${String(link.target || '').length > 48 ? '...' : ''}`;
+                return (
+                  <tr>
+                    <td class="mono">{link.id}</td>
+                    <td>{link.channel}</td>
+                    <td>
+                      {targetHref ? (
+                        <a href={targetHref} target="_blank" rel="noopener">{targetLabel}</a>
+                      ) : (
+                        <span>{targetLabel}</span>
+                      )}
+                    </td>
+                    <td class="mono">{link.utm?.campaign || '--'}</td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
@@ -241,7 +265,7 @@ function getTierLabel(score: number): string {
         <a href={`/press/${slug}/`} class="btn">Press Page</a>
         <a href={`/presskit/${slug}/`} class="btn">Press Kit</a>
         <a href={`/tools/${slug}/`} class="btn">Tool Page</a>
-        <a href={orgUrl} class="btn" target="_blank" rel="noopener">GitHub</a>
+        {orgUrl && <a href={orgUrl} class="btn" target="_blank" rel="noopener">GitHub</a>}
       </div>
     </section>
 

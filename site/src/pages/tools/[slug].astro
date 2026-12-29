@@ -4,27 +4,42 @@ import PublicProof from '../../components/marketir/PublicProof.astro';
 import RealityPanel from '../../components/RealityPanel.astro';
 import TryItNow from '../../components/TryItNow.astro';
 import { shouldMountTryItNow } from '../../../../scripts/lib/try-now.mjs';
-import { resolveProjectLatestRelease } from '../../../../scripts/lib/project-releases.mjs';
 import projects from '../../data/projects.json';
 import proofs from '../../data/audit/proofs.json';
 import releases from '../../data/releases.json';
 import ecosystem from '../../data/ecosystem.json';
 import overrides from '../../data/overrides.json';
 import { getPositioningData, getProofData, getPressData, loadSnapshot } from '../../lib/marketir/loader.mjs';
+import { createCatalogIndex, resolveLatestReleaseIndexed, findRelatedByTagIndex } from '../../lib/catalog';
+import { safeHref } from '../../lib/safe-url';
 import { areaLabel, laneLabel } from '../../lib/labels';
 import fs from 'node:fs';
 import path from 'node:path';
 
 export function getStaticPaths() {
+  const catalogIndex = createCatalogIndex({
+    projects: projects as any[],
+    proofs: proofs as any[],
+    releases: releases as any[],
+    ecosystem: ecosystem as any,
+  });
+
   return (projects as any[]).map((project: any) => ({
     params: { slug: project.repo },
-    props: { project },
+    props: {
+      project,
+      toolProof: catalogIndex.proofByRepo.get(project.repo) || null,
+      latestRelease: resolveLatestReleaseIndexed(project, catalogIndex),
+      related: findRelatedByTagIndex(project, catalogIndex, 3),
+    },
   }));
 }
 
-const { project } = Astro.props;
-const orgUrl = `https://github.com/mcp-tool-shop-org/${project.repo}`;
-const toolProof = (proofs as any[]).find((p: any) => p.repo === project.repo);
+const { project, toolProof, latestRelease, related } = Astro.props;
+const orgUrl = safeHref(`https://github.com/mcp-tool-shop-org/${encodeURIComponent(project.repo)}`);
+const docsHref = safeHref(project.docs, { allowRelative: true });
+const screenshotSrc = safeHref(project.screenshot, { allowRelative: true });
+const latestReleaseHref = safeHref(latestRelease?.url);
 
 // Registry status
 const isRegistered = project.registered === true;
@@ -35,17 +50,10 @@ const installCmd = project.install || null;
 
 // Trust signals
 const hasInstall = Boolean(installCmd);
-const latestRelease = resolveProjectLatestRelease(project, releases as any[], ecosystem as any);
 const hasRelease = Boolean(latestRelease);
 const marketirCopy = getPositioningData(project.repo);
 const effectiveTagline = marketirCopy?.oneLiner || project.tagline || project.description;
 const hasDescription = Boolean(effectiveTagline);
-
-// Related tools: share at least one tag, exclude self
-const projectTags = new Set(project.tags || []);
-const related = (projects as any[])
-  .filter((p: any) => p.repo !== project.repo && (p.tags || []).some((t: string) => projectTags.has(t)))
-  .slice(0, 3);
 
 // Public Proof (opt-in via overrides.json)
 const toolOverride = (overrides as any)[project.repo];
@@ -97,9 +105,13 @@ const notFor: string[] | null = project.notFor ? (Array.isArray(project.notFor) 
           <span class="badge badge-kind">{project.language}</span>
         )}
         {toolProof?.verified && latestRelease && (
-          <a href={latestRelease.url} target="_blank" rel="noopener noreferrer" class="badge badge-version" title={`Latest release: ${new Date(latestRelease.publishedAt).toLocaleDateString()}`}>
-             {latestRelease.tag}
-          </a>
+          latestReleaseHref ? (
+            <a href={latestReleaseHref} target="_blank" rel="noopener noreferrer" class="badge badge-version" title={`Latest release: ${new Date(latestRelease.publishedAt).toLocaleDateString()}`}>
+               {latestRelease.tag}
+            </a>
+          ) : (
+            <span class="badge badge-version">{latestRelease.tag}</span>
+          )
         )}
       </div>
     </div>
@@ -134,10 +146,10 @@ const notFor: string[] | null = project.notFor ? (Array.isArray(project.notFor) 
       <p class="tool-full-desc">{project.description}</p>
     )}
 
-    {project.screenshot && (
+    {screenshotSrc && (
       <div class="screenshot-block">
         <img
-          src={project.screenshot}
+          src={screenshotSrc}
           alt={`${project.name} screenshot`}
           loading="lazy"
           width="720"
@@ -151,12 +163,12 @@ const notFor: string[] | null = project.notFor ? (Array.isArray(project.notFor) 
     {/* Old install block removed in favor of TryItNow component */}
 
     <div class="tool-links">
-      <a href={orgUrl} class="btn btn-primary" rel="noopener">View on GitHub</a>
-      {project.docs && (
-        <a href={project.docs} class="btn btn-secondary" rel="noopener">Docs</a>
+      {orgUrl && <a href={orgUrl} class="btn btn-primary" rel="noopener">View on GitHub</a>}
+      {docsHref && (
+        <a href={docsHref} class="btn btn-secondary" rel="noopener">Docs</a>
       )}
-      <a href={`${orgUrl}/issues`} class="btn btn-secondary" rel="noopener">Issues</a>
-      <a href={`${orgUrl}/releases`} class="btn btn-secondary" rel="noopener">Releases</a>
+      {orgUrl && <a href={`${orgUrl}/issues`} class="btn btn-secondary" rel="noopener">Issues</a>}
+      {orgUrl && <a href={`${orgUrl}/releases`} class="btn btn-secondary" rel="noopener">Releases</a>}
       {hasPresski && (
         <a href={`/presskit/${project.repo}/`} class="btn btn-secondary">Press Kit</a>
       )}
@@ -229,12 +241,21 @@ const notFor: string[] | null = project.notFor ? (Array.isArray(project.notFor) 
     {latestRelease && (
       <div class="latest-release">
         <span class="meta-label">Latest release</span>
-        <a href={latestRelease.url} rel="noopener">
-          {latestRelease.tag}
-          {latestRelease.name && latestRelease.name !== latestRelease.tag && (
-            <span class="release-name-inline"> — {latestRelease.name}</span>
-          )}
-        </a>
+        {latestReleaseHref ? (
+          <a href={latestReleaseHref} rel="noopener">
+            {latestRelease.tag}
+            {latestRelease.name && latestRelease.name !== latestRelease.tag && (
+              <span class="release-name-inline"> — {latestRelease.name}</span>
+            )}
+          </a>
+        ) : (
+          <span>
+            {latestRelease.tag}
+            {latestRelease.name && latestRelease.name !== latestRelease.tag && (
+              <span class="release-name-inline"> — {latestRelease.name}</span>
+            )}
+          </span>
+        )}
         {latestRelease.publishedAt && (
           <span class="release-date-inline">
             {new Date(latestRelease.publishedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}

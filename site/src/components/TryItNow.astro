@@ -1,5 +1,6 @@
 ---
 import { shouldShowInstall } from '../../../scripts/lib/try-now.mjs';
+import { safeHref } from '../lib/safe-url';
 
 interface Props {
   project: any;
@@ -12,7 +13,8 @@ const { project, concept, proofs = [] } = Astro.props;
 
 const isMCPServer = project.kind === 'mcp-server';
 const installCmd = project.install;
-const repoUrl = `https://github.com/mcp-tool-shop-org/${project.repo}`;
+const repoUrl = safeHref(`https://github.com/mcp-tool-shop-org/${encodeURIComponent(project.repo)}`);
+const readmeUrl = repoUrl ? safeHref(`${repoUrl}#readme`) : undefined;
 
 // Catalog overlay is the trust signal: install exists only if we own the package.
 const showInstall = shouldShowInstall(project);
@@ -29,7 +31,7 @@ const showConcept = concept && !installCmd;
         <span class="action-hint">Run in terminal</span>
       </div>
       <div class="command-box">
-        <code>{installCmd}</code>
+        <code tabindex="0" role="region" aria-label={`Install command for ${project.name}`}>{installCmd}</code>
         <button class="copy-btn" data-clipboard-text={installCmd} aria-label="Copy command">
           <span class="copy-icon">📋</span>
         </button>
@@ -46,9 +48,11 @@ const showConcept = concept && !installCmd;
     <div class="action-block">
       <h3>🔌 Connect Server</h3>
       <p>This MCP server requires configuration. Check the README for connection details.</p>
-      <a href={`${repoUrl}#readme`} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-        View Connection Guide
-      </a>
+      {readmeUrl && (
+        <a href={readmeUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          View Connection Guide
+        </a>
+      )}
     </div>
   )}
 
@@ -69,9 +73,11 @@ const showConcept = concept && !installCmd;
           {project.description ? <li class="checked">Design Spec</li> : <li class="unchecked">Design Spec</li>}
         </ul>
       </div>
-      <a href={repoUrl} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-        Browse Source Code &rarr;
-      </a>
+      {repoUrl && (
+        <a href={repoUrl} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+          Browse Source Code &rarr;
+        </a>
+      )}
     </div>
   )}
 </div>
@@ -149,6 +155,11 @@ const showConcept = concept && !installCmd;
     white-space: nowrap;
     background: transparent;
     padding: 0;
+  }
+
+  code:focus-visible {
+    outline: 2px solid var(--sl-color-accent-high, #58a6ff);
+    outline-offset: 2px;
   }
 
   .copy-btn {

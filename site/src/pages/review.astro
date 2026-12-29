@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import overrides from '../data/overrides.json';
 import projects from '../data/projects.json';
 import releases from '../data/releases.json';
+import { indexFirstByRepo } from '../lib/catalog';
+import { safeHref } from '../lib/safe-url';
 
 // Get entries needing review
 const overrideEntries = Object.entries(overrides as Record<string, any>);
@@ -25,12 +27,15 @@ function getCompleteness(entry: any): { present: string[]; missing: string[]; op
   return { present, missing, optional };
 }
 
+const projectByRepo = indexFirstByRepo(projects as any[]);
+const releaseByRepo = indexFirstByRepo(releases as any[]);
+
 function getProject(repo: string) {
-  return (projects as any[]).find((p: any) => p.repo === repo);
+  return projectByRepo.get(repo);
 }
 
 function getLatestRelease(repo: string) {
-  return (releases as any[]).find((r: any) => r.repo === repo);
+  return releaseByRepo.get(repo);
 }
 
 function isValidKind(kind: string) { return VALID_KINDS.includes(kind); }
@@ -153,9 +158,15 @@ function isTaglineOk(t: string) { return t && t.length <= 90; }
 
                 {/* Links */}
                 <div class="review-links">
-                  <a href={`https://github.com/mcp-tool-shop-org/${repo}`} target="_blank" rel="noopener">GitHub</a>
-                  {project && <a href={`/tools/${repo}/`}>Tool page</a>}
-                  {release && <a href={release.url} target="_blank" rel="noopener">Latest release</a>}
+                  {(() => {
+                    const repoHref = safeHref(`https://github.com/mcp-tool-shop-org/${encodeURIComponent(repo)}`);
+                    return repoHref ? <a href={repoHref} target="_blank" rel="noopener">GitHub</a> : null;
+                  })()}
+                  {project && <a href={`/tools/${encodeURIComponent(repo)}/`}>Tool page</a>}
+                  {(() => {
+                    const releaseHref = safeHref(release?.url);
+                    return releaseHref ? <a href={releaseHref} target="_blank" rel="noopener">Latest release</a> : null;
+                  })()}
                 </div>
               </div>
             );

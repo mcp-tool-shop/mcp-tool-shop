@@ -3,7 +3,8 @@ import Base from '../../layouts/Base.astro';
 import overrides from '../../data/overrides.json';
 import fs from 'node:fs';
 import path from 'node:path';
-import { getToolsWithPress, getProofData, loadSnapshot, loadEvidenceMap } from '../../lib/marketir/loader.mjs';
+import { getToolsWithPress, getProofData, loadSnapshot } from '../../lib/marketir/loader.mjs';
+import { safeHref, safeEvidencePath } from '../../lib/safe-url';
 
 const ovr = overrides as Record<string, any>;
 
@@ -31,8 +32,9 @@ try {
   facts = JSON.parse(fs.readFileSync(factsPath, 'utf8'));
 } catch {}
 
-const orgUrl = `https://github.com/mcp-tool-shop-org/${slug}`;
+const orgUrl = safeHref(`https://github.com/mcp-tool-shop-org/${encodeURIComponent(slug)}`);
 const siteUrl = `https://mcptoolshop.com`;
+const screenshotSrc = safeHref(override.screenshot, { allowRelative: true });
 ---
 
 <Base
@@ -78,17 +80,21 @@ const siteUrl = `https://mcptoolshop.com`;
               <div class="claim-statement">{claim.statement}</div>
               {claim.evidence?.length > 0 && (
                 <div class="claim-evidence">
-                  {claim.evidence.map((ev: any) => (
-                    <span class="ev-badge">
-                      {ev.url ? (
-                        <a href={ev.url} target="_blank" rel="noopener">{ev.type}: {ev.id.split('.').pop()}</a>
-                      ) : ev.path ? (
-                        <a href={`/marketir/evidence/${ev.path.split('/').pop()}`} target="_blank" rel="noopener">{ev.type}: {ev.id.split('.').pop()}</a>
-                      ) : (
-                        <span>{ev.type}: {ev.id.split('.').pop()}</span>
-                      )}
-                    </span>
-                  ))}
+                  {claim.evidence.map((ev: any) => {
+                    const evHref = safeHref(ev.url);
+                    const evLocal = safeEvidencePath(ev.path);
+                    return (
+                      <span class="ev-badge">
+                        {evHref ? (
+                          <a href={evHref} target="_blank" rel="noopener">{ev.type}: {ev.id.split('.').pop()}</a>
+                        ) : evLocal ? (
+                          <a href={evLocal} target="_blank" rel="noopener">{ev.type}: {ev.id.split('.').pop()}</a>
+                        ) : (
+                          <span>{ev.type}: {ev.id.split('.').pop()}</span>
+                        )}
+                      </span>
+                    );
+                  })}
                 </div>
               )}
             </div>
@@ -178,16 +184,19 @@ const siteUrl = `https://mcptoolshop.com`;
       <section class="section">
         <h2>Contact</h2>
         <div class="contacts-list">
-          {press.contacts.map((c: any) => (
-            <div class="contact">
-              <span class="contact-method">{c.method}</span>
-              {c.value.startsWith('http') ? (
-                <a href={c.value} target="_blank" rel="noopener">{c.label || c.value}</a>
-              ) : (
-                <span>{c.label || c.value}</span>
-              )}
-            </div>
-          ))}
+          {press.contacts.map((c: any) => {
+            const contactHref = safeHref(c.value);
+            return (
+              <div class="contact">
+                <span class="contact-method">{c.method}</span>
+                {contactHref ? (
+                  <a href={contactHref} target="_blank" rel="noopener">{c.label || c.value}</a>
+                ) : (
+                  <span>{c.label || c.value}</span>
+                )}
+              </div>
+            );
+          })}
         </div>
       </section>
     )}
@@ -200,18 +209,18 @@ const siteUrl = `https://mcptoolshop.com`;
         <a href={`${siteUrl}/presskit/${slug}/presskit.json`} class="btn" rel="noopener">Machine-readable</a>
         <a href={`${siteUrl}/outreach/${slug}/email-partner.md`} class="btn" rel="noopener">Outreach Pack</a>
         <a href={`${siteUrl}/partners/${slug}/partner-pack.zip`} class="btn" rel="noopener">Partner Bundle (ZIP)</a>
-        <a href={orgUrl} class="btn" rel="noopener">GitHub</a>
+        {orgUrl && <a href={orgUrl} class="btn" rel="noopener">GitHub</a>}
         <a href={`/tools/${slug}/`} class="btn">Tool Page</a>
       </div>
     </section>
 
     {/* Brand assets */}
-    {override.screenshot && (
+    {screenshotSrc && (
       <section class="section">
         <h2>Brand Assets</h2>
         <div class="brand-assets">
           <div class="asset">
-            <img src={override.screenshot} alt={`${tool.name} screenshot`} loading="lazy" />
+            <img src={screenshotSrc} alt={`${tool.name} screenshot`} loading="lazy" />
             <span class="asset-label">Screenshot (1280x640)</span>
           </div>
         </div>

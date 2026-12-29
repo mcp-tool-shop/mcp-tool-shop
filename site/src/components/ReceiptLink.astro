@@ -1,17 +1,24 @@
 ---
+import { safeHref } from '../lib/safe-url';
+
 interface Props {
   href: string;
   label?: string;
 }
 
 const { href, label = "View receipt" } = Astro.props;
+const safeTarget = safeHref(href, { allowRelative: true });
 
 // Extract week from href if it contains a promo week pattern
-const weekMatch = href.match(/(\d{4}-W\d{2})/);
+const weekMatch = (safeTarget || "").match(/(\d{4}-W\d{2})/);
 const week = weekMatch ? weekMatch[1] : "";
 ---
 
-<a class="receipt-link" href={href} data-receipt-week={week}>{label} &rarr;</a>
+{safeTarget ? (
+  <a class="receipt-link" href={safeTarget} data-receipt-week={week}>{label} &rarr;</a>
+) : (
+  <span class="receipt-link">{label}</span>
+)}
 
 <script>
   import { trackEvent } from '../lib/tracker';
