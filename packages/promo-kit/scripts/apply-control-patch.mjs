@@ -44,10 +44,82 @@ const PROMO_VALIDATORS = {
   learningMode: (v) => ["off", "shadow", "active"].includes(v),
 };
 
+const SAFE_SLUG_RE = /^[a-z0-9][a-z0-9._-]*$/i;
+const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+const PROMO_CHANNELS = new Set(["presskit", "snippets", "campaigns"]);
+const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+function isSafeSlug(slug) {
+  if (typeof slug !== "string" || !slug) return false;
+  if (FORBIDDEN_KEYS.has(slug)) return false;
+  if (
+    slug.includes("..") ||
+    slug.includes("/") ||
+    slug.includes("\\") ||
+    slug.includes("\0") ||
+    slug.includes(":")
+  ) {
+    return false;
+  }
+  return SAFE_SLUG_RE.test(slug);
+}
+
+function isPlainObject(v) {
+  return v !== null && typeof v === "object" && !Array.isArray(v);
+}
+
+function isValidPromoQueueSlugEntry(entry) {
+  if (typeof entry === "string") return isSafeSlug(entry);
+  if (!isPlainObject(entry)) return false;
+  for (const key of Object.keys(entry)) {
+    if (FORBIDDEN_KEYS.has(key)) return false;
+    if (!["slug", "channels", "reason"].includes(key)) return false;
+  }
+  if (!isSafeSlug(entry.slug)) return false;
+  if (entry.channels !== undefined) {
+    if (!Array.isArray(entry.channels)) return false;
+    if (!entry.channels.every((c) => typeof c === "string" && PROMO_CHANNELS.has(c))) return false;
+  }
+  if (entry.reason !== undefined && typeof entry.reason !== "string") return false;
+  return true;
+}
+
+function isValidPromoCampaign(v) {
+  if (v === null) return true;
+  if (!isPlainObject(v)) return false;
+  for (const key of Object.keys(v)) {
+    if (FORBIDDEN_KEYS.has(key)) return false;
+    if (!["id", "goal", "period"].includes(key)) return false;
+  }
+  if (!isSafeSlug(v.id)) return false;
+  if (v.goal !== undefined && typeof v.goal !== "string") return false;
+  if (v.period !== undefined) {
+    if (!isPlainObject(v.period)) return false;
+    for (const key of Object.keys(v.period)) {
+      if (FORBIDDEN_KEYS.has(key)) return false;
+      if (key !== "start" && key !== "end") return false;
+    }
+    if (v.period.start !== undefined && (typeof v.period.start !== "string" || !ISO_DATE_RE.test(v.period.start))) return false;
+    if (v.period.end !== undefined && (typeof v.period.end !== "string" || !ISO_DATE_RE.test(v.period.end))) return false;
+  }
+  return true;
+}
+
+const PROMO_QUEUE_VALIDATORS = {
+  week: (v) => typeof v === "string" && (v === "" || ISO_DATE_RE.test(v)),
+  slugs: (v) => Array.isArray(v) && v.every(isValidPromoQueueSlugEntry),
+  promotionType: (v) => v === "own" || v === "ecosystem",
+  notes: (v) => typeof v === "string",
+  campaign: isValidPromoCampaign,
+};
+
 const FILE_VALIDATORS = {
   "governance.json": GOVERNANCE_VALIDATORS,
   "promo.json": PROMO_VALIDATORS,
+  "promo-queue.json": PROMO_QUEUE_VALIDATORS,
 };
+
+const STRICT_FIELD_ALLOWLIST_FILES = new Set(["promo-queue.json"]);
 
 // ── Risk notes ───────────────────────────────────────────────
 
@@ -77,7 +149,7 @@ const RISK_NOTES = {
 export function validatePatch(patch) {
   const errors = [];
 
-  if (!patch || typeof patch !== "object") {
+  if (!patch || typeof patch !== "object" || Array.isArray(patch)) {
     return { valid: false, errors: ["Patch must be a JSON object"] };
   }
 
@@ -87,12 +159,16 @@ export function validatePatch(patch) {
       continue;
     }
 
-    if (!fields || typeof fields !== "object") {
+    if (!fields || typeof fields !== "object" || Array.isArray(fields)) {
       errors.push(`Fields for "${file}" must be an object`);
       continue;
     }
 
     for (const [field, value] of Object.entries(fields)) {
+      if (FORBIDDEN_KEYS.has(field)) {
+        errors.push(`Field "${field}" in "${file}" is protected and cannot be patched`);
+        continue;
+      }
       if (PROTECTED_FIELDS.has(field)) {
         errors.push(`Field "${field}" in "${file}" is protected and cannot be patched`);
         continue;
@@ -103,8 +179,10 @@ export function validatePatch(patch) {
         if (!validators[field](value)) {
           errors.push(`Invalid value for "${file}".${field}: ${JSON.stringify(value)}`);
         }
+      } else if (STRICT_FIELD_ALLOWLIST_FILES.has(file)) {
+        errors.push(`Field "${field}" is not allowed in "${file}"`);
       }
-      // Files without validators (promo-queue.json, experiments.json) allow any non-protected fields
+      // Files without validators (experiments.json) allow any non-protected fields
     }
   }
 

@@ -23,7 +23,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { assertContainedPath, assertSafeSlug } from "./lib/sanitize.mjs";
+import { assertContainedPath, assertSafeSlug, isSafeSlug } from "./lib/sanitize.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -127,7 +127,13 @@ for (const slug of enabledSlugs) {
   try {
     const campaignFiles = fs.readdirSync(CAMPAIGNS_DIR);
     for (const dir of campaignFiles) {
-      const bundle = readJson(path.join(CAMPAIGNS_DIR, dir, "bundle.json"));
+      if (!isSafeSlug(dir)) continue;
+      const bundlePath = assertContainedPath(
+        CAMPAIGNS_DIR,
+        path.join(CAMPAIGNS_DIR, dir, "bundle.json"),
+        { label: `campaign bundle "${dir}"` }
+      );
+      const bundle = readJson(bundlePath);
       if (bundle?.tool?.slug === slug && bundle.phases?.length > 0) {
         const latest = bundle.phases[bundle.phases.length - 1];
         whyNow = latest.name || null;

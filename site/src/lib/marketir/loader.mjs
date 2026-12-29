@@ -30,7 +30,15 @@ export function clearMarketIrCache() {
 }
 
 function readJson(relPath) {
-  const full = path.resolve(getDataDir(), relPath);
+  if (typeof relPath !== "string" || !relPath || relPath.includes("\0") || relPath.includes("\\")) {
+    return null;
+  }
+  const dataDir = path.resolve(getDataDir());
+  const full = path.resolve(dataDir, relPath);
+  const rel = path.relative(dataDir, full);
+  if (!rel || rel.startsWith("..") || path.isAbsolute(rel)) {
+    return null;
+  }
   const cached = jsonCache.get(full);
   if (cached !== undefined) {
     return cached.value;

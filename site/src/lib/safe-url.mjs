@@ -7,15 +7,17 @@
  * backslash-relative `/\...`, and malformed URIs.
  */
 
-const CONTROL_CHARS = /[\u0000-\u001f\u007f]+/g;
+const CONTROL_CHARS = /[\u0000-\u001f\u007f]/;
 const RELATIVE_BASE = 'https://mcptoolshop.invalid';
 
 /**
- * Strip ASCII control characters and surrounding whitespace before URL parsing.
- * Browsers strip tabs/newlines inside schemes (e.g. `java\tscript:alert(1)`).
+ * Reject ASCII control characters inside URLs (browsers strip tabs/newlines
+ * inside schemes, e.g. `java\tscript:alert(1)` or `https\t://evil.com`).
  */
 function cleanInput(raw) {
-  return raw.replace(CONTROL_CHARS, '').trim();
+  const trimmed = raw.trim();
+  if (CONTROL_CHARS.test(trimmed)) return '';
+  return trimmed;
 }
 
 /**
@@ -57,6 +59,13 @@ export function safeHref(raw, opts = {}) {
  */
 export function safeExternalHref(raw) {
   return safeHref(raw, { allowRelative: false });
+}
+
+/**
+ * Alias for `safeExternalHref`: returns canonical `http:` / `https:` URL or `undefined`.
+ */
+export function safeHttpUrl(raw) {
+  return safeExternalHref(raw);
 }
 
 /**

@@ -22,6 +22,7 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { resolve, join } from "node:path";
 import { execFileSync } from "node:child_process";
+import { assertContainedPath, assertSafeSlug } from "./lib/sanitize.mjs";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const DATA_DIR = join(ROOT, "site", "src", "data");
@@ -109,26 +110,34 @@ export function generateCampaignBundle(queue, results, opts = {}) {
     return { generated: false };
   }
 
+  const campaignId = assertSafeSlug(campaign.id, { label: "campaign.id" });
   const siteBase = opts.siteBase || "https://mcptoolshop.com";
-  const outDir = opts.outDir || join(ROOT, "site", "public", "promo-bundles", campaign.id);
+  const bundlesBase = opts.bundlesBase || join(ROOT, "site", "public", "promo-bundles");
+  const outDir = opts.outDir
+    ? resolve(opts.outDir)
+    : assertContainedPath(bundlesBase, join(bundlesBase, campaignId), {
+        label: `promo bundle output dir for "${campaignId}"`,
+      });
   const dryRun = opts.dryRun || false;
 
   // Build per-slug links
   const slugLinks = {};
   for (const entry of queue.slugs) {
-    const slug = typeof entry === "string" ? entry : entry.slug;
+    const slug = assertSafeSlug(typeof entry === "string" ? entry : entry.slug, {
+      label: "promo-queue slug",
+    });
     slugLinks[slug] = {
       pressPage: `${siteBase}/press/${slug}/`,
       partnerEmail: `${siteBase}/outreach/${slug}/email-partner.md`,
       partnerPack: `${siteBase}/partners/${slug}/partner-pack.zip`,
-      campaignBundle: `${siteBase}/promo-bundles/${campaign.id}/promo-bundle.json`,
+      campaignBundle: `${siteBase}/promo-bundles/${campaignId}/promo-bundle.json`,
       snippets: `${siteBase}/snippets/${slug}.md`,
       presskit: `${siteBase}/presskit/${slug}/`,
     };
   }
 
   const bundleJson = {
-    campaignId: campaign.id,
+    campaignId,
     goal: campaign.goal || "",
     period: campaign.period || {},
     slugs: queue.slugs.map((s) => (typeof s === "string" ? s : s.slug)),
@@ -138,7 +147,7 @@ export function generateCampaignBundle(queue, results, opts = {}) {
 
   // Build markdown summary
   const mdLines = [];
-  mdLines.push(`# Campaign: ${campaign.id}`);
+  mdLines.push(`# Campaign: ${campaignId}`);
   mdLines.push(`**Goal:** ${campaign.goal || "N/A"}`);
   if (campaign.period?.start && campaign.period?.end) {
     mdLines.push(`**Period:** ${campaign.period.start} \u2013 ${campaign.period.end}`);
@@ -152,14 +161,21 @@ export function generateCampaignBundle(queue, results, opts = {}) {
   }
   mdLines.push("");
 
+  const jsonPath = assertContainedPath(outDir, join(outDir, "promo-bundle.json"), {
+    label: "promo-bundle.json",
+  });
+  const mdPath = assertContainedPath(outDir, join(outDir, "promo-bundle.md"), {
+    label: "promo-bundle.md",
+  });
+
   if (dryRun) {
     console.log(`  [dry-run] Would write campaign bundle to ${outDir}/`);
     return { generated: true, bundleDir: outDir };
   }
 
   mkdirSync(outDir, { recursive: true });
-  writeFileSync(join(outDir, "promo-bundle.json"), JSON.stringify(bundleJson, null, 2) + "\n", "utf8");
-  writeFileSync(join(outDir, "promo-bundle.md"), mdLines.join("\n"), "utf8");
+  writeFileSync(jsonPath, JSON.stringify(bundleJson, null, 2) + "\n", "utf8");
+  writeFileSync(mdPath, mdLines.join("\n"), "utf8");
   console.log(`  Campaign bundle written to ${outDir}/`);
 
   return { generated: true, bundleDir: outDir };
@@ -213,7 +229,9 @@ function runPromotion(opts = {}) {
   const scriptsDir = resolve(import.meta.dirname);
 
   for (const entry of queue.slugs) {
-    const slug = typeof entry === "string" ? entry : entry.slug;
+    const slug = assertSafeSlug(typeof entry === "string" ? entry : entry.slug, {
+      label: "promo-queue slug",
+    });
     const channels = typeof entry === "string" ? ["presskit", "snippets", "campaigns"] : (entry.channels || ["presskit", "snippets", "campaigns"]);
 
     // Ecosystem gate: skip non-worthy slugs when promotionType is "ecosystem"

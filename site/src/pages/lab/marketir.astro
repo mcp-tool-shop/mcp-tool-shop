@@ -1,14 +1,23 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { safeHttpUrl, safeEvidencePath } from '../../lib/safe-url.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
 // Load MarketIR snapshot data
-const dataDir = path.join(process.cwd(), 'src/data/marketir');
+const dataDir = path.resolve(process.cwd(), 'src/data/marketir');
 
 function loadJson(relPath: string) {
+  if (typeof relPath !== 'string' || !relPath || relPath.includes('\0') || relPath.includes('\\')) {
+    return null;
+  }
+  const full = path.resolve(dataDir, relPath);
+  const rel = path.relative(dataDir, full);
+  if (!rel || rel.startsWith('..') || path.isAbsolute(rel)) {
+    return null;
+  }
   try {
-    return JSON.parse(fs.readFileSync(path.join(dataDir, relPath), 'utf8'));
+    return JSON.parse(fs.readFileSync(full, 'utf8'));
   } catch {
     return null;
   }
@@ -17,6 +26,10 @@ function loadJson(relPath: string) {
 const snapshot = loadJson('marketir.snapshot.json');
 const index = loadJson('data/marketing.index.json');
 const evidenceManifest = loadJson('manifests/evidence.manifest.json');
+const snapshotRepoHref =
+  snapshot?.sourceRepo && /^[a-zA-Z0-9._-]+\/[a-zA-Z0-9._-]+$/.test(snapshot.sourceRepo)
+    ? safeHttpUrl(`https://github.com/${snapshot.sourceRepo}`)
+    : undefined;
 
 // Resolve all refs
 const tools: any[] = [];
@@ -82,9 +95,13 @@ const toneColors: Record<string, string> = {
         <div class="snapshot-grid">
           <div class="snapshot-item">
             <span class="label">Source</span>
-            <a href={`https://github.com/${snapshot.sourceRepo}`} target="_blank" rel="noopener">
-              {snapshot.sourceRepo}
-            </a>
+            {snapshotRepoHref ? (
+              <a href={snapshotRepoHref} target="_blank" rel="noopener">
+                {snapshot.sourceRepo}
+              </a>
+            ) : (
+              <span>{snapshot.sourceRepo}</span>
+            )}
           </div>
           <div class="snapshot-item">
             <span class="label">Branch</span>
@@ -180,18 +197,23 @@ const toneColors: Record<string, string> = {
                         const ev = evidenceMap.get(evId);
                         if (!ev) return <span class="missing">Missing: {evId}</span>;
                         const isLocal = !!ev.path;
-                        const localSrc = isLocal ? `/marketir/evidence/${ev.path.split('/').pop()}` : null;
+                        const localSrc = isLocal ? safeEvidencePath(ev.path) : undefined;
+                        const safeEvUrl = ev.url ? safeHttpUrl(ev.url) : undefined;
                         return (
                           <div class="evidence-item">
                             <div class="ev-meta">
                               <span class="ev-type">{ev.type}</span>
                               <code class="ev-id">{ev.id}</code>
                             </div>
-                            {isLocal && ev.type === 'image' && (
+                            {localSrc && ev.type === 'image' && (
                               <img src={localSrc} alt={ev.id} class="ev-thumbnail" loading="lazy" />
                             )}
                             {ev.url && (
-                              <a href={ev.url} target="_blank" rel="noopener" class="ev-link">{ev.url}</a>
+                              safeEvUrl ? (
+                                <a href={safeEvUrl} target="_blank" rel="noopener" class="ev-link">{safeEvUrl}</a>
+                              ) : (
+                                <span class="ev-link">{ev.url}</span>
+                              )
                             )}
                             {ev.provenance && (
                               <div class="ev-provenance">

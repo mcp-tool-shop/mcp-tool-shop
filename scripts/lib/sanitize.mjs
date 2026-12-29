@@ -28,6 +28,7 @@ export function escapeXml(s) {
 }
 
 const ALLOWED_PROTOCOLS = new Set(["https:", "http:"]);
+const CONTROL_CHAR_RE = /[\u0000-\u001f\u007f]/;
 
 /**
  * Validate a URL string and enforce protocol allowlist.
@@ -38,7 +39,17 @@ const ALLOWED_PROTOCOLS = new Set(["https:", "http:"]);
  * @returns {string} canonical URL
  */
 export function validateUrl(raw, { label = "URL" } = {}) {
-  const url = new URL(raw); // throws TypeError on malformed input
+  if (typeof raw !== "string") {
+    throw new Error(`${label}: must be a string`);
+  }
+  const trimmed = raw.trim();
+  if (!trimmed) {
+    throw new Error(`${label}: must be non-empty`);
+  }
+  if (CONTROL_CHAR_RE.test(trimmed)) {
+    throw new Error(`${label}: must not contain control characters`);
+  }
+  const url = new URL(trimmed); // throws TypeError on malformed input
   if (!ALLOWED_PROTOCOLS.has(url.protocol)) {
     throw new Error(`${label}: disallowed protocol "${url.protocol}"`);
   }

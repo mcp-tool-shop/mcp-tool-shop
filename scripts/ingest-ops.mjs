@@ -18,7 +18,8 @@
  */
 
 import { readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
-import { resolve, join } from "node:path";
+import { resolve, join, isAbsolute } from "node:path";
+import { assertContainedPath, resolveContainedRelativePath } from "./lib/sanitize.mjs";
 
 // ── Helpers ─────────────────────────────────────────────────
 
@@ -43,6 +44,37 @@ function listSubdirs(dir) {
     .map((d) => d.name);
 }
 
+/**
+ * Resolve `batchOutputDir` strictly inside `artifactRoot` (canonical + realpath
+ * containment). Rejects external absolute paths, `..` traversal, null bytes,
+ * and symlinks escaping `artifactRoot`.
+ *
+ * @param {string} artifactRoot
+ * @param {unknown} rawBatchOutputDir
+ * @returns {string} canonical path to `<batchOutputDir>/batch/results.json`
+ */
+export function resolveBatchResultsPath(artifactRoot, rawBatchOutputDir) {
+  const absRoot = resolve(artifactRoot);
+  if (typeof rawBatchOutputDir !== "string" || !rawBatchOutputDir) {
+    throw new Error("batchOutputDir must be a non-empty string");
+  }
+  if (rawBatchOutputDir.includes("\0")) {
+    throw new Error("batchOutputDir must not contain null bytes");
+  }
+  const batchOutputDir = isAbsolute(rawBatchOutputDir)
+    ? assertContainedPath(absRoot, rawBatchOutputDir, {
+        allowEqual: false,
+        label: "batchOutputDir",
+      })
+    : resolveContainedRelativePath(absRoot, rawBatchOutputDir, {
+        label: "batchOutputDir",
+      });
+  return assertContainedPath(absRoot, join(batchOutputDir, "batch", "results.json"), {
+    allowEqual: false,
+    label: "batch results.json",
+  });
+}
+
 // ── Core ────────────────────────────────────────────────────
 
 /**
@@ -63,18 +95,21 @@ export function buildOpsRecord(outputDir, ctx = {}) {
   const runId = `nameops-${date.slice(0, 10)}`;
 
   // Find batch results for costStats
-  // If metadata has batchOutputDir, use it directly; otherwise scan for subdirs
-  let batchOutputDir;
-  if (metadata.batchOutputDir) {
-    batchOutputDir = metadata.batchOutputDir;
+  // If metadata has batchOutputDir, validate containment strictly inside absDir
+  let batchResultsPath;
+  if (metadata.batchOutputDir !== undefined && metadata.batchOutputDir !== null && metadata.batchOutputDir !== "") {
+    batchResultsPath = resolveBatchResultsPath(absDir, metadata.batchOutputDir);
   } else {
     const batchDir = join(absDir, "batch");
     const batchSubdirs = listSubdirs(batchDir);
-    batchOutputDir = batchSubdirs.length > 0
+    const batchOutputDir = batchSubdirs.length > 0
       ? join(batchDir, batchSubdirs[batchSubdirs.length - 1])
       : batchDir;
+    batchResultsPath = assertContainedPath(absDir, join(batchOutputDir, "batch", "results.json"), {
+      allowEqual: false,
+      label: "batch results.json",
+    });
   }
-  const batchResultsPath = join(batchOutputDir, "batch", "results.json");
   const results = safeParseJson(batchResultsPath, []);
 
   // Aggregate adapter cost stats (same pattern as build-pr-body.mjs)

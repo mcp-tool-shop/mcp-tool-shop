@@ -26,6 +26,7 @@
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { resolve, join } from "node:path";
+import { assertContainedPath, assertSafeSlug } from "./lib/sanitize.mjs";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const DATA_DIR = join(ROOT, "site", "src", "data");
@@ -161,6 +162,7 @@ export function detectGaps(worthy, opts = {}) {
 
   const gaps = [];
   for (const [slug, entry] of Object.entries(worthy.repos)) {
+    assertSafeSlug(slug, { label: "worthy.json repo slug" });
     if (ignoreSet.has(slug)) continue;
     if (!entry.missing || entry.missing.length === 0) continue;
 
@@ -243,7 +245,10 @@ export function generateFixitPrs(opts = {}) {
   let infoCount = 0;
 
   for (const gap of gaps) {
-    const slugDir = join(outDir, gap.slug);
+    assertSafeSlug(gap.slug, { label: "worthy.json repo slug" });
+    const slugDir = assertContainedPath(outDir, join(outDir, gap.slug), {
+      label: `fix-it output dir for "${gap.slug}"`,
+    });
 
     // Generate summary.md for each gap
     const summaryLines = [
@@ -260,12 +265,15 @@ export function generateFixitPrs(opts = {}) {
       const result = generateFixTemplate(gap.slug, criterion);
 
       if (result.fixable) {
+        const templatePath = assertContainedPath(slugDir, join(slugDir, result.filename), {
+          label: `fix-it template "${result.filename}" for "${gap.slug}"`,
+        });
         summaryLines.push(`- **${criterion}** — Template: \`${result.filename}\``);
         templateCount++;
 
         if (!dryRun) {
           mkdirSync(slugDir, { recursive: true });
-          writeFileSync(join(slugDir, result.filename), result.content, "utf8");
+          writeFileSync(templatePath, result.content, "utf8");
         }
       } else {
         summaryLines.push(`- **${criterion}** — ${result.info}`);
@@ -277,9 +285,12 @@ export function generateFixitPrs(opts = {}) {
     summaryLines.push(`*Generated: ${new Date().toISOString().slice(0, 10)}*`);
     summaryLines.push("");
 
+    const summaryPath = assertContainedPath(slugDir, join(slugDir, "summary.md"), {
+      label: `fix-it summary.md for "${gap.slug}"`,
+    });
     if (!dryRun) {
       mkdirSync(slugDir, { recursive: true });
-      writeFileSync(join(slugDir, "summary.md"), summaryLines.join("\n"), "utf8");
+      writeFileSync(summaryPath, summaryLines.join("\n"), "utf8");
     }
   }
 

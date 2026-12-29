@@ -17,7 +17,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { assertContainedPath, assertSafeSlug } from "./lib/sanitize.mjs";
+import {
+  assertContainedPath,
+  assertSafeSlug,
+  resolveContainedRelativePath,
+} from "./lib/sanitize.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -59,14 +63,41 @@ function targetForChannel(channel, slug) {
 /** Campaign ID → short campaign slug for UTM */
 function campaignSlug(campaignId) {
   // "camp.zip-meta-map.launch" → "zmm-launch"
+  if (
+    typeof campaignId !== "string" ||
+    !campaignId ||
+    campaignId.includes("..") ||
+    campaignId.includes("/") ||
+    campaignId.includes("\\") ||
+    campaignId.includes("\0") ||
+    campaignId.includes(":")
+  ) {
+    throw new Error(`Invalid campaign id: ${JSON.stringify(campaignId)}`);
+  }
   const parts = campaignId.replace(/^camp\./, "").split(".");
   const tool = parts.slice(0, -1).join("-");
   const suffix = parts[parts.length - 1];
   return `${abbreviate(tool)}-${suffix}`;
 }
 
+/**
+ * Validate and resolve a MarketIR campaign ref strictly under `<dataRoot>`.
+ */
+export function resolveCampaignRefPath(dataRoot, ref) {
+  return resolveContainedRelativePath(dataRoot, ref, { label: "campaign ref" });
+}
+
+/**
+ * Validate a MarketIR message channel identifier before embedding it in go-link IDs/paths.
+ */
+export function validateMessageChannel(channel) {
+  return assertSafeSlug(channel, { label: "message channel" });
+}
+
 // ─── Load data ────────────────────────────────────────────────────────────────
 
+function main() {
+const marketirDataRoot = path.join(DATA_DIR, "data");
 const overrides = readJson(OVERRIDES_PATH);
 if (!overrides) {
   console.error("Failed to load overrides.json");
@@ -74,7 +105,7 @@ if (!overrides) {
 }
 
 const snapshot = readJson(path.join(DATA_DIR, "marketir.snapshot.json"));
-const index = readJson(path.join(DATA_DIR, "data", "marketing.index.json"));
+const index = readJson(path.join(marketirDataRoot, "marketing.index.json"));
 
 const enabledSlugs = Object.entries(overrides)
   .filter(([, v]) => v?.publicProof === true)
@@ -82,16 +113,17 @@ const enabledSlugs = Object.entries(overrides)
 
 if (enabledSlugs.length === 0) {
   console.log("No tools with publicProof enabled. Nothing to generate.");
-  process.exit(0);
+  return;
 }
 
 // Build campaign → messageRef lookup
 const campaignMap = new Map(); // messageRef → { campaignId, campaignSlug }
 if (index?.campaigns) {
   for (const { ref } of index.campaigns) {
-    const camp = readJson(path.join(DATA_DIR, "data", ref));
+    const campPath = resolveCampaignRefPath(marketirDataRoot, ref);
+    const camp = readJson(campPath);
     if (!camp) continue;
-    const cSlug = campaignSlug(camp.id);
+    const cSlug = assertSafeSlug(campaignSlug(camp.id), { label: "campaign slug" });
     for (const phase of camp.phases || []) {
       for (const mRef of phase.messageRefs || []) {
         campaignMap.set(mRef, { campaignId: camp.id, campaignSlug: cSlug });
@@ -138,18 +170,20 @@ for (const slug of enabledSlugs) {
 
   // Per-message links
   for (const msg of tool.messages || []) {
+    const channel = validateMessageChannel(msg.channel);
+    const linkId = assertSafeSlug(`${pfx}-${channel}`, { label: "link id" });
     const campInfo = campaignMap.get(msg.id);
     links.push({
-      id: `${pfx}-${msg.channel}`,
+      id: linkId,
       slug,
-      target: targetForChannel(msg.channel, slug),
+      target: targetForChannel(channel, slug),
       utm: {
         source: "mcptoolshop",
-        medium: msg.channel,
+        medium: channel,
         campaign: campInfo?.campaignSlug || pfx,
         content: msg.id,
       },
-      channel: msg.channel,
+      channel,
       toolRef: tool.id,
       campaignRef: campInfo?.campaignId || null,
       messageRef: msg.id,
@@ -217,12 +251,27 @@ const registry = { generatedAt, links };
 const text = JSON.stringify(registry, null, 2) + "\n";
 
 // Write to both locations
-fs.mkdirSync(path.dirname(OUT_DATA), { recursive: true });
-fs.writeFileSync(OUT_DATA, text, "utf8");
+const outDataPath = assertContainedPath(path.join(SITE, "src", "data"), OUT_DATA, {
+  label: "links.json data output",
+});
+fs.mkdirSync(path.dirname(outDataPath), { recursive: true });
+fs.writeFileSync(outDataPath, text, "utf8");
 console.log(`\n  wrote site/src/data/links.json`);
 
-fs.mkdirSync(path.dirname(OUT_PUBLIC), { recursive: true });
-fs.writeFileSync(OUT_PUBLIC, text, "utf8");
+const outPublicPath = assertContainedPath(path.join(SITE, "public"), OUT_PUBLIC, {
+  label: "links.json public output",
+});
+fs.mkdirSync(path.dirname(outPublicPath), { recursive: true });
+fs.writeFileSync(outPublicPath, text, "utf8");
 console.log(`  wrote site/public/links.json`);
 
 console.log(`\nDone. ${links.length} link(s) registered.`);
+}
+
+const isMain =
+  process.argv[1] &&
+  path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
+
+if (isMain) {
+  main();
+}
