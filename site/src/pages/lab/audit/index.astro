@@ -60,33 +60,39 @@ const lastRun = new Date(scoreboardData.generatedAt).toLocaleString();
       </div>
     </div>
 
+    <p id="audit-filter-status" class="visually-hidden" role="status" aria-live="polite"></p>
+
     <div class="audit-table" tabindex="0">
-        <div class="table-header">
-            <span>Tool / Repo</span>
-            <span>Label</span>
-            <span>Score</span>
-            <span>Issues</span>
-        </div>
-        <div class="table-body" id="tool-list">
+      <table class="audit-data-table">
+        <caption class="visually-hidden">Tool audit scoreboard</caption>
+        <thead class="table-header">
+          <tr>
+            <th scope="col">Tool / Repo</th>
+            <th scope="col">Label</th>
+            <th scope="col">Score</th>
+            <th scope="col">Issues</th>
+          </tr>
+        </thead>
+        <tbody class="table-body" id="tool-list">
             {results.map(row => {
                const metaIssues = metaMap.get(row.repo) || [];
                const realityIssues = realityMap.get(row.repo) || [];
                const allIssues = [...metaIssues, ...realityIssues];
                
                return (
-                <div class="table-row" data-label={row.label} data-repo={row.repo}>
-                    <div class="col-name">
+                <tr class="table-row" data-label={row.label} data-repo={row.repo}>
+                    <th scope="row" class="col-name">
                         <strong>{row.repo}</strong>
-                    </div>
-                    <div class="col-label">
+                    </th>
+                    <td class="col-label">
                         <span class={`badge ${row.label.toLowerCase().replace(' ', '-')}`}>{row.label}</span>
-                    </div>
-                    <div class="col-score">
+                    </td>
+                    <td class="col-score">
                         <div class="score-ring" style={`--score: ${row.score}`}>
                            {row.score}
                         </div>
-                    </div>
-                    <div class="col-issues">
+                    </td>
+                    <td class="col-issues">
                         {allIssues.length === 0 ? (
                             <span class="text-muted">No issues found</span>
                         ) : (
@@ -94,11 +100,12 @@ const lastRun = new Date(scoreboardData.generatedAt).toLocaleString();
                                 {allIssues.map(i => <li>{i}</li>)}
                             </ul>
                         )}
-                    </div>
-                </div>
+                    </td>
+                </tr>
                );
             })}
-        </div>
+        </tbody>
+      </table>
         <div id="empty-state" class="empty-state hidden">
             <p>No matches found.</p>
         </div>
@@ -113,12 +120,14 @@ const lastRun = new Date(scoreboardData.generatedAt).toLocaleString();
   const rows = list?.querySelectorAll('.table-row');
   const filters = document.querySelectorAll('.chip');
   const emptyState = document.getElementById('empty-state');
+  const statusEl = document.getElementById('audit-filter-status');
 
   let currentFilter = 'all';
   let currentQuery = '';
 
   function render() {
     let visibles = 0;
+    const total = rows?.length || 0;
     rows?.forEach((row: any) => {
       const label = row.dataset.label;
       const text = row.dataset.repo.toLowerCase();
@@ -127,7 +136,7 @@ const lastRun = new Date(scoreboardData.generatedAt).toLocaleString();
       const matchesSearch = text.includes(currentQuery);
 
       if (matchesFilter && matchesSearch) {
-        row.style.display = 'grid';
+        row.style.display = '';
         visibles++;
       } else {
         row.style.display = 'none';
@@ -136,6 +145,12 @@ const lastRun = new Date(scoreboardData.generatedAt).toLocaleString();
 
     if (visibles === 0) emptyState?.classList.remove('hidden');
     else emptyState?.classList.add('hidden');
+
+    if (statusEl) {
+      statusEl.textContent = visibles === 0
+        ? 'No matches found.'
+        : `Showing ${visibles} of ${total} tools.`;
+    }
   }
 
   filters.forEach(btn => {
@@ -242,9 +257,12 @@ const lastRun = new Date(scoreboardData.generatedAt).toLocaleString();
     overflow-x: auto;
     max-width: 100%;
   }
-  .audit-page .table-header {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr 3fr;
+  .audit-page .audit-data-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  .audit-page .table-header th {
     padding: 0.75rem 1.5rem;
     background: rgba(0,0,0,0.2);
     border-bottom: 1px solid var(--c-border);
@@ -252,18 +270,24 @@ const lastRun = new Date(scoreboardData.generatedAt).toLocaleString();
     color: var(--c-text-muted);
     text-transform: uppercase;
     font-size: 0.85rem;
-    gap: 1rem;
+    text-align: left;
   }
-  .audit-page .table-row {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr 3fr;
+  .audit-page .table-header th:nth-child(1) { width: 28%; }
+  .audit-page .table-header th:nth-child(2) { width: 15%; }
+  .audit-page .table-header th:nth-child(3) { width: 12%; }
+  .audit-page .table-header th:nth-child(4) { width: 45%; }
+  .audit-page .table-row th,
+  .audit-page .table-row td {
     padding: 1rem 1.5rem;
     border-bottom: 1px solid var(--c-border);
-    align-items: flex-start;
-    gap: 1rem;
+    vertical-align: top;
+    text-align: left;
+    font-weight: normal;
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
-  .audit-page .table-row > * { min-width: 0; overflow-wrap: anywhere; }
-  .audit-page .table-row:last-child { border-bottom: none; }
+  .audit-page .table-row:last-child th,
+  .audit-page .table-row:last-child td { border-bottom: none; }
   .audit-page .table-row:hover { background: rgba(255,255,255,0.03); }
 
   .audit-page .col-name strong { color: var(--c-text); font-size: 1rem; }
@@ -285,8 +309,15 @@ const lastRun = new Date(scoreboardData.generatedAt).toLocaleString();
 
   @media (max-width: 768px) {
     .audit-page { padding: 1rem 0; }
+    .audit-page .audit-data-table,
+    .audit-page .table-body,
+    .audit-page .table-row,
+    .audit-page .table-row th,
+    .audit-page .table-row td { display: block; width: 100%; }
     .audit-page .table-header { display: none; }
-    .audit-page .table-row { grid-template-columns: 1fr; gap: 0.5rem; padding: 1rem; }
+    .audit-page .table-row { padding: 1rem; border-bottom: 1px solid var(--c-border); }
+    .audit-page .table-row th,
+    .audit-page .table-row td { padding: 0.25rem 0; border-bottom: none; }
     .audit-page .controls { flex-direction: column; }
     .audit-page .search-input { max-width: 100%; }
   }

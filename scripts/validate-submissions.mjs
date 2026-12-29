@@ -51,6 +51,16 @@ function isHttpsUrl(str) {
   }
 }
 
+function isHttpOrHttpsUrl(str) {
+  if (typeof str !== "string") return false;
+  try {
+    validateUrl(str, { label: "submission URL" });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function checkString(errors, obj, field, { required = false, min = 0, max = Infinity, label } = {}) {
   const val = field.split(".").reduce((o, k) => o?.[k], obj);
   const name = label || field;
@@ -236,6 +246,29 @@ export function validateSubmissionsJson(data) {
 
     if (s.kind && !VALID_KINDS.includes(s.kind)) {
       errors.push(`${prefix}.kind: invalid value "${s.kind}"`);
+    }
+
+    for (const urlField of ["pr", "sourcePr", "url", "repo"]) {
+      if (s[urlField] != null && s[urlField] !== "") {
+        if (!isHttpOrHttpsUrl(s[urlField])) {
+          errors.push(`${prefix}.${urlField}: must be a valid http/https URL`);
+        }
+      }
+    }
+
+    if (s.tool?.repo != null && s.tool.repo !== "") {
+      if (!isHttpOrHttpsUrl(s.tool.repo)) {
+        errors.push(`${prefix}.tool.repo: must be a valid http/https URL`);
+      }
+    }
+
+    if (Array.isArray(s.proof)) {
+      for (let j = 0; j < s.proof.length; j++) {
+        const pUrl = s.proof[j]?.url;
+        if (pUrl != null && pUrl !== "" && !isHttpOrHttpsUrl(pUrl)) {
+          errors.push(`${prefix}.proof[${j}].url: must be a valid http/https URL`);
+        }
+      }
     }
   }
 

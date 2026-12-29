@@ -28,6 +28,85 @@ import { assertSafeSlug, assertContainedPath } from "./lib/sanitize.mjs";
 
 // ── Helpers ─────────────────────────────────────────────────
 
+export const CLEARANCE_CSP_META =
+  `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none';">`;
+
+const UNSAFE_SCHEME_RE = /^(?:javascript|vbscript|data):/i;
+
+function decodeHtmlEntities(str) {
+  return String(str)
+    .replace(/&#x([0-9a-f]+);?/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16) || 0))
+    .replace(/&#([0-9]+);?/g, (_, dec) => String.fromCodePoint(parseInt(dec, 10) || 0))
+    .replace(/&colon;/gi, ":")
+    .replace(/&tab;/gi, "\t")
+    .replace(/&newline;/gi, "\n");
+}
+
+function isUnsafeAttrUrl(rawValue) {
+  const normalized = decodeHtmlEntities(String(rawValue || "")).replace(/[\u0000-\u0020\u007f]+/g, "");
+  return UNSAFE_SCHEME_RE.test(normalized);
+}
+
+/**
+ * Sanitize an ingested clearance HTML report so direct same-origin navigation
+ * cannot execute scripts, load active content, redirect, or run event handlers.
+ * Strips active elements, inline event handlers, unsafe URL schemes, existing
+ * CSP/refresh meta tags, and injects a strict script-blocking CSP meta tag.
+ *
+ * @param {string} rawHtml
+ * @returns {string}
+ */
+export function sanitizeClearanceHtml(rawHtml) {
+  let out = String(rawHtml ?? "");
+
+  // Run element and attribute stripping to fixpoint to defeat nested tags
+  // such as <scr<script>ipt>.
+  let prev;
+  do {
+    prev = out;
+    // Strip active/embedding elements with contents
+    out = out.replace(/<(script|iframe|object|applet|form)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, "");
+    // Strip unclosed/self-closing active elements
+    out = out.replace(/<(script|iframe|object|applet|form|embed|base)\b[^>]*\/?>/gi, "");
+    out = out.replace(/<\/(script|iframe|object|applet|form|embed|base)\s*>/gi, "");
+    // Strip meta refresh and pre-existing CSP tags so report cannot weaken policy
+    out = out.replace(
+      /<meta\b[^>]*\bhttp-equiv\s*=\s*(?:"\s*(?:refresh|content-security-policy)\s*"|'\s*(?:refresh|content-security-policy)\s*'|(?:refresh|content-security-policy)(?=[\s/>]))[^>]*\/?>/gi,
+      ""
+    );
+    // Strip inline on* event handlers (quoted and unquoted)
+    out = out.replace(
+      /(<[a-z0-9:_-]+\b[^>]*?)\s+on[a-z0-9_-]*\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+)/gi,
+      "$1"
+    );
+    // Strip srcdoc attributes completely
+    out = out.replace(
+      /(<[a-z0-9:_-]+\b[^>]*?)\s+srcdoc\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+)/gi,
+      "$1"
+    );
+    // Strip unsafe javascript:/vbscript:/data: URL attributes (quoted or unquoted)
+    out = out.replace(
+      /(<[a-z0-9:_-]+\b[^>]*?)\s+(href|src|xlink:href|formaction|action)\s*=\s*("([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/gi,
+      (match, prefix, attr, _full, dq, sq, bare) => {
+        const val = dq ?? sq ?? bare ?? "";
+        if (isUnsafeAttrUrl(val)) return prefix;
+        return match;
+      }
+    );
+  } while (out !== prev);
+
+  // Inject strict script-blocking CSP meta tag inside <head> (or prepend one)
+  if (/<head\b[^>]*>/i.test(out)) {
+    out = out.replace(/<head\b[^>]*>/i, (headTag) => `${headTag}\n${CLEARANCE_CSP_META}`);
+  } else if (/<html\b[^>]*>/i.test(out)) {
+    out = out.replace(/<html\b[^>]*>/i, (htmlTag) => `${htmlTag}\n<head>${CLEARANCE_CSP_META}</head>`);
+  } else {
+    out = `<head>${CLEARANCE_CSP_META}</head>\n${out}`;
+  }
+
+  return out;
+}
+
 /**
  * Safely parse a JSON file. Returns fallback on error.
  * @param {string} filePath
@@ -158,6 +237,9 @@ export function ingestClearance(sourceDir, destDir, opts = {}) {
       if (existsSync(srcFile)) {
         if (dryRun) {
           console.log(`  [dry-run] Would copy ${slug}/${file}`);
+        } else if (file === "report.html") {
+          const sanitized = sanitizeClearanceHtml(readFileSync(srcFile, "utf8"));
+          writeFileSync(destFile, sanitized, "utf8");
         } else {
           copyFileSync(srcFile, destFile);
         }

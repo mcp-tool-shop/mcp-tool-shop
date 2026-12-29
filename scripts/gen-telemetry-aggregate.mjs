@@ -17,8 +17,35 @@
  */
 
 import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
-import { resolve, join } from "node:path";
+import { resolve, join, relative, isAbsolute } from "node:path";
 import { getConfig, getRoot } from "./lib/config.mjs";
+
+const DAY_KEY_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+/**
+ * Validate a YYYY-MM-DD day key and resolve its daily rollup JSON path
+ * strictly inside `dailyDir`. Rejects path traversal and non-date keys.
+ * @param {string} dailyDir
+ * @param {unknown} day
+ * @returns {string}
+ */
+export function resolveDailyRollupPath(dailyDir, day) {
+  if (typeof day !== "string" || !DAY_KEY_RE.test(day)) {
+    throw new Error(`Invalid telemetry date key: ${JSON.stringify(day)} (expected YYYY-MM-DD)`);
+  }
+  const [y, m, d] = day.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) {
+    throw new Error(`Invalid telemetry calendar date: ${JSON.stringify(day)}`);
+  }
+  const absRoot = resolve(dailyDir);
+  const absTarget = resolve(absRoot, `${day}.json`);
+  const rel = relative(absRoot, absTarget);
+  if (!rel || rel.startsWith("..") || isAbsolute(rel) || rel !== `${day}.json`) {
+    throw new Error(`Telemetry daily path escapes dailyDir: ${JSON.stringify(day)}`);
+  }
+  return absTarget;
+}
 
 const ROOT = getRoot();
 const config = getConfig();
@@ -217,7 +244,8 @@ export function genTelemetryAggregate(opts = {}) {
 
   // Group by day for daily rollups
   for (const evt of allEvents) {
-    const day = evt.timestamp.slice(0, 10); // YYYY-MM-DD
+    const day = typeof evt.timestamp === "string" ? evt.timestamp.slice(0, 10) : ""; // YYYY-MM-DD
+    resolveDailyRollupPath(dailyDir, day);
     if (!eventsByDay[day]) eventsByDay[day] = [];
     eventsByDay[day].push(evt);
   }
@@ -239,8 +267,9 @@ export function genTelemetryAggregate(opts = {}) {
   mkdirSync(dailyDir, { recursive: true });
   for (const [day, events] of Object.entries(eventsByDay)) {
     const daily = aggregateEvents(events);
+    const dailyPath = resolveDailyRollupPath(dailyDir, day);
     writeFileSync(
-      join(dailyDir, `${day}.json`),
+      dailyPath,
       JSON.stringify(daily, null, 2) + "\n",
       "utf8",
     );

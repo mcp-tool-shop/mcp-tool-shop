@@ -106,55 +106,61 @@ const lastRun = new Date(meta.generatedAt).toLocaleString('en-US', {
       </div>
     </div>
 
+    <p id="health-filter-status" class="visually-hidden" role="status" aria-live="polite"></p>
+
     <div class="fix-queue" tabindex="0">
-      <div class="queue-header">
-        <span>Repository</span>
-        <span>Issue</span>
-        <span>Next Step</span>
-        <span>Stats</span> <!-- new column for granular checks -->
-        <span class="actions-head">Action</span>
-      </div>
-      
-      <div class="queue-body" id="repo-list">
-        {rows.map(row => (
-          <div class={`queue-row ${row.ui.status}`} data-status={row.ui.status} data-repo={row.repo}>
-            <div class="col-repo">
-              <a href={`https://github.com/mcp-tool-shop-org/${row.repo}`} target="_blank" class="repo-link">
-                {row.repo}
-              </a>
-              <span class="score-mini">Score: {row.score}</span>
-            </div>
-            
-            <div class="col-issue">
-              <span class={`badge ${row.ui.severity}`}>
-                <span aria-hidden="true">{row.ui.severity === 'success' ? '✓ ' : row.ui.severity === 'warning' ? '▲ ' : row.ui.severity === 'critical' ? '! ' : '? '}</span>{row.ui.badge}
-              </span>
-              {row.missing?.length > 0 && row.ui.status === 'needs-work' && (
-                 <span class="missing-list">{row.missing[0]} + {row.missing.length - 1} more</span>
-              )}
-            </div>
+      <table class="queue-table">
+        <caption class="visually-hidden">Repository README health fix queue</caption>
+        <thead class="queue-header">
+          <tr>
+            <th scope="col">Repository</th>
+            <th scope="col">Issue</th>
+            <th scope="col">Next Step</th>
+            <th scope="col">Stats</th>
+            <th scope="col" class="actions-head">Action</th>
+          </tr>
+        </thead>
+        <tbody class="queue-body" id="repo-list">
+          {rows.map(row => (
+            <tr class={`queue-row ${row.ui.status}`} data-status={row.ui.status} data-repo={row.repo}>
+              <th scope="row" class="col-repo">
+                <a href={`https://github.com/mcp-tool-shop-org/${row.repo}`} target="_blank" rel="noopener" class="repo-link">
+                  {row.repo}
+                </a>
+                <span class="score-mini">Score: {row.score}</span>
+              </th>
 
-            <div class="col-step">
-              <span class="step-text">{row.ui.action}</span>
-            </div>
+              <td class="col-issue">
+                <span class={`badge ${row.ui.severity}`}>
+                  <span aria-hidden="true">{row.ui.severity === 'success' ? '✓ ' : row.ui.severity === 'warning' ? '▲ ' : row.ui.severity === 'critical' ? '! ' : '? '}</span>{row.ui.badge}
+                </span>
+                {row.missing?.length > 0 && row.ui.status === 'needs-work' && (
+                   <span class="missing-list">{row.missing[0]} + {row.missing.length - 1} more</span>
+                )}
+              </td>
 
-            <div class="col-stats">
-                 <div class="micro-checks">
-                    <span role="img" title={`Install: ${row.evidence?.hasInstall ? 'present' : 'missing'}`} aria-label={`Install: ${row.evidence?.hasInstall ? 'present' : 'missing'}`} class={row.evidence?.hasInstall ? 'chk yes' : 'chk no'}>I<span aria-hidden="true">{row.evidence?.hasInstall ? '✓' : '–'}</span></span>
-                    <span role="img" title={`Usage: ${row.evidence?.hasUsage ? 'present' : 'missing'}`} aria-label={`Usage: ${row.evidence?.hasUsage ? 'present' : 'missing'}`} class={row.evidence?.hasUsage ? 'chk yes' : 'chk no'}>U<span aria-hidden="true">{row.evidence?.hasUsage ? '✓' : '–'}</span></span>
-                    <span role="img" title={`Docs: ${row.evidence?.hasDocsLink ? 'present' : 'missing'}`} aria-label={`Docs: ${row.evidence?.hasDocsLink ? 'present' : 'missing'}`} class={row.evidence?.hasDocsLink ? 'chk yes' : 'chk no'}>D<span aria-hidden="true">{row.evidence?.hasDocsLink ? '✓' : '–'}</span></span>
-                    <span role="img" title={`License: ${row.evidence?.hasLicense ? 'present' : 'missing'}`} aria-label={`License: ${row.evidence?.hasLicense ? 'present' : 'missing'}`} class={row.evidence?.hasLicense ? 'chk yes' : 'chk no'}>L<span aria-hidden="true">{row.evidence?.hasLicense ? '✓' : '–'}</span></span>
-                 </div>
-            </div>
-            
-            <div class="col-action">
-              <a href={row.ui.actionUrl} target="_blank" class="btn-action">
-                Fix
-              </a>
-            </div>
-          </div>
-        ))}
-      </div>
+              <td class="col-step">
+                <span class="step-text">{row.ui.action}</span>
+              </td>
+
+              <td class="col-stats">
+                   <div class="micro-checks">
+                      <span role="img" title={`Install: ${row.evidence?.hasInstall ? 'present' : 'missing'}`} aria-label={`Install: ${row.evidence?.hasInstall ? 'present' : 'missing'}`} class={row.evidence?.hasInstall ? 'chk yes' : 'chk no'}>I<span aria-hidden="true">{row.evidence?.hasInstall ? '✓' : '–'}</span></span>
+                      <span role="img" title={`Usage: ${row.evidence?.hasUsage ? 'present' : 'missing'}`} aria-label={`Usage: ${row.evidence?.hasUsage ? 'present' : 'missing'}`} class={row.evidence?.hasUsage ? 'chk yes' : 'chk no'}>U<span aria-hidden="true">{row.evidence?.hasUsage ? '✓' : '–'}</span></span>
+                      <span role="img" title={`Docs: ${row.evidence?.hasDocsLink ? 'present' : 'missing'}`} aria-label={`Docs: ${row.evidence?.hasDocsLink ? 'present' : 'missing'}`} class={row.evidence?.hasDocsLink ? 'chk yes' : 'chk no'}>D<span aria-hidden="true">{row.evidence?.hasDocsLink ? '✓' : '–'}</span></span>
+                      <span role="img" title={`License: ${row.evidence?.hasLicense ? 'present' : 'missing'}`} aria-label={`License: ${row.evidence?.hasLicense ? 'present' : 'missing'}`} class={row.evidence?.hasLicense ? 'chk yes' : 'chk no'}>L<span aria-hidden="true">{row.evidence?.hasLicense ? '✓' : '–'}</span></span>
+                   </div>
+              </td>
+
+              <td class="col-action">
+                <a href={row.ui.actionUrl} target="_blank" rel="noopener" class="btn-action" aria-label={`Fix ${row.repo}`}>
+                  Fix
+                </a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
        <div id="empty-state" class="empty-state hidden">
         <p>No repos match your filters.</p>
       </div>
@@ -168,12 +174,14 @@ const lastRun = new Date(meta.generatedAt).toLocaleString('en-US', {
   const rows = list?.querySelectorAll('.queue-row');
   const filters = document.querySelectorAll('.chip');
   const emptyState = document.getElementById('empty-state');
+  const statusEl = document.getElementById('health-filter-status');
 
   let currentFilter = 'all';
   let currentQuery = '';
 
   function render() {
     let visiblesv = 0;
+    const total = rows?.length || 0;
     rows?.forEach((row: any) => {
       const status = row.dataset.status;
       const text = row.dataset.repo.toLowerCase();
@@ -182,7 +190,7 @@ const lastRun = new Date(meta.generatedAt).toLocaleString('en-US', {
       const matchesSearch = text.includes(currentQuery);
 
       if (matchesFilter && matchesSearch) {
-        row.style.display = 'grid';
+        row.style.display = '';
         visiblesv++;
       } else {
         row.style.display = 'none';
@@ -191,6 +199,12 @@ const lastRun = new Date(meta.generatedAt).toLocaleString('en-US', {
     
     if (visiblesv === 0) emptyState?.classList.remove('hidden');
     else emptyState?.classList.add('hidden');
+
+    if (statusEl) {
+      statusEl.textContent = visiblesv === 0
+        ? 'No repos match your filters.'
+        : `Showing ${visiblesv} of ${total} repositories.`;
+    }
   }
 
   filters.forEach(btn => {
@@ -306,9 +320,13 @@ const lastRun = new Date(meta.generatedAt).toLocaleString('en-US', {
     box-shadow: 0 1px 3px rgba(0,0,0,0.2);
   }
 
-  .health-page .queue-header {
-    display: grid;
-    grid-template-columns: 2fr 1.5fr 2fr minmax(132px, 1.2fr) 100px;
+  .health-page .queue-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  .health-page .queue-header th {
     padding: 0.75rem 1.5rem;
     background: rgba(0,0,0,0.2);
     border-bottom: 1px solid var(--c-border);
@@ -316,28 +334,40 @@ const lastRun = new Date(meta.generatedAt).toLocaleString('en-US', {
     font-weight: 600;
     color: var(--c-text-muted);
     text-transform: uppercase;
+    text-align: left;
   }
+  .health-page .queue-header th:nth-child(1) { width: 26%; }
+  .health-page .queue-header th:nth-child(2) { width: 20%; }
+  .health-page .queue-header th:nth-child(3) { width: 26%; }
+  .health-page .queue-header th:nth-child(4) { width: 17%; }
+  .health-page .queue-header th:nth-child(5) { width: 11%; }
 
-  .health-page .queue-row {
-    display: grid;
-    grid-template-columns: 2fr 1.5fr 2fr minmax(132px, 1.2fr) 100px;
+  .health-page .queue-row td,
+  .health-page .queue-row th {
     padding: 1rem 1.5rem;
     border-bottom: 1px solid var(--c-border);
-    align-items: center;
-    transition: background 0.1s;
-    gap: 1rem;
+    vertical-align: middle;
+    text-align: left;
+    font-weight: normal;
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
-  .health-page .queue-row:last-child { border-bottom: none; }
+  .health-page .queue-row {
+    transition: background 0.1s;
+  }
+  .health-page .queue-row:last-child td,
+  .health-page .queue-row:last-child th { border-bottom: none; }
   .health-page .queue-row:hover { background: rgba(255,255,255,0.03); }
 
   /* Columns */
-  .health-page .queue-row > * { min-width: 0; overflow-wrap: anywhere; }
-  .health-page .col-repo { display: flex; flex-direction: column; }
-  .health-page .repo-link { font-weight: 600; color: var(--c-text); text-decoration: none; font-size: 1rem; display: inline-block; min-height: 24px; }
+  .health-page .col-repo .repo-link { display: inline-block; }
+  .health-page .col-repo .score-mini { display: block; }
+  .health-page .repo-link { font-weight: 600; color: var(--c-text); text-decoration: none; font-size: 1rem; min-height: 24px; }
   .health-page .repo-link:hover { text-decoration: underline; color: #60a5fa; }
   .health-page .score-mini { font-size: 0.75rem; color: var(--c-text-muted); margin-top: 2px; }
 
-  .health-page .col-issue { display: flex; flex-direction: column; gap: 4px; }
+  .health-page .col-issue .badge { display: inline-block; }
+  .health-page .col-issue .missing-list { display: block; margin-top: 4px; }
   .health-page .badge {
     display: inline-block; padding: 2px 8px; border-radius: 4px;
     font-size: 0.75rem; font-weight: 700; width: fit-content;
@@ -375,8 +405,15 @@ const lastRun = new Date(meta.generatedAt).toLocaleString('en-US', {
   /* Responsive */
   @media (max-width: 768px) {
     .health-page { padding: 1rem 0; }
+    .health-page .queue-table,
+    .health-page .queue-body,
+    .health-page .queue-row,
+    .health-page .queue-row th,
+    .health-page .queue-row td { display: block; width: 100%; }
     .health-page .queue-header { display: none; }
-    .health-page .queue-row { grid-template-columns: 1fr; gap: 0.5rem; padding: 1rem; }
+    .health-page .queue-row { padding: 1rem; border-bottom: 1px solid var(--c-border); }
+    .health-page .queue-row th,
+    .health-page .queue-row td { padding: 0.25rem 0; border-bottom: none; }
     .health-page .col-action { margin-top: 0.5rem; }
     .health-page .controls { flex-direction: column; }
     .health-page .search-input { width: 100%; max-width: 100%; }

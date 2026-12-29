@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import ProofBadge from "../../components/ProofBadge.astro";
 import { kit } from '../../lib/kit';
+import { safeHref, safeHttpUrl } from '../../lib/safe-url';
 import fs from "node:fs";
 import path from "node:path";
 
@@ -122,15 +123,18 @@ const description = `Tools spotlighted during the week of ${week}.`;
                 <h2>{item.slug}</h2>
                 {ov.tagline && <p class="tagline">{ov.tagline}</p>}
                 <div class="tool-actions">
-                  {links.proof && (
-                    <a href={links.proof}>Proof page</a>
-                  )}
-                  {links.presskit && (
-                    <a href={links.presskit}>Presskit</a>
-                  )}
-                  {links.snippets && (
-                    <a href={links.snippets}>Snippets</a>
-                  )}
+                  {(() => {
+                    const proofHref = safeHref(links.proof, { allowRelative: true });
+                    return proofHref ? <a href={proofHref}>Proof page</a> : null;
+                  })()}
+                  {(() => {
+                    const presskitHref = safeHref(links.presskit, { allowRelative: true });
+                    return presskitHref ? <a href={presskitHref}>Presskit</a> : null;
+                  })()}
+                  {(() => {
+                    const snippetsHref = safeHref(links.snippets, { allowRelative: true });
+                    return snippetsHref ? <a href={snippetsHref}>Snippets</a> : null;
+                  })()}
                   <button
                     type="button"
                     class="copy-btn"
@@ -153,14 +157,21 @@ const description = `Tools spotlighted during the week of ${week}.`;
         <h3>Verify this week</h3>
         <div class="verify-meta">
           <span><strong>Week:</strong> {week}</span>
-          {commitSha && commitSha !== "unknown" && (
+          {commitSha && commitSha !== "unknown" && (() => {
+            const commitHref = safeHttpUrl(`https://github.com/${kit.repo.marketing || 'mcp-tool-shop/mcp-tool-shop'}/commit/${encodeURIComponent(commitSha)}`);
+            return (
             <span>
               <strong>Commit:</strong>{" "}
-              <a href={`https://github.com/${kit.repo.marketing || 'mcp-tool-shop/mcp-tool-shop'}/commit/${commitSha}`} rel="noopener">
+              {commitHref ? (
+                <a href={commitHref} rel="noopener">
+                  <code>{commitSha.slice(0, 8)}</code>
+                </a>
+              ) : (
                 <code>{commitSha.slice(0, 8)}</code>
-              </a>
+              )}
             </span>
-          )}
+            );
+          })()}
         </div>
 
         {verifyInputs.length > 0 && (
@@ -440,7 +451,7 @@ const description = `Tools spotlighted during the week of ${week}.`;
     padding: 0.3rem 0.65rem;
     min-height: 28px;
     background: rgba(110, 118, 129, 0.2);
-    border: 1px solid var(--color-border, #30363d);
+    border: 1px solid var(--color-border-interactive, #768390);
     border-radius: 4px;
     color: var(--color-text, #e6edf3);
     font-size: 0.75rem;
@@ -530,7 +541,7 @@ const description = `Tools spotlighted during the week of ${week}.`;
     padding: 0.4rem 0.8rem;
     min-height: 32px;
     background: rgba(56, 139, 253, 0.12);
-    border: 1px solid rgba(56, 139, 253, 0.35);
+    border: 1px solid var(--color-accent-fg, #58a6ff);
     border-radius: 4px;
     color: #79c0ff;
     font-size: 0.8rem;
