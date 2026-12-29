@@ -47,27 +47,24 @@ const graphNodes = (projects as any[]).map((p: any) => ({
   val: (p.stars || 0) + 5, // Base size
   tags: p.tags || []
 }));
+const graphVerifiedCount = graphNodes.filter((n) => n.verified).length;
+const graphConceptCount = graphNodes.length - graphVerifiedCount;
 
 // Generate links based on shared tags
 const graphLinks: { source: string; target: string }[] = [];
-// Limit links to avoid hairball - link if share > 1 tag or specific ecosystem tags?
-// For demo, let's link randomly within groups or just 1-2 based on index for structure?
-// Better: link if they share 'ecosystem' or 'category'.
-// Or loop O(N^2) but limited. N=60 is small.
 for (let i = 0; i < graphNodes.length; i++) {
   for (let j = i + 1; j < graphNodes.length; j++) {
     const a = graphNodes[i];
     const b = graphNodes[j];
-    // Link if same group (language) OR share tags
     const sharedTags = a.tags.filter((t: string) => b.tags.includes(t));
     if (a.group === b.group || sharedTags.length > 0) {
-       // Only add with probability to keep clean
-       if (Math.random() > 0.85) { 
-         graphLinks.push({ source: a.id, target: b.id });
-       }
+      if (Math.random() > 0.85) {
+        graphLinks.push({ source: a.id, target: b.id });
+      }
     }
   }
 }
+const graphSummary = `Ecosystem connection graph showing ${graphNodes.length} tools (${graphVerifiedCount} verified, ${graphConceptCount} concept) linked by ${graphLinks.length} shared language or tag connections.`;
 ---
 
 <Base
@@ -118,11 +115,26 @@ for (let i = 0; i < graphNodes.length; i++) {
 
       <!-- Graph Panel -->
       <div class="panel graph-panel">
-        <canvas id="connection-graph"></canvas>
+        <canvas
+          id="connection-graph"
+          role="img"
+          aria-label={graphSummary}
+        >{graphSummary}</canvas>
         <div class="graph-overlay">
-          <h2>Connection map</h2>
-          <p>Real-time ecosystem connectivity</p>
+          <div class="graph-overlay-text">
+            <h2>Connection map</h2>
+            <p>Ecosystem connectivity ({graphNodes.length} tools, {graphLinks.length} links)</p>
+          </div>
+          <button
+            type="button"
+            id="pulse-toggle-anim"
+            class="pulse-ctrl-btn"
+            aria-pressed="false"
+          >
+            Pause animation
+          </button>
         </div>
+        <p class="visually-hidden" id="pulse-anim-status" role="status" aria-live="polite"></p>
       </div>
 
       <!-- Drift Log -->
@@ -134,7 +146,7 @@ for (let i = 0; i < graphNodes.length; i++) {
               <span class="log-time">[{log.time}]</span>
               <span class="log-action">RELEASE</span>
               <span class="log-repo">{log.repo}</span>
-              <a href={log.url} target="_blank" class="log-tag">{log.tag}</a>
+              <a href={log.url} target="_blank" rel="noopener noreferrer" class="log-tag">{log.tag}</a>
             </div>
           ))}
           <div class="log-entry system">
@@ -148,154 +160,278 @@ for (let i = 0; i < graphNodes.length; i++) {
 </Base>
 
 <script define:vars={{ graphNodes, graphLinks }}>
-  // Simple Clock
-  setInterval(() => {
+  // Simple Clock (not inside aria-live region)
+  const updateClock = () => {
     const clock = document.getElementById('clock');
-    if (clock) clock.innerText = new Date().toISOString().replace('T', ' ').split('.')[0] + ' UTC';
-  }, 1000);
+    if (clock) clock.textContent = new Date().toISOString().replace('T', ' ').split('.')[0] + ' UTC';
+  };
+  updateClock();
+  setInterval(updateClock, 1000);
 
-  // Force Graph Implementation (Vanilla JS)
+  // Force Graph Implementation (Vanilla JS) — O(1) edge lookups via Map + pre-resolved refs
   const canvas = document.getElementById('connection-graph');
-  const ctx = canvas.getContext('2d');
-  
-  let width, height;
-  const resize = () => {
-    width = canvas.parentElement.offsetWidth;
-    height = canvas.parentElement.offsetHeight;
-    canvas.width = width;
-    canvas.height = height;
-  };
-  window.addEventListener('resize', resize);
-  resize();
+  const toggleBtn = document.getElementById('pulse-toggle-anim');
+  const statusEl = document.getElementById('pulse-anim-status');
+  const ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
 
-  // Nodes & Links State
-  const nodes = graphNodes.map(n => ({ ...n, x: Math.random() * width, y: Math.random() * height, vx: 0, vy: 0 }));
-  const links = graphLinks.map(l => ({ ...l })); // Shallow copy structure
+  if (canvas && ctx) {
+    let width = 0;
+    let height = 0;
+    const resize = () => {
+      const parent = canvas.parentElement;
+      width = parent ? Math.max(parent.offsetWidth, 1) : 300;
+      height = parent ? Math.max(parent.offsetHeight, 1) : 300;
+      canvas.width = width;
+      canvas.height = height;
+    };
+    window.addEventListener('resize', () => {
+      resize();
+      draw();
+    });
+    resize();
 
-  // Color Map
-  const colors = {
-    verified: '#3fb950', // Green
-    concept: '#d29922',  // Yellow
-    bg: '#0d1117',
-    link: 'rgba(56, 139, 253, 0.2)'
-  };
-
-  // Simulation Loop
-  function tick() {
-    // Forces
-    const k = 0.1; // Repulsion const
-    const drag = 0.95;
-    
-    // Repulsion (Node-Node)
-    for (let i = 0; i < nodes.length; i++) {
-        for (let j = i + 1; j < nodes.length; j++) {
-            const a = nodes[i];
-            const b = nodes[j];
-            const dx = b.x - a.x;
-            const dy = b.y - a.y;
-            let dist = Math.sqrt(dx*dx + dy*dy) || 1;
-            if (dist > 200) continue; // Optimization
-            
-            const f = (k * k) / dist; // Repel
-            const fx = (dx / dist) * f * 200;
-            const fy = (dy / dist) * f * 200;
-
-            a.vx -= fx; a.vy -= fy;
-            b.vx += fx; b.vy += fy;
-        }
-    }
-
-    // Attraction (Center & Links)
-    const cx = width / 2;
-    const cy = height / 2;
-    nodes.forEach(n => {
-        n.vx += (cx - n.x) * 0.005; // Gravity to center
-        n.vy += (cy - n.y) * 0.005;
+    // Nodes & Links State
+    const nodes = graphNodes.map((n, i) => {
+      const angle = (i / Math.max(graphNodes.length, 1)) * Math.PI * 2;
+      const radius = Math.min(width, height) * 0.35;
+      return {
+        ...n,
+        x: width / 2 + Math.cos(angle) * radius * (0.4 + ((i * 17) % 10) / 16),
+        y: height / 2 + Math.sin(angle) * radius * (0.4 + ((i * 31) % 10) / 16),
+        vx: 0,
+        vy: 0
+      };
     });
 
-    // Links (Spring)
-    // Map IDs to indices for speed would be better, but find is ok for N=100
-    links.forEach(l => {
-        const s = nodes.find(n => n.id === l.source);
-        const t = nodes.find(n => n.id === l.target);
-        if (!s || !t) return;
+    // O(1) lookup Map — pre-resolve link endpoint node references once at init
+    const nodeById = new Map(nodes.map(n => [n.id, n]));
+    const links = graphLinks
+      .map(l => ({ sourceNode: nodeById.get(l.source), targetNode: nodeById.get(l.target) }))
+      .filter(l => l.sourceNode && l.targetNode);
 
+    const colors = {
+      verified: '#3fb950',
+      concept: '#e3b341',
+      link: 'rgba(88, 166, 255, 0.25)'
+    };
+
+    const reducedMotion = Boolean(
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    );
+    let paused = reducedMotion;
+    let rafId = 0;
+    let frameCount = 0;
+    let draggingNode = null;
+
+    const announce = (msg) => {
+      if (!statusEl) return;
+      statusEl.textContent = '';
+      requestAnimationFrame(() => { statusEl.textContent = msg; });
+    };
+
+    const syncToggleUi = () => {
+      if (!toggleBtn) return;
+      toggleBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      toggleBtn.textContent = paused ? 'Play animation' : 'Pause animation';
+    };
+
+    function stepPhysics() {
+      const k = 0.1;
+      const drag = 0.9;
+
+      // Repulsion (Node-Node)
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const distSq = dx * dx + dy * dy;
+          if (distSq > 40000) continue;
+          const dist = Math.sqrt(distSq) || 1;
+          const f = (k * k) / dist;
+          const fx = (dx / dist) * f * 200;
+          const fy = (dy / dist) * f * 200;
+          a.vx -= fx; a.vy -= fy;
+          b.vx += fx; b.vy += fy;
+        }
+      }
+
+      // Gravity to center
+      const cx = width / 2;
+      const cy = height / 2;
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        n.vx += (cx - n.x) * 0.005;
+        n.vy += (cy - n.y) * 0.005;
+      }
+
+      // Links (Spring) — O(E) using pre-resolved node references
+      for (let i = 0; i < links.length; i++) {
+        const s = links[i].sourceNode;
+        const t = links[i].targetNode;
         const dx = t.x - s.x;
         const dy = t.y - s.y;
-        const dist = Math.sqrt(dx*dx + dy*dy) || 1;
+        const dist = Math.sqrt(dx * dx + dy * dy) || 1;
         const strength = 0.02;
-        const fx = (dx / dist) * (dist - 100) * strength; // Spring length 100
+        const fx = (dx / dist) * (dist - 100) * strength;
         const fy = (dy / dist) * (dist - 100) * strength;
-        
         s.vx += fx; s.vy += fy;
         t.vx -= fx; t.vy -= fy;
-    });
+      }
 
-    // Update
-    nodes.forEach(n => {
+      // Integrate & measure max displacement for settled auto-pause
+      let maxDelta = 0;
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        if (n === draggingNode) {
+          n.vx = 0;
+          n.vy = 0;
+          continue;
+        }
         n.vx *= drag;
         n.vy *= drag;
         n.x += n.vx;
         n.y += n.vy;
 
-        // Boundaries
         if (n.x < 10) n.x = 10;
         if (n.x > width - 10) n.x = width - 10;
         if (n.y < 10) n.y = 10;
         if (n.y > height - 10) n.y = height - 10;
-    });
 
-    draw();
-    requestAnimationFrame(tick);
-  }
+        const d = Math.hypot(n.vx, n.vy);
+        if (d > maxDelta) maxDelta = d;
+      }
 
-  function draw() {
-    ctx.clearRect(0, 0, width, height);
-    
-    // Draw Links
-    ctx.strokeStyle = colors.link;
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    links.forEach(l => {
-        const s = nodes.find(n => n.id === l.source);
-        const t = nodes.find(n => n.id === l.target);
-        if (s && t) {
-            ctx.moveTo(s.x, s.y);
-            ctx.lineTo(t.x, t.y);
-        }
-    });
-    ctx.stroke();
+      return maxDelta;
+    }
 
-    // Draw Nodes
-    nodes.forEach(n => {
+    function draw() {
+      ctx.clearRect(0, 0, width, height);
+
+      // Draw Links — O(E) using pre-resolved node references
+      ctx.strokeStyle = colors.link;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let i = 0; i < links.length; i++) {
+        const s = links[i].sourceNode;
+        const t = links[i].targetNode;
+        ctx.moveTo(s.x, s.y);
+        ctx.lineTo(t.x, t.y);
+      }
+      ctx.stroke();
+
+      // Draw Nodes
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
         ctx.fillStyle = n.verified ? colors.verified : colors.concept;
         ctx.beginPath();
-        const r = n.verified ? 4 : 3;
-        ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
+        ctx.arc(n.x, n.y, n.verified ? 4 : 3, 0, Math.PI * 2);
         ctx.fill();
-        
-        // Highlight logic
-        // ctx.fillStyle = 'rgba(255,255,255,0.1)';
-        // ctx.fillText(n.label, n.x + 8, n.y + 3);
-    });
-  }
+      }
+    }
 
-  requestAnimationFrame(tick);
+    function stopLoop() {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    }
+
+    function tick() {
+      rafId = 0;
+      if (paused) return;
+      frameCount++;
+      const maxDelta = stepPhysics();
+      draw();
+      if (frameCount >= 30 && maxDelta < 0.05 && !draggingNode) {
+        paused = true;
+        syncToggleUi();
+        announce('Connection graph layout settled and paused.');
+        return;
+      }
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function startLoop() {
+      if (rafId) return;
+      paused = false;
+      frameCount = 0;
+      syncToggleUi();
+      rafId = requestAnimationFrame(tick);
+    }
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        if (paused) {
+          startLoop();
+          announce('Connection graph animation resumed.');
+        } else {
+          paused = true;
+          stopLoop();
+          syncToggleUi();
+          announce('Connection graph animation paused.');
+        }
+      });
+    }
+
+    // Pointer dragging resumes simulation smoothly
+    canvas.addEventListener('pointerdown', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const px = e.clientX - rect.left;
+      const py = e.clientY - rect.top;
+      let hit = null;
+      let best = 144;
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        const d2 = (n.x - px) ** 2 + (n.y - py) ** 2;
+        if (d2 < best) { best = d2; hit = n; }
+      }
+      if (hit) {
+        draggingNode = hit;
+        canvas.setPointerCapture(e.pointerId);
+        if (!reducedMotion) startLoop();
+      }
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      if (!draggingNode) return;
+      const rect = canvas.getBoundingClientRect();
+      draggingNode.x = Math.min(Math.max(e.clientX - rect.left, 10), width - 10);
+      draggingNode.y = Math.min(Math.max(e.clientY - rect.top, 10), height - 10);
+      if (paused) draw();
+    });
+    const endDrag = () => { draggingNode = null; };
+    canvas.addEventListener('pointerup', endDrag);
+    canvas.addEventListener('pointercancel', endDrag);
+
+    // Initial render: settle synchronously under reduced motion; otherwise animate until settled
+    if (reducedMotion) {
+      for (let i = 0; i < 80; i++) stepPhysics();
+      draw();
+      syncToggleUi();
+    } else {
+      syncToggleUi();
+      rafId = requestAnimationFrame(tick);
+    }
+  }
 </script>
 
 <style>
   .pulse-container {
     max-width: 1400px;
     margin: 0 auto;
-    padding: 1rem;
-    font-family: 'JetBrains Mono', monospace; /* Use mono font for data feel */
+    padding: 1rem 0;
+    font-family: var(--font-mono);
+    min-width: 0;
   }
 
   .pulse-header {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    border-bottom: 2px solid var(--sl-color-gray-5);
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    border-bottom: 2px solid var(--color-border);
     margin-bottom: 2rem;
     padding-bottom: 0.5rem;
   }
@@ -303,29 +439,30 @@ for (let i = 0; i < graphNodes.length; i++) {
   .pulse-header h1 {
     font-size: 1.5rem;
     margin: 0;
-    color: var(--sl-color-gray-3);
+    color: var(--color-text);
+    overflow-wrap: anywhere;
   }
 
   .pulse-header h1 span {
-    color: var(--sl-color-green-400);
-    text-shadow: 0 0 10px rgba(74, 222, 128, 0.4);
+    color: var(--color-success-fg);
+    text-shadow: 0 0 10px rgba(63, 185, 80, 0.35);
   }
 
   .timestamp {
     font-size: 1rem;
-    color: var(--sl-color-accent-high);
+    color: var(--color-accent-fg);
   }
 
   .dashboard-grid {
     display: grid;
-    grid-template-columns: 300px 1fr 350px;
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr) minmax(0, 350px);
     gap: 1.5rem;
-    height: 600px; /* Fixed height for dashboard feel */
+    height: 600px;
   }
 
   @media (max-width: 1024px) {
     .dashboard-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       height: auto;
     }
     .graph-panel {
@@ -334,22 +471,23 @@ for (let i = 0; i < graphNodes.length; i++) {
   }
 
   .panel {
-    background: rgba(13, 17, 23, 0.6);
-    border: 1px solid var(--sl-color-gray-5);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
     border-radius: 8px;
     padding: 1rem;
     overflow: hidden;
     position: relative;
-    backdrop-filter: blur(4px);
+    min-width: 0;
+    max-width: 100%;
   }
 
   .panel h2 {
-    font-size: 0.8rem;
+    font-size: 0.85rem;
     text-transform: uppercase;
-    color: var(--sl-color-gray-4);
-    letter-spacing: 0.1em;
+    color: var(--color-text-muted);
+    letter-spacing: 0.08em;
     margin: 0 0 1rem 0;
-    border-bottom: 1px solid var(--sl-color-gray-6);
+    border-bottom: 1px solid var(--color-border-muted);
     padding-bottom: 0.5rem;
   }
 
@@ -357,7 +495,7 @@ for (let i = 0; i < graphNodes.length; i++) {
   .metric-row {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    gap: 1.25rem;
     margin-bottom: 2rem;
   }
 
@@ -365,25 +503,27 @@ for (let i = 0; i < graphNodes.length; i++) {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
+    gap: 0.5rem;
+    flex-wrap: wrap;
   }
 
   .metric .label {
-    color: var(--sl-color-gray-3);
+    color: var(--color-text-muted);
     font-size: 0.9rem;
   }
 
   .metric .value {
     font-size: 1.5rem;
     font-weight: bold;
-    color: var(--sl-color-white);
+    color: var(--color-text);
   }
 
-  .metric .value.success { color: var(--sl-color-green-400); }
-  .metric .value.accent { color: var(--sl-color-accent-high); }
+  .metric .value.success { color: var(--color-success-fg); }
+  .metric .value.accent { color: var(--color-accent-fg); }
 
   .chart-container h3 {
     font-size: 0.85rem;
-    color: var(--sl-color-gray-3);
+    color: var(--color-text);
     margin-bottom: 0.5rem;
   }
 
@@ -395,44 +535,98 @@ for (let i = 0; i < graphNodes.length; i++) {
     font-size: 0.8rem;
   }
 
-  .bar-label { width: 60px; color: var(--sl-color-gray-4); }
+  .bar-label {
+    width: 72px;
+    flex-shrink: 0;
+    color: var(--color-text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
   .bar-track {
     flex: 1;
-    background: var(--sl-color-gray-6);
-    height: 6px;
-    border-radius: 3px;
+    min-width: 0;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border-muted);
+    height: 8px;
+    border-radius: 4px;
     overflow: hidden;
   }
   .bar-fill {
-    background: var(--sl-color-accent-low);
+    background: var(--color-accent-fg);
     height: 100%;
   }
-  .bar-val { width: 30px; text-align: right; color: var(--sl-color-gray-3); }
+  .bar-val {
+    width: 30px;
+    flex-shrink: 0;
+    text-align: right;
+    color: var(--color-text);
+  }
 
   /* Graph */
   .graph-panel {
-    padding: 0; 
-    border-color: var(--sl-color-gray-5);
+    padding: 0;
+    border-color: var(--color-border-interactive);
+    background: var(--color-bg);
   }
   #connection-graph {
+    display: block;
     width: 100%;
     height: 100%;
-    background: radial-gradient(circle at center, rgba(30,30,35,1) 0%, rgba(13,17,23,1) 70%);
+    background: radial-gradient(circle at center, var(--color-canvas-overlay) 0%, var(--color-bg) 75%);
   }
   .graph-overlay {
     position: absolute;
-    top: 1rem;
-    left: 1rem;
+    top: 0.75rem;
+    left: 0.75rem;
+    right: 0.75rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 0.5rem;
     pointer-events: none;
+    z-index: 2;
   }
-  .graph-overlay h2 { border: none; margin: 0; color: var(--sl-color-white); }
-  .graph-overlay p { margin: 0; font-size: 0.8rem; color: var(--sl-color-gray-4); }
+  .graph-overlay-text h2 {
+    border: none;
+    margin: 0;
+    padding: 0;
+    color: var(--color-text);
+  }
+  .graph-overlay-text p {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+  }
+  .pulse-ctrl-btn {
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 30px;
+    padding: 0.3rem 0.7rem;
+    background: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-border-interactive);
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+  }
+  .pulse-ctrl-btn:hover {
+    border-color: var(--color-accent-fg);
+    color: var(--color-accent-hover);
+    background: var(--color-surface-hover);
+  }
 
   /* Log */
   .terminal-feed {
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 0.85rem;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
     height: calc(100% - 40px);
+    max-height: 520px;
     overflow-y: auto;
     display: flex;
     flex-direction: column;
@@ -441,21 +635,32 @@ for (let i = 0; i < graphNodes.length; i++) {
 
   .log-entry {
     display: flex;
-    gap: 0.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.5rem;
     line-height: 1.4;
+    overflow-wrap: anywhere;
   }
 
-  .log-time { color: var(--sl-color-gray-5); }
-  .log-action { color: var(--sl-color-accent-high); font-weight: bold; }
-  .log-repo { color: var(--sl-color-white); }
-  .log-tag { color: var(--sl-color-green-400); text-decoration: none; }
-  .log-tag:hover { text-decoration: underline; }
+  .log-time { color: var(--color-text-muted); }
+  .log-action { color: var(--color-accent-fg); font-weight: bold; }
+  .log-repo { color: var(--color-text); }
+  .log-tag {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 2px 4px;
+    color: var(--color-success-fg);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+  .log-tag:hover { color: var(--color-text); }
 
-  .log-info { color: var(--sl-color-gray-4); font-style: italic; }
+  .log-info { color: var(--color-text-muted); font-style: italic; }
 
   /* Scrollbar */
   .terminal-feed::-webkit-scrollbar { width: 4px; }
-  .terminal-feed::-webkit-scrollbar-thumb { background: var(--sl-color-gray-5); border-radius: 2px; }
+  .terminal-feed::-webkit-scrollbar-thumb { background: var(--color-border-interactive); border-radius: 2px; }
   
   .graph-panel::after {
     content: "";

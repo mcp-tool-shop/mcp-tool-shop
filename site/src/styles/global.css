@@ -5,12 +5,12 @@
   --color-canvas-overlay: #1c2129;
   --color-border-default: #30363d;
   --color-border-muted: #21262d;
-  --color-border-interactive: #6e7681;
+  --color-border-interactive: #768390;
   
-  /* scale-foreground */
+  /* scale-foreground (all >= 5.2:1 on #1c2129, >= 5.6:1 on #161b22, >= 6.2:1 on #0d1117) */
   --color-fg-default: #e6edf3;
-  --color-fg-muted: #8b949e;
-  --color-fg-subtle: #6e7681;
+  --color-fg-muted: #9aa5b1;
+  --color-fg-subtle: #8b949e;
 
   /* scale-accent (blue) */
   --color-accent-fg: #58a6ff;
@@ -25,13 +25,13 @@
   --color-success-subtle: rgba(46, 160, 67, 0.15);
 
   /* scale-attention (gold) */
-  --color-attention-fg: #d29922;
+  --color-attention-fg: #e3b341;
   --color-attention-emphasis: #9e6a03;
   --color-attention-muted: rgba(187, 128, 9, 0.4);
   --color-attention-subtle: rgba(187, 128, 9, 0.15);
 
   /* scale-danger (red) */
-  --color-danger-fg: #f85149;
+  --color-danger-fg: #ff7b72;
   --color-danger-emphasis: #da3633;
   --color-danger-muted: rgba(248, 81, 73, 0.4);
   --color-danger-subtle: rgba(248, 81, 73, 0.15);
@@ -43,10 +43,12 @@
   --color-border: var(--color-border-default);
   --color-text: var(--color-fg-default);
   --color-text-muted: var(--color-fg-muted);
+  --color-text-subtle: var(--color-fg-subtle);
   --color-accent: var(--color-accent-fg);
   --color-accent-hover: #79c0ff; /* slightly lighter than fg */
-  /* --color-accent-subtle is already defined above, but we'll let the alias stand if needed or remove duplicate */
   --color-success: var(--color-success-fg);
+  --color-warning: var(--color-attention-fg);
+  --color-danger: var(--color-danger-fg);
 
   /* typorgaphy */
   --font-mono: 'SF Mono', 'Cascadia Code', 'Fira Code', 'JetBrains Mono', monospace;
@@ -67,7 +69,8 @@
   display: none !important;
 }
 
-.visually-hidden {
+.visually-hidden,
+.sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -109,6 +112,34 @@ a {
   text-decoration: none;
 }
 
+/* WCAG 2.2 SC 1.4.1 — distinguish inline prose links without relying on color alone */
+p a,
+li a,
+td a,
+dd a,
+blockquote a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+/* Explicit UI components where structure/borders/icons distinguish the link */
+.nav-links a,
+.footer-links a,
+.btn,
+.chip,
+.card-link,
+.site-brand,
+.site-nav .logo,
+.release-chip,
+.related-item,
+.badge-version,
+.spotlight-content h3 a,
+.project-card h3 a,
+.wb-card-heading h3 a {
+  text-decoration: none;
+}
+
 a:hover {
   color: var(--color-accent-hover);
   text-decoration: underline;
@@ -132,6 +163,7 @@ code {
   background: var(--color-surface);
   padding: 0.15em 0.4em;
   border-radius: 3px;
+  overflow-wrap: anywhere;
 }
 
 /* Layout */
@@ -140,6 +172,7 @@ code {
   margin: 0 auto;
   padding: 0 1.5rem;
   width: 100%;
+  min-width: 0;
 }
 
 /* Nav */
@@ -153,6 +186,7 @@ code {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  flex-wrap: wrap;
 }
 
 .site-nav .logo {
@@ -161,6 +195,8 @@ code {
   font-size: 1.125rem;
   color: var(--color-text);
   text-decoration: none;
+  min-height: 24px;
+  padding-block: 4px;
 }
 
 .site-nav .logo:hover {
@@ -172,11 +208,15 @@ code {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.75rem 1.5rem;
+  gap: 0.375rem 0.75rem;
   list-style: none;
 }
 
 .nav-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 4px 6px;
   color: var(--color-text-muted);
   font-size: 0.875rem;
   transition: color 0.15s;
@@ -213,11 +253,16 @@ code {
 
 .footer-links {
   display: flex;
-  gap: 1.25rem;
+  flex-wrap: wrap;
+  gap: 0.375rem 0.875rem;
   list-style: none;
 }
 
 .footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 4px 6px;
   color: var(--color-text-muted);
 }
 
@@ -232,7 +277,7 @@ code {
 
 .footer-meta {
   display: flex;
-  gap: 1.25rem;
+  gap: 0.5rem 1.25rem;
   flex-wrap: wrap;
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -240,6 +285,10 @@ code {
 }
 
 .footer-meta a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding-block: 2px;
   color: var(--color-text-muted);
 }
 
@@ -254,9 +303,13 @@ code {
 }
 
 .footer-powered a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding-block: 2px;
   color: var(--color-text-muted);
   text-decoration: underline;
-  text-decoration-color: var(--color-border);
+  text-decoration-color: var(--color-border-interactive);
   text-underline-offset: 2px;
 }
 
@@ -268,6 +321,7 @@ code {
 main {
   flex: 1;
   padding: 3rem 0;
+  min-width: 0;
 }
 
 /* Hero */
@@ -485,6 +539,8 @@ main {
   display: flex;
   flex-direction: column;
   position: relative; /* For clickable area if we want, or just visual container */
+  min-width: 0;
+  max-width: 100%;
 }
 
 .project-card:hover {
@@ -530,11 +586,17 @@ main {
 .card-meta {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
   padding-top: 1rem;
   border-top: 1px solid var(--color-border);
   font-size: 0.75rem;
   color: var(--color-text-muted);
+}
+
+.card-meta a.meta-item {
+  min-height: 24px;
+  padding-block: 2px;
 }
 
 .meta-item {
@@ -663,10 +725,32 @@ main {
   margin: 0;
 }
 
+@media (max-width: 1024px) {
+  html.has-wb-mobile-bar,
+  html:has(.wb-mobile-bar:not([hidden])) {
+    scroll-padding-bottom: 5.5rem;
+  }
+
+  body:has(.wb-mobile-bar:not([hidden])) main,
+  html.has-wb-mobile-bar body main {
+    padding-bottom: 5.5rem;
+  }
+}
+
 /* Responsive */
 @media (max-width: 640px) {
+  .container {
+    padding: 0 1rem;
+  }
+
+  .hero {
+    padding: 3.5rem 1rem 3rem;
+    margin-bottom: 2.5rem;
+  }
+
   .hero h1 {
     font-size: 1.75rem;
+    overflow-wrap: anywhere;
   }
 
   .hero .tagline {
@@ -677,18 +761,29 @@ main {
     gap: 1.25rem;
   }
 
+  .spotlight-card {
+    grid-template-columns: 1fr;
+    padding: 1.25rem;
+    gap: 1.5rem;
+  }
+
   .site-nav .container {
     flex-direction: column;
     gap: 0.75rem;
   }
 
   .nav-links {
-    gap: 1rem;
+    gap: 0.375rem 0.625rem;
   }
 
   .footer-top {
     flex-direction: column;
     text-align: center;
+  }
+
+  .footer-links {
+    justify-content: center;
+    gap: 0.375rem 0.75rem;
   }
 
   .footer-meta {
@@ -700,8 +795,37 @@ main {
   }
 }
 
-.badge-version { background: var(--color-success); color: var(--color-canvas-default); text-decoration: none; cursor: pointer; }
-.badge-version:hover { opacity: 0.8; }
+@media (max-width: 480px) {
+  .container {
+    padding: 0 0.75rem;
+  }
+
+  .hero {
+    padding: 2.5rem 0.75rem 2.25rem;
+  }
+
+  .project-card {
+    padding: 1rem;
+  }
+
+  .page-content h1,
+  .page-header h1 {
+    font-size: 1.75rem;
+    overflow-wrap: anywhere;
+  }
+}
+
+.badge-version {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0.15em 0.55em;
+  background: var(--color-success);
+  color: var(--color-canvas-default);
+  text-decoration: none;
+  cursor: pointer;
+}
+.badge-version:hover { opacity: 0.85; }
 
 /* Copyable install snippet strip shared across Home & Tools */
 .install-bar {
@@ -713,6 +837,8 @@ main {
   background: var(--color-bg);
   border: 1px solid var(--color-border);
   border-radius: 6px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .install-bar .install-line {
@@ -729,10 +855,15 @@ main {
 }
 
 .install-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
-  padding: 0.2rem 0.5rem;
+  min-height: 24px;
+  min-width: 40px;
+  padding: 0.25rem 0.55rem;
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-border-interactive);
   border-radius: 4px;
   color: var(--color-text-muted);
   font-family: var(--font-sans);

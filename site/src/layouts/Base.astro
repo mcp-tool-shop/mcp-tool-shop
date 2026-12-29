@@ -100,6 +100,7 @@ const syncDate = meta.lastSyncAt
         <slot />
       </div>
     </main>
+    <p class="visually-hidden" id="site-copy-status" role="status" aria-live="polite"></p>
 
     <script is:inline>
       (function() {
@@ -139,9 +140,17 @@ const syncDate = meta.lastSyncAt
                 if (!text) return;
                 const original = btn.dataset.originalLabel || btn.textContent || "Copy";
                 btn.dataset.originalLabel = original;
+                const labelHint = btn.getAttribute("aria-label") || "command";
+                const statusEl = document.getElementById("site-copy-status");
                 const showCopied = () => {
                     btn.textContent = "Copied";
                     btn.setAttribute("data-copied", "true");
+                    if (statusEl) {
+                        statusEl.textContent = "";
+                        requestAnimationFrame(() => {
+                            statusEl.textContent = "Copied " + labelHint.replace(/^Copy\s+/i, "") + " to clipboard.";
+                        });
+                    }
                     clearTimeout(btn._copyTimer);
                     btn._copyTimer = setTimeout(() => {
                         btn.textContent = original;
@@ -211,6 +220,8 @@ const syncDate = meta.lastSyncAt
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
+    min-height: 24px;
+    padding-block: 4px;
   }
 
   .site-nav .logo-mark {

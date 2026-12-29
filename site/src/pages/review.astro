@@ -250,13 +250,16 @@ function isTaglineOk(t: string) { return t && t.length <= 90; }
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
     padding: 1.25rem;
+    min-width: 0;
+    max-width: 100%;
   }
   .review-card--draft {
-    border-left: 3px solid #d29922;
+    border-left: 3px solid var(--color-attention-fg);
   }
   .review-card-header {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 0.75rem;
     margin-bottom: 1rem;
   }
@@ -267,8 +270,8 @@ function isTaglineOk(t: string) { return t && t.length <= 90; }
   .draft-badge {
     font-family: var(--font-mono);
     font-size: 0.6875rem;
-    background: rgba(210, 153, 34, 0.15);
-    color: #d29922;
+    background: var(--color-attention-subtle);
+    color: var(--color-attention-fg);
     padding: 0.15em 0.5em;
     border-radius: 3px;
     font-weight: 600;
@@ -286,21 +289,24 @@ function isTaglineOk(t: string) { return t && t.length <= 90; }
   .field-row {
     display: flex;
     align-items: baseline;
-    gap: 0.75rem;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.75rem;
     font-size: 0.875rem;
     padding: 0.25rem 0.5rem;
     border-radius: 3px;
+    min-width: 0;
   }
   .field-label {
     font-family: var(--font-mono);
     font-size: 0.75rem;
     color: var(--color-text-muted);
-    min-width: 5.5rem;
+    min-width: 4.5rem;
     flex-shrink: 0;
   }
   .field-value {
     flex: 1;
     min-width: 0;
+    overflow-wrap: anywhere;
   }
   .tagline-value {
     font-style: italic;
@@ -312,14 +318,14 @@ function isTaglineOk(t: string) { return t && t.length <= 90; }
     flex-shrink: 0;
   }
 
-  .field-ok { background: rgba(63, 185, 80, 0.06); }
-  .field-warn { background: rgba(210, 153, 34, 0.1); }
-  .field-missing { background: rgba(248, 81, 73, 0.08); }
+  .field-ok { background: var(--color-success-subtle); }
+  .field-warn { background: var(--color-attention-subtle); }
+  .field-missing { background: var(--color-danger-subtle); }
   .field-optional { background: transparent; }
 
-  .field-ok .field-label { color: var(--color-success); }
-  .field-warn .field-label { color: #d29922; }
-  .field-missing .field-label { color: #f85149; }
+  .field-ok .field-label { color: var(--color-success-fg); }
+  .field-warn .field-label { color: var(--color-attention-fg); }
+  .field-missing .field-label { color: var(--color-danger-fg); }
 
   .tag-list {
     display: inline-flex;
@@ -331,6 +337,7 @@ function isTaglineOk(t: string) { return t && t.length <= 90; }
   .completeness {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 0.75rem;
     margin-bottom: 0.75rem;
   }
@@ -363,10 +370,15 @@ function isTaglineOk(t: string) { return t && t.length <= 90; }
   /* Links */
   .review-links {
     display: flex;
-    gap: 1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
     font-size: 0.8125rem;
   }
   .review-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 4px 6px;
     color: var(--color-accent);
   }
 
@@ -379,15 +391,20 @@ function isTaglineOk(t: string) { return t && t.length <= 90; }
   .graduated-row {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
     padding: 0.5rem 0.75rem;
     font-size: 0.875rem;
     border-radius: var(--radius);
+    min-width: 0;
   }
   .graduated-row:hover {
     background: var(--color-surface);
   }
   .grad-name {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
     flex: 1;
     min-width: 0;
     overflow: hidden;
@@ -406,6 +423,9 @@ function isTaglineOk(t: string) { return t && t.length <= 90; }
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
     padding: 1.25rem;
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
   }
   .rule-box p {
     font-size: 0.875rem;
@@ -425,16 +445,16 @@ function isTaglineOk(t: string) { return t && t.length <= 90; }
     white-space: nowrap;
   }
   .badge-stable {
-    background: rgba(63, 185, 80, 0.15);
-    color: #3fb950;
+    background: var(--color-success-subtle);
+    color: var(--color-success-fg);
   }
   .badge-beta {
-    background: rgba(210, 153, 34, 0.15);
-    color: #d29922;
+    background: var(--color-attention-subtle);
+    color: var(--color-attention-fg);
   }
   .badge-experimental {
-    background: rgba(248, 81, 73, 0.15);
-    color: #f85149;
+    background: var(--color-danger-subtle);
+    color: var(--color-danger-fg);
   }
   .badge-kind {
     background: var(--color-accent-subtle);

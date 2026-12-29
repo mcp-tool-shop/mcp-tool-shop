@@ -27,13 +27,13 @@ const showConcept = concept && !installCmd;
   {showInstall && (
     <div class="action-block">
       <div class="action-header">
-        <h3>⚡ Try it now</h3>
+        <h2><span aria-hidden="true">⚡</span> Try it now</h2>
         <span class="action-hint">Run in terminal</span>
       </div>
       <div class="command-box">
         <code tabindex="0" role="region" aria-label={`Install command for ${project.name}`}>{installCmd}</code>
-        <button class="copy-btn" data-clipboard-text={installCmd} aria-label="Copy command">
-          <span class="copy-icon">📋</span>
+        <button type="button" class="copy-btn" data-clipboard-text={installCmd} aria-label={`Copy install command for ${project.name}`}>
+          <span class="copy-icon" aria-hidden="true">📋</span>
         </button>
       </div>
       {isMCPServer && (
@@ -46,7 +46,7 @@ const showConcept = concept && !installCmd;
 
   {showManual && (
     <div class="action-block">
-      <h3>🔌 Connect Server</h3>
+      <h2><span aria-hidden="true">🔌</span> Connect Server</h2>
       <p>This MCP server requires configuration. Check the README for connection details.</p>
       {readmeUrl && (
         <a href={readmeUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
@@ -59,14 +59,14 @@ const showConcept = concept && !installCmd;
   {showConcept && (
     <div class="concept-action">
       <div class="concept-header">
-        <h3>🧪 Concept Prototype</h3>
+        <h2><span aria-hidden="true">🧪</span> Concept Prototype</h2>
         <span class="concept-status">Not packaged yet</span>
       </div>
       <p>
         This tool is in early design. You can explore the source code or contribute to its development.
       </p>
       <div class="checklist">
-        <h4>What exists today:</h4>
+        <h3>What exists today:</h3>
         <ul>
           {proofs.includes('ci') ? <li class="checked">CI Pipeline</li> : <li class="unchecked">CI Pipeline</li>}
           {proofs.some(p => ['npm', 'python', 'cargo', 'dotnet'].includes(p)) ? <li class="checked">Project Structure</li> : <li class="unchecked">Project Structure</li>}
@@ -80,18 +80,33 @@ const showConcept = concept && !installCmd;
       )}
     </div>
   )}
+  <p class="visually-hidden try-copy-status" role="status" aria-live="polite"></p>
 </div>
 
 <script>
-  // Simple copy script
-  document.querySelectorAll('.copy-btn').forEach(btn => {
+  document.querySelectorAll('.try-it-now .copy-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const text = btn.getAttribute('data-clipboard-text');
-      if (text) {
-        navigator.clipboard.writeText(text);
-        const original = btn.innerHTML;
-        btn.innerHTML = '<span class="check-icon">✅</span>';
-        setTimeout(() => btn.innerHTML = original, 2000);
+      const container = btn.closest('.try-it-now');
+      const status = container?.querySelector('.try-copy-status');
+      if (!text) return;
+      const announce = (msg: string) => {
+        if (!status) return;
+        status.textContent = '';
+        requestAnimationFrame(() => {
+          status.textContent = msg;
+        });
+      };
+      const original = btn.innerHTML;
+      const done = () => {
+        btn.innerHTML = '<span class="check-icon" aria-hidden="true">✅</span>';
+        announce('Copied install command to clipboard.');
+        setTimeout(() => { btn.innerHTML = original; }, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, () => announce('Could not copy install command.'));
+      } else {
+        done();
       }
     });
   });
@@ -100,57 +115,67 @@ const showConcept = concept && !installCmd;
 <style>
   .try-it-now {
     margin: 1.5rem 0;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .action-block, .concept-action {
-    background: var(--sl-color-gray-6);
-    border: 1px solid var(--sl-color-gray-5);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-interactive);
     border-radius: 8px;
     padding: 1.25rem;
+    min-width: 0;
+    max-width: 100%;
   }
   
   .action-block {
-    border-left: 4px solid var(--sl-color-accent-high);
+    border-left: 4px solid var(--color-accent-fg);
   }
 
   .concept-action {
-    border-left: 4px solid var(--sl-color-orange-high);
+    border-left: 4px solid var(--color-attention-fg);
   }
 
   .action-header, .concept-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
     margin-bottom: 1rem;
   }
 
-  h3 {
+  h2 {
     margin: 0 !important;
     font-size: 1.1rem;
-    color: var(--sl-color-white);
+    color: var(--color-text);
   }
 
   .action-hint, .concept-status {
     font-size: 0.85rem;
-    color: var(--sl-color-gray-3);
+    color: var(--color-text-muted);
     text-transform: uppercase;
     letter-spacing: 0.05em;
   }
 
   .command-box {
     display: flex;
+    align-items: center;
     gap: 0.5rem;
     margin-bottom: 0.5rem;
-    background: var(--sl-color-black);
+    background: var(--color-bg);
     padding: 0.75rem;
     border-radius: 6px;
-    border: 1px solid var(--sl-color-gray-5);
+    border: 1px solid var(--color-border);
+    min-width: 0;
+    max-width: 100%;
   }
 
   code {
     flex: 1;
-    font-family: monospace;
-    color: var(--sl-color-accent-light);
+    min-width: 0;
+    font-family: var(--font-mono);
+    color: var(--color-accent-hover);
     overflow-x: auto;
     white-space: nowrap;
     background: transparent;
@@ -158,41 +183,52 @@ const showConcept = concept && !installCmd;
   }
 
   code:focus-visible {
-    outline: 2px solid var(--sl-color-accent-high, #58a6ff);
+    outline: 2px solid var(--color-accent-fg);
     outline-offset: 2px;
   }
 
   .copy-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-width: 32px;
+    min-height: 32px;
     background: transparent;
-    border: none;
-    color: var(--sl-color-gray-3);
+    border: 1px solid var(--color-border-interactive);
+    border-radius: 4px;
+    color: var(--color-text-muted);
     cursor: pointer;
     padding: 0 0.5rem;
-    transition: color 0.2s;
+    transition: color 0.2s, background-color 0.2s, border-color 0.2s;
   }
 
   .copy-btn:hover {
-    color: var(--sl-color-white);
+    color: var(--color-text);
+    background: var(--color-surface-hover);
+    border-color: var(--color-accent-fg);
   }
 
   .server-note {
     font-size: 0.9rem;
-    color: var(--sl-color-gray-3);
+    color: var(--color-text-muted);
     margin: 0;
     font-style: italic;
   }
 
   .checklist {
     margin: 1rem 0;
-    background: rgba(0,0,0,0.2);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
     padding: 1rem;
     border-radius: 6px;
   }
 
-  .checklist h4 {
+  .checklist h3 {
     margin-top: 0;
+    margin-bottom: 0.5rem;
     font-size: 0.9rem;
-    color: var(--sl-color-gray-2);
+    color: var(--color-text);
   }
 
   .checklist ul {
@@ -207,40 +243,43 @@ const showConcept = concept && !installCmd;
     gap: 0.5rem;
     font-size: 0.9rem;
     margin-bottom: 0.25rem;
+    color: var(--color-text);
   }
 
   .checked::before {
     content: "✓";
-    color: var(--sl-color-green-400);
+    color: var(--color-success-fg);
     font-weight: bold;
   }
 
   .unchecked::before {
     content: "○";
-    color: var(--sl-color-gray-4);
+    color: var(--color-text-muted);
   }
   
   .unchecked {
-    color: var(--sl-color-gray-4);
+    color: var(--color-text-muted);
   }
 
   .btn {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
     padding: 0.5rem 1rem;
     border-radius: 6px;
     text-decoration: none;
-    font-weight: 500;
+    font-weight: 600;
     font-size: 0.95rem;
   }
 
   .btn-primary {
-    background: var(--sl-color-accent-high);
-    color: var(--sl-color-black);
+    background: var(--color-accent-fg);
+    color: var(--color-bg);
   }
 
   .btn-secondary {
-    background: var(--sl-color-gray-5);
-    color: var(--sl-color-white);
-    border: 1px solid var(--sl-color-gray-4);
+    background: var(--color-surface-hover);
+    color: var(--color-text);
+    border: 1px solid var(--color-border-interactive);
   }
 </style>
