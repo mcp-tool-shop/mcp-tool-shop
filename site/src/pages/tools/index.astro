@@ -29,22 +29,66 @@ const stabilities = ['stable', 'beta', 'experimental'];
 const areas = ((ecosystem as any).areas || []) as { id: string; title: string }[];
 const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/ECOSYSTEM.md';
 
-// Compact single-payload search/sort index (replaces 1,495 duplicated data-* attrs)
-const indexData = catalog.map((p: any) => ({
-  n: String(p.name || '').toLowerCase(),
-  d: String(p.tagline || p.description || '').toLowerCase(),
-  r: String(p.repo || '').toLowerCase(),
-  t: Array.isArray(p.tags) ? p.tags.join(' ').toLowerCase() : '',
-  l: p.language || '',
-  k: p.kind || '',
-  s: p.stability || '',
-  ln: p.deprecated ? 'archived' : (p.lane || (p.registered ? 'shipped' : 'unlaned')),
-  a: p.area || '',
-  e: ecosystemOf(p.install),
-  f: p.featured ? 1 : 0,
-  st: p.stars || 0,
-  u: p.updatedAt || '',
-}));
+// Compact columnar/tuple index for non-DOM fields only; name, description,
+// and repo slug are read directly from the rendered card DOM on the client.
+const intern = (values: string[]) => {
+  const dict: string[] = [];
+  const map = new Map<string, number>();
+  for (const v of values) {
+    if (!map.has(v)) {
+      map.set(v, dict.length);
+      dict.push(v);
+    }
+  }
+  return { dict, map };
+};
+
+const langList = catalog.map((p: any) => p.language || '');
+const kindList = catalog.map((p: any) => p.kind || '');
+const stabList = catalog.map((p: any) => p.stability || '');
+const laneList = catalog.map((p: any) =>
+  p.deprecated ? 'archived' : (p.lane || (p.registered ? 'shipped' : 'unlaned')),
+);
+const areaList = catalog.map((p: any) => p.area || '');
+const ecoList = catalog.map((p: any) => ecosystemOf(p.install) || '');
+
+const L = intern(langList);
+const K = intern(kindList);
+const S = intern(stabList);
+const LN = intern(laneList);
+const A = intern(areaList);
+const E = intern(ecoList);
+
+// Tuple: [langIdx, kindIdx, stabIdx, laneIdx, areaIdx, ecoIdx, featured, stars, updatedMs, tagsStr, optionalRepoFallback?]
+const indexData = {
+  l: L.dict,
+  k: K.dict,
+  s: S.dict,
+  ln: LN.dict,
+  a: A.dict,
+  e: E.dict,
+  rows: catalog.map((p: any, i: number) => {
+    const toolHref = safeHref(`/tools/${p.repo}/`, { allowRelative: true });
+    const tags = Array.isArray(p.tags) ? p.tags.join(' ').toLowerCase() : '';
+    const updatedMs = p.updatedAt ? (Date.parse(p.updatedAt) || 0) : 0;
+    const row: (string | number)[] = [
+      L.map.get(langList[i])!,
+      K.map.get(kindList[i])!,
+      S.map.get(stabList[i])!,
+      LN.map.get(laneList[i])!,
+      A.map.get(areaList[i])!,
+      E.map.get(ecoList[i])!,
+      p.featured ? 1 : 0,
+      p.stars || 0,
+      updatedMs,
+      tags,
+    ];
+    if (!toolHref && p.repo) {
+      row.push(String(p.repo).toLowerCase());
+    }
+    return row;
+  }),
+};
 const indexJson = JSON.stringify(indexData).replace(/</g, '\\u003c');
 ---
 
@@ -485,44 +529,73 @@ const indexJson = JSON.stringify(indexData).replace(/</g, '\\u003c');
 </style>
 
 <script>
-  interface ToolIndexEntry {
-    n: string;
-    d: string;
-    r: string;
-    t: string;
-    l: string;
-    k: string;
-    s: string;
-    ln: string;
-    a: string;
-    e: string;
-    f: number;
-    st: number;
-    u: string;
+  type ToolRow = [number, number, number, number, number, number, number, number, number, string, string?];
+
+  interface CompactToolIndex {
+    l: string[];
+    k: string[];
+    s: string[];
+    ln: string[];
+    a: string[];
+    e: string[];
+    rows: ToolRow[];
   }
 
   interface CachedCard {
     el: HTMLElement;
-    entry: ToolIndexEntry;
+    name: string;
+    lang: string;
+    kind: string;
+    stability: string;
+    lane: string;
+    area: string;
+    eco: string;
+    featured: number;
+    stars: number;
     updatedMs: number;
     searchText: string;
   }
 
   const grid = document.getElementById('project-grid')!;
   const rawIndexEl = document.getElementById('tools-index-data');
-  const rawIndex: ToolIndexEntry[] = rawIndexEl?.textContent ? JSON.parse(rawIndexEl.textContent) : [];
+  const rawIndex: CompactToolIndex = rawIndexEl?.textContent
+    ? JSON.parse(rawIndexEl.textContent)
+    : { l: [], k: [], s: [], ln: [], a: [], e: [], rows: [] };
+
+  const extractRepoFromCard = (el: HTMLElement): string => {
+    const href = el.querySelector('h2 a')?.getAttribute('href') || '';
+    if (href.startsWith('/tools/')) {
+      const slug = href.slice('/tools/'.length).replace(/\/$/, '');
+      try {
+        return decodeURIComponent(slug).toLowerCase();
+      } catch {
+        return slug.toLowerCase();
+      }
+    }
+    return '';
+  };
 
   const cardEls = Array.from(grid.querySelectorAll('.project-card')) as HTMLElement[];
   const items: CachedCard[] = cardEls.map((el) => {
     const idx = Number(el.dataset.idx);
-    const entry = rawIndex[idx] || {
-      n: '', d: '', r: '', t: '', l: '', k: '', s: '', ln: '', a: '', e: '', f: 0, st: 0, u: '',
-    };
+    const row = rawIndex.rows[idx];
+    const name = (el.querySelector('h2')?.textContent || '').trim().toLowerCase();
+    const desc = (el.querySelector(':scope > p')?.textContent || '').trim().toLowerCase();
+    const repo = extractRepoFromCard(el) || (row?.[10] || '');
+    const tags = row?.[9] || '';
     return {
       el,
-      entry,
-      updatedMs: entry.u ? (Date.parse(entry.u) || 0) : 0,
-      searchText: `${entry.n}\n${entry.d}\n${entry.r}\n${entry.t}`,
+      name,
+      lang: row ? (rawIndex.l[row[0]] || '') : '',
+      kind: row ? (rawIndex.k[row[1]] || '') : '',
+      stability: row ? (rawIndex.s[row[2]] || '') : '',
+      lane: row ? (rawIndex.ln[row[3]] || '') : '',
+      area: row ? (rawIndex.a[row[4]] || '') : '',
+      eco: row ? (rawIndex.e[row[5]] || '') : '',
+      featured: row ? row[6] : 0,
+      stars: row ? row[7] : 0,
+      updatedMs: row ? row[8] : 0,
+      searchText: `${name}\n${desc}\n${repo}\n${tags}`,
     };
   });
 
@@ -594,15 +667,14 @@ const indexJson = JSON.stringify(indexData).replace(/</g, '\\u003c');
 
     let visible = 0;
     for (const item of items) {
-      const e = item.entry;
       const show =
         (!hasQuery || item.searchText.includes(q)) &&
-        (!area || e.a === area) &&
-        laneMatches(e.ln, lane, hasQuery) &&
-        (!eco || e.e === eco) &&
-        (!lang || e.l === lang) &&
-        (!kind || e.k === kind) &&
-        (!stability || e.s === stability);
+        (!area || item.area === area) &&
+        laneMatches(item.lane, lane, hasQuery) &&
+        (!eco || item.eco === eco) &&
+        (!lang || item.lang === lang) &&
+        (!kind || item.kind === kind) &&
+        (!stability || item.stability === stability);
       if (item.el.hidden === show) {
         item.el.hidden = !show;
       }
@@ -623,15 +695,15 @@ const indexJson = JSON.stringify(indexData).replace(/</g, '\\u003c');
     const sorted = items.slice().sort((a, b) => {
       switch (mode) {
         case 'featured': {
-          if (a.entry.f !== b.entry.f) return b.entry.f - a.entry.f;
+          if (a.featured !== b.featured) return b.featured - a.featured;
           return b.updatedMs - a.updatedMs;
         }
         case 'updated':
           return b.updatedMs - a.updatedMs;
         case 'stars':
-          return b.entry.st - a.entry.st;
+          return b.stars - a.stars;
         case 'name':
-          return nameCollator.compare(a.entry.n, b.entry.n);
+          return nameCollator.compare(a.name, b.name);
         default:
           return 0;
       }

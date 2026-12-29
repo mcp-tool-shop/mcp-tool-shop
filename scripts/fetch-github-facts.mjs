@@ -144,8 +144,22 @@ export async function collectToolFacts(
     fetchedAt: new Date(now).toISOString(),
   };
 
-  // 1. Repo metadata
-  const repo = await ghApiSafe(`repos/${org}/${slug}`, "repo", apiOpts);
+  // Dispatch all independent REST endpoint requests concurrently.
+  const [repo, prs, health, releases, traffic] = await Promise.all([
+    // 1. Repo metadata
+    ghApiSafe(`repos/${org}/${slug}`, "repo", apiOpts),
+    // 2. Open PRs count via Link header on per_page=1 (avoids separate search/issues call)
+    ghApiSafe(`repos/${org}/${slug}/pulls?state=open&per_page=1`, "pulls", apiOpts),
+    // 3. Community health
+    ghApiSafe(`repos/${org}/${slug}/community/profile`, "community", apiOpts),
+    // 4. Recent releases (last 90 days + derives latestRelease without a second call)
+    ghApiSafe(`repos/${org}/${slug}/releases?per_page=20`, "releases", apiOpts),
+    // 5. Traffic (requires push access — skip when unauthenticated to avoid expected 403s)
+    token
+      ? ghApiSafe(`repos/${org}/${slug}/traffic/views`, "traffic", apiOpts)
+      : Promise.resolve(null),
+  ]);
+
   if (repo.data) {
     facts.stars = repo.data.stargazers_count;
     facts.forks = repo.data.forks_count;
@@ -159,8 +173,6 @@ export async function collectToolFacts(
     errors.push(repo.error);
   }
 
-  // 2. Open PRs count via Link header on per_page=1 (avoids separate search/issues call)
-  const prs = await ghApiSafe(`repos/${org}/${slug}/pulls?state=open&per_page=1`, "pulls", apiOpts);
   if (prs.data !== null) {
     const lastPage = parseLastPageFromLink(prs.link);
     facts.openPRs = lastPage !== null ? lastPage : prs.data.length;
@@ -168,8 +180,6 @@ export async function collectToolFacts(
     errors.push(prs.error);
   }
 
-  // 3. Community health
-  const health = await ghApiSafe(`repos/${org}/${slug}/community/profile`, "community", apiOpts);
   if (health.data) {
     facts.communityHealth = {
       score: health.data.health_percentage,
@@ -185,8 +195,6 @@ export async function collectToolFacts(
     errors.push(health.error);
   }
 
-  // 4. Recent releases (last 90 days + derives latestRelease without a second call)
-  const releases = await ghApiSafe(`repos/${org}/${slug}/releases?per_page=20`, "releases", apiOpts);
   if (releases.data) {
     const cutoff = new Date(now - 90 * 24 * 60 * 60 * 1000).toISOString();
     const recent = releases.data.filter((r) => r.published_at >= cutoff);
@@ -213,9 +221,7 @@ export async function collectToolFacts(
     errors.push(releases.error);
   }
 
-  // 5. Traffic (requires push access — skip when unauthenticated to avoid expected 403s)
-  if (token) {
-    const traffic = await ghApiSafe(`repos/${org}/${slug}/traffic/views`, "traffic", apiOpts);
+  if (traffic) {
     if (traffic.data) {
       facts.traffic = {
         views14d: traffic.data.count,

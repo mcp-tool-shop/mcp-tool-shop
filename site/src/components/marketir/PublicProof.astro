@@ -110,25 +110,25 @@ const fetchedDate = snapshot?.fetchedAt
   </div>
 </section>
 
-<style>
+<style is:global>
   .public-proof {
     margin: 2.5rem 0 2rem;
     padding-top: 1.5rem;
     border-top: 1px solid var(--color-border);
   }
 
-  .proof-heading {
+  .public-proof .proof-heading {
     font-size: 0.9375rem;
     font-weight: 600;
     margin-bottom: 0.75rem;
     color: var(--color-text);
   }
 
-  .proof-group {
+  .public-proof .proof-group {
     margin-bottom: 1.5rem;
   }
 
-  .claim-list {
+  .public-proof .claim-list {
     list-style: none;
     padding: 0;
     display: flex;
@@ -136,13 +136,13 @@ const fetchedDate = snapshot?.fetchedAt
     gap: 0.75rem;
   }
 
-  .claim-item {
+  .public-proof .claim-item {
     display: flex;
     gap: 0.625rem;
     align-items: flex-start;
   }
 
-  .claim-status {
+  .public-proof .claim-status {
     flex-shrink: 0;
     width: 1.25rem;
     text-align: center;
@@ -150,34 +150,34 @@ const fetchedDate = snapshot?.fetchedAt
     line-height: 1.5;
   }
 
-  .status-proven {
+  .public-proof .status-proven {
     color: var(--color-success);
     font-weight: 700;
   }
 
-  .status-aspirational {
+  .public-proof .status-aspirational {
     color: var(--color-text-muted);
   }
 
-  .claim-body {
+  .public-proof .claim-body {
     flex: 1;
     min-width: 0;
   }
 
-  .claim-statement {
+  .public-proof .claim-statement {
     font-size: 0.8125rem;
     color: var(--color-text);
     line-height: 1.5;
   }
 
-  .claim-notes {
+  .public-proof .claim-notes {
     font-size: 0.75rem;
     color: var(--color-text-muted);
     margin-top: 0.25rem;
     font-style: italic;
   }
 
-  .evidence-strip {
+  .public-proof .evidence-strip {
     display: flex;
     gap: 0.5rem;
     margin-top: 0.375rem;
@@ -185,7 +185,7 @@ const fetchedDate = snapshot?.fetchedAt
     align-items: center;
   }
 
-  .evidence-link {
+  .public-proof .evidence-link {
     display: inline-flex;
     align-items: center;
     min-height: 24px;
@@ -199,12 +199,12 @@ const fetchedDate = snapshot?.fetchedAt
     transition: background 0.15s;
   }
 
-  .evidence-link:hover {
+  .public-proof .evidence-link:hover {
     background: rgba(88, 166, 255, 0.2);
     text-decoration: none;
   }
 
-  .evidence-image {
+  .public-proof .evidence-image {
     padding: 0;
     overflow: hidden;
     border: 1px solid var(--color-border);
@@ -212,20 +212,20 @@ const fetchedDate = snapshot?.fetchedAt
     display: inline-block;
   }
 
-  .evidence-image img {
+  .public-proof .evidence-image img {
     display: block;
     width: 120px;
     height: 60px;
     object-fit: cover;
   }
 
-  .evidence-missing {
+  .public-proof .evidence-missing {
     color: var(--color-text-muted);
     background: rgba(139, 148, 158, 0.08);
   }
 
   /* Aspirational: collapsed by default */
-  .aspirational-group summary {
+  .public-proof .aspirational-group summary {
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -234,22 +234,22 @@ const fetchedDate = snapshot?.fetchedAt
     user-select: none;
   }
 
-  .aspirational-group summary::-webkit-details-marker {
+  .public-proof .aspirational-group summary::-webkit-details-marker {
     display: none;
   }
 
-  .aspirational-group summary::before {
+  .public-proof .aspirational-group summary::before {
     content: "\25B6";
     font-size: 0.5rem;
     color: var(--color-text-muted);
     transition: transform 0.15s;
   }
 
-  .aspirational-group[open] summary::before {
+  .public-proof .aspirational-group[open] summary::before {
     transform: rotate(90deg);
   }
 
-  .aspirational-group summary h2 {
+  .public-proof .aspirational-group summary h2 {
     display: inline;
     font-size: 0.9375rem;
     font-weight: 600;
@@ -257,7 +257,7 @@ const fetchedDate = snapshot?.fetchedAt
     margin: 0;
   }
 
-  .aspiration-count {
+  .public-proof .aspiration-count {
     font-family: var(--font-mono);
     font-size: 0.625rem;
     color: var(--color-text-muted);
@@ -266,17 +266,17 @@ const fetchedDate = snapshot?.fetchedAt
     border-radius: 3px;
   }
 
-  .aspirational-group .claim-list {
+  .public-proof .aspirational-group .claim-list {
     margin-top: 0.75rem;
   }
 
   /* Anti-claims */
-  .anticlaim-list {
+  .public-proof .anticlaim-list {
     list-style: none;
     padding: 0;
   }
 
-  .anticlaim-list li {
+  .public-proof .anticlaim-list li {
     font-size: 0.8125rem;
     color: var(--color-text-muted);
     padding-left: 1.25rem;
@@ -284,7 +284,7 @@ const fetchedDate = snapshot?.fetchedAt
     position: relative;
   }
 
-  .anticlaim-list li::before {
+  .public-proof .anticlaim-list li::before {
     content: "\2212";
     position: absolute;
     left: 0;
@@ -293,7 +293,7 @@ const fetchedDate = snapshot?.fetchedAt
   }
 
   /* Source footer */
-  .proof-source {
+  .public-proof .proof-source {
     font-family: var(--font-mono);
     font-size: 0.625rem;
     color: var(--color-text-muted);

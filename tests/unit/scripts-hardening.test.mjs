@@ -432,6 +432,68 @@ describe("fetch-github-facts API reduction and concurrency", () => {
     assert.deepEqual(facts.traffic, { views14d: 42, uniques14d: 12 });
     assert.equal(facts.openPRs, 0);
   });
+
+  it("dispatches independent endpoints concurrently (~1x latency unauthenticated and authenticated)", async () => {
+    const makeSlowFetch = (state) => async (url) => {
+      state.active++;
+      state.maxActive = Math.max(state.maxActive, state.active);
+      await new Promise((r) => setTimeout(r, 50));
+      state.active--;
+      if (url.endsWith("/repos/org/alpha")) {
+        return new Response(
+          JSON.stringify({ stargazers_count: 5, forks_count: 1, subscribers_count: 2, open_issues_count: 3, pushed_at: "2026-12-01T00:00:00Z", default_branch: "main", license: { spdx_id: "MIT" }, archived: false }),
+          { status: 200 }
+        );
+      }
+      if (url.includes("/pulls?")) {
+        return new Response(JSON.stringify([]), { status: 200 });
+      }
+      if (url.endsWith("/community/profile")) {
+        return new Response(JSON.stringify({ health_percentage: 90, files: {} }), { status: 200 });
+      }
+      if (url.includes("/releases?per_page=20")) {
+        return new Response(
+          JSON.stringify([
+            { tag_name: "v1.0.0", name: "v1.0.0", prerelease: false, draft: false, published_at: "2026-12-01T00:00:00Z", html_url: "https://example.com/v1" },
+          ]),
+          { status: 200 }
+        );
+      }
+      if (url.endsWith("/traffic/views")) {
+        return new Response(JSON.stringify({ count: 99, uniques: 21 }), { status: 200 });
+      }
+      throw new Error(`Unexpected endpoint: ${url}`);
+    };
+
+    const unauthState = { active: 0, maxActive: 0 };
+    const t0 = performance.now();
+    const unauthFacts = await collectToolFacts("alpha", {
+      org: "org",
+      token: "",
+      fetchImpl: makeSlowFetch(unauthState),
+      now: Date.parse("2026-12-29T00:00:00Z"),
+    });
+    const unauthElapsed = performance.now() - t0;
+    assert.equal(unauthState.maxActive, 4, `expected 4 concurrent unauth calls, got ${unauthState.maxActive}`);
+    assert.ok(unauthElapsed < 150, `expected concurrent unauth < 150ms (serial ~200ms+), got ${unauthElapsed.toFixed(1)}ms`);
+    assert.equal(unauthFacts.errors.length, 0);
+    assert.equal(unauthFacts.stars, 5);
+    assert.equal(unauthFacts.traffic, null);
+
+    const authState = { active: 0, maxActive: 0 };
+    const t1 = performance.now();
+    const authFacts = await collectToolFacts("alpha", {
+      org: "org",
+      token: "test-token",
+      fetchImpl: makeSlowFetch(authState),
+      now: Date.parse("2026-12-29T00:00:00Z"),
+    });
+    const authElapsed = performance.now() - t1;
+    assert.equal(authState.maxActive, 5, `expected 5 concurrent auth calls, got ${authState.maxActive}`);
+    assert.ok(authElapsed < 150, `expected concurrent auth < 150ms (serial ~250ms+), got ${authElapsed.toFixed(1)}ms`);
+    assert.equal(authFacts.errors.length, 0);
+    assert.deepEqual(authFacts.traffic, { views14d: 99, uniques14d: 21 });
+  });
 });
 
 describe("site-quality workflow deduplication", () => {
