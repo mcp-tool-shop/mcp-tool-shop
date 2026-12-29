@@ -238,9 +238,13 @@ describe('SC 1.4.13: GlossaryTerm hoverable, dismissible, unique IDs', () => {
 describe('SC 1.1.1, 2.2.2, 4.1.3 & Perf: pulse.astro force graph', () => {
   it('uses Map / pre-resolved node refs, zero nodes.find in script, Pause/Play, reduced motion, auto-pause, and canvas role=img', () => {
     const src = readSrc('pages/pulse.astro');
-    const scriptMatch = src.match(/<script[^>]*>([\s\S]*?)<\/script>/);
-    assert.ok(scriptMatch, 'expected inline script in pulse.astro');
-    const script = scriptMatch[1];
+    const lower = src.toLowerCase();
+    const openIdx = lower.indexOf('<script');
+    assert.ok(openIdx !== -1, 'expected inline script in pulse.astro');
+    const contentStart = src.indexOf('>', openIdx) + 1;
+    const closeIdx = lower.indexOf('</script', contentStart);
+    assert.ok(closeIdx > contentStart, 'expected closing script tag in pulse.astro');
+    const script = src.slice(contentStart, closeIdx);
 
     assert.doesNotMatch(script, /nodes\.find\s*\(/, 'found O(V) nodes.find() inside pulse.astro animation script');
     assert.match(script, /new Map\s*\(/);
