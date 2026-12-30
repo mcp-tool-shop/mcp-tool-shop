@@ -1,11 +1,32 @@
 {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "picks": [
     {
       "slug": "websketch-ir",
       "reason": "Grammar-based intermediate representation that compiles messy DOM into a small, fixed vocabulary of semantic UI primitives — built for LLMs. Zero runtime deps.",
       "signals": [
         "popular"
+      ]
+    },
+    {
+      "slug": "comfy-headless",
+      "reason": "Run ComfyUI workflows without the UI — headless execution for automation",
+      "signals": [
+        "featured"
+      ]
+    },
+    {
+      "slug": "accessibility-suite",
+      "reason": "Unified monorepo for accessibility testing, evidence generation, and WCAG compliance tooling",
+      "signals": [
+        "popular"
+      ]
+    },
+    {
+      "slug": "backpropagate",
+      "reason": "Structured feedback loops for improving AI behavior through iteration",
+      "signals": [
+        "featured"
       ]
     },
     {
@@ -18,27 +39,6 @@
     {
       "slug": "storyboard-os",
       "reason": "Visual story-structure authoring platform across four verticals (RPG, marketing, cinematic, screenplay) with an air-gapped CLI sidecar and stdio MCP v2 server",
-      "signals": [
-        "popular"
-      ]
-    },
-    {
-      "slug": "mcp-stress-test",
-      "reason": "Load and stress testing utilities for MCP servers and tool ecosystems",
-      "signals": [
-        "popular"
-      ]
-    },
-    {
-      "slug": "tool-compass",
-      "reason": "Discovery, classification, and ranking utilities for MCP-compatible tools",
-      "signals": [
-        "featured"
-      ]
-    },
-    {
-      "slug": "codecomfy-vscode",
-      "reason": "VS Code extension for code analysis and coverage display",
       "signals": [
         "popular"
       ]

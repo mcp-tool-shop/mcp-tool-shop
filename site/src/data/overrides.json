@@ -992,8 +992,20 @@
     "needsHumanReview": true
   },
   "record-index": {
+    "tags": [
+      "decision-records",
+      "fts5",
+      "governance",
+      "indexing",
+      "knowledge-base",
+      "provenance"
+    ],
+    "category": "infrastructure",
+    "stability": "beta",
     "kind": "cli",
     "install": "pip install record-index",
+    "tagline": "The record index, extracted: a governed SQLite+FTS5 map over a markdown decision...",
+    "needsHumanReview": true,
     "lane": "shipped"
   },
   "registry-stats": {
