@@ -1,13 +1,13 @@
 {
   "meta": {
-    "generatedAt": "2026-12-30T20:02:57.080Z",
-    "runId": "33490750-0492-4aa5-afe6-6ec9f0055620",
+    "generatedAt": "2026-12-31T20:24:32.808Z",
+    "runId": "167b4818-a281-4fd8-b677-3cdb1b21a16e",
     "version": "2.0",
     "checkedCount": 14,
     "strategy": {
       "recentDays": 7,
       "sampleSize": 10,
-      "seed": "2026-12-30"
+      "seed": "2026-12-31"
     }
   },
   "results": [
@@ -26,8 +26,8 @@
         "hasScreenshot": true
       },
       "checkStatus": "ok",
-      "checkedAt": "2026-12-30T20:02:57.080Z",
-      "lastCheckedAt": "2026-12-30T20:02:57.080Z"
+      "checkedAt": "2026-12-31T20:24:32.808Z",
+      "lastCheckedAt": "2026-12-31T20:24:32.808Z"
     },
     {
       "repo": "codecomfy-vscode",
@@ -44,8 +44,8 @@
         "hasScreenshot": true
       },
       "checkStatus": "ok",
-      "checkedAt": "2026-12-30T20:02:57.080Z",
-      "lastCheckedAt": "2026-12-30T20:02:57.080Z"
+      "checkedAt": "2026-12-31T20:24:32.808Z",
+      "lastCheckedAt": "2026-12-31T20:24:32.808Z"
     },
     {
       "repo": "mcp-stress-test",
@@ -62,8 +62,8 @@
         "hasScreenshot": true
       },
       "checkStatus": "ok",
-      "checkedAt": "2026-12-30T20:02:57.080Z",
-      "lastCheckedAt": "2026-12-30T20:02:57.080Z"
+      "checkedAt": "2026-12-31T20:24:32.808Z",
+      "lastCheckedAt": "2026-12-31T20:24:32.808Z"
     },
     {
       "repo": "sensor-dramaturg",
@@ -80,8 +80,8 @@
         "hasScreenshot": true
       },
       "checkStatus": "ok",
-      "checkedAt": "2026-12-30T20:02:57.080Z",
-      "lastCheckedAt": "2026-12-30T20:02:57.080Z"
+      "checkedAt": "2026-12-31T20:24:32.808Z",
+      "lastCheckedAt": "2026-12-31T20:24:32.808Z"
     },
     {
       "repo": "site-theme",
@@ -98,8 +98,8 @@
         "hasScreenshot": true
       },
       "checkStatus": "ok",
-      "checkedAt": "2026-12-30T20:02:57.080Z",
-      "lastCheckedAt": "2026-12-30T20:02:57.080Z"
+      "checkedAt": "2026-12-31T20:24:32.808Z",
+      "lastCheckedAt": "2026-12-31T20:24:32.808Z"
     },
     {
       "repo": "vocal-synth-engine",
@@ -116,8 +116,8 @@
         "hasScreenshot": true
       },
       "checkStatus": "ok",
-      "checkedAt": "2026-12-30T20:02:57.080Z",
-      "lastCheckedAt": "2026-12-30T20:02:57.080Z"
+      "checkedAt": "2026-12-31T20:24:32.808Z",
+      "lastCheckedAt": "2026-12-31T20:24:32.808Z"
     },
     {
       "repo": "accessibility-suite",
@@ -134,8 +134,8 @@
         "hasScreenshot": true
       },
       "checkStatus": "ok",
-      "checkedAt": "2026-12-30T20:02:57.080Z",
-      "lastCheckedAt": "2026-12-30T20:02:57.080Z"
+      "checkedAt": "2026-12-31T20:24:32.808Z",
+      "lastCheckedAt": "2026-12-31T20:24:32.808Z"
     },
     {
       "repo": "ai-jam-sessions",
@@ -152,8 +152,8 @@
         "hasScreenshot": true
       },
       "checkStatus": "ok",
-      "checkedAt": "2026-12-30T20:02:57.080Z",
-      "lastCheckedAt": "2026-12-30T20:02:57.080Z"
+      "checkedAt": "2026-12-31T20:24:32.808Z",
+      "lastCheckedAt": "2026-12-31T20:24:32.808Z"
     },
     {
       "repo": "backpropagate",
@@ -170,8 +170,8 @@
         "hasScreenshot": true
       },
       "checkStatus": "ok",
-      "checkedAt": "2026-12-30T20:02:57.080Z",
-      "lastCheckedAt": "2026-12-30T20:02:57.080Z"
+      "checkedAt": "2026-12-31T20:24:32.808Z",
+      "lastCheckedAt": "2026-12-31T20:24:32.808Z"
     },
     {
       "repo": "comfy-headless",
@@ -188,8 +188,8 @@
         "hasScreenshot": true
       },
       "checkStatus": "ok",
-      "checkedAt": "2026-12-30T20:02:57.080Z",
-      "lastCheckedAt": "2026-12-30T20:02:57.080Z"
+      "checkedAt": "2026-12-31T20:24:32.808Z",
+      "lastCheckedAt": "2026-12-31T20:24:32.808Z"
     },
     {
       "repo": "storyboard-os",
@@ -206,8 +206,8 @@
         "hasScreenshot": true
       },
       "checkStatus": "ok",
-      "checkedAt": "2026-12-30T20:02:57.080Z",
-      "lastCheckedAt": "2026-12-30T20:02:57.080Z"
+      "checkedAt": "2026-12-31T20:24:32.808Z",
+      "lastCheckedAt": "2026-12-31T20:24:32.808Z"
     },
     {
       "repo": "synthesis",
@@ -224,8 +224,8 @@
         "hasScreenshot": true
       },
       "checkStatus": "ok",
-      "checkedAt": "2026-12-30T20:02:57.080Z",
-      "lastCheckedAt": "2026-12-30T20:02:57.080Z"
+      "checkedAt": "2026-12-31T20:24:32.808Z",
+      "lastCheckedAt": "2026-12-31T20:24:32.808Z"
     },
     {
       "repo": "tool-compass",
@@ -242,8 +242,8 @@
         "hasScreenshot": true
       },
       "checkStatus": "ok",
-      "checkedAt": "2026-12-30T20:02:57.080Z",
-      "lastCheckedAt": "2026-12-30T20:02:57.080Z"
+      "checkedAt": "2026-12-31T20:24:32.808Z",
+      "lastCheckedAt": "2026-12-31T20:24:32.808Z"
     },
     {
       "repo": "xrpl-camp",
@@ -260,8 +260,8 @@
         "hasScreenshot": true
       },
       "checkStatus": "ok",
-      "checkedAt": "2026-12-30T20:02:57.080Z",
-      "lastCheckedAt": "2026-12-30T20:02:57.080Z"
+      "checkedAt": "2026-12-31T20:24:32.808Z",
+      "lastCheckedAt": "2026-12-31T20:24:32.808Z"
     }
   ]
 }

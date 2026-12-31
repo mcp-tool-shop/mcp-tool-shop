@@ -1,5 +1,35 @@
 [
   {
+    "repo": "facet",
+    "toolName": "Facet",
+    "tag": "v0.14.1",
+    "name": "facet v0.14.1",
+    "body": [
+      "Watch the fixed-camera crossing and read the asset handoff. A character reconstructed with Facet walks and accelerates into a sprint in a 192 px GLB bake.",
+      "The guide separates reconstruction, fitting, hand replacement, rigging and motion. It includes a geometry and UV preflight and explains how to check the model at gameplay scale.",
+      "This patch updates the showcase, handbook and package versions. The measurement tools, model weights and reconstruction behavior are unchanged."
+    ],
+    "publishedAt": "2026-12-31T06:14:19Z",
+    "url": "https://github.com/mcp-tool-shop-org/facet/releases/tag/v0.14.1",
+    "prerelease": false
+  },
+  {
+    "repo": "armature",
+    "toolName": "Armature",
+    "tag": "v0.13.0",
+    "name": "v0.13.0",
+    "body": [
+      "The new fixed-camera study shows a walk blending into a sprint. The actor moves across a stationary causeway. Each of the 250 sprite poses comes from the animated GLB at 192 px.",
+      "Use armature mocap-gate prepare to record the actor, animation, control images, prompt, seed and graph for an offline take.",
+      "Use armature mocap-gate compare to identify which inputs changed before committing to a render.",
+      "Check prop contact against an independent target, including the intervals between sampled keys. The contact check measures attachment accuracy. A human reviewer still needs to judge the grip and acting.",
+      "Prepare a pair of takes · Inspect the crossing"
+    ],
+    "publishedAt": "2026-12-31T05:36:19Z",
+    "url": "https://github.com/mcp-tool-shop-org/armature/releases/tag/v0.13.0",
+    "prerelease": false
+  },
+  {
     "repo": "db-cluster",
     "toolName": "DB Cluster",
     "tag": "v3.1.2",
@@ -489,26 +519,6 @@
     "body": [],
     "publishedAt": "2026-12-29T19:54:58Z",
     "url": "https://github.com/mcp-tool-shop-org/repo-knowledge/releases/tag/v2.3.0",
-    "prerelease": false
-  },
-  {
-    "repo": "research-os",
-    "toolName": "Research OS",
-    "tag": "v0.16.0",
-    "name": "v0.16.0",
-    "body": [],
-    "publishedAt": "2026-12-29T19:53:33Z",
-    "url": "https://github.com/mcp-tool-shop-org/research-os/releases/tag/v0.16.0",
-    "prerelease": false
-  },
-  {
-    "repo": "record-index",
-    "toolName": "Record Index",
-    "tag": "v0.1.2",
-    "name": "record-index v0.1.2",
-    "body": [],
-    "publishedAt": "2026-12-29T19:52:54Z",
-    "url": "https://github.com/mcp-tool-shop-org/record-index/releases/tag/v0.1.2",
     "prerelease": false
   }
 ]

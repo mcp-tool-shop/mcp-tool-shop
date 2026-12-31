@@ -243,8 +243,20 @@
     "surfaceEligible": true
   },
   "bytefit": {
+    "tags": [
+      "cli",
+      "gguf",
+      "hardware-aware",
+      "llama-cpp",
+      "llm-inference",
+      "local-llm"
+    ],
+    "category": "ml",
+    "stability": "stable",
     "kind": "cli",
     "install": "npx @mcptoolshop/bytefit",
+    "tagline": "Hardware-aware local-LLM loadout planner: chooses model class, quant, KV-cache,...",
+    "needsHumanReview": true,
     "lane": "shipped"
   },
   "chips": {
