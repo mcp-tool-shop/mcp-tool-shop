@@ -1,7 +1,7 @@
 {
   "repoCount": 115,
   "registeredCount": 14,
-  "totalStars": 66,
+  "totalStars": 67,
   "languages": [
     "Python",
     "TypeScript",
@@ -10,10 +10,11 @@
     "HTML",
     "C#",
     "GDScript",
+    "Shell",
     "PowerShell"
   ],
   "recentReleases": 50,
-  "updatedAt": "2026-12-30T20:02:56.719Z",
+  "updatedAt": "2027-01-01T20:40:37.318Z",
   "registryHealth": {
     "registryToolCount": 14,
     "registeredInProjects": 14,
