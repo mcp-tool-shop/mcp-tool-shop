@@ -216,12 +216,13 @@ import Base from '../../layouts/Base.astro';
     border-color: #196c2e;
   }
   .btn-danger {
-    color: #f85149;
+    color: var(--color-danger-fg, #ff7b72);
     border-color: #f85149;
   }
   .btn-danger:hover {
-    background: #f8514922;
+    background: var(--color-danger-subtle, rgba(248, 81, 73, 0.15));
     border-color: #f85149;
+    color: var(--color-danger-fg, #ff7b72);
   }
 
   /* Sections */
