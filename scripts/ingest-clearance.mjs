@@ -35,8 +35,18 @@ const UNSAFE_SCHEME_RE = /^(?:javascript|vbscript|data):/i;
 
 function decodeHtmlEntities(str) {
   return String(str)
-    .replace(/&#x([0-9a-f]+);?/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16) || 0))
-    .replace(/&#([0-9]+);?/g, (_, dec) => String.fromCodePoint(parseInt(dec, 10) || 0))
+    .replace(/&#x([0-9a-f]+);?/gi, (_, hex) => {
+      const code = parseInt(hex, 16);
+      return Number.isFinite(code) && code >= 0 && code <= 0x10ffff
+        ? String.fromCodePoint(code)
+        : "";
+    })
+    .replace(/&#([0-9]+);?/g, (_, dec) => {
+      const code = parseInt(dec, 10);
+      return Number.isFinite(code) && code >= 0 && code <= 0x10ffff
+        ? String.fromCodePoint(code)
+        : "";
+    })
     .replace(/&colon;/gi, ":")
     .replace(/&tab;/gi, "\t")
     .replace(/&newline;/gi, "\n");
@@ -49,7 +59,19 @@ function isUnsafeAttrUrl(rawValue) {
 
 const BLOCK_TAGS = new Set(["script", "iframe", "object", "applet", "form"]);
 const VOID_TAGS = new Set(["embed", "base"]);
+const RAW_TEXT_TAGS = new Set([
+  "title",
+  "textarea",
+  "style",
+  "xmp",
+  "noembed",
+  "noframes",
+  "noscript",
+  "script",
+  "iframe",
+]);
 const URL_ATTRS = new Set(["href", "src", "xlink:href", "formaction", "action"]);
+const MAX_SANITIZE_PASSES = 1000;
 
 function isTagNameStart(code) {
   return (code >= 65 && code <= 90) || (code >= 97 && code <= 122);
@@ -265,6 +287,182 @@ function stripUnsafeHtmlOnce(html) {
 }
 
 /**
+ * Find the end offset of a matching closing tag (`</tagName ...>`) for an
+ * HTML RCDATA / RAWTEXT element, or `html.length` if unclosed.
+ *
+ * @param {string} html
+ * @param {number} start
+ * @param {string} tagLower
+ * @returns {number}
+ */
+function skipRawTextElement(html, start, tagLower) {
+  const len = html.length;
+  const tagLen = tagLower.length;
+  let pos = start;
+  while (pos < len) {
+    const idx = html.indexOf("</", pos);
+    if (idx === -1) return len;
+    const candidate = html.slice(idx + 2, idx + 2 + tagLen).toLowerCase();
+    if (candidate === tagLower) {
+      const after = idx + 2 + tagLen;
+      const boundary = after < len ? html.charCodeAt(after) : 62;
+      if (isSpace(boundary) || boundary === 62 || boundary === 47) {
+        const closeGt = html.indexOf(">", after);
+        return closeGt === -1 ? len : closeGt + 1;
+      }
+    }
+    pos = idx + 2;
+  }
+  return len;
+}
+
+/**
+ * Inject the strict CSP meta tag at a real HTML `<head>` boundary outside
+ * comments, quoted attributes, RCDATA/RAWTEXT elements (such as `<title>`,
+ * `<textarea>`, `<style>`), and `<body>`.
+ *
+ * @param {string} html
+ * @returns {string}
+ */
+function injectCspMeta(html) {
+  const len = html.length;
+  let i = 0;
+  let firstDoctypeEnd = -1;
+  let firstHtmlEnd = -1;
+  let realHeadEnd = -1;
+  let canAcceptHead = true;
+
+  while (i < len) {
+    if (html.charCodeAt(i) !== 60) { // '<'
+      const nextLt = html.indexOf("<", i);
+      const end = nextLt === -1 ? len : nextLt;
+      if (html.slice(i, end).trim().length > 0) {
+        // Non-whitespace text before <head> implicitly opens <body> in HTML5.
+        canAcceptHead = false;
+      }
+      i = end;
+      continue;
+    }
+
+    if (html.startsWith("<!--", i)) {
+      const end = html.indexOf("-->", i + 4);
+      i = end === -1 ? len : end + 3;
+      continue;
+    }
+
+    const second = html.charCodeAt(i + 1);
+    if (second === 33 || second === 63) { // '!' or '?'
+      const end = html.indexOf(">", i + 2);
+      const tokenEnd = end === -1 ? len : end + 1;
+      if (firstDoctypeEnd === -1 && /^<!doctype\b/i.test(html.slice(i, tokenEnd))) {
+        firstDoctypeEnd = tokenEnd;
+      }
+      i = tokenEnd;
+      continue;
+    }
+
+    if (second === 47) { // '</'
+      const end = html.indexOf(">", i + 2);
+      i = end === -1 ? len : end + 1;
+      continue;
+    }
+
+    if (i + 1 < len && isTagNameStart(second)) {
+      let p = i + 1;
+      while (p < len && isTagNameChar(html.charCodeAt(p))) p++;
+      const tag = html.slice(i + 1, p).toLowerCase();
+
+      // Advance past attributes, respecting quoted values so `<div data-x="<head>">`
+      // cannot spoof a `<head>` tag.
+      let selfClosing = false;
+      let abortedOnNestedLt = false;
+      while (p < len) {
+        while (p < len && isSpace(html.charCodeAt(p))) p++;
+        if (p >= len) break;
+        const ch = html.charCodeAt(p);
+        if (ch === 62) { // '>'
+          p++;
+          break;
+        }
+        if (ch === 47) { // '/'
+          if (p + 1 < len && html.charCodeAt(p + 1) === 62) {
+            selfClosing = true;
+            p += 2;
+            break;
+          }
+          p++;
+          continue;
+        }
+        if (ch === 60) {
+          abortedOnNestedLt = true;
+          break;
+        }
+        while (p < len) {
+          const c = html.charCodeAt(p);
+          if (isSpace(c) || c === 61 || c === 62 || c === 47 || c === 60) break;
+          p++;
+        }
+        while (p < len && isSpace(html.charCodeAt(p))) p++;
+        if (p < len && html.charCodeAt(p) === 61) {
+          p++;
+          while (p < len && isSpace(html.charCodeAt(p))) p++;
+          if (p < len && (html.charCodeAt(p) === 34 || html.charCodeAt(p) === 39)) {
+            const q = html[p];
+            const closeQuote = html.indexOf(q, p + 1);
+            p = closeQuote === -1 ? len : closeQuote + 1;
+          } else {
+            while (p < len) {
+              const c = html.charCodeAt(p);
+              if (isSpace(c) || c === 62 || c === 60) break;
+              p++;
+            }
+          }
+        }
+      }
+
+      if (abortedOnNestedLt) {
+        canAcceptHead = false;
+        i = p;
+        continue;
+      }
+
+      i = p;
+
+      if (tag === "html") {
+        if (firstHtmlEnd === -1) firstHtmlEnd = i;
+        continue;
+      }
+      if (tag === "head" && canAcceptHead) {
+        realHeadEnd = i;
+        break;
+      }
+      // Any other start tag (including <title>, <style>, <body>, etc.) means an
+      // implicit <head> or <body> has already started, so a later <head> tag is
+      // ignored by the HTML5 parser.
+      canAcceptHead = false;
+      if (RAW_TEXT_TAGS.has(tag) && !selfClosing) {
+        i = skipRawTextElement(html, i, tag);
+      }
+      continue;
+    }
+
+    canAcceptHead = false;
+    i++;
+  }
+
+  if (realHeadEnd !== -1) {
+    return `${html.slice(0, realHeadEnd)}\n${CLEARANCE_CSP_META}${html.slice(realHeadEnd)}`;
+  }
+  if (firstHtmlEnd !== -1) {
+    return `${html.slice(0, firstHtmlEnd)}\n<head>${CLEARANCE_CSP_META}</head>${html.slice(firstHtmlEnd)}`;
+  }
+  if (firstDoctypeEnd !== -1) {
+    return `${html.slice(0, firstDoctypeEnd)}\n<head>${CLEARANCE_CSP_META}</head>${html.slice(firstDoctypeEnd)}`;
+  }
+  return `<head>${CLEARANCE_CSP_META}</head>\n${html}`;
+}
+
+/**
  * Sanitize an ingested clearance HTML report so direct same-origin navigation
  * cannot execute scripts, load active content, redirect, or run event handlers.
  * Uses a character-by-character HTML tokenizer run to fixpoint to strip active
@@ -276,25 +474,27 @@ function stripUnsafeHtmlOnce(html) {
  */
 export function sanitizeClearanceHtml(rawHtml) {
   let out = String(rawHtml ?? "");
+  let converged = false;
 
-  // Run tokenizer to fixpoint to defeat nested/reconstructed tags
-  // such as <scr<script></script>ipt>.
-  for (let pass = 0; pass < 10; pass++) {
+  // Run tokenizer to true fixpoint to defeat arbitrarily nested/reconstructed
+  // tags and attributes such as `<scr<script></script>ipt>` or deeply nested
+  // `on<scr...ipt></script>click=...` payloads.
+  for (let pass = 0; pass < MAX_SANITIZE_PASSES; pass++) {
     const next = stripUnsafeHtmlOnce(out);
-    if (next === out) break;
+    if (next === out) {
+      converged = true;
+      break;
+    }
     out = next;
   }
 
-  // Inject strict script-blocking CSP meta tag inside <head> (or prepend one)
-  if (/<head\b[^>]*>/i.test(out)) {
-    out = out.replace(/<head\b[^>]*>/i, (headTag) => `${headTag}\n${CLEARANCE_CSP_META}`);
-  } else if (/<html\b[^>]*>/i.test(out)) {
-    out = out.replace(/<html\b[^>]*>/i, (htmlTag) => `${htmlTag}\n<head>${CLEARANCE_CSP_META}</head>`);
-  } else {
-    out = `<head>${CLEARANCE_CSP_META}</head>\n${out}`;
+  if (!converged) {
+    throw new Error(
+      `Clearance HTML failed to converge after ${MAX_SANITIZE_PASSES} sanitization passes`
+    );
   }
 
-  return out;
+  return injectCspMeta(out);
 }
 
 /**

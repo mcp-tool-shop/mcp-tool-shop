@@ -343,4 +343,59 @@ describe("[71cc7f72] Clearance HTML sanitization and CSP blocking", () => {
     assert.match(slugPage, /sandbox=""/);
     assert.doesNotMatch(slugPage, /sandbox="allow-same-origin"/);
   });
+
+  it("[31e239ee] strips deeply nested (>10 passes) blocked attributes and tags to fixpoint", () => {
+    const depth = 15;
+    let nestedBase = "<base>";
+    for (let i = 0; i < depth; i++) nestedBase = `<ba${nestedBase}se>`;
+    let nestedEmbed = "<embed>";
+    for (let i = 0; i < depth; i++) nestedEmbed = `<emb${nestedEmbed}ed>`;
+
+    const nestedAttr = `<div on${nestedBase}click="alert(1)">ok</div>`;
+    const nestedEmbedAttr = `<img on${nestedEmbed}error="alert(2)">`;
+    const nestedTag = `<scr${nestedBase}ipt>alert(3)</script>`;
+    const nestedHref = `<a h${nestedBase}ref="javascript:alert(4)">x</a>`;
+
+    const clean = sanitizeClearanceHtml(`<html><head></head><body>${nestedAttr}${nestedEmbedAttr}${nestedHref}${nestedTag}</body></html>`);
+    assert.ok(clean.includes(CLEARANCE_CSP_META));
+    assert.doesNotMatch(clean, /\bonclick\s*=/i);
+    assert.doesNotMatch(clean, /\bonerror\s*=/i);
+    assert.doesNotMatch(clean, /<script\b/i);
+    assert.doesNotMatch(clean, /alert\(3\)/i);
+    assert.doesNotMatch(clean, /javascript:/i);
+    assert.match(clean, /<div>ok<\/div>/);
+    assert.match(clean, /<img>/);
+    assert.match(clean, /<a>x<\/a>/);
+  });
+
+  it("[31e239ee] never injects CSP meta inside RCDATA/RAWTEXT elements, attributes, or body", () => {
+    // <head> spoofed inside <title> RCDATA
+    const titleSpoof = sanitizeClearanceHtml("<title><head></title><body><p>ok</p></body>");
+    assert.ok(titleSpoof.startsWith(`<head>${CLEARANCE_CSP_META}</head>\n`));
+    assert.ok(titleSpoof.includes("<title><head></title>"), "CSP must not be injected inside <title>");
+
+    // <head> spoofed inside <title> after <html> and before a second <head>
+    const htmlTitleSpoof = sanitizeClearanceHtml("<!doctype html><html><title><head></title><head></head><body><p>ok</p></body></html>");
+    const cspIdx = htmlTitleSpoof.indexOf(CLEARANCE_CSP_META);
+    const titleIdx = htmlTitleSpoof.indexOf("<title>");
+    assert.ok(cspIdx !== -1 && cspIdx < titleIdx, "CSP must be injected before <title>, not inside it");
+    assert.ok(htmlTitleSpoof.includes("<title><head></title>"));
+
+    // <head> spoofed inside <textarea>, <style>, attribute value, or after <body>
+    for (const raw of [
+      "<textarea><head></textarea><p>ok</p>",
+      "<style>/* <head> */</style><p>ok</p>",
+      '<div data-x="<head>">ok</div>',
+      "<html><body><head></head><p>ok</p></body></html>",
+    ]) {
+      const out = sanitizeClearanceHtml(raw);
+      const pos = out.indexOf(CLEARANCE_CSP_META);
+      assert.ok(pos !== -1, `CSP missing for ${raw}`);
+      assert.ok(pos < out.indexOf("<p>ok</p>") || pos < out.indexOf("<div"), `CSP must precede content for ${raw}`);
+      assert.doesNotMatch(out, /<title>[\s\S]*Content-Security-Policy[\s\S]*<\/title>/i);
+      assert.doesNotMatch(out, /<textarea>[\s\S]*Content-Security-Policy[\s\S]*<\/textarea>/i);
+      assert.doesNotMatch(out, /<style>[\s\S]*Content-Security-Policy[\s\S]*<\/style>/i);
+      assert.doesNotMatch(out, /<body\b[^>]*>[\s\S]*Content-Security-Policy/i);
+    }
+  });
 });
