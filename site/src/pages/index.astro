@@ -1,171 +1,27 @@
 ---
 import Base from '../layouts/Base.astro';
-import HomeWorkbench, { type WorkbenchTool, type WorkbenchPath } from '../components/HomeWorkbench.astro';
-import projects from '../data/projects.json';
-import collections from '../data/collections.json';
-import releases from '../data/releases.json';
-import stats from '../data/org-stats.json';
+import HomeWorkbench from '../components/HomeWorkbench.astro';
 import dogfoodLab from '../data/dogfood-lab.json';
-import ecosystem from '../data/ecosystem.json';
-import { kindLabel, relativeDate, ecosystemOf, PATH_QUESTIONS } from '../lib/labels';
-import { releaseEcosystem } from '../lib/stack-builder.mjs';
+import { kindLabel, relativeDate } from '../lib/labels';
 import { getPositioningData } from '../lib/marketir/loader.mjs';
-import { safeHref, safeHttpUrl } from '../lib/safe-url.mjs';
+import { safeHttpUrl } from '../lib/safe-url.mjs';
+import { buildHomeCatalog } from '../lib/home-catalog';
 
-const all = projects as any[];
-const byRepo = new Map(all.map((p: any) => [p.repo, p]));
-
-// Editorial order for the featured grid; anything else flagged featured follows.
-const FEATURED_ORDER = [
-  'tool-compass',
-  'comfy-headless',
-  'backpropagate',
-  'mcp-voice-soundboard',
-  'ollama-intern-mcp',
-  'shipcheck',
-];
-const rank = (p: any) => {
-  const i = FEATURED_ORDER.indexOf(p.repo);
-  return i === -1 ? 99 : i;
-};
-const featured = all
-  .filter((p: any) => p.featured && !p.deprecated)
-  .sort((a: any, b: any) => rank(a) - rank(b))
-  .slice(0, 6);
-
-const catalogRepos = ((ecosystem as any).repos || []) as any[];
-const installable = catalogRepos.filter((r: any) => r.install).length ||
-  all.filter((p: any) => p.install && !p.deprecated).length;
-const classified = (ecosystem as any).counts?.catalogued ?? (stats as any).repoCount;
-
-const allReleases = releases as any[];
-const ninetyDaysAgo = Date.now() - 90 * 86400000;
-const recentCount = allReleases.filter((r: any) => new Date(r.publishedAt).getTime() > ninetyDaysAgo).length;
-const releases90 = recentCount === allReleases.length && allReleases.length >= 50 ? `${allReleases.length}+` : String(recentCount);
-
-const enrichedReleases = allReleases.map((rel: any) => {
-  const proj = byRepo.get(rel.repo);
-  const safeExternalRel = safeHttpUrl(rel.url);
-  return {
-    ...rel,
-    eco: releaseEcosystem(proj),
-    href: byRepo.has(rel.repo) ? `/tools/${rel.repo}/` : safeExternalRel,
-    isExternal: !byRepo.has(rel.repo),
-  };
-});
-const npmReleaseCount = enrichedReleases.filter((r) => r.eco === 'npm').length;
-const pypiReleaseCount = enrichedReleases.filter((r) => r.eco === 'pypi').length;
-
-const catalogArea = new Map(((ecosystem as any).areas || []).map((a: any) => [a.id, a]));
-const areas = (collections as any[])
-  .map((c: any) => {
-    const cat: any = catalogArea.get(c.id);
-    return {
-      ...c,
-      count: cat?.count ?? c.repos.length,
-      description: cat?.description || c.description,
-      items: c.repos.map((r: string) => byRepo.get(r)).filter(Boolean),
-    };
-  })
-  .filter((c: any) => c.items.length > 0);
-const NUMBER_WORDS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
-const areaCount = ((ecosystem as any).areas || []).length || areas.length;
-const areaWord = NUMBER_WORDS[areaCount] ?? String(areaCount);
-
-const PATH_SHORT_TITLES: Record<string, string> = {
-  'a-mcp-servers': 'MCP Servers',
-  'b-ai-agents': 'AI Agents',
-  'c-game-tooling': 'Game Tooling',
-  'd-verification': 'Verification',
-  'e-local-ai': 'Local AI Workflows',
-};
-
-const workbenchPaths: WorkbenchPath[] = ((ecosystem as any).paths || [])
-  .map((p: any) => ({
-    id: p.id,
-    title: PATH_SHORT_TITLES[p.id] || p.title,
-    question: PATH_QUESTIONS[p.id] || p.title,
-    starters: (p.starters || []).filter((n: string) => byRepo.has(n)),
-  }))
-  .filter((p: WorkbenchPath) => p.starters.length > 0);
-
-const workbenchPathRepos = new Set<string>();
-for (const path of workbenchPaths) {
-  for (const r of path.starters) workbenchPathRepos.add(r);
-}
-
-// Build the unified catalog map for every interactive tool surface on the homepage.
-// Area-only / featured-only tools are never rendered as workbench cards, so keep
-// only the fields required by stack-builder (name, kind, install).
-const workbenchToolsByRepo: Record<string, WorkbenchTool> = {};
-function registerTool(proj: any) {
-  if (!proj || !proj.repo || workbenchToolsByRepo[proj.repo]) return;
-  const compact: WorkbenchTool = {
-    name: proj.name || proj.repo,
-  };
-  if (proj.kind) compact.kind = proj.kind;
-  if (proj.install) compact.install = proj.install;
-
-  if (workbenchPathRepos.has(proj.repo)) {
-    const marketir = getPositioningData(proj.repo);
-    const desc = marketir?.webBlurb || marketir?.oneLiner || proj.tagline || proj.description || '';
-    if (desc) compact.description = desc;
-    const kText = kindLabel(proj.kind);
-    if (kText) compact.kindText = kText;
-    if (proj.stability) compact.stability = proj.stability;
-    if (proj.latestRelease?.tag) compact.latestTag = proj.latestRelease.tag;
-    const docs = safeHref(proj.docs, { allowRelative: true });
-    if (docs && docs !== `/tools/${proj.repo}/`) compact.docsUrl = docs;
-    if (Array.isArray(proj.goodFor) && proj.goodFor[0]) compact.goodFor = [proj.goodFor[0]];
-    if (Array.isArray(proj.notFor) && proj.notFor[0]) compact.notFor = [proj.notFor[0]];
-  }
-
-  workbenchToolsByRepo[proj.repo] = compact;
-}
-
-for (const p of featured) registerTool(p);
-for (const path of workbenchPaths) {
-  for (const r of path.starters) registerTool(byRepo.get(r));
-}
-for (const area of areas) {
-  for (const p of area.items) registerTool(p);
-}
-
-const initialStack = ['tool-compass', 'ollama-intern-mcp'].filter((r) => Boolean(workbenchToolsByRepo[r]));
+const {
+  featured,
+  classified,
+  installable,
+  releases90,
+  enrichedReleases,
+  npmReleaseCount,
+  pypiReleaseCount,
+  areas,
+  areaWord,
+  workbenchPaths,
+  workbenchToolsByRepo,
+  initialStack,
+} = buildHomeCatalog();
 const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/ECOSYSTEM.md';
-
-// Compact JSON payloads for lazy-rendered releases (>6) and inactive area panels (1..N-1).
-const releasesPayload = JSON.stringify(
-  enrichedReleases.map((rel: any) => [
-    rel.href || '',
-    rel.toolName || '',
-    rel.tag || '',
-    relativeDate(rel.publishedAt),
-    rel.eco || 'other',
-    rel.isExternal ? 1 : 0,
-  ]),
-).replace(/</g, '\\u003c');
-
-const lazyAreasPayload = JSON.stringify(
-  Object.fromEntries(
-    areas.slice(1).map((area: any) => [
-      area.id,
-      {
-        t: area.title,
-        d: area.description || '',
-        c: area.count,
-        i: area.items.map((p: any) => [
-          p.repo,
-          p.name || p.repo,
-          p.stability || '',
-          p.tagline || p.description || '',
-          p.install || '',
-          p.language || 'Source',
-        ]),
-      },
-    ]),
-  ),
-).replace(/</g, '\\u003c');
 ---
 
 <Base title="MCP Tool Shop" currentPath="/">
@@ -309,9 +165,6 @@ const lazyAreasPayload = JSON.stringify(
           </a>
         ))}
       </div>
-      {enrichedReleases.length > 6 && (
-        <script type="application/json" id="home-releases-data" set:html={releasesPayload}></script>
-      )}
       <p class="visually-hidden" id="release-live-status" role="status" aria-live="polite"></p>
     </section>
   )}
@@ -390,9 +243,6 @@ const lazyAreasPayload = JSON.stringify(
           </ul>
         </div>
       )}
-      {areas.length > 1 && (
-        <script type="application/json" id="home-areas-data" set:html={lazyAreasPayload}></script>
-      )}
     </div>
   </section>
 
@@ -459,7 +309,7 @@ const lazyAreasPayload = JSON.stringify(
           )}
           <div class="card-meta">
             {repo.language && <span class="meta-item">{repo.language}</span>}
-            {handbookHref && <a class="meta-item" href={handbookHref} rel="noopener">Handbook</a>}
+            {handbookHref && <a class="meta-item" href={handbookHref} rel="noopener" aria-label={`Handbook for ${repo.name}`}>Handbook</a>}
           </div>
         </article>
         );
@@ -491,211 +341,8 @@ const lazyAreasPayload = JSON.stringify(
   </div>
 </Base>
 
-<script is:inline>
-  (function initHomeInteractiveSections() {
-    function safeUrl(raw) {
-      if (typeof raw !== 'string' || !raw) return '';
-      if (raw.startsWith('/') && !raw.startsWith('//')) return raw;
-      try {
-        const u = new URL(raw);
-        return u.protocol === 'https:' || u.protocol === 'http:' ? u.href : '';
-      } catch {
-        return '';
-      }
-    }
-
-    function mk(tag, cls, text) {
-      const el = document.createElement(tag);
-      if (cls) el.className = cls;
-      if (text !== undefined) el.textContent = text;
-      return el;
-    }
-
-    // 1. Recent Releases filter & expand toggle (lazy DOM creation from compact JSON)
-    const relGroup = document.getElementById('release-filter-group');
-    const relGrid = document.getElementById('release-grid');
-    const relExpandBtn = document.getElementById('release-expand-btn');
-    const relLive = document.getElementById('release-live-status');
-    const relDataEl = document.getElementById('home-releases-data');
-    let allReleases = null;
-    let relFilter = 'all';
-    let relExpanded = false;
-
-    function getReleases() {
-      if (allReleases) return allReleases;
-      if (!relDataEl) return null;
-      try {
-        allReleases = JSON.parse(relDataEl.textContent || '[]');
-      } catch {
-        allReleases = [];
-      }
-      return allReleases;
-    }
-
-    function buildReleaseChip(entry) {
-      const [href, name, tag, date, eco, isExt] = entry;
-      const a = mk('a', 'release-chip');
-      const safe = safeUrl(href);
-      if (safe) a.href = safe;
-      a.setAttribute('data-rel-eco', eco || 'other');
-      if (isExt) a.rel = 'noopener';
-      a.appendChild(mk('span', 'release-chip-name', name));
-      a.appendChild(mk('span', 'release-chip-tag', tag));
-      a.appendChild(mk('span', 'release-chip-date', date));
-      return a;
-    }
-
-    function updateReleases() {
-      if (!relGrid) return;
-      const data = getReleases();
-      if (!data) return;
-      const matching = relFilter === 'all' ? data : data.filter((r) => (r[4] || 'other') === relFilter);
-      const visibleCount = relExpanded ? matching.length : Math.min(6, matching.length);
-      relGrid.replaceChildren(...matching.slice(0, visibleCount).map(buildReleaseChip));
-      if (relExpandBtn) {
-        if (matching.length <= 6) {
-          relExpandBtn.hidden = true;
-        } else {
-          relExpandBtn.hidden = false;
-          relExpandBtn.setAttribute('aria-expanded', relExpanded ? 'true' : 'false');
-          relExpandBtn.textContent = relExpanded ? 'Show fewer' : 'Show all ' + matching.length;
-        }
-      }
-      if (relLive) {
-        relLive.textContent = 'Showing ' + visibleCount + ' of ' + matching.length + ' matching releases.';
-      }
-    }
-
-    if (relGroup) {
-      relGroup.addEventListener('click', (e) => {
-        const btn = e.target && e.target.closest ? e.target.closest('[data-rel-filter]') : null;
-        if (!btn) return;
-        relFilter = btn.getAttribute('data-rel-filter') || 'all';
-        relExpanded = false;
-        relGroup.querySelectorAll('[data-rel-filter]').forEach((b) => {
-          const active = b.getAttribute('data-rel-filter') === relFilter;
-          b.classList.toggle('is-active', active);
-          b.setAttribute('aria-pressed', active ? 'true' : 'false');
-        });
-        updateReleases();
-      });
-    }
-
-    if (relExpandBtn) {
-      relExpandBtn.addEventListener('click', () => {
-        relExpanded = !relExpanded;
-        updateReleases();
-      });
-    }
-
-    // 2. What We Build — 8 Studio Areas roving-tabindex tablist (lazy panel rendering)
-    const areaTablist = document.getElementById('area-tablist');
-    const areaPanel = document.getElementById('area-panel');
-    const areaDataEl = document.getElementById('home-areas-data');
-    let lazyAreas = null;
-    const areaCache = new Map();
-
-    if (areaPanel) {
-      const initId = areaPanel.getAttribute('data-area-id');
-      if (initId) {
-        areaCache.set(initId, Array.from(areaPanel.childNodes));
-      }
-    }
-
-    function getLazyAreas() {
-      if (lazyAreas) return lazyAreas;
-      if (!areaDataEl) return {};
-      try {
-        lazyAreas = JSON.parse(areaDataEl.textContent || '{}');
-      } catch {
-        lazyAreas = {};
-      }
-      return lazyAreas;
-    }
-
-    function buildAreaNodes(areaId, area) {
-      const head = mk('div', 'area-panel-head');
-      const headText = document.createElement('div');
-      headText.appendChild(mk('h3', '', area.t));
-      headText.appendChild(mk('p', 'area-desc', area.d));
-      head.appendChild(headText);
-      const viewAll = mk('a', 'see-all', 'View all ' + area.c + ' in ' + area.t + ' \u2192');
-      viewAll.href = '/tools/?area=' + encodeURIComponent(areaId);
-      head.appendChild(viewAll);
-
-      const ul = mk('ul', 'area-inline-grid');
-      for (const item of area.i || []) {
-        const [repo, name, stability, desc, install, lang] = item;
-        const li = mk('li', 'area-inline-item');
-        const top = mk('div', 'area-inline-top');
-        const title = mk('a', 'area-inline-title', name);
-        title.href = '/tools/' + encodeURIComponent(repo) + '/';
-        top.appendChild(title);
-        if (stability) top.appendChild(mk('span', 'badge badge-' + stability, stability));
-        li.appendChild(top);
-        li.appendChild(mk('p', 'area-inline-desc', desc));
-        const foot = mk('div', 'area-inline-foot');
-        if (install) {
-          foot.appendChild(mk('code', 'area-inline-cmd', install));
-        } else {
-          foot.appendChild(mk('span', 'area-inline-lang', lang || 'Source'));
-        }
-        const toggle = mk('button', 'wb-stack-toggle', '+ Add to Stack');
-        toggle.type = 'button';
-        toggle.setAttribute('data-stack-toggle', repo);
-        toggle.setAttribute('aria-pressed', 'false');
-        foot.appendChild(toggle);
-        li.appendChild(foot);
-        ul.appendChild(li);
-      }
-      return [head, ul];
-    }
-
-    function selectAreaTab(tab) {
-      const areaId = tab.getAttribute('data-area-id');
-      if (!areaId || !areaTablist || !areaPanel) return;
-      areaTablist.querySelectorAll('[role="tab"]').forEach((t) => {
-        const active = t.getAttribute('data-area-id') === areaId;
-        t.setAttribute('aria-selected', active ? 'true' : 'false');
-        t.setAttribute('tabindex', active ? '0' : '-1');
-        t.classList.toggle('is-active', active);
-      });
-      if (areaPanel.getAttribute('data-area-id') === areaId) return;
-
-      let nodes = areaCache.get(areaId);
-      if (!nodes) {
-        const area = getLazyAreas()[areaId];
-        if (!area) return;
-        nodes = buildAreaNodes(areaId, area);
-        areaCache.set(areaId, nodes);
-      }
-      areaPanel.setAttribute('data-area-id', areaId);
-      areaPanel.setAttribute('aria-labelledby', 'area-tab-' + areaId);
-      areaPanel.replaceChildren(...nodes);
-      document.dispatchEvent(new CustomEvent('mcpt-sync-panel', { detail: { panel: areaPanel } }));
-    }
-
-    if (areaTablist) {
-      areaTablist.addEventListener('click', (e) => {
-        const tab = e.target && e.target.closest ? e.target.closest('[role="tab"]') : null;
-        if (tab) selectAreaTab(tab);
-      });
-      areaTablist.addEventListener('keydown', (e) => {
-        const tabs = Array.from(areaTablist.querySelectorAll('[role="tab"]'));
-        const idx = tabs.indexOf(document.activeElement);
-        if (idx === -1) return;
-        let next = idx;
-        if (e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
-        else if (e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
-        else if (e.key === 'Home') next = 0;
-        else if (e.key === 'End') next = tabs.length - 1;
-        else return;
-        e.preventDefault();
-        tabs[next].focus();
-        selectAreaTab(tabs[next]);
-      });
-    }
-  })();
+<script>
+  import '../scripts/home-interactive';
 </script>
 
 <style is:global>
@@ -846,15 +493,16 @@ const lazyAreasPayload = JSON.stringify(
   }
   .home-page .release-chip {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.5rem;
+    gap: 0.35rem 0.5rem;
     min-height: 36px;
     min-width: 0;
     max-width: 100%;
     padding: 0.6rem 0.875rem;
     background: var(--color-surface);
-    border: 1px solid var(--color-border);
+    border: 1px solid var(--color-border-interactive);
     border-radius: var(--radius);
     text-decoration: none;
     transition: border-color 0.15s;
@@ -867,9 +515,11 @@ const lazyAreasPayload = JSON.stringify(
     font-size: 0.8125rem;
     font-weight: 600;
     color: var(--color-accent);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    min-width: 0;
+    flex: 1 1 auto;
+    line-height: 1.35;
   }
   .home-page .release-chip-tag {
     font-family: var(--font-mono);
@@ -1017,9 +667,10 @@ const lazyAreasPayload = JSON.stringify(
   .home-page .area-inline-cmd {
     font-size: 0.6875rem;
     color: var(--color-text-muted);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    line-height: 1.4;
     max-width: 100%;
     min-width: 0;
   }

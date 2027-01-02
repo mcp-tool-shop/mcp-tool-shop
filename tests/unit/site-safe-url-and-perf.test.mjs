@@ -224,7 +224,7 @@ describe('built site HTML safety, payload size, and a11y', () => {
     assert.match(html, /Ctrl K/);
   });
 
-  it('has built /lab/targets/index.html without eager detail rows, scoped cid bloat, or missing ARIA', (t) => {
+  it('has built /lab/targets/index.html without eager detail rows, inline detail JSON bloat, scoped cid bloat, or invalid ARIA', (t) => {
     if (!fs.existsSync(targetsHtmlPath)) {
       t.skip('site/dist/lab/targets/index.html not built yet');
       return;
@@ -232,13 +232,14 @@ describe('built site HTML safety, payload size, and a11y', () => {
     const html = fs.readFileSync(targetsHtmlPath, 'utf8');
     const bytes = Buffer.byteLength(html, 'utf8');
 
-    assert.ok(bytes < 150000, `expected /lab/targets/ HTML << 306439 B (< 150000 B), got ${bytes} B`);
+    assert.ok(bytes < 95000, `expected /lab/targets/ HTML << 113476 B (< 95000 B), got ${bytes} B`);
     assert.doesNotMatch(html, /\bhref\s*=\s*["']\s*(javascript|data|vbscript):/i);
     assert.doesNotMatch(html, /<tr class="detail-row"/);
-    assert.match(html, /<script type="application\/json" id="targets-detail-data">/);
+    assert.doesNotMatch(html, /id="targets-detail-data"/);
     assert.match(html, /<caption class="sr-only">/);
     assert.match(html, /<th scope="col">/);
-    assert.match(html, /class="expand-btn"[^>]*aria-expanded="false"[^>]*aria-controls="detail-/);
+    assert.match(html, /class="expand-btn"[^>]*data-detail-id="detail-[^"]*"[^>]*aria-expanded="false"/);
+    assert.doesNotMatch(html, /class="expand-btn"[^>]*aria-controls="detail-/);
     assert.doesNotMatch(html, /<tr[^>]*data-astro-cid-/);
     assert.doesNotMatch(html, /<td[^>]*data-astro-cid-/);
   });

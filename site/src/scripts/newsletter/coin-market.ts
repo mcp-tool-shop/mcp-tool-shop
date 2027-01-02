@@ -1,4 +1,4 @@
-import { h, pct } from './shared';
+import { h, pct, announceFor } from './shared';
 
 /* 11. Coin market — zero-intelligence traders in a double auction
  *     (Gode and Sunder, 1993). A toy: one unit per trader, one
@@ -52,6 +52,7 @@ export default function coinMarket(root: HTMLElement, p: any) {
         c.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
       paint();
+      announceFor(root, `Trading mode set to ${k.label}. Press Run to simulate.`);
     },
   }, k.label));
   chips[0].classList.add('on');
@@ -78,8 +79,27 @@ export default function coinMarket(root: HTMLElement, p: any) {
     h('div', { class: 'nw-row' }, ...chips),
     cv, stat,
     h('div', { class: 'nw-row' },
-      h('button', { class: 'nw-btn primary', onclick: () => { last = day(); paint(); } }, 'Run a trading day'),
-      h('button', { class: 'nw-btn', onclick: () => { let sum = 0; for (let i = 0; i < 200; i++) { last = day(); sum += last.gain / best; } avg = sum / 200; paint(); } }, 'Run 200 days'),
+      h('button', {
+        type: 'button',
+        class: 'nw-btn primary',
+        onclick: () => {
+          last = day();
+          paint();
+          const eff = last.gain / best;
+          announceFor(root, `Trading day complete: ${last.prices.length} trades, ${pct(Math.max(eff, 0))} of possible gain.`);
+        },
+      }, 'Run a trading day'),
+      h('button', {
+        type: 'button',
+        class: 'nw-btn',
+        onclick: () => {
+          let sum = 0;
+          for (let i = 0; i < 200; i++) { last = day(); sum += last.gain / best; }
+          avg = sum / 200;
+          paint();
+          announceFor(root, `Simulated 200 trading days: average ${pct(Math.max(avg, 0))} of possible gain.`);
+        },
+      }, 'Run 200 days'),
     ),
   );
   paint();

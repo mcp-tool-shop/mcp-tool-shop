@@ -1,4 +1,4 @@
-import { h, pct, nextId } from './shared';
+import { h, pct, nextId, announceFor } from './shared';
 
 /* 9. Jury — Kish effective sample size under correlated judge errors
  *    n_eff = k / (1 + (k-1) * phi); Kohli 2026: phi = 0.391, k=9 -> 2.18 */
@@ -16,7 +16,25 @@ export default function jury(root: HTMLElement, p: any) {
   const stat = h('div', { class: 'nw-row' });
   kIn.addEventListener('input', () => { k = +kIn.value; paint(); });
   pIn.addEventListener('input', () => { phi = +pIn.value / 100; paint(); });
-  const resetBtn = h('button', { class: 'nw-btn', onclick: () => { phi = phi0; pIn.value = String(Math.round(phi0 * 100)); paint(); } }, 'Use the measured overlap');
+  kIn.addEventListener('change', () => {
+    const n = neff(k, phi);
+    announceFor(root, `${k} judges: ${n.toFixed(2)} effective votes, ${pct(1 - n / k)} lost to shared blind spots.`);
+  });
+  pIn.addEventListener('change', () => {
+    const n = neff(k, phi);
+    announceFor(root, `Overlap ${phi.toFixed(2)}: ${n.toFixed(2)} effective votes from ${k} judges.`);
+  });
+  const resetBtn = h('button', {
+    type: 'button',
+    class: 'nw-btn',
+    onclick: () => {
+      phi = phi0;
+      pIn.value = String(Math.round(phi0 * 100));
+      paint();
+      const n = neff(k, phi);
+      announceFor(root, `Reset to measured overlap ${phi.toFixed(2)}: ${n.toFixed(2)} effective votes.`);
+    },
+  }, 'Use the measured overlap');
   root.append(
     h('div', { class: 'nw-row' }, h('div', { class: 'nw-ctl' }, kLab, kIn), h('div', { class: 'nw-ctl' }, pLab, pIn)),
     h('p', { class: 'nw-stat', style: 'margin:.25rem 0' }, 'Judges on the panel'), judges,

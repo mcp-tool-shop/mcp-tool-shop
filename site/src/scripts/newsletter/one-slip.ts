@@ -36,7 +36,8 @@ export default function oneSlip(root: HTMLElement, p: any) {
         c.classList.toggle('on', active);
         c.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
-      paint();
+      const summary = paint();
+      announceFor(root, `Strategy set to ${r.label}. ${summary}`);
     },
   }, r.label));
   chips[0].classList.add('on');
@@ -51,7 +52,11 @@ export default function oneSlip(root: HTMLElement, p: any) {
           'data-round-idx': t,
           'aria-pressed': t === slip ? 'true' : 'false',
           'aria-label': `Round ${t + 1}: ${m === 'C' ? 'cooperated' : 'defected'}${t === slip ? ' (slip here)' : ''}. Make player A slip here.`,
-          onclick: () => { slip = slip === t ? null : t; paint(t); announceFor(root, slip === null ? `Cleared accidental slip.` : `Set accidental slip at round ${t + 1}.`); },
+          onclick: () => {
+            slip = slip === t ? null : t;
+            const summary = paint(t);
+            announceFor(root, `${slip === null ? 'Cleared accidental slip.' : `Set accidental slip at round ${t + 1}.`} ${summary}`);
+          },
         } : { disabled: true, 'aria-label': `Round ${t + 1}: ${m === 'C' ? 'cooperated' : 'defected'}` }),
       }, `${m}${clickable && t === slip ? '*' : ''}`)));
     board.replaceChildren(row('Player A', g.a, true), row('Player B', g.b, false));
@@ -69,6 +74,11 @@ export default function oneSlip(root: HTMLElement, p: any) {
         : h('span', { class: 'nw-badge bad' }, 'NEVER RECOVERED'),
       slip !== null ? h('span', { class: 'nw-stat' }, 'cost of one slip ', h('b', {}, `${peace - g.total} points`)) : null,
     ].filter((x): x is HTMLElement => x !== null));
+    if (slip === null) {
+      return `Points earned: ${g.total} of ${peace}. Select a round in row A to insert a slip.`;
+    }
+    const verdict = healed ? 'Trust rebuilt' : late ? 'Too late in the game to tell' : 'Never recovered';
+    return `${verdict}. Points earned: ${g.total} of ${peace}, cost of one slip ${peace - g.total} points.`;
   }
   root.append(h('div', { class: 'nw-row' }, ...chips), board, stat,
     h('div', { class: 'nw-legend' }, h('span', {}, h('i', { style: 'background:var(--color-success-emphasis)' }, 'C'), 'cooperated'), h('span', {}, h('i', { style: 'background:var(--color-danger-emphasis);border-style:dashed' }, 'D'), 'defected'), h('span', {}, '* accidental slip')));

@@ -62,7 +62,7 @@ const lastRun = new Date(scoreboardData.generatedAt).toLocaleString();
 
     <p id="audit-filter-status" class="visually-hidden" role="status" aria-live="polite"></p>
 
-    <div class="audit-table" tabindex="0">
+    <div class="audit-table" tabindex="0" role="region" aria-label="Tool audit scoreboard">
       <table class="audit-data-table">
         <caption class="visually-hidden">Tool audit scoreboard</caption>
         <thead class="table-header">
@@ -84,15 +84,15 @@ const lastRun = new Date(scoreboardData.generatedAt).toLocaleString();
                     <th scope="row" class="col-name">
                         <strong>{row.repo}</strong>
                     </th>
-                    <td class="col-label">
+                    <td class="col-label" data-label="Label">
                         <span class={`badge ${row.label.toLowerCase().replace(' ', '-')}`}>{row.label}</span>
                     </td>
-                    <td class="col-score">
+                    <td class="col-score" data-label="Score">
                         <div class="score-ring" style={`--score: ${row.score}`}>
                            {row.score}
                         </div>
                     </td>
-                    <td class="col-issues">
+                    <td class="col-issues" data-label="Issues">
                         {allIssues.length === 0 ? (
                             <span class="text-muted">No issues found</span>
                         ) : (
@@ -235,6 +235,10 @@ const lastRun = new Date(scoreboardData.generatedAt).toLocaleString();
     max-width: 300px;
     min-height: 36px;
   }
+  .audit-page .search-input::placeholder {
+    color: var(--c-text-muted);
+    opacity: 1;
+  }
   .audit-page .filter-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .audit-page .chip {
     background: transparent; border: 1px solid var(--c-border-interactive);
@@ -314,10 +318,30 @@ const lastRun = new Date(scoreboardData.generatedAt).toLocaleString();
     .audit-page .table-row,
     .audit-page .table-row th,
     .audit-page .table-row td { display: block; width: 100%; }
-    .audit-page .table-header { display: none; }
+    .audit-page .table-header {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
     .audit-page .table-row { padding: 1rem; border-bottom: 1px solid var(--c-border); }
     .audit-page .table-row th,
-    .audit-page .table-row td { padding: 0.25rem 0; border-bottom: none; }
+    .audit-page .table-row td { padding: 0.35rem 0; border-bottom: none; }
+    .audit-page .table-row td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--c-text-muted);
+      margin-bottom: 0.15rem;
+    }
     .audit-page .controls { flex-direction: column; }
     .audit-page .search-input { max-width: 100%; }
   }

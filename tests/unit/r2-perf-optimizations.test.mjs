@@ -291,30 +291,35 @@ describe('[1ab06ead][7ab66cb5][1a2f27f3] built HTML and newsletter chunking chec
       assert.doesNotMatch(html, /class="(review-card|field-row|graduated-row|table-row|release-entry|queue-row)"[^>]*data-astro-cid-/);
     }
     const reviewBytes = Buffer.byteLength(fs.readFileSync(path.join(SITE_DIST, 'review/index.html'), 'utf8'));
-    assert.ok(reviewBytes < 130000, `expected /review/ < 130000 B (down from ~188 KB), got ${reviewBytes} B`);
+    assert.ok(reviewBytes < 140000, `expected /review/ < 140000 B (down from ~188 KB), got ${reviewBytes} B`);
   });
 
-  it('trims homepage hidden DOM, data payload, and redundant hydration rebuilds', (t) => {
+  it('trims homepage hidden DOM, moves interactive JSON to external asset, and ships bundled module scripts', (t) => {
     const homePath = path.join(SITE_DIST, 'index.html');
+    const dataPath = path.join(SITE_DIST, 'data', 'home-interactive.json');
     if (!fs.existsSync(homePath)) {
       t.skip('site/dist/index.html not built yet');
       return;
     }
     const html = fs.readFileSync(homePath, 'utf8');
     const bytes = Buffer.byteLength(html, 'utf8');
-    assert.ok(bytes < 70000, `expected / HTML < 70000 B (down from ~119.5 KB), got ${bytes} B`);
+    assert.ok(bytes < 45000, `expected / HTML < 45000 B (down from ~60.5 KB), got ${bytes} B`);
     const releaseChips = html.match(/class="release-chip"/g) || [];
     assert.equal(releaseChips.length, 6, `expected only 6 SSR release chips, got ${releaseChips.length}`);
     const areaPanels = html.match(/class="area-panel"/g) || [];
     assert.equal(areaPanels.length, 1, `expected only 1 SSR area panel, got ${areaPanels.length}`);
-    assert.match(html, /id="home-releases-data"/);
-    assert.match(html, /id="home-areas-data"/);
+    assert.doesNotMatch(html, /id="home-releases-data"/);
+    assert.doesNotMatch(html, /id="home-areas-data"/);
+    assert.doesNotMatch(html, /id="mcpt-workbench-data"/);
+    assert.doesNotMatch(html, /initHomeInteractiveSections/);
     assert.match(html, /aria-controls="area-panel"/);
 
-    const wbMatch = html.match(/<script type="application\/json" id="mcpt-workbench-data">([\s\S]*?)<\/script>/);
-    assert.ok(wbMatch, 'missing #mcpt-workbench-data');
-    const wb = JSON.parse(wbMatch[1]);
-    for (const [repo, tool] of Object.entries(wb.tools)) {
+    assert.ok(fs.existsSync(dataPath), 'missing built /data/home-interactive.json');
+    const payload = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
+    assert.ok(Array.isArray(payload.paths) && payload.paths.length > 0, 'missing paths in home-interactive.json');
+    assert.ok(Array.isArray(payload.releases) && payload.releases.length > 6, 'missing releases in home-interactive.json');
+    assert.ok(payload.areas && Object.keys(payload.areas).length > 0, 'missing lazy areas in home-interactive.json');
+    for (const [repo, tool] of Object.entries(payload.tools)) {
       assert.equal(tool.language, undefined, `unused language field present on ${repo}`);
       assert.equal(tool.ecosystem, undefined, `unused ecosystem field present on ${repo}`);
       assert.equal(tool.package, undefined, `unused package field present on ${repo}`);

@@ -159,13 +159,21 @@ function isTaglineOk(t: string) { return t && t.length <= 90; }
                 {/* Links */}
                 <div class="review-links">
                   {(() => {
+                    const toolName = project?.name || repo;
                     const repoHref = safeHref(`https://github.com/mcp-tool-shop-org/${encodeURIComponent(repo)}`);
-                    return repoHref ? <a href={repoHref} target="_blank" rel="noopener">GitHub</a> : null;
+                    return repoHref ? (
+                      <a href={repoHref} target="_blank" rel="noopener" aria-label={`GitHub repository for ${toolName}`}>GitHub</a>
+                    ) : null;
                   })()}
-                  {project && <a href={`/tools/${encodeURIComponent(repo)}/`}>Tool page</a>}
+                  {project && (
+                    <a href={`/tools/${encodeURIComponent(repo)}/`} aria-label={`Tool page for ${project.name || repo}`}>Tool page</a>
+                  )}
                   {(() => {
+                    const toolName = project?.name || repo;
                     const releaseHref = safeHref(release?.url);
-                    return releaseHref ? <a href={releaseHref} target="_blank" rel="noopener">Latest release</a> : null;
+                    return releaseHref ? (
+                      <a href={releaseHref} target="_blank" rel="noopener" aria-label={`Latest release for ${toolName}`}>Latest release</a>
+                    ) : null;
                   })()}
                 </div>
               </div>
@@ -405,11 +413,10 @@ function isTaglineOk(t: string) { return t && t.length <= 90; }
     display: inline-flex;
     align-items: center;
     min-height: 24px;
-    flex: 1;
+    flex: 1 1 auto;
     min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
   .review-page .grad-completeness {
     font-family: var(--font-mono);

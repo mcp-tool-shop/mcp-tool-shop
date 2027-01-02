@@ -46,7 +46,7 @@ const entries = (releases as any[]).map((rel: any) => ({
           {(() => {
             const relHref = safeHref(rel.url);
             return relHref ? (
-              <a href={relHref} class="release-tag" rel="noopener">
+              <a href={relHref} class="release-tag" rel="noopener" aria-label={`${rel.toolName} ${rel.tag} release on GitHub`}>
                 {rel.tag}
                 {rel.prerelease && <span class="badge-pre">pre-release</span>}
               </a>
@@ -124,7 +124,7 @@ const entries = (releases as any[]).map((rel: any) => ({
     background: var(--color-surface);
     padding: 0.125em 0.5em;
     border-radius: 3px;
-    border: 1px solid var(--color-border);
+    border: 1px solid var(--color-border-interactive);
   }
 
   .releases-page .release-tag:hover {

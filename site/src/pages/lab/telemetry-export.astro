@@ -27,6 +27,7 @@ import Base from '../../layouts/Base.astro';
         <button type="button" id="clear-btn" class="btn btn-danger">Clear Buffer</button>
       </div>
     </div>
+    <p id="telemetry-export-status" class="visually-hidden" role="status" aria-live="polite"></p>
 
     {/* Instructions */}
     <section class="section instructions">
@@ -42,7 +43,7 @@ import Base from '../../layouts/Base.astro';
     {/* Preview */}
     <section class="section">
       <h2>Recent Events (last 20)</h2>
-      <div class="table-wrap" tabindex="0">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Recent buffered telemetry events">
         <table id="preview-table">
           <caption class="visually-hidden">Recent buffered telemetry events</caption>
           <thead>
@@ -77,6 +78,15 @@ import Base from '../../layouts/Base.astro';
 <script>
   import { getEvents, clearEvents, exportEventsJsonl } from '../../lib/tracker';
 
+  function announceStatus(msg: string) {
+    const status = document.getElementById('telemetry-export-status');
+    if (!status) return;
+    status.textContent = '';
+    requestAnimationFrame(() => {
+      status.textContent = msg;
+    });
+  }
+
   function updateUI() {
     const events = getEvents();
     const countEl = document.getElementById('event-count');
@@ -107,6 +117,7 @@ import Base from '../../layouts/Base.astro';
   document.getElementById('download-btn')?.addEventListener('click', () => {
     const jsonl = exportEventsJsonl();
     if (!jsonl.trim()) {
+      announceStatus('No buffered telemetry events to download.');
       alert('No events to download.');
       return;
     }
@@ -118,6 +129,7 @@ import Base from '../../layouts/Base.astro';
     a.download = `telemetry-${date}.jsonl`;
     a.click();
     URL.revokeObjectURL(url);
+    announceStatus(`Downloaded telemetry-${date}.jsonl.`);
   });
 
   // Clear handler
@@ -125,6 +137,7 @@ import Base from '../../layouts/Base.astro';
     if (!confirm('Clear all buffered events? This cannot be undone.')) return;
     clearEvents();
     updateUI();
+    announceStatus('Cleared all buffered telemetry events. 0 events buffered.');
   });
 
   // Init

@@ -108,7 +108,7 @@ const lastRun = new Date(meta.generatedAt).toLocaleString('en-US', {
 
     <p id="health-filter-status" class="visually-hidden" role="status" aria-live="polite"></p>
 
-    <div class="fix-queue" tabindex="0">
+    <div class="fix-queue" tabindex="0" role="region" aria-label="Repository README health fix queue">
       <table class="queue-table">
         <caption class="visually-hidden">Repository README health fix queue</caption>
         <thead class="queue-header">
@@ -130,7 +130,7 @@ const lastRun = new Date(meta.generatedAt).toLocaleString('en-US', {
                 <span class="score-mini">Score: {row.score}</span>
               </th>
 
-              <td class="col-issue">
+              <td class="col-issue" data-label="Issue">
                 <span class={`badge ${row.ui.severity}`}>
                   <span aria-hidden="true">{row.ui.severity === 'success' ? '✓ ' : row.ui.severity === 'warning' ? '▲ ' : row.ui.severity === 'critical' ? '! ' : '? '}</span>{row.ui.badge}
                 </span>
@@ -139,11 +139,11 @@ const lastRun = new Date(meta.generatedAt).toLocaleString('en-US', {
                 )}
               </td>
 
-              <td class="col-step">
+              <td class="col-step" data-label="Next Step">
                 <span class="step-text">{row.ui.action}</span>
               </td>
 
-              <td class="col-stats">
+              <td class="col-stats" data-label="Stats">
                    <div class="micro-checks">
                       <span role="img" title={`Install: ${row.evidence?.hasInstall ? 'present' : 'missing'}`} aria-label={`Install: ${row.evidence?.hasInstall ? 'present' : 'missing'}`} class={row.evidence?.hasInstall ? 'chk yes' : 'chk no'}>I<span aria-hidden="true">{row.evidence?.hasInstall ? '✓' : '–'}</span></span>
                       <span role="img" title={`Usage: ${row.evidence?.hasUsage ? 'present' : 'missing'}`} aria-label={`Usage: ${row.evidence?.hasUsage ? 'present' : 'missing'}`} class={row.evidence?.hasUsage ? 'chk yes' : 'chk no'}>U<span aria-hidden="true">{row.evidence?.hasUsage ? '✓' : '–'}</span></span>
@@ -152,7 +152,7 @@ const lastRun = new Date(meta.generatedAt).toLocaleString('en-US', {
                    </div>
               </td>
 
-              <td class="col-action">
+              <td class="col-action" data-label="Action">
                 <a href={row.ui.actionUrl} target="_blank" rel="noopener" class="btn-action" aria-label={`Fix ${row.repo}`}>
                   Fix
                 </a>
@@ -294,6 +294,10 @@ const lastRun = new Date(meta.generatedAt).toLocaleString('en-US', {
     max-width: 300px;
     min-height: 36px;
   }
+  .health-page .search-input::placeholder {
+    color: var(--c-text-muted);
+    opacity: 1;
+  }
 
   .health-page .filter-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .health-page .chip {
@@ -362,8 +366,8 @@ const lastRun = new Date(meta.generatedAt).toLocaleString('en-US', {
   /* Columns */
   .health-page .col-repo .repo-link { display: inline-block; }
   .health-page .col-repo .score-mini { display: block; }
-  .health-page .repo-link { font-weight: 600; color: var(--c-text); text-decoration: none; font-size: 1rem; min-height: 24px; }
-  .health-page .repo-link:hover { text-decoration: underline; color: #60a5fa; }
+  .health-page .repo-link { font-weight: 600; color: #60a5fa; text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; font-size: 1rem; min-height: 24px; }
+  .health-page .repo-link:hover { text-decoration: underline; color: #93c5fd; }
   .health-page .score-mini { font-size: 0.75rem; color: var(--c-text-muted); margin-top: 2px; }
 
   .health-page .col-issue .badge { display: inline-block; }
@@ -410,10 +414,30 @@ const lastRun = new Date(meta.generatedAt).toLocaleString('en-US', {
     .health-page .queue-row,
     .health-page .queue-row th,
     .health-page .queue-row td { display: block; width: 100%; }
-    .health-page .queue-header { display: none; }
+    .health-page .queue-header {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
     .health-page .queue-row { padding: 1rem; border-bottom: 1px solid var(--c-border); }
     .health-page .queue-row th,
-    .health-page .queue-row td { padding: 0.25rem 0; border-bottom: none; }
+    .health-page .queue-row td { padding: 0.35rem 0; border-bottom: none; }
+    .health-page .queue-row td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--c-text-muted);
+      margin-bottom: 0.15rem;
+    }
     .health-page .col-action { margin-top: 0.5rem; }
     .health-page .controls { flex-direction: column; }
     .health-page .search-input { width: 100%; max-width: 100%; }

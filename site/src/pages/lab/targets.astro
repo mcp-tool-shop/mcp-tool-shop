@@ -38,29 +38,6 @@ const totalCandidates = allTargets.reduce((sum, t) => sum + (t.data.candidateCou
 const totalErrors = allTargets.reduce((sum, t) => sum + (t.data.errors?.length || 0), 0);
 const scoringVersion = allTargets[0]?.data.scoringVersion || '—';
 const generatedAt = allTargets[0]?.data.generatedAt || null;
-
-// Compact JSON payload for lazy on-demand detail row rendering
-const detailPayload: Record<string, Array<{
-  b?: Record<string, any>;
-  p?: string;
-  t?: string[];
-  d?: string;
-}>> = {};
-
-for (const { slug, data } of allTargets) {
-  const candidates = data.candidates || [];
-  detailPayload[slug] = candidates.map((c: any, i: number) => {
-    const entry: { b?: Record<string, any>; p?: string; t?: string[]; d?: string } = {};
-    if (c.scoreBreakdown) entry.b = c.scoreBreakdown;
-    if (c.pushedAt) entry.p = String(c.pushedAt).slice(0, 10);
-    if (Array.isArray(c.topics) && c.topics.length > 0) entry.t = c.topics;
-    if (i < 25 && c.owner && c.repo) {
-      entry.d = `/targets/${encodeURIComponent(slug)}/drafts/${encodeURIComponent(c.owner)}--${encodeURIComponent(c.repo)}.md`;
-    }
-    return entry;
-  });
-}
-const detailJson = JSON.stringify(detailPayload).replace(/</g, '\\u003c');
 ---
 
 <Base
@@ -131,7 +108,7 @@ const detailJson = JSON.stringify(detailPayload).replace(/</g, '\\u003c');
             <span>Final: {stats.afterScoring || 0}</span>
           </div>
 
-          <div class="table-wrap" tabindex="0">
+          <div class="table-wrap" tabindex="0" role="region" aria-label={`Target candidates for ${slug}`}>
             <table>
               <caption class="sr-only">Target candidates for {slug}</caption>
               <thead>
@@ -180,8 +157,8 @@ const detailJson = JSON.stringify(detailPayload).replace(/</g, '\\u003c');
                           class="expand-btn"
                           data-slug={slug}
                           data-idx={i}
+                          data-detail-id={detailId}
                           aria-expanded="false"
-                          aria-controls={detailId}
                           aria-label={`Toggle details for ${c.fullName}`}
                         >+</button>
                       </td>
@@ -213,8 +190,6 @@ const detailJson = JSON.stringify(detailPayload).replace(/</g, '\\u003c');
       </ul>
     </section>
   </div>
-
-  <script type="application/json" id="targets-detail-data" set:html={detailJson}></script>
 </Base>
 
 <script>
@@ -223,12 +198,39 @@ const detailJson = JSON.stringify(detailPayload).replace(/</g, '\\u003c');
     p?: string;
     t?: string[];
     d?: string;
+    error?: string;
   }
 
-  const payloadEl = document.getElementById('targets-detail-data');
-  const detailMap: Record<string, TargetDetail[]> = payloadEl?.textContent
-    ? JSON.parse(payloadEl.textContent)
-    : {};
+  const slugCache = new Map<string, Promise<any>>();
+
+  function fetchTargetsForSlug(slug: string): Promise<any> {
+    const cached = slugCache.get(slug);
+    if (cached) return cached;
+    const req = fetch(`/targets/${encodeURIComponent(slug)}/targets.json`)
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .catch((err) => {
+        slugCache.delete(slug);
+        throw err;
+      });
+    slugCache.set(slug, req);
+    return req;
+  }
+
+  function extractDetail(slug: string, data: any, idx: number): TargetDetail {
+    const c = Array.isArray(data?.candidates) ? data.candidates[idx] : null;
+    if (!c) return {};
+    const entry: TargetDetail = {};
+    if (c.scoreBreakdown && typeof c.scoreBreakdown === 'object') entry.b = c.scoreBreakdown;
+    if (c.pushedAt) entry.p = String(c.pushedAt).slice(0, 10);
+    if (Array.isArray(c.topics) && c.topics.length > 0) entry.t = c.topics;
+    if (idx < 25 && c.owner && c.repo) {
+      entry.d = `/targets/${encodeURIComponent(slug)}/drafts/${encodeURIComponent(c.owner)}--${encodeURIComponent(c.repo)}.md`;
+    }
+    return entry;
+  }
 
   function buildDetailRow(detailId: string, detail: TargetDetail): HTMLTableRowElement {
     const tr = document.createElement('tr');
@@ -240,6 +242,15 @@ const detailJson = JSON.stringify(detailPayload).replace(/</g, '\\u003c');
 
     const content = document.createElement('div');
     content.className = 'detail-content';
+
+    if (detail.error) {
+      const errP = document.createElement('p');
+      errP.textContent = detail.error;
+      content.appendChild(errP);
+      td.appendChild(content);
+      tr.appendChild(td);
+      return tr;
+    }
 
     const breakdown = document.createElement('div');
     breakdown.className = 'breakdown';
@@ -295,8 +306,8 @@ const detailJson = JSON.stringify(detailPayload).replace(/</g, '\\u003c');
 
   document.querySelectorAll('.targets-page .expand-btn').forEach((node) => {
     const btn = node as HTMLButtonElement;
-    btn.addEventListener('click', () => {
-      const detailId = btn.getAttribute('aria-controls');
+    btn.addEventListener('click', async () => {
+      const detailId = btn.dataset.detailId;
       const slug = btn.dataset.slug;
       const idx = Number(btn.dataset.idx);
       if (!detailId || !slug || Number.isNaN(idx)) return;
@@ -306,9 +317,19 @@ const detailJson = JSON.stringify(detailPayload).replace(/</g, '\\u003c');
       if (!parentRow) return;
 
       if (!detailRow) {
-        const detail = detailMap[slug]?.[idx] || {};
+        btn.disabled = true;
+        let detail: TargetDetail;
+        try {
+          const data = await fetchTargetsForSlug(slug);
+          detail = extractDetail(slug, data, idx);
+        } catch {
+          detail = { error: 'Could not load target details.' };
+        } finally {
+          btn.disabled = false;
+        }
         detailRow = buildDetailRow(detailId, detail);
         parentRow.insertAdjacentElement('afterend', detailRow);
+        btn.setAttribute('aria-controls', detailId);
         btn.setAttribute('aria-expanded', 'true');
         btn.textContent = '−';
         return;
@@ -316,6 +337,8 @@ const detailJson = JSON.stringify(detailPayload).replace(/</g, '\\u003c');
 
       const isHidden = detailRow.hidden;
       detailRow.hidden = !isHidden;
+      if (isHidden) btn.setAttribute('aria-controls', detailId);
+      else btn.removeAttribute('aria-controls');
       btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
       btn.textContent = isHidden ? '−' : '+';
     });

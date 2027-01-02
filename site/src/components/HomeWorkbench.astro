@@ -1,27 +1,9 @@
 ---
 import { buildMcpConfig, buildInstallScript } from '../lib/stack-builder.mjs';
 import { safeHref } from '../lib/safe-url.mjs';
+import type { WorkbenchTool, WorkbenchPath } from '../lib/home-catalog';
 
-export interface WorkbenchTool {
-  repo?: string;
-  name: string;
-  description?: string;
-  kind?: string;
-  kindText?: string;
-  stability?: string;
-  install?: string | null;
-  latestTag?: string | null;
-  docsUrl?: string;
-  goodFor?: string[];
-  notFor?: string[];
-}
-
-export interface WorkbenchPath {
-  id: string;
-  title: string;
-  question: string;
-  starters: string[];
-}
+export type { WorkbenchTool, WorkbenchPath };
 
 interface Props {
   paths: WorkbenchPath[];
@@ -39,15 +21,15 @@ const initialStackTools = initialStack
   .filter(Boolean) as Array<WorkbenchTool & { repo: string }>;
 const initialMcp = buildMcpConfig(initialStackTools, 'claude');
 const initialScript = buildInstallScript(initialStackTools);
-
-const payload = JSON.stringify({
-  paths,
-  tools: toolsByRepo,
-  initialStack,
-}).replace(/</g, '\\u003c');
 ---
 
-<section class="home-section workbench-section" id="start-here" aria-labelledby="workbench-heading">
+<section
+  class="home-section workbench-section"
+  id="start-here"
+  aria-labelledby="workbench-heading"
+  data-initial-stack={initialStack.join(',')}
+  data-default-path={defaultPath?.id || ''}
+>
   <div class="wb-shell">
     <div class="wb-header">
       <div class="wb-title-row">
@@ -153,7 +135,12 @@ const payload = JSON.stringify({
                     {(() => {
                       const docsHref = safeHref(tool.docsUrl || `/tools/${tool.repo}/`, { allowRelative: true });
                       return docsHref ? (
-                        <a href={docsHref} rel={docsHref.startsWith('http') ? 'noopener' : undefined} class="wb-docs-link">
+                        <a
+                          href={docsHref}
+                          rel={docsHref.startsWith('http') ? 'noopener' : undefined}
+                          class="wb-docs-link"
+                          aria-label={`Docs for ${tool.name}`}
+                        >
                           Docs &rarr;
                         </a>
                       ) : null;
@@ -180,8 +167,11 @@ const payload = JSON.stringify({
         <div class="wb-stack-head">
           <div class="wb-stack-title">
             <h3>Your Local Stack</h3>
-            <span class="wb-count-pill" id="wb-stack-count" aria-label="Tools in stack">
-              {initialStackTools.length}
+            <span class="wb-count-pill" id="wb-stack-count">
+              <span id="wb-stack-count-num">{initialStackTools.length}</span>
+              <span class="visually-hidden" id="wb-stack-count-label">
+                {initialStackTools.length === 1 ? ' tool in stack' : ' tools in stack'}
+              </span>
             </span>
           </div>
           <button
@@ -194,7 +184,7 @@ const payload = JSON.stringify({
           </button>
         </div>
 
-        <div class="wb-chip-tray" id="wb-chip-tray" aria-label="Selected tools in your stack">
+        <div class="wb-chip-tray" id="wb-chip-tray" role="group" aria-label="Selected tools in your stack">
           {initialStackTools.map((tool) => (
             <span class="wb-selected-chip" data-chip-repo={tool.repo}>
               <span>{tool.name}</span>
@@ -298,8 +288,6 @@ const payload = JSON.stringify({
     </span>
     <a href="#local-stack-workbench" class="wb-mobile-jump">View config &uarr;</a>
   </div>
-
-  <script type="application/json" id="mcpt-workbench-data" set:html={payload}></script>
 </section>
 
 <script>
@@ -310,49 +298,47 @@ const payload = JSON.stringify({
     decodeStackHash,
   } from '../lib/stack-builder.mjs';
   import { safeHref } from '../lib/safe-url.mjs';
+  import { loadHomeInteractiveData, type NormalizedWorkbenchTool } from '../lib/home-data';
+  import type { WorkbenchPath } from '../lib/home-catalog';
 
   (function initHomeWorkbench() {
-    const dataEl = document.getElementById('mcpt-workbench-data');
-    if (!dataEl) return;
-    let payload;
-    try {
-      payload = JSON.parse(dataEl.textContent || '{}');
-    } catch {
-      return;
-    }
+    const sectionEl = document.getElementById('start-here');
+    if (!sectionEl) return;
 
-    const paths = Array.isArray(payload.paths) ? payload.paths : [];
-    const toolsByRepo = payload.tools || {};
-    for (const key of Object.keys(toolsByRepo)) {
-      const t = toolsByRepo[key];
-      if (t && !t.repo) t.repo = key;
-      if (t && !t.docsUrl) t.docsUrl = `/tools/${key}/`;
-    }
-    const validRepos = new Set(Object.keys(toolsByRepo));
+    const initialAttr = sectionEl.getAttribute('data-initial-stack') || '';
+    const initialRepos = initialAttr
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const defaultPathId = sectionEl.getAttribute('data-default-path') || '';
 
-    const hashRepos = decodeStackHash(window.location.hash, validRepos);
-    const initialRepos = Array.isArray(payload.initialStack) ? [...payload.initialStack] : [];
+    let paths: WorkbenchPath[] = [];
+    let toolsByRepo: Record<string, NormalizedWorkbenchTool> = {};
+    let validRepos = new Set<string>();
+    let dataReady = false;
+
     const state = {
-      activePathId: paths[0]?.id || '',
+      activePathId: defaultPathId,
       clientFocus: 'claude',
       mcpFormat: 'claude',
       outputTab: 'mcp',
-      stack: hashRepos.length > 0 ? hashRepos : initialRepos,
+      stack: [...initialRepos],
     };
 
     let prevStackSet = new Set(initialRepos);
     let prevStackKey = initialRepos.join(',');
     let prevMcpFormat = 'claude';
-    let lastMcp = null;
+    let lastMcp: ReturnType<typeof buildMcpConfig> | null = null;
     let scriptDirty = false;
 
     const gridEl = document.getElementById('wb-tool-grid');
     const pathTabsEl = document.getElementById('wb-path-tabs');
     const activeMetaEl = document.getElementById('wb-active-path-meta');
     const chipTrayEl = document.getElementById('wb-chip-tray');
-    const countEl = document.getElementById('wb-stack-count');
-    const clearBtn = document.getElementById('wb-clear-stack');
-    const loadPathBtn = document.getElementById('wb-load-path-btn');
+    const countNumEl = document.getElementById('wb-stack-count-num');
+    const countLabelEl = document.getElementById('wb-stack-count-label');
+    const clearBtn = document.getElementById('wb-clear-stack') as HTMLButtonElement | null;
+    const loadPathBtn = document.getElementById('wb-load-path-btn') as HTMLButtonElement | null;
     const outputTabsEl = document.getElementById('wb-output-tabs');
     const subclientRow = document.getElementById('wb-subclient-row');
     const fileHintEl = document.getElementById('wb-file-hint');
@@ -361,13 +347,13 @@ const payload = JSON.stringify({
     const scriptPanel = document.getElementById('wb-panel-script');
     const mcpCodeEl = document.getElementById('wb-mcp-code');
     const scriptCodeEl = document.getElementById('wb-script-code');
-    const copyOutputBtn = document.getElementById('wb-copy-output');
-    const copyShareBtn = document.getElementById('wb-copy-share');
+    const copyOutputBtn = document.getElementById('wb-copy-output') as HTMLButtonElement | null;
+    const copyShareBtn = document.getElementById('wb-copy-share') as HTMLButtonElement | null;
     const liveEl = document.getElementById('wb-live-status');
     const mobileBar = document.getElementById('wb-mobile-bar');
     const mobileCount = document.getElementById('wb-mobile-count');
 
-    function announce(msg) {
+    function announce(msg: string) {
       if (!liveEl) return;
       liveEl.textContent = '';
       requestAnimationFrame(() => {
@@ -375,12 +361,28 @@ const payload = JSON.stringify({
       });
     }
 
-    function copyText(text, btn, doneLabel) {
+    async function ensureData(): Promise<boolean> {
+      if (dataReady) return true;
+      try {
+        const payload = await loadHomeInteractiveData();
+        paths = payload.paths;
+        toolsByRepo = payload.tools;
+        validRepos = new Set(Object.keys(toolsByRepo));
+        if (!state.activePathId && paths[0]) state.activePathId = paths[0].id;
+        dataReady = true;
+        return true;
+      } catch {
+        announce('Unable to load workbench catalog right now.');
+        return false;
+      }
+    }
+
+    function copyText(text: string, btn: HTMLButtonElement & { _t?: ReturnType<typeof setTimeout> }, doneLabel: string) {
       const orig = btn.dataset.origLabel || btn.textContent || 'Copy';
       btn.dataset.origLabel = orig;
       const flash = () => {
         btn.textContent = doneLabel;
-        clearTimeout(btn._t);
+        if (btn._t) clearTimeout(btn._t);
         btn._t = setTimeout(() => {
           btn.textContent = orig;
         }, 1600);
@@ -400,14 +402,14 @@ const payload = JSON.stringify({
       }
     }
 
-    function makeEl(tag, className, text) {
+    function makeEl<K extends keyof HTMLElementTagNameMap>(tag: K, className?: string, text?: string): HTMLElementTagNameMap[K] {
       const el = document.createElement(tag);
       if (className) el.className = className;
       if (text !== undefined) el.textContent = text;
       return el;
     }
 
-    function renderToolCard(tool) {
+    function renderToolCard(tool: NormalizedWorkbenchTool) {
       const inStack = state.stack.includes(tool.repo);
       const article = makeEl('article', 'wb-tool-card');
       article.dataset.toolRepo = tool.repo;
@@ -429,7 +431,7 @@ const payload = JSON.stringify({
       }
       heading.appendChild(badges);
       top.appendChild(heading);
-      top.appendChild(makeEl('p', 'wb-card-desc', tool.description));
+      top.appendChild(makeEl('p', 'wb-card-desc', tool.description || ''));
       article.appendChild(top);
 
       if ((tool.goodFor && tool.goodFor.length) || (tool.notFor && tool.notFor.length)) {
@@ -475,6 +477,7 @@ const payload = JSON.stringify({
       if (docsHref) {
         const docs = makeEl('a', 'wb-docs-link', 'Docs \u2192');
         docs.href = docsHref;
+        docs.setAttribute('aria-label', `Docs for ${tool.name}`);
         if (docsHref.startsWith('http')) docs.rel = 'noopener';
         links.appendChild(docs);
       }
@@ -522,7 +525,7 @@ const payload = JSON.stringify({
       }
     }
 
-    function syncButtonsIn(root, stackSet) {
+    function syncButtonsIn(root: Element, stackSet: Set<string>) {
       root.querySelectorAll('button[data-stack-toggle]').forEach((btn) => {
         const repo = btn.getAttribute('data-stack-toggle') || '';
         const added = stackSet.has(repo);
@@ -533,8 +536,8 @@ const payload = JSON.stringify({
       });
     }
 
-    function syncChangedStackButtons(nextSet) {
-      const changed = new Set();
+    function syncChangedStackButtons(nextSet: Set<string>) {
+      const changed = new Set<string>();
       for (const r of prevStackSet) {
         if (!nextSet.has(r)) changed.add(r);
       }
@@ -569,7 +572,8 @@ const payload = JSON.stringify({
       const focusedCopyOutput = activeEl === copyOutputBtn;
       const focusedCopyShare = activeEl === copyShareBtn;
 
-      if (countEl) countEl.textContent = String(count);
+      if (countNumEl) countNumEl.textContent = String(count);
+      if (countLabelEl) countLabelEl.textContent = count === 1 ? ' tool in stack' : ' tools in stack';
       if (mobileCount) mobileCount.textContent = String(count);
       if (mobileBar) mobileBar.hidden = count === 0;
       document.documentElement.classList.toggle('has-wb-mobile-bar', count > 0);
@@ -684,7 +688,8 @@ const payload = JSON.stringify({
       }
     }
 
-    function toggleRepoInStack(repo) {
+    async function toggleRepoInStack(repo: string) {
+      if (!(await ensureData())) return;
       if (!validRepos.has(repo)) return;
       const tool = toolsByRepo[repo];
       const idx = state.stack.indexOf(repo);
@@ -698,11 +703,11 @@ const payload = JSON.stringify({
       renderStackWorkbench();
     }
 
-    function wireTablistKeyboard(container, selector, onSelect) {
+    function wireTablistKeyboard(container: HTMLElement | null, selector: string, onSelect: (tab: HTMLElement) => void) {
       if (!container) return;
       container.addEventListener('keydown', (e) => {
-        const tabs = Array.from(container.querySelectorAll(selector));
-        const idx = tabs.indexOf(document.activeElement);
+        const tabs = Array.from(container.querySelectorAll<HTMLElement>(selector));
+        const idx = document.activeElement instanceof HTMLElement ? tabs.indexOf(document.activeElement) : -1;
         if (idx === -1) return;
         let next = idx;
         if (e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
@@ -716,37 +721,46 @@ const payload = JSON.stringify({
       });
     }
 
+    async function selectPath(tab: Element) {
+      state.activePathId = tab.getAttribute('data-path-id') || defaultPathId;
+      if (!(await ensureData())) return;
+      renderPathGrid();
+      announce(`Switched Pathfinder to ${tab.textContent?.trim()}.`);
+    }
+
+    async function selectOutput(tab: Element) {
+      state.outputTab = tab.getAttribute('data-output-tab') || 'mcp';
+      if (!(await ensureData())) return;
+      renderStackWorkbench();
+    }
+
     if (pathTabsEl) {
       pathTabsEl.addEventListener('click', (e) => {
-        const tab = e.target.closest('[data-path-id]');
+        const target = e.target instanceof Element ? e.target : null;
+        const tab = target?.closest('[data-path-id]');
         if (!tab) return;
-        state.activePathId = tab.getAttribute('data-path-id');
-        renderPathGrid();
-        announce(`Switched Pathfinder to ${tab.textContent?.trim()}.`);
+        void selectPath(tab);
       });
       wireTablistKeyboard(pathTabsEl, '[role="tab"]', (tab) => {
-        state.activePathId = tab.getAttribute('data-path-id');
-        renderPathGrid();
-        announce(`Switched Pathfinder to ${tab.textContent?.trim()}.`);
+        void selectPath(tab);
       });
     }
 
     if (outputTabsEl) {
       outputTabsEl.addEventListener('click', (e) => {
-        const tab = e.target.closest('[data-output-tab]');
+        const target = e.target instanceof Element ? e.target : null;
+        const tab = target?.closest('[data-output-tab]');
         if (!tab) return;
-        state.outputTab = tab.getAttribute('data-output-tab');
-        renderStackWorkbench();
+        void selectOutput(tab);
       });
       wireTablistKeyboard(outputTabsEl, '[role="tab"]', (tab) => {
-        state.outputTab = tab.getAttribute('data-output-tab');
-        renderStackWorkbench();
+        void selectOutput(tab);
       });
     }
 
     document.querySelectorAll('[data-client-focus]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const val = btn.getAttribute('data-client-focus');
+      btn.addEventListener('click', async () => {
+        const val = btn.getAttribute('data-client-focus') || 'claude';
         state.clientFocus = val;
         document.querySelectorAll('[data-client-focus]').forEach((b) => {
           const active = b.getAttribute('data-client-focus') === val;
@@ -755,10 +769,14 @@ const payload = JSON.stringify({
         });
         if (val === 'cli') {
           state.outputTab = 'script';
-          announce('Switched Workbench to Install Script for CLI usage.');
         } else {
           state.mcpFormat = val;
           state.outputTab = 'mcp';
+        }
+        if (!(await ensureData())) return;
+        if (val === 'cli') {
+          announce('Switched Workbench to Install Script for CLI usage.');
+        } else {
           announce(`Switched mcp.json format to ${btn.textContent?.trim()}.`);
         }
         renderStackWorkbench();
@@ -766,15 +784,17 @@ const payload = JSON.stringify({
     });
 
     document.querySelectorAll('[data-wb-format]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.mcpFormat = btn.getAttribute('data-wb-format');
+      btn.addEventListener('click', async () => {
+        state.mcpFormat = btn.getAttribute('data-wb-format') || 'claude';
+        if (!(await ensureData())) return;
         renderStackWorkbench();
         announce(`Updated mcp.json format to ${btn.textContent?.trim()}.`);
       });
     });
 
     if (loadPathBtn) {
-      loadPathBtn.addEventListener('click', () => {
+      loadPathBtn.addEventListener('click', async () => {
+        if (!(await ensureData())) return;
         const path = paths.find((p) => p.id === state.activePathId) || paths[0];
         if (!path) return;
         let added = 0;
@@ -794,7 +814,8 @@ const payload = JSON.stringify({
     }
 
     if (clearBtn) {
-      clearBtn.addEventListener('click', () => {
+      clearBtn.addEventListener('click', async () => {
+        if (!(await ensureData())) return;
         state.stack = [];
         renderStackWorkbench();
         announce('Cleared all tools from your local stack.');
@@ -802,24 +823,34 @@ const payload = JSON.stringify({
     }
 
     if (copyOutputBtn) {
-      copyOutputBtn.addEventListener('click', () => {
-        const selected = state.stack.map((r) => toolsByRepo[r]).filter(Boolean);
-        const text =
-          state.outputTab === 'mcp'
-            ? buildMcpConfig(selected, state.mcpFormat).json
-            : buildInstallScript(selected);
-        copyText(text, copyOutputBtn, 'Copied \u2713');
+      const btn = copyOutputBtn;
+      btn.addEventListener('click', async () => {
+        let text = '';
+        if (dataReady) {
+          const selected = state.stack.map((r) => toolsByRepo[r]).filter(Boolean);
+          text =
+            state.outputTab === 'mcp'
+              ? buildMcpConfig(selected, state.mcpFormat).json
+              : buildInstallScript(selected);
+        } else {
+          text =
+            state.outputTab === 'mcp'
+              ? mcpCodeEl?.textContent || ''
+              : scriptCodeEl?.textContent || '';
+        }
+        copyText(text, btn, 'Copied \u2713');
         announce(state.outputTab === 'mcp' ? 'Copied mcp.json configuration to clipboard.' : 'Copied install script to clipboard.');
       });
     }
 
     if (copyShareBtn) {
-      copyShareBtn.addEventListener('click', () => {
+      const btn = copyShareBtn;
+      btn.addEventListener('click', () => {
         const hash = encodeStackHash(state.stack);
         if (!hash) return;
         const url = `${window.location.origin}${window.location.pathname}${hash}`;
         window.history.replaceState(null, '', hash);
-        copyText(url, copyShareBtn, 'Link Copied \u2713');
+        copyText(url, btn, 'Link Copied \u2713');
         announce('Copied shareable stack URL to clipboard.');
       });
     }
@@ -831,13 +862,13 @@ const payload = JSON.stringify({
       const toggle = target.closest('button[data-stack-toggle]');
       if (toggle) {
         const repo = toggle.getAttribute('data-stack-toggle');
-        if (repo) toggleRepoInStack(repo);
+        if (repo) void toggleRepoInStack(repo);
         return;
       }
       const remove = target.closest('button[data-stack-remove]');
       if (remove) {
         const repo = remove.getAttribute('data-stack-remove');
-        if (repo) toggleRepoInStack(repo);
+        if (repo) void toggleRepoInStack(repo);
       }
     });
 
@@ -849,10 +880,17 @@ const payload = JSON.stringify({
       }
     });
 
-    // Avoid rebuilding matching SSR cards/outputs on initial hydration; only sync if #stack= is present
+    // Avoid fetching or rebuilding SSR markup on initial load unless #stack= is present in the URL hash
     document.documentElement.classList.toggle('has-wb-mobile-bar', state.stack.length > 0);
-    if (hashRepos.length > 0) {
-      renderStackWorkbench();
+    if (window.location.hash.startsWith('#stack=')) {
+      void ensureData().then((ok) => {
+        if (!ok) return;
+        const hashRepos = decodeStackHash(window.location.hash, validRepos);
+        if (hashRepos.length > 0) {
+          state.stack = hashRepos;
+          renderStackWorkbench();
+        }
+      });
     }
   })();
 </script>
@@ -1305,7 +1343,7 @@ const payload = JSON.stringify({
     display: inline-flex;
     gap: 0.25rem;
     background: var(--color-bg);
-    border: 1px solid var(--color-border);
+    border: 1px solid var(--color-border-interactive);
     border-radius: 6px;
     padding: 0.2rem;
     align-self: flex-start;
@@ -1315,7 +1353,7 @@ const payload = JSON.stringify({
     align-items: center;
     min-height: 28px;
     background: transparent;
-    border: none;
+    border: 1px solid transparent;
     color: var(--color-text-muted);
     font-family: var(--font-mono);
     font-size: 0.75rem;
@@ -1328,7 +1366,8 @@ const payload = JSON.stringify({
     color: var(--color-text);
   }
   .workbench-section .wb-output-tab.is-active {
-    background: var(--color-surface);
+    background: var(--color-accent-subtle);
+    border-color: var(--color-accent);
     color: var(--color-accent-hover);
   }
   .workbench-section .wb-subclient-row {
