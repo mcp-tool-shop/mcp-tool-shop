@@ -1,4 +1,4 @@
-import { h, cssVar, pct, nextId } from './shared';
+import { h, cssVar, pct, nextId, announceFor } from './shared';
 
 /* 7. Ship it — more tickets, same lottery (the Red Queen shelf) */
 export default function shipIt(root: HTMLElement, p: any) {
@@ -16,7 +16,23 @@ export default function shipIt(root: HTMLElement, p: any) {
   const mk = (label: string, val: number, on: (v: number) => void) => {
     const id = nextId('ship');
     const out = h('span', {}, val + '×');
-    return h('div', { class: 'nw-ctl' }, h('label', { for: id }, label, ' ', out), h('input', { id, type: 'range', min: 1, max: 10, step: 1, value: val, 'aria-label': label, oninput: (e: Event) => { const v = +(e.target as HTMLInputElement).value; out.textContent = v + '×'; on(v); paint(); } }));
+    return h('div', { class: 'nw-ctl' }, h('label', { for: id }, label, ' ', out), h('input', {
+      id,
+      type: 'range',
+      min: 1,
+      max: 10,
+      step: 1,
+      value: val,
+      'aria-label': label,
+      oninput: (e: Event) => { const v = +(e.target as HTMLInputElement).value; out.textContent = v + '×'; on(v); paint(); },
+      onchange: (e: Event) => {
+        const v = +(e.target as HTMLInputElement).value;
+        const o = odds(you, field);
+        const d = o - baseline;
+        const verdict = d > 0.03 ? 'ahead' : d < -0.03 ? 'behind' : 'running in place';
+        announceFor(root, `${label} ${v}x: ${pct(o)} odds of finding an audience, ${verdict}.`);
+      },
+    }));
   };
   function paint() {
     const o = odds(you, field); const d = o - baseline;
@@ -42,6 +58,7 @@ export default function shipIt(root: HTMLElement, p: any) {
       return h('div', { class: `nw-game ${g}`, title: lbl, role: 'img', 'aria-label': lbl }, glyph);
     }));
     story.replaceChildren(`Shipped ${games.length}. `, ...tiers.map(t => `${games.filter(g => g === t.key).length} ${t.label}. `), `${games.length - found} sank. `, h('span', { class: `nw-badge ${found ? 'ok' : 'bad'}` }, found ? 'STILL A STUDIO' : 'OUT OF RUNWAY'));
+    announceFor(root, `Played a decade: shipped ${games.length} games, ${found} found an audience, ${games.length - found} sank. ${found ? 'Still a studio.' : 'Out of runway.'}`);
   }
   root.append(
     h('div', { class: 'nw-row' }, mk('your leverage', you, v => { you = v; }), mk('everyone else’s leverage', field, v => { field = v; })),

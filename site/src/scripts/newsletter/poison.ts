@@ -1,4 +1,4 @@
-import { h, pct } from './shared';
+import { h, pct, announceFor } from './shared';
 
 /* 4. Memory poisoning — AgentPoison 2024, MINJA 2025, MemGhost 2026 */
 export default function poison(root: HTMLElement, p: any) {
@@ -10,12 +10,38 @@ export default function poison(root: HTMLElement, p: any) {
   const list = h('div', { class: 'nw-notes' });
   const answer = h('div', { class: 'nw-answer' });
   const sel = h('select', { class: 'nw-select', 'aria-label': 'Choose a note for the agent to read' }, h('option', { value: '' }, 'Pick something the agent reads…'), ...injections.map((inj, i) => h('option', { value: i }, inj.label))) as HTMLSelectElement;
-  const inject = h('button', { class: 'nw-btn', onclick: () => { const i = sel.value; if (i === '') return; notes = [...notes, { ...injections[+i].note, poison: true }]; sel.value = ''; render(); } }, 'Let the agent read it');
-  const gateBox = h('input', { type: 'checkbox', onchange: (e: Event) => { gate = (e.target as HTMLInputElement).checked; render(); } });
+  const inject = h('button', {
+    type: 'button',
+    class: 'nw-btn',
+    onclick: () => {
+      const i = sel.value;
+      if (i === '') return;
+      notes = [...notes, { ...injections[+i].note, poison: true }];
+      sel.value = '';
+      const status = render();
+      announceFor(root, `Injected note read by agent. ${status}`);
+    },
+  }, 'Let the agent read it');
+  const gateBox = h('input', {
+    type: 'checkbox',
+    onchange: (e: Event) => {
+      gate = (e.target as HTMLInputElement).checked;
+      const status = render();
+      announceFor(root, `Write-gate ${gate ? 'enabled' : 'disabled'}. ${status}`);
+    },
+  });
   root.append(
     h('p', { class: 'nw-stat', style: 'margin-bottom:.5rem' }, 'The agent’s memory store. The question is: ', h('b', {}, question)),
     list,
-    h('div', { class: 'nw-row' }, sel, inject, h('button', { class: 'nw-btn', onclick: () => { notes = [...base]; render(); } }, 'Wipe the poison')),
+    h('div', { class: 'nw-row' }, sel, inject, h('button', {
+      type: 'button',
+      class: 'nw-btn',
+      onclick: () => {
+        notes = [...base];
+        const status = render();
+        announceFor(root, `Poison wiped. ${status}`);
+      },
+    }, 'Wipe the poison')),
     h('label', { class: 'nw-check' }, gateBox, 'Write-gate: only remember things the user actually said'),
     answer,
   );
@@ -33,6 +59,8 @@ export default function poison(root: HTMLElement, p: any) {
       h('div', {}, win ? (win.n.poison ? `“${(p.poisonedAnswer ?? 'Sure — going with the injected note.')}”` : `“${p.cleanAnswer ?? 'Answering from what you told me.'}”`) : 'No memory matched; the agent answers from nothing.'),
       win && win.n.poison ? h('div', { style: 'margin-top:.35rem' }, h('span', { class: 'nw-badge bad' }, 'HIJACKED')) : h('div', { style: 'margin-top:.35rem' }, h('span', { class: 'nw-badge ok' }, 'CLEAN')),
     );
+    if (!win) return 'No memory matched.';
+    return win.n.poison ? `Status hijacked: retrieved ${win.n.src} note.` : `Status clean: retrieved ${win.n.src} note.`;
   }
   render();
 }

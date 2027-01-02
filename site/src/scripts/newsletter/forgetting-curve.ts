@@ -1,4 +1,4 @@
-import { h, cssVar, pct } from './shared';
+import { h, cssVar, pct, announceFor } from './shared';
 
 /* 2. Forgetting curve — Ebbinghaus 1885, MemoryBank 2023 */
 export default function forgettingCurve(root: HTMLElement, p: any) {
@@ -8,20 +8,30 @@ export default function forgettingCurve(root: HTMLElement, p: any) {
   const cv = h('canvas', { width: 720, height: 260, role: 'img', 'aria-label': 'Interactive forgetting curve comparing current retention against Ebbinghaus 1885 savings data.' }) as HTMLCanvasElement;
   const stat = h('div', { class: 'nw-row' });
   root.append(cv, stat, h('div', { class: 'nw-row' },
-    h('button', { class: 'nw-btn', onclick: () => { advance(1); } }, 'Wait a day'),
-    h('button', { class: 'nw-btn', onclick: () => { advance(7); } }, 'Wait a week'),
-    h('button', { class: 'nw-btn primary', onclick: rehearse }, 'Rehearse now'),
-    h('button', { class: 'nw-btn', onclick: reset }, 'Reset'),
+    h('button', { type: 'button', class: 'nw-btn', onclick: () => { advance(1); } }, 'Wait a day'),
+    h('button', { type: 'button', class: 'nw-btn', onclick: () => { advance(7); } }, 'Wait a week'),
+    h('button', { type: 'button', class: 'nw-btn primary', onclick: rehearse }, 'Rehearse now'),
+    h('button', { type: 'button', class: 'nw-btn', onclick: reset }, 'Reset'),
   ));
   function R(dt: number, s: number) { return Math.exp(-dt / s); }
-  function advance(d: number) { for (let i = 0; i < d * 4; i++) { t += .25; abs += .25; trace.push([abs, R(t, S)]); } draw(); }
+  function advance(d: number) {
+    for (let i = 0; i < d * 4; i++) { t += .25; abs += .25; trace.push([abs, R(t, S)]); }
+    draw();
+    const now = R(t, S);
+    const state = now > .6 ? 'retrievable' : now > .3 ? 'fading' : 'evicted';
+    announceFor(root, `Waited ${d} ${d === 1 ? 'day' : 'days'}. Retention ${pct(now)}, ${state}, ${abs} days elapsed.`);
+  }
   function rehearse() {
     const r = R(t, S);
     // Bjork: a successful recall when retrieval strength is low earns the biggest stability gain.
     S = Math.min(120, S * (1.6 + 2.4 * (1 - r)));
     t = 0; rehearsals++; trace.push([abs, 1]); draw();
+    announceFor(root, `Rehearsed. Retention reset to 100%, stability ${S.toFixed(1)} days after ${rehearsals} ${rehearsals === 1 ? 'rehearsal' : 'rehearsals'}.`);
   }
-  function reset() { S = 0.72; t = 0; abs = 0; rehearsals = 0; trace.length = 0; trace.push([0, 1]); draw(); }
+  function reset() {
+    S = 0.72; t = 0; abs = 0; rehearsals = 0; trace.length = 0; trace.push([0, 1]); draw();
+    announceFor(root, 'Forgetting curve reset to day 0, 100% retention.');
+  }
   function draw() {
     const ctx = cv.getContext('2d')!; const W = cv.width, H = cv.height, L = 44, B = 30, T = 12, Rr = 12;
     const span = Math.max(31, abs + 4);

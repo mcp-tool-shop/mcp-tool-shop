@@ -112,12 +112,29 @@ a {
   text-decoration: none;
 }
 
-/* WCAG 2.2 SC 1.4.1 — distinguish inline prose links without relying on color alone */
+/* WCAG 2.2 SC 1.4.1 — distinguish inline prose and table links without relying on color alone */
 p a,
 li a,
 td a,
 dd a,
 blockquote a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+th a,
+.see-all,
+.back-link,
+.wb-docs-link,
+.card-meta a,
+.footer-meta a,
+.review-links a,
+.grad-name,
+.area-inline-title,
+.release-tool,
+.latest-release a,
+.wb-mobile-jump {
   text-decoration: underline;
   text-underline-offset: 0.18em;
   text-decoration-thickness: 1px;

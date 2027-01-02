@@ -374,8 +374,9 @@ describe("[92fc1d56] URL protocol XSS protection", () => {
     assert.ok(!marketir.includes("<a href={ev.url}"));
 
     const index = fs.readFileSync(path.join(repoRoot, "site/src/pages/index.astro"), "utf8");
-    assert.ok(index.includes("safeHttpUrl(rel.url)"));
-    assert.ok(index.includes("safeHref(proj.docs, { allowRelative: true })"));
+    const homeCatalog = fs.readFileSync(path.join(repoRoot, "site/src/lib/home-catalog.ts"), "utf8");
+    assert.ok(homeCatalog.includes("safeHttpUrl(rel.url)"));
+    assert.ok(homeCatalog.includes("safeHref(proj.docs, { allowRelative: true })"));
     assert.ok(index.includes("safeHttpUrl(repo.url)"));
 
     const pulse = fs.readFileSync(path.join(repoRoot, "site/src/pages/pulse.astro"), "utf8");

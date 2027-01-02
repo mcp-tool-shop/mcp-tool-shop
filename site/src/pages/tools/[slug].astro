@@ -106,7 +106,7 @@ const notFor: string[] | null = project.notFor ? (Array.isArray(project.notFor) 
         )}
         {toolProof?.verified && latestRelease && (
           latestReleaseHref ? (
-            <a href={latestReleaseHref} target="_blank" rel="noopener noreferrer" class="badge badge-version" title={`Latest release: ${new Date(latestRelease.publishedAt).toLocaleDateString()}`}>
+            <a href={latestReleaseHref} target="_blank" rel="noopener noreferrer" class="badge badge-version" aria-label={`${project.name} ${latestRelease.tag} release`} title={`Latest release: ${new Date(latestRelease.publishedAt).toLocaleDateString()}`}>
                {latestRelease.tag}
             </a>
           ) : (
@@ -665,7 +665,7 @@ const notFor: string[] | null = project.notFor ? (Array.isArray(project.notFor) 
     max-width: 100%;
     padding: 0.75rem;
     background: var(--color-surface);
-    border: 1px solid var(--color-border);
+    border: 1px solid var(--color-border-interactive);
     border-radius: var(--radius);
     text-decoration: none;
     transition: border-color 0.15s;
@@ -685,9 +685,9 @@ const notFor: string[] | null = project.notFor ? (Array.isArray(project.notFor) 
   .tool-detail .related-desc {
     font-size: 0.6875rem;
     color: var(--color-text-muted);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    line-height: 1.4;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   @media (max-width: 640px) {

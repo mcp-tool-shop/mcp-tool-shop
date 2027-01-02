@@ -1,4 +1,4 @@
-import { h } from './shared';
+import { h, announceFor } from './shared';
 
 /* 10. The tie that wasn't — GSM8K vs GSM8K-Platinum (Vendrow et al.) */
 export default function tie(root: HTMLElement, p: any) {
@@ -7,7 +7,15 @@ export default function tie(root: HTMLElement, p: any) {
   let cleaned = false;
   const bars = h('div', { class: 'nw-notes' });
   const stat = h('div', { class: 'nw-row' });
-  const btn = h('button', { class: 'nw-btn primary', onclick: () => { cleaned = !cleaned; paint(); } }, '');
+  const btn = h('button', {
+    type: 'button',
+    class: 'nw-btn primary',
+    onclick: () => {
+      cleaned = !cleaned;
+      const summary = paint();
+      announceFor(root, summary);
+    },
+  }, '');
   root.append(bars, stat, h('div', { class: 'nw-row' }, btn));
   const max = Math.max(...models.map((m) => Math.max(m.raw, m.clean)), 1);
   function paint() {
@@ -25,6 +33,9 @@ export default function tie(root: HTMLElement, p: any) {
       cleaned ? h('span', { class: 'nw-badge bad' }, `${(hi / lo).toFixed(1)}x APART`) : null,
     ].filter((x): x is HTMLElement => x !== null));
     btn.textContent = cleaned ? 'Put the broken questions back' : 'Fix the answer key';
+    return cleaned
+      ? `Answer key fixed: ${set.clean} questions, ${set.broken} broken questions removed or corrected, models ${(hi / lo).toFixed(1)}x apart.`
+      : `Raw benchmark restored: ${set.raw} questions, showing an apparent tie.`;
   }
   paint();
 }

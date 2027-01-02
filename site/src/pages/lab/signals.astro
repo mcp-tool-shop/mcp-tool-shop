@@ -127,7 +127,7 @@ const channelColors: Record<string, string> = {
     {/* Go-links table */}
     <section class="section">
       <h2>Go-Links</h2>
-      <div class="table-wrap" tabindex="0">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Go-link distribution signals">
         <table>
           <caption class="visually-hidden">Go-link distribution signals</caption>
           <thead>
@@ -420,10 +420,9 @@ const channelColors: Record<string, string> = {
     font-size: 0.8rem;
   }
   .target-cell {
-    max-width: 300px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    max-width: 320px;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
   .target-url {
     font-size: 0.8rem;
