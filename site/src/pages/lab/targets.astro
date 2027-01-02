@@ -245,6 +245,9 @@ const generatedAt = allTargets[0]?.data.generatedAt || null;
 
     if (detail.error) {
       const errP = document.createElement('p');
+      errP.className = 'detail-error';
+      errP.setAttribute('role', 'alert');
+      errP.setAttribute('aria-live', 'assertive');
       errP.textContent = detail.error;
       content.appendChild(errP);
       td.appendChild(content);
@@ -317,6 +320,8 @@ const generatedAt = allTargets[0]?.data.generatedAt || null;
       if (!parentRow) return;
 
       if (!detailRow) {
+        const hadFocus = document.activeElement === btn;
+        btn.setAttribute('aria-busy', 'true');
         btn.disabled = true;
         let detail: TargetDetail;
         try {
@@ -326,12 +331,16 @@ const generatedAt = allTargets[0]?.data.generatedAt || null;
           detail = { error: 'Could not load target details.' };
         } finally {
           btn.disabled = false;
+          btn.removeAttribute('aria-busy');
         }
         detailRow = buildDetailRow(detailId, detail);
         parentRow.insertAdjacentElement('afterend', detailRow);
         btn.setAttribute('aria-controls', detailId);
         btn.setAttribute('aria-expanded', 'true');
         btn.textContent = '−';
+        if (hadFocus && (!document.activeElement || document.activeElement === document.body)) {
+          btn.focus();
+        }
         return;
       }
 
@@ -525,14 +534,21 @@ const generatedAt = allTargets[0]?.data.generatedAt || null;
   /* Why tags */
   .targets-page .why-cell {
     max-width: 250px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
   .targets-page .why-tag {
     display: inline-block;
+    max-width: 100%;
     background: var(--color-surface);
     padding: 0.1rem 0.35rem;
     border-radius: 3px;
     font-size: 0.7rem;
     margin: 0.1rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
 
   /* Expand button */
