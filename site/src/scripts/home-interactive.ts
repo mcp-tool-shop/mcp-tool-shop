@@ -140,7 +140,9 @@ function initHomeInteractiveSections() {
       const toggle = mk('button', 'wb-stack-toggle', '+ Add to Stack');
       toggle.type = 'button';
       toggle.setAttribute('data-stack-toggle', repo);
+      toggle.setAttribute('data-stack-name', name);
       toggle.setAttribute('aria-pressed', 'false');
+      toggle.setAttribute('aria-label', `Add to stack: ${name}`);
       foot.appendChild(toggle);
       li.appendChild(foot);
       ul.appendChild(li);

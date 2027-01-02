@@ -151,7 +151,9 @@ const initialScript = buildInstallScript(initialStackTools);
                     type="button"
                     class:list={['wb-stack-toggle', inStack && 'is-added']}
                     data-stack-toggle={tool.repo}
+                    data-stack-name={tool.name}
                     aria-pressed={inStack ? 'true' : 'false'}
+                    aria-label={inStack ? `In stack: ${tool.name}` : `Add to stack: ${tool.name}`}
                   >
                     {inStack ? 'In Stack \u2713' : '+ Add to Stack'}
                   </button>
@@ -493,7 +495,9 @@ const initialScript = buildInstallScript(initialStackTools);
       );
       toggleBtn.type = 'button';
       toggleBtn.setAttribute('data-stack-toggle', tool.repo);
+      toggleBtn.setAttribute('data-stack-name', tool.name);
       toggleBtn.setAttribute('aria-pressed', inStack ? 'true' : 'false');
+      toggleBtn.setAttribute('aria-label', inStack ? `In stack: ${tool.name}` : `Add to stack: ${tool.name}`);
       actions.appendChild(toggleBtn);
       bottom.appendChild(actions);
       article.appendChild(bottom);
@@ -530,8 +534,10 @@ const initialScript = buildInstallScript(initialStackTools);
         const repo = btn.getAttribute('data-stack-toggle') || '';
         const added = stackSet.has(repo);
         if (btn.classList.contains('is-added') === added) return;
+        const name = btn.getAttribute('data-stack-name') || toolsByRepo[repo]?.name || repo;
         btn.classList.toggle('is-added', added);
         btn.setAttribute('aria-pressed', added ? 'true' : 'false');
+        btn.setAttribute('aria-label', added ? `In stack: ${name}` : `Add to stack: ${name}`);
         btn.textContent = added ? 'In Stack \u2713' : '+ Add to Stack';
       });
     }
@@ -548,8 +554,10 @@ const initialScript = buildInstallScript(initialStackTools);
       for (const repo of changed) {
         const added = nextSet.has(repo);
         document.querySelectorAll(`button[data-stack-toggle="${CSS.escape(repo)}"]`).forEach((btn) => {
+          const name = btn.getAttribute('data-stack-name') || toolsByRepo[repo]?.name || repo;
           btn.classList.toggle('is-added', added);
           btn.setAttribute('aria-pressed', added ? 'true' : 'false');
+          btn.setAttribute('aria-label', added ? `In stack: ${name}` : `Add to stack: ${name}`);
           btn.textContent = added ? 'In Stack \u2713' : '+ Add to Stack';
         });
       }

@@ -113,7 +113,9 @@ const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/EC
               type="button"
               class:list={['wb-stack-toggle', inInitial && 'is-added']}
               data-stack-toggle={project.repo}
+              data-stack-name={project.name}
               aria-pressed={inInitial ? 'true' : 'false'}
+              aria-label={inInitial ? `In stack: ${project.name}` : `Add to stack: ${project.name}`}
             >
               {inInitial ? 'In Stack \u2713' : '+ Add to Stack'}
             </button>
@@ -232,7 +234,9 @@ const SPEC_URL = 'https://github.com/mcp-tool-shop-org/.github/blob/main/docs/EC
                       type="button"
                       class:list={['wb-stack-toggle', added && 'is-added']}
                       data-stack-toggle={p.repo}
+                      data-stack-name={p.name}
                       aria-pressed={added ? 'true' : 'false'}
+                      aria-label={added ? `In stack: ${p.name}` : `Add to stack: ${p.name}`}
                     >
                       {added ? 'In Stack \u2713' : '+ Add to Stack'}
                     </button>
