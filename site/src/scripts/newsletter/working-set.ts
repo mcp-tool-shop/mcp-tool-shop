@@ -13,7 +13,18 @@ export default function workingSet(root: HTMLElement) {
   const mk = (label: string, min: number, max: number, val: number, on: (v: number) => void) => {
     const id = nextId('ws');
     const out = h('span', {}, String(val));
-    const inp = h('input', { id, type: 'range', min, max, value: val, oninput: (e: Event) => { const v = +(e.target as HTMLInputElement).value; out.textContent = String(v); on(v); } });
+    const inp = h('input', {
+      id,
+      type: 'range',
+      min,
+      max,
+      value: val,
+      oninput: (e: Event) => { const v = +(e.target as HTMLInputElement).value; out.textContent = String(v); on(v); },
+      onchange: (e: Event) => {
+        const v = +(e.target as HTMLInputElement).value;
+        announceFor(root, `${label} set to ${v}. ${status.textContent}: ${faults.textContent}, ${useful.textContent}.`);
+      },
+    });
     return h('div', { class: 'nw-ctl' }, h('label', { for: id }, label, ' ', out), inp);
   };
   const toggle = h('button', {

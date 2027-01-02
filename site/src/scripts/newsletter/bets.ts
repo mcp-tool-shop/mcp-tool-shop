@@ -17,7 +17,16 @@ export default function bets(root: HTMLElement, p: any) {
     const rows = claims.map(c => {
       const v = locked ? s.first![c.id] ?? 50 : (draft[c.id] ??= 50);
       const out = h('span', { class: 'val' }, v + '%');
-      const inp = h('input', { type: 'range', min: 0, max: 100, step: 5, value: v, 'aria-label': c.text, oninput: (e: Event) => { draft[c.id] = +(e.target as HTMLInputElement).value; out.textContent = draft[c.id] + '%'; } }) as HTMLInputElement;
+      const inp = h('input', {
+        type: 'range',
+        min: 0,
+        max: 100,
+        step: 5,
+        value: v,
+        'aria-label': c.text,
+        oninput: (e: Event) => { draft[c.id] = +(e.target as HTMLInputElement).value; out.textContent = draft[c.id] + '%'; },
+        onchange: (e: Event) => { announceFor(root, `Your odds for ${c.text}: ${+(e.target as HTMLInputElement).value}%.`); },
+      }) as HTMLInputElement;
       inp.disabled = locked;
       return h('div', { class: 'nw-bet' }, h('div', { class: 'nw-bet-text' }, c.text), h('div', { class: 'nw-bet-ctl' }, h('span', {}, 'your odds'), inp, out));
     });
@@ -38,7 +47,7 @@ export default function bets(root: HTMLElement, p: any) {
     const restoreTo = root.contains(document.activeElement);
     const s = load(); const first = s.first;
     if (!first && !peek) {
-      const peekBtn = h('button', { type: 'button', class: 'nw-btn', onclick: () => { peek = true; reveal(); } }, 'Show me the house odds anyway');
+      const peekBtn = h('button', { type: 'button', class: 'nw-btn', onclick: () => { peek = true; reveal(); announceFor(root, 'Showing house odds without your bets.'); } }, 'Show me the house odds anyway');
       root.replaceChildren(
         h('p', { class: 'nw-stat' }, 'You have not placed your bets. The first widget in this issue takes thirty seconds, and the comparison only means something if you commit before you look.'),
         h('div', { class: 'nw-row', style: 'margin:.75rem 0 0' }, peekBtn));
@@ -65,7 +74,16 @@ export default function bets(root: HTMLElement, p: any) {
       kids.push(bar('the house', Math.round((c.house ?? .5) * 100), 'house'));
       if (first) {
         const out = h('span', { class: 'val' }, (after[c.id] ?? 50) + '%');
-        kids.push(h('div', { class: 'nw-bet-ctl' }, h('span', {}, 'you, now'), h('input', { type: 'range', min: 0, max: 100, step: 5, value: after[c.id] ?? 50, 'aria-label': `Your odds now: ${c.text}`, oninput: (e: Event) => { after[c.id] = +(e.target as HTMLInputElement).value; out.textContent = after[c.id] + '%'; save({ first, after }, false); sum(); } }), out));
+        kids.push(h('div', { class: 'nw-bet-ctl' }, h('span', {}, 'you, now'), h('input', {
+          type: 'range',
+          min: 0,
+          max: 100,
+          step: 5,
+          value: after[c.id] ?? 50,
+          'aria-label': `Your odds now: ${c.text}`,
+          oninput: (e: Event) => { after[c.id] = +(e.target as HTMLInputElement).value; out.textContent = after[c.id] + '%'; save({ first, after }, false); sum(); },
+          onchange: (e: Event) => { announceFor(root, `Updated your odds for ${c.text} to ${+(e.target as HTMLInputElement).value}%.`); },
+        }), out));
       }
       if (c.why) kids.push(h('div', { class: 'nw-reveal' }, c.why));
       return h('div', { class: 'nw-bet' }, ...kids);

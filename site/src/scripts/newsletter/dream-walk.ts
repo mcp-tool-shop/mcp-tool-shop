@@ -8,7 +8,7 @@ export default function dreamWalk(root: HTMLElement, p: any) {
   let running = !prefersReducedMotion();
   let flag: { x: number; y: number } | null = null, lost = false;
   const seen = new Map<string, { seed: number; last: number; flash: number }>();
-  const cv = h('canvas', { width: COLS * T, height: ROWS * T, tabindex: 0, role: 'img', 'aria-label': 'A small generated world. Use the arrow keys or the buttons to walk.' }) as HTMLCanvasElement;
+  const cv = h('canvas', { width: COLS * T, height: ROWS * T, tabindex: 0, role: 'application', 'aria-label': 'Interactive generated world. Use the arrow keys, WASD, or the walk buttons to move.' }) as HTMLCanvasElement;
   const stat = h('div', { class: 'nw-row', style: 'margin-top:.75rem' });
   const hash = (x: number, y: number, s: number) => { let n = Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ Math.imul(s + 1, 1274126177); n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) >>> 0) / 4294967296; };
   const inView = (fn: (x: number, y: number, k: string) => void) => { for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) { const x = px + c - CX, y = py + r - CY; fn(x, y, `${x},${y}`); } };
@@ -50,8 +50,26 @@ export default function dreamWalk(root: HTMLElement, p: any) {
       h('span', { class: `nw-badge ${f[0]}` }, f[1]),
     );
   }
-  const move = (dx: number, dy: number) => { px += dx; py += dy; observe(); paint(); };
-  const wait = (s: number) => { clock += s; inView((_x, _y, k) => { const rec = seen.get(k); if (rec) rec.last = clock; }); paint(); };
+  const statusSummary = () => {
+    const rec = flag ? seen.get(`${flag.x},${flag.y}`) : null;
+    const away = rec ? clock - rec.last : 0;
+    const flagState = flag ? (away < .5 ? 'Flag in sight.' : `Flag unseen for ${clockText(away)}.`) : lost ? 'Flag gone: the world forgot it.' : 'No flag planted.';
+    return `World clock ${clockText(clock)}, tiles re-dreamed ${redreamed}. ${flagState}`;
+  };
+  const move = (dx: number, dy: number) => {
+    px += dx;
+    py += dy;
+    observe();
+    paint();
+    announceFor(root, `Moved to ${px}, ${py}. ${statusSummary()}`);
+  };
+  const wait = (s: number) => {
+    clock += s;
+    inView((_x, _y, k) => { const rec = seen.get(k); if (rec) rec.last = clock; });
+    paint();
+    const label = s < 60 ? `${s} seconds` : `${s / 60} minute${s === 60 ? '' : 's'}`;
+    announceFor(root, `Waited ${label}. ${statusSummary()}`);
+  };
   cv.addEventListener('keydown', (e: KeyboardEvent) => {
     const d: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1], a: [-1, 0], d: [1, 0], w: [0, -1], s: [0, 1] };
     const m = d[e.key]; if (m) { e.preventDefault(); move(m[0], m[1]); }

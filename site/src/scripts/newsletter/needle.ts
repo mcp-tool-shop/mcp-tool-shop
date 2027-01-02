@@ -35,8 +35,19 @@ export default function needle(root: HTMLElement, p: any) {
   }
   function run(n: number) {
     const out: HTMLElement[] = [];
-    for (let i = 0; i < n; i++) { const hit = Math.random() < curve[pos]; tally[pos].n++; if (hit) tally[pos].hit++; out.push(h('div', { class: `nw-try ${hit ? 'hit' : 'miss'}`, role: 'img', 'aria-label': hit ? 'hit' : 'miss', title: hit ? 'hit' : 'miss' }, hit ? '✓' : '×')); }
-    tries.replaceChildren(...out); paint();
+    let batchHits = 0;
+    for (let i = 0; i < n; i++) {
+      const hit = Math.random() < curve[pos];
+      tally[pos].n++;
+      if (hit) {
+        tally[pos].hit++;
+        batchHits++;
+      }
+      out.push(h('div', { class: `nw-try ${hit ? 'hit' : 'miss'}`, role: 'img', 'aria-label': hit ? 'hit' : 'miss', title: hit ? 'hit' : 'miss' }, hit ? '✓' : '×'));
+    }
+    tries.replaceChildren(...out);
+    paint();
+    announceFor(root, `Asked ${n} times at slot ${pos + 1}: ${batchHits} of ${n} hits. Total here ${tally[pos].hit} of ${tally[pos].n}.`);
   }
   paint();
 }

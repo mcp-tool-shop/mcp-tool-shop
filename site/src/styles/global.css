@@ -239,10 +239,20 @@ code {
   transition: color 0.15s;
 }
 
-.nav-links a:hover,
-.nav-links a[aria-current="page"] {
+.nav-links a:hover {
   color: var(--color-text);
   text-decoration: none;
+}
+
+/* WCAG 2.2 SC 1.4.1 — distinguish active nav item without relying on color alone */
+.nav-links a[aria-current="page"],
+.nav-links a[aria-current="page"]:hover {
+  color: var(--color-text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+  text-decoration-color: var(--color-accent-fg);
 }
 
 /* Footer */
